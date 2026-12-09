@@ -588,7 +588,7 @@ document.addEventListener('click',async function(ev){var b=ev.target.closest('[d
 async function carregaVagas(){
   if(!CAD){VG=[];MIN={};return}
   var a=await sb.from('vagas').select('*').order('data_inicio',{ascending:true});
-  var b=await sb.from('candidaturas').select('vaga_id,status,created_at,updated_at').eq('candidato_id',user.id);
+  var b=await sb.from('candidaturas').select('vaga_id,status,created_at,updated_at,compareceu,diarias,valor,pago,pago_em').eq('candidato_id',user.id);
   VG=a.data||[];MIN={};(b.data||[]).forEach(function(x){MIN[x.vaga_id]=x});
   var eu=CAD.lat!=null?{lat:CAD.lat,lng:CAD.lng}:null;
   VG.forEach(function(v){v._km=(eu&&v.lat!=null)?G.km(eu,v):null;v._match=(v.funcoes||[]).some(function(f){return(CAD.funcoes||[]).indexOf(f)>=0})});}
@@ -601,8 +601,8 @@ function dBr(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function dias(v){if(!v.data_fim||v.data_fim<=v.data_inicio)return 1;return Math.round((d0(v.data_fim)-d0(v.data_inicio))/864e5)+1}
 function kmTxt(k){return k<1?'<1':(k<10?k.toFixed(1).replace('.',','):String(Math.round(k)))}
 function kmBloco(v){return v._km==null?'<div class="km nd"><b>—</b><span>km</span></div>':'<div class="km"><b>'+kmTxt(v._km)+'</b><span>km</span></div>'}
-var ST={Interessado:['Aguardando','int'],Selecionado:['Selecionado(a)','sel'],'Não selecionado':['Não selecionado(a)','nao']};
-function pill(v){var m=MIN[v.id];if(m)return'<span class="pill '+ST[m.status][1]+'">'+ST[m.status][0]+'</span>';
+var ST={Convidado:['Convite!','match'],Recusou:['Recusado','enc'],Interessado:['Aguardando','int'],Selecionado:['Selecionado(a)','sel'],'Não selecionado':['Não selecionado(a)','nao']};
+function pill(v){var m=MIN[v.id];if(m&&m.status==='Selecionado'&&m.pago)return'<span class="pill sel">Pago</span>';if(m&&m.status==='Selecionado'&&m.valor!=null&&m.compareceu!==false)return'<span class="pill int">A receber</span>';if(m)return'<span class="pill '+ST[m.status][1]+'">'+ST[m.status][0]+'</span>';
   if(v.status!=='Aberta')return'<span class="pill enc">Encerrada</span>';return v._match?'<span class="pill match">Combina</span>':''}
 function cartao(v){var n=dias(v);
   return'<a class="job" href="#vaga/'+esc(v.id)+'" style="text-decoration:none;color:inherit">'+kmBloco(v)+'<div class="bd"><div class="t"><h3>'+esc(v.titulo)+'</h3>'+pill(v)+'</div>'+
@@ -640,11 +640,17 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   if(!CAD)h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
   else if(!m)h+=v.status==='Aberta'?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">Esta vaga foi encerrada.</div>';
   else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada.</b><br><span class="muted">Se você for escolhido(a), a LISBON chama você no WhatsApp.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
-  else if(m.status==='Selecionado')h+='<div class="estado" style="border-color:rgba(95,208,138,.5)"><b style="color:var(--green)">Você foi selecionado(a)!</b><br><span class="muted">A LISBON vai chamar você no WhatsApp com o endereço e o horário.</span></div>';
+  else if(m.status==='Convidado')h+='<div class="estado" style="border-color:var(--ac)"><b style="color:var(--ac)">A LISBON convidou você para este trabalho!</b><br><span class="muted">Se aceitar, você já entra na equipe.</span></div><button class="btn" type="button" data-resp="1">Aceitar convite</button><button class="link red" type="button" data-resp="0">Recusar</button>';
+  else if(m.status==='Recusou')h+='<div class="estado muted">Você recusou este convite.</div>';
+  else if(m.status==='Selecionado')h+=m.compareceu===false?'<div class="estado muted">Falta registrada neste trabalho.</div>':m.valor!=null?'<div class="estado"><b>Pagamento: '+brl(m.valor)+'</b><br><span class="'+(m.pago?'':'muted')+'" style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(v.data_pagamento?' em '+dBr(v.data_pagamento):''))+'</span>'+(m.diarias?'<br><span class="muted sm">'+String(m.diarias).replace('.',',')+' diária(s) trabalhada(s)</span>':'')+'</div>'
+     :'<div class="estado" style="border-color:rgba(95,208,138,.5)"><b style="color:var(--green)">Você está na equipe!</b><br><span class="muted">A LISBON vai chamar você no WhatsApp com o endereço e o horário.</span></div>';
   else h+='<div class="estado muted">Desta vez você não foi selecionado(a). Continue de olho nas próximas vagas.</div>';
   $('vaga-box').innerHTML=h+'</div>';}
 $('voltar').addEventListener('click',function(){if(history.length>1)history.back();else ir('inicio')});
-$('vaga-box').addEventListener('click',async function(ev){var c=ev.target.closest('[data-cand]'),d=ev.target.closest('[data-des]');
+function brl(n){return'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+$('vaga-box').addEventListener('click',async function(ev){var rs=ev.target.closest('[data-resp]');if(rs){var vid=location.hash.slice(6),ok=rs.dataset.resp==='1';if(!ok&&!confirm('Recusar este convite?'))return;rs.disabled=true;
+    var rr=await sb.rpc('responder_convite',{v:vid,aceita:ok});if(rr.error){rs.disabled=false;return toast('Não consegui responder. Tente de novo.')}MIN[vid].status=ok?'Selecionado':'Recusou';MIN[vid].updated_at=new Date().toISOString();toast(ok?'Convite aceito!':'Convite recusado');telaVaga(vid);return}
+  var c=ev.target.closest('[data-cand]'),d=ev.target.closest('[data-des]');
   if(c){c.disabled=true;c.textContent='Enviando…';var r=await sb.from('candidaturas').insert({vaga_id:c.dataset.cand,candidato_id:user.id});
     if(r.error){c.disabled=false;c.textContent='Candidatar-se';toast('Não consegui enviar. Tente de novo.');return}
     MIN[c.dataset.cand]={vaga_id:c.dataset.cand,status:'Interessado',created_at:new Date().toISOString()};toast('Candidatura enviada!');telaVaga(c.dataset.cand);}
@@ -652,7 +658,9 @@ $('vaga-box').addEventListener('click',async function(ev){var c=ev.target.closes
     if(r2.error){toast('Não consegui agora. Tente de novo.');return}delete MIN[d.dataset.des];toast('Você desistiu da vaga');telaVaga(d.dataset.des);}});
 
 function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
-    if(m&&m.status==='Selecionado')ev.push({t:m.updated_at||m.created_at,ico:'✅',tit:'Você foi selecionado(a)!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. A LISBON vai chamar você no WhatsApp.',v:v.id});
+    if(m&&m.status==='Convidado')ev.push({t:m.created_at,ico:'✉️',tit:'Você recebeu um convite!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. Toque para aceitar ou recusar.',v:v.id});
+    if(m&&m.pago)ev.push({t:(m.pago_em?m.pago_em+'T12:00:00':m.updated_at),ico:'💰',tit:'Pagamento feito',txt:brl(m.valor||0)+' · '+v.titulo,v:v.id});
+    if(m&&m.status==='Selecionado'&&!m.pago)ev.push({t:m.updated_at||m.created_at,ico:'✅',tit:'Você foi selecionado(a)!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. A LISBON vai chamar você no WhatsApp.',v:v.id});
     else if(m&&m.status==='Não selecionado')ev.push({t:m.updated_at||m.created_at,ico:'•',tit:'Vaga preenchida',txt:'Desta vez você não foi selecionado(a) para '+v.titulo+'.',v:v.id});
     else if(!m&&v.status==='Aberta'&&v._match)ev.push({t:v.created_at,ico:'📣',tit:'Nova vaga para você',txt:v.titulo+' · '+dCurta(v.data_inicio)+(v._km!=null?' · '+kmTxt(v._km)+' km':''),v:v.id});});
   return ev.filter(function(e){return e.t}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,30)}
