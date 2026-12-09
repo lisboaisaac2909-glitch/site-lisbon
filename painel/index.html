@@ -604,7 +604,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209044914"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209045441"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1162,10 +1162,30 @@ function recado(ids){var semBloq=function(l){return l.filter(function(c){return!
     if(r.error){this.disabled=false;return er.textContent='Não consegui enviar. Tente de novo.'}RECADOS.unshift(r.data);
     var f=await sb.functions.invoke('avisar',{body:{tipo:'recado',recado_id:r.data.id}});this.disabled=false;s.fecha();
     var d=f.data||{};toast(f.error?'Recado salvo no app. O aviso no celular falhou.':'Recado enviado: '+(d.enviados||0)+' celular(es) avisado(s)');});}
+var PASSOS_N=['Seus dados','Contato e endereço','Trabalho e experiência','Sua foto','Pagamento e privacidade'];
+function faltaCad(c){var f=[];if(!c.foto_path)f.push('foto');if(!OKPAG.has(c.id))f.push('Pix');return f}
 async function semCadastro(){var r=await sb.rpc('contas_sem_cadastro');if(r.error)return toast('Não consegui buscar agora');var l=r.data||[];
-  var s=folha('Não terminaram o cadastro','<p class="muted" style="margin:0">Essas pessoas criaram a conta no app mas não preencheram o perfil. Você pode mandar um e-mail lembrando de terminar: lisbonservice.com.br/trabalhe-conosco/conta</p>'+
-    (l.length?'<button class="btn out" type="button" data-cp>Copiar os '+l.length+' e-mails</button><div class="blk"><dl class="dl">'+l.map(function(x){return'<dt>'+esc(data(x.criado))+'</dt><dd>'+esc(x.email)+'</dd>'}).join('')+'</dl></div>':'<div class="vazio-s">Todo mundo que criou conta terminou o cadastro. 👏</div>'));
-  var b=s.ct.querySelector('[data-cp]');if(b)b.addEventListener('click',function(){copia(l.map(function(x){return x.email}).join(', '),'E-mails copiados')})}
+  var inc=todos.filter(function(c){return!c.bloqueado&&faltaCad(c).length});
+  var porPasso={};l.forEach(function(x){var k=x.passo==null?'?':x.passo;porPasso[k]=(porPasso[k]||0)+1});
+  var erros={};l.forEach(function(x){if(x.ultimo_erro)erros[x.ultimo_erro]=(erros[x.ultimo_erro]||0)+1});var errL=Object.keys(erros).sort(function(a,b){return erros[b]-erros[a]});
+  var mx=Math.max.apply(null,[1].concat(Object.keys(porPasso).map(function(k){return porPasso[k]})));
+  var h='<p class="muted" style="margin:0">Quem criou a conta mas não terminou não aparece em Candidatos e não pode se candidatar.</p>'+
+    '<div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><b>'+l.length+'</b><span>Criaram conta e não terminaram</span></div><div class="kpi"><b>'+inc.length+'</b><span>Cadastrados sem foto ou Pix</span></div></div>'+
+    '<button class="btn" type="button" data-lembra>Mandar lembrete (e-mail + notificação)</button><p class="muted sm" style="margin:-8px 0 0">Cada pessoa recebe no máximo 1 lembrete a cada 3 dias. O e-mail tem o botão "Terminar meu cadastro".</p>'+
+    '<div class="blk"><h3>Onde pararam</h3><div class="bars">'+PASSOS_N.map(function(n,i){var v=porPasso[i]||0;return'<div class="barra'+(v?'':' zero')+'"><span class="t">'+(i+1)+'. '+esc(n)+'</span><span class="n">'+v+'</span><span class="tr"><span class="fi" style="width:'+(v?Math.max(4,Math.round(v/mx*100)):0)+'%"></span></span></div>'}).join('')+
+      (porPasso['?']?'<div class="barra"><span class="t">Sem registro (antes de hoje)</span><span class="n">'+porPasso['?']+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(porPasso['?']/mx*100))+'%;background:#55554f"></span></span></div>':'')+'</div>'+
+      (porPasso['?']?'<p class="muted sm" style="margin:10px 0 0">"Sem registro": a conta foi criada antes de o app começar a anotar o passo. A partir de agora fica tudo registrado.</p>':'')+'</div>'+
+    (errL.length?'<div class="blk"><h3>Onde travaram (mensagem de erro que viram)</h3><dl class="dl">'+errL.slice(0,10).map(function(e){return'<dt>'+erros[e]+'×</dt><dd>'+esc(e)+'</dd>'}).join('')+'</dl></div>':'')+
+    (l.length?'<div class="blk"><h3>Pessoas</h3><div style="display:grid;gap:12px">'+l.map(function(x){return'<div style="border-bottom:1px solid var(--line);padding-bottom:10px"><b style="word-break:break-all">'+esc(x.email)+'</b><br><span class="sm">'+(x.passo!=null?'Parou em: <b style="color:var(--ac)">'+(x.passo+1)+'. '+esc(PASSOS_N[x.passo]||'')+'</b>':'<span class="muted">Passo não registrado</span>')+'</span>'+(x.ultimo_erro?'<br><span class="sm" style="color:var(--red)">Travou: '+esc(x.ultimo_erro)+'</span>':'')+
+      '<br><small class="muted">Conta criada em '+esc(data(x.criado))+(x.visto?' · último acesso '+esc(data(x.visto)):'')+(x.lembrado?' · lembrete em '+esc(data(x.lembrado)):'')+'</small></div>'}).join('')+'</div><button class="btn out" type="button" data-cp style="margin-top:12px">Copiar os '+l.length+' e-mails</button></div>':'<div class="vazio-s">Todo mundo que criou conta terminou o cadastro. 👏</div>')+
+    (inc.length?'<div class="blk"><h3>Cadastrados com dados faltando</h3><div style="display:grid;gap:10px">'+inc.map(function(c){return'<a href="#" data-fc="'+esc(c.id)+'" style="color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px"><span>'+esc(c.nome)+'</span><span class="sm" style="color:var(--red)">sem '+faltaCad(c).join(' e ')+'</span></a>'}).join('')+'</div></div>':'');
+  var s=folha('Cadastros não terminados',h);
+  s.ct.addEventListener('click',async function(e){if(e.target.closest('[data-cp]'))return copia(l.map(function(x){return x.email}).join(', '),'E-mails copiados');
+    var fc=e.target.closest('[data-fc]');if(fc){e.preventDefault();return ficha(fc.dataset.fc)}
+    var b=e.target.closest('[data-lembra]');if(!b)return;if(!confirm('Mandar lembrete para quem não terminou o cadastro?\n\nVai e-mail e notificação no celular (para quem ativou). Quem já recebeu lembrete nos últimos 3 dias fica de fora.'))return;
+    b.disabled=true;b.textContent='Enviando…';var f=await sb.functions.invoke('avisar',{body:{tipo:'lembrete'}});b.disabled=false;b.textContent='Mandar lembrete (e-mail + notificação)';
+    if(f.error||!f.data||f.data.erro)return toast('Não consegui enviar agora. Tente de novo.');var d=f.data;
+    folha('Lembrete enviado','<p style="margin:0;font-size:18px">✅ <b>'+d.emails+'</b> e-mail(s) enviados</p><p style="margin:0">📱 <b>'+d.push+'</b> notificação(ões) no celular</p>'+(d.jaLembrados?'<p class="muted" style="margin:0">'+d.jaLembrados+' pessoa(s) já tinham recebido lembrete nos últimos 3 dias e ficaram de fora.</p>':'')+(d.restantes?'<p style="margin:0;color:var(--ac)">'+d.restantes+' e-mail(s) não foram por causa do limite diário. Aperte o botão de novo amanhã.</p>':'')+'<button class="btn" type="button" data-fecha>Ok</button>');});}
 /* ---------- conta ---------- */
 function pushTxt(){window.LisbonApp.pushAtivo().then(function(on){$('ct-push').textContent=on?'Avisos de candidatura ativados ✓':'Avisar neste aparelho quando alguém se candidatar'})}
 function copia(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)},function(){prompt('Copie:',t)})}
