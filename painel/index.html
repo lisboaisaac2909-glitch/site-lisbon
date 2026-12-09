@@ -534,6 +534,31 @@ button.kpi{font:inherit;cursor:pointer}
 .seg3 button[aria-pressed="true"]{border-color:var(--ac);background:rgba(255,196,0,.12);color:var(--ac)}
 .alcance{margin:0;background:#0f0f0e;border-radius:12px;padding:12px;font-size:16px}
 .alcance small{color:var(--soft)}
+
+/* relatório da equipe */
+.rel .ct>*{min-width:0;max-width:100%}
+.rel .rel-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.rel .rel-acts .btn{width:100%;min-width:0;padding-left:10px;padding-right:10px;font-size:15px}.rel .rel-acts .btn:first-child{grid-column:1/-1}
+.rel-doc{min-width:0;max-width:100%;box-sizing:border-box;background:#fff;color:#111;border-radius:12px;padding:18px 16px}
+.rel-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid #ffc400;padding-bottom:10px;margin-bottom:10px}
+.rel-hd h2{margin:0 0 4px;font-size:20px;color:#111}.rel-hd p{margin:2px 0;font-size:13px;color:#444}
+.rel-hd img{height:30px;filter:invert(1);flex:none}
+.rel-n{font-size:13px;color:#444;margin:4px 0 8px}
+.rel-tb{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rel-doc table{width:100%;border-collapse:collapse;font-size:13px;color:#111}
+.rel-doc th,.rel-doc td{border:1px solid #ccc;padding:7px 8px;text-align:left;vertical-align:top}
+.rel-doc th{background:#f3f3f1}.rel-doc td.nw{white-space:nowrap}
+.rel-ft{font-size:11px;color:#777;margin:12px 0 0}
+@media print{
+  body.imp-rel>*:not(.sheet.rel){display:none!important}
+  body.imp-rel{background:#fff!important;overflow:visible!important}
+  body.imp-rel .sheet.rel{position:static!important;background:#fff!important;display:block!important;overflow:visible!important}
+  body.imp-rel .sheet.rel .pn{position:static!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;transform:none!important;padding:0!important;animation:none!important;border:0!important;border-radius:0!important}
+  body.imp-rel .sheet.rel .hd,body.imp-rel .rel-acts{display:none!important}
+  body.imp-rel .rel-doc{padding:0;border-radius:0}
+  body.imp-rel .rel-tb{overflow:visible}
+  body.imp-rel .rel-doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:14mm}
+}
 </style>
 </head>
 <body class="adm">
@@ -686,7 +711,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209141443"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209154747"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1220,10 +1245,10 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
   function li(k,val){return val?'<dt>'+k+'</dt><dd>'+esc(val)+'</dd>':''}
   var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(dCurta(v.data_inicio))+(diasV(v)>1?' a '+esc(dCurta(v.data_fim)):'')+'</p></div>'+
     '<div class="cont'+(cheia?' ok':'')+'"><div class="cn"><b>'+sl+'</b>'+(q?'<span>/'+q+'</span>':'')+'</div><div><strong>'+(cheia?'Equipe completa ✓':q?'Faltam '+(q-sl)+' para completar':sl===1?'aprovado':'aprovados')+'</strong><small>'+nInt+' aguardando · '+nRes+' na reserva</small></div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div>'+
-    ((nInt||sl)?'<div class="acts">'+(nInt?'<button class="btn" type="button" data-varios>Aprovar vários ('+nInt+')</button>':'')+(sl?'<button class="btn wa-b" type="button" data-confwa>WhatsApp da equipe ('+sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length+'/'+sl+')</button>':'')+(sl?'<button class="btn'+(nesteDia?'':' out')+'" type="button" data-presenca>Lista de presença</button>':'')+'</div>':'')+
+    ((nInt||sl)?'<div class="acts">'+(nInt?'<button class="btn" type="button" data-varios>Aprovar vários ('+nInt+')</button>':'')+(sl?'<button class="btn wa-b" type="button" data-confwa>WhatsApp da equipe ('+sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length+'/'+sl+')</button>':'')+(sl?'<button class="btn'+(nesteDia?'':' out')+'" type="button" data-presenca>Lista de presença</button>':'')+(sl?'<button class="btn out" type="button" data-pdf>📋 Relatório da equipe (nome e CPF)</button>':'')+'</div>':'')+
     '<div class="acts"><button class="btn out sm" type="button" data-perto>Buscar perto</button><button class="btn out sm" type="button" data-divulga>Divulgar no WhatsApp</button></div>'+
     '<div class="acts"><button class="btn out sm" type="button" data-edita>Editar</button><button class="btn out sm" type="button" data-dup>Duplicar</button><button class="btn out sm" type="button" data-encerra>'+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>'+
-    (sl?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="acts" style="margin-top:12px">'+(aPagar||sls.some(function(x){return x.i.compareceu!==false&&!x.i.pago})?'<button class="btn sm pg-b" type="button" data-irpag>💰 Pagar a equipe</button>':'')+'<button class="btn out sm" type="button" data-pdf>Lista da equipe (PDF)</button><button class="btn out sm" type="button" data-pix>Copiar lista de Pix</button></div></div>':'')+
+    (sl?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="acts" style="margin-top:12px">'+(aPagar||sls.some(function(x){return x.i.compareceu!==false&&!x.i.pago})?'<button class="btn sm pg-b" type="button" data-irpag>💰 Pagar a equipe</button>':'')+'<button class="btn out sm" type="button" data-pdf>📋 Relatório da equipe</button><button class="btn out sm" type="button" data-pix>Copiar lista de Pix</button></div></div>':'')+
     '<div class="blk"><h3>Detalhes</h3><dl class="dl">'+li('No app',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Endereço completo',vp.endereco)+li('Encontro / contato',vp.contato)+li('Data',dt(v.data_inicio)+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+dt(v.data_fim):''))+li('Horário',v.horario)+li('Pessoas',v.quantidade)+li('Pagamento',v.remuneracao)+li('Paga em',v.data_pagamento?dt(v.data_pagamento):'')+li('Funções',v.funcoes.join(', '))+li('Uniforme',v.uniforme)+li('Descrição',v.descricao)+li('Extras',v.info_extra)+'</dl></div>';
   if(!lista.length)h+='<h3 class="h gh">Candidatos da vaga</h3><div class="vazio-s">Ninguém na vaga ainda. Use "Buscar candidatos perto", convide pela ficha do candidato ou divulgue no WhatsApp.</div>';
   GRUPOS.forEach(function(g){var it=lista.filter(function(x){return grupoDe(x.i.status)===g[0]});if(!it.length)return;
@@ -1305,13 +1330,25 @@ function trabalho(v,cid,depois){var i=(INT[v.id]||[]).find(function(x){return x.
     this.disabled=true;var r=await sb.from('candidaturas').update(row).eq('vaga_id',v.id).eq('candidato_id',cid);
     if(!r.error&&nota){var r2=await sb.from('avaliacoes_trabalho').upsert({vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null});if(r2.error)r=r2;else AV[v.id+'|'+cid]={vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null}}
     this.disabled=false;if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';if(!comp&&!c.bloqueado&&confirm(c.nome.split(' ')[0]+' faltou. Quer bloquear a conta para não se candidatar mais?')){Object.assign(i,row);calcHist();w.fecha();return bloquear(c,depois,'Faltou ao trabalho sem avisar')}if(row.pago&&!i.pago)window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid,evento:'pago'});Object.assign(i,row);calcHist();w.fecha();toast('Salvo');if(depois)depois();});}
+function cpfF(x){x=(x||'').replace(/\D/g,'');return x.length===11?x.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):x}
 async function pdfEquipe(v,cs){var pv={};var r=await sb.from('candidatos_dados').select('id,cpf,rg').in('id',cs.map(function(c){return c.id}));(r.data||[]).forEach(function(x){pv[x.id]=x});
-  var linhas=cs.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).map(function(c,k){var x=pv[c.id]||{};return'<tr><td>'+(k+1)+'</td><td>'+esc(c.nome)+'</td><td>'+esc(x.cpf?x.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'')+'</td><td>'+esc(x.rg||'')+'</td><td>'+esc((c.funcoes||[]).filter(function(f){return v.funcoes.indexOf(f)>=0}).join(', ')||v.funcoes[0])+'</td><td>'+esc(tel(c.whatsapp))+'</td><td></td></tr>'}).join('');
-  var html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Equipe LISBON - '+esc(v.titulo)+'</title><style>body{font-family:Arial,sans-serif;color:#111;margin:28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ffc400;padding-bottom:12px;margin-bottom:16px}header img{height:34px;filter:invert(1)}h1{font-size:20px;margin:0 0 4px}p{margin:2px 0;font-size:13px;color:#444}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ccc;padding:7px 8px;text-align:left}th{background:#f3f3f1}td:last-child{width:110px}footer{margin-top:24px;font-size:11px;color:#777}@media print{button{display:none}body{margin:12mm}}</style></head><body>'+
-   '<header><div><h1>Lista da equipe</h1><p><b>'+esc(v.titulo)+'</b></p><p>'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+' · '+esc(dt(v.data_inicio))+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+esc(dt(v.data_fim)):'')+(v.horario?' · '+esc(v.horario):'')+'</p></div><img src="/img/logo-lisbon.png" alt="LISBON"></header>'+
-   '<p>'+cs.length+' profissiona'+(cs.length===1?'l':'is')+'</p><table><thead><tr><th>#</th><th>Nome</th><th>CPF</th><th>RG</th><th>Função</th><th>WhatsApp</th><th>Assinatura</th></tr></thead><tbody>'+linhas+'</tbody></table>'+
-   '<footer>LISBON Agência de Eventos · contato@lisbonservice.com.br · (11) 96194-1858</footer><p style="margin-top:20px"><button onclick="print()" style="padding:12px 20px;font-size:15px;background:#ffc400;border:0;border-radius:8px;font-weight:bold">Salvar em PDF / Imprimir</button></p></body></html>';
-  var wn=window.open('','_blank');if(!wn)return toast('Libere as janelas pop-up para abrir a lista');wn.document.open();wn.document.write(html);wn.document.close();setTimeout(function(){try{wn.print()}catch(x){}},600);}
+  var L=cs.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).map(function(c){var x=pv[c.id]||{};return{nome:c.nome,cpf:cpfF(x.cpf),rg:x.rg||'',funcao:(c.funcoes||[]).filter(function(f){return v.funcoes.indexOf(f)>=0}).join(', ')||v.funcoes[0]||'',wa:tel(c.whatsapp)}});
+  var quando=dt(v.data_inicio)+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+dt(v.data_fim):'')+(v.horario?' · '+v.horario:'');
+  var s=folha('Relatório da equipe','');s.el.classList.add('rel');
+  s.ct.innerHTML='<div class="rel-acts acts"><button class="btn" type="button" data-rc="nc">Copiar nome e CPF</button><button class="btn out" type="button" data-rc="tudo">Copiar com RG e função</button><button class="btn out" type="button" data-rc="imp">Imprimir / salvar PDF</button><button class="btn out" type="button" data-rc="csv">Baixar planilha</button></div>'+
+    '<div class="rel-doc"><div class="rel-hd"><div><h2>Equipe LISBON</h2><p><b>'+esc(v.titulo)+'</b></p><p>'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+'</p><p>'+esc(quando)+'</p></div><img src="/img/logo-lisbon.png" alt="LISBON"></div>'+
+    '<p class="rel-n">'+L.length+' profissiona'+(L.length===1?'l':'is')+'</p><div class="rel-tb"><table><thead><tr><th>#</th><th>Nome completo</th><th>CPF</th><th>RG</th><th>Função</th><th>WhatsApp</th></tr></thead><tbody>'+
+    L.map(function(x,k){return'<tr><td>'+(k+1)+'</td><td>'+esc(x.nome)+'</td><td class="nw">'+esc(x.cpf||'—')+'</td><td class="nw">'+esc(x.rg||'—')+'</td><td>'+esc(x.funcao)+'</td><td class="nw">'+esc(x.wa)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<p class="rel-ft">LISBON Agência de Eventos · contato@lisbonservice.com.br · (11) 96194-1858</p></div>';
+  function copia(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg)},function(){prompt('Copie:',t)})}
+  var cab='Equipe LISBON — '+v.titulo+'\n'+v.local_nome+(v.cidade?' · '+v.cidade:'')+'\n'+quando+'\n\n';
+  s.ct.addEventListener('click',function(e){var b=e.target.closest('[data-rc]');if(!b)return;var k=b.dataset.rc;
+    if(k==='nc')return copia(cab+L.map(function(x,i){return(i+1)+'. '+x.nome+' — CPF '+(x.cpf||'não informado')}).join('\n'),'Lista copiada ('+L.length+'). Cole no WhatsApp do cliente.');
+    if(k==='tudo')return copia(cab+L.map(function(x,i){return(i+1)+'. '+x.nome+'\n   CPF '+(x.cpf||'não informado')+(x.rg?' · RG '+x.rg:'')+(x.funcao?' · '+x.funcao:'')}).join('\n'),'Lista completa copiada ('+L.length+').');
+    if(k==='imp'){document.body.classList.add('imp-rel');var fim=function(){document.body.classList.remove('imp-rel');window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);setTimeout(function(){window.print();setTimeout(fim,1500)},50);return}
+    if(k==='csv'){function cel(t){t=String(t==null?'':t);if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'}
+      var csvT='\ufeff'+['#','Nome completo','CPF','RG','Função','WhatsApp'].map(cel).join(';')+'\n'+L.map(function(x,i){return[i+1,x.nome,x.cpf,x.rg,x.funcao,x.wa].map(cel).join(';')}).join('\n');
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvT],{type:'text/csv;charset=utf-8'}));a.download='equipe-'+(v.titulo||'vaga').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Planilha baixada');}});}
 async function listaPix(v,sls){var ids=sls.map(function(x){return x.c.id}),pv={};var r=await sb.from('candidatos_dados').select('id,pix_tipo,pix_chave,banco,agencia,conta,tipo_conta').in('id',ids);(r.data||[]).forEach(function(x){pv[x.id]=x});
   var l=sls.filter(function(x){return x.i.compareceu!==false&&!x.i.pago});if(!l.length)return toast('Ninguém a pagar nesta vaga');
   var t='Pagamentos — '+v.titulo+' ('+dt(v.data_inicio)+')\n\n'+l.map(function(x){var d=pv[x.c.id]||{};return x.c.nome+' — '+(x.i.valor!=null?brl(x.i.valor):'valor a definir')+'\n'+(d.pix_chave?'Pix ('+(d.pix_tipo||'chave')+'): '+d.pix_chave:d.conta?'Conta: '+[d.banco,d.tipo_conta,'ag '+d.agencia,'cc '+d.conta].filter(Boolean).join(' · '):'Sem Pix cadastrado')}).join('\n\n');
