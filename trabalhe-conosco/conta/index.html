@@ -346,6 +346,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <!-- notificações -->
     <section id="s-notif" hidden>
       <h2 class="h">Notificações</h2>
+      <div class="alerta" id="push-box" hidden style="margin-bottom:14px"><b>Receba avisos no celular</b><span class="muted">Saiba na hora quando sair uma vaga perto de você ou quando a LISBON responder sua candidatura.</span><button class="btn" type="button" data-push>Ativar notificações</button></div>
       <div id="notif-l" class="notifs"></div>
     </section>
 
@@ -366,6 +367,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <button type="button" data-ir="bancarios"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Dados bancários<span class="ch">›</span></button>
         <button type="button" data-ir="experiencia"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>Experiências<span class="ch">›</span></button>
         <button type="button" data-ir="privacidade"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacidade<span class="ch">›</span></button>
+        <button type="button" data-push id="pf-push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="pf-push-t">Ativar notificações</span><span class="ch">›</span></button>
         <button type="button" data-instala id="pf-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o app no celular<span class="ch">›</span></button>
         <button type="button" data-ir="senha"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Alterar senha<span class="ch">›</span></button>
       </div>
@@ -482,7 +484,20 @@ function dica(){var w=document.createElement('div');w.className='sheet';
   w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Instalar o app"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Instalar o app</b></div><div class="ct"><img src="/img/icon-192.png" alt="" width="96" height="96" style="border-radius:22px;display:block"><p style="margin:0">Com o app instalado, a LISBON abre direto da tela do celular, como um aplicativo.</p>'+passos+'</div></div>';
   document.body.appendChild(w);w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))w.remove()});}
 async function instalar(){if(standalone)return'ja';if(evt){evt.prompt();var r=await evt.userChoice;evt=null;return r.outcome}dica();return'dica'}
-return{instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
+var VAPID='BCBzrBY_JwzAAp5QDn5nKkCH3okBokDDUTB8uslyuLqlNGvXTcKCyhP2CvHbCOvjoslr0Fxk2OH29oa1MrkMizM';
+function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);var r=atob(s),a=new Uint8Array(r.length);for(var k=0;k<r.length;k++)a[k]=r.charCodeAt(k);return a}
+function suportaPush(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+async function pushAtivo(){if(!suportaPush()||Notification.permission!=='granted')return false;try{var r=await navigator.serviceWorker.ready;return!!(await r.pushManager.getSubscription())}catch(e){return false}}
+async function ativarPush(sb,uid,app){
+  if(ios&&!standalone){dica();return'instalar'}
+  if(!suportaPush())return'sem';
+  var p=await Notification.requestPermission();if(p!=='granted')return'negado';
+  var r=await navigator.serviceWorker.ready;var s=await r.pushManager.getSubscription();
+  if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+  var j=s.toJSON();var x=await sb.from('push_inscricoes').upsert({endpoint:j.endpoint,user_id:uid,p256dh:j.keys.p256dh,auth:j.keys.auth,app:app});
+  return x.error?'erro':'ok';}
+function avisar(sb,body){try{if(sb.functions)sb.functions.invoke('avisar',{body:body}).catch(function(){})}catch(e){}}
+return{suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
 })();
 </script><script>(function(){
 var C=window.LISBON_SB, G=window.LisbonGeo;
@@ -614,6 +629,9 @@ function nav(a){document.querySelectorAll('[data-nav]').forEach(function(x){if(x
 function minhas(){return VG.filter(function(v){return MIN[v.id]}).sort(function(a,b){return MIN[b.id].created_at<MIN[a.id].created_at?-1:1})}
 function falta(){return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS.numero||!CAD.genero||CAD.veiculo_proprio==null)}
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
+document.addEventListener('click',async function(e){if(!e.target.closest('[data-push]')||!user)return;var r=await window.LisbonApp.ativarPush(sb,user.id,'conta');
+  toast(r==='ok'?'Notificações ativadas!':r==='negado'?'Você bloqueou as notificações. Libere nas configurações do navegador.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':'Não consegui ativar agora.');estadoPush();});
+async function estadoPush(){var on=await window.LisbonApp.pushAtivo();$('push-box').hidden=on||!CAD;$('pf-push-t').textContent=on?'Notificações ativadas ✓':'Ativar notificações';}
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
 function telaInicio(){nav('inicio');sec('s-inicio');var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
   $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Faltam alguns dados no seu perfil';$('ini-alerta').querySelector('.muted').textContent='Agora pedimos também data de nascimento, CPF, número da casa e Pix. Complete para ser chamado.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
@@ -649,11 +667,11 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
 $('voltar').addEventListener('click',function(){if(history.length>1)history.back();else ir('inicio')});
 function brl(n){return'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 $('vaga-box').addEventListener('click',async function(ev){var rs=ev.target.closest('[data-resp]');if(rs){var vid=location.hash.slice(6),ok=rs.dataset.resp==='1';if(!ok&&!confirm('Recusar este convite?'))return;rs.disabled=true;
-    var rr=await sb.rpc('responder_convite',{v:vid,aceita:ok});if(rr.error){rs.disabled=false;return toast('Não consegui responder. Tente de novo.')}MIN[vid].status=ok?'Selecionado':'Recusou';MIN[vid].updated_at=new Date().toISOString();toast(ok?'Convite aceito!':'Convite recusado');telaVaga(vid);return}
+    var rr=await sb.rpc('responder_convite',{v:vid,aceita:ok});if(rr.error){rs.disabled=false;return toast('Não consegui responder. Tente de novo.')}MIN[vid].status=ok?'Selecionado':'Recusou';window.LisbonApp.avisar(sb,{tipo:'candidatura',vaga_id:vid});MIN[vid].updated_at=new Date().toISOString();toast(ok?'Convite aceito!':'Convite recusado');telaVaga(vid);return}
   var c=ev.target.closest('[data-cand]'),d=ev.target.closest('[data-des]');
   if(c){c.disabled=true;c.textContent='Enviando…';var r=await sb.from('candidaturas').insert({vaga_id:c.dataset.cand,candidato_id:user.id});
     if(r.error){c.disabled=false;c.textContent='Candidatar-se';toast('Não consegui enviar. Tente de novo.');return}
-    MIN[c.dataset.cand]={vaga_id:c.dataset.cand,status:'Interessado',created_at:new Date().toISOString()};toast('Candidatura enviada!');telaVaga(c.dataset.cand);}
+    MIN[c.dataset.cand]={vaga_id:c.dataset.cand,status:'Interessado',created_at:new Date().toISOString()};window.LisbonApp.avisar(sb,{tipo:'candidatura',vaga_id:c.dataset.cand});toast('Candidatura enviada!');telaVaga(c.dataset.cand);}
   if(d){if(!confirm('Desistir desta vaga?'))return;var r2=await sb.from('candidaturas').delete().eq('vaga_id',d.dataset.des).eq('candidato_id',user.id);
     if(r2.error){toast('Não consegui agora. Tente de novo.');return}delete MIN[d.dataset.des];toast('Você desistiu da vaga');telaVaga(d.dataset.des);}});
 
@@ -666,10 +684,10 @@ function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
   return ev.filter(function(e){return e.t}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,30)}
 function visto(){try{return localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){return''}}
 function pontoNotif(){var s=visto();$('notif-dot').hidden=!CAD||!eventos().some(function(e){return e.t>s})}
-function telaNotif(){nav('notif');sec('s-notif');var s=visto(),ev=eventos();
+function telaNotif(){nav('notif');sec('s-notif');estadoPush();var s=visto(),ev=eventos();
   $('notif-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para receber avisos de vagas.</div>':ev.length?ev.map(function(e){return'<a class="nt'+(e.t>s?' novo':'')+'" href="#vaga/'+esc(e.v)+'"><span class="ico">'+e.ico+'</span><span><b>'+esc(e.tit)+'</b><span>'+esc(e.txt)+'</span><br><small>'+esc(new Date(e.t).toLocaleDateString('pt-BR'))+'</small></span></a>'}).join(''):'<div class="vazio">Nenhuma notificação ainda. Quando sair uma vaga para o seu perfil ou a LISBON responder sua candidatura, aparece aqui.</div>';
   try{localStorage.setItem('lisbon_nt_'+user.id,new Date().toISOString())}catch(e){}$('notif-dot').hidden=true;}
-function telaPerfil(){nav('perfil');sec('s-perfil');avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
+function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
   $('pf-cid').innerHTML='<svg class="ic"><use href="#i-pin"/></svg>'+esc(CAD.cidade||'');
   $('pf-tr').textContent=Object.keys(MIN).filter(function(k){return MIN[k].status==='Selecionado'}).length;$('pf-email').textContent='Conta: '+user.email;}
 document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){ir('perfil/'+b.dataset.ir)})});

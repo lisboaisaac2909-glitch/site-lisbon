@@ -457,6 +457,7 @@ html,body{overflow-x:hidden;max-width:100%}
       <div class="lista">
         <button type="button" data-ac="senha"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Alterar senha<span class="ch">›</span></button>
         <button type="button" data-ac="instala" id="ct-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o painel como app<span class="ch">›</span></button>
+        <button type="button" data-ac="push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="ct-push">Avisar neste aparelho quando alguém se candidatar</span><span class="ch">›</span></button>
         <button type="button" data-ac="atualiza"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Atualizar dados<span class="ch">›</span></button>
         <button type="button" data-ac="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Baixar planilha de todos os candidatos<span class="ch">›</span></button>
       </div>
@@ -554,7 +555,20 @@ function dica(){var w=document.createElement('div');w.className='sheet';
   w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Instalar o app"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Instalar o app</b></div><div class="ct"><img src="/img/icon-192.png" alt="" width="96" height="96" style="border-radius:22px;display:block"><p style="margin:0">Com o app instalado, a LISBON abre direto da tela do celular, como um aplicativo.</p>'+passos+'</div></div>';
   document.body.appendChild(w);w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))w.remove()});}
 async function instalar(){if(standalone)return'ja';if(evt){evt.prompt();var r=await evt.userChoice;evt=null;return r.outcome}dica();return'dica'}
-return{instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
+var VAPID='BCBzrBY_JwzAAp5QDn5nKkCH3okBokDDUTB8uslyuLqlNGvXTcKCyhP2CvHbCOvjoslr0Fxk2OH29oa1MrkMizM';
+function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);var r=atob(s),a=new Uint8Array(r.length);for(var k=0;k<r.length;k++)a[k]=r.charCodeAt(k);return a}
+function suportaPush(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+async function pushAtivo(){if(!suportaPush()||Notification.permission!=='granted')return false;try{var r=await navigator.serviceWorker.ready;return!!(await r.pushManager.getSubscription())}catch(e){return false}}
+async function ativarPush(sb,uid,app){
+  if(ios&&!standalone){dica();return'instalar'}
+  if(!suportaPush())return'sem';
+  var p=await Notification.requestPermission();if(p!=='granted')return'negado';
+  var r=await navigator.serviceWorker.ready;var s=await r.pushManager.getSubscription();
+  if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+  var j=s.toJSON();var x=await sb.from('push_inscricoes').upsert({endpoint:j.endpoint,user_id:uid,p256dh:j.keys.p256dh,auth:j.keys.auth,app:app});
+  return x.error?'erro':'ok';}
+function avisar(sb,body){try{if(sb.functions)sb.functions.invoke('avisar',{body:body}).catch(function(){})}catch(e){}}
+return{suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
 })();
 </script><script>(function(){
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key), G=window.LisbonGeo;
@@ -740,7 +754,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
     var ab=VAGAS.filter(function(v){return v.status==='Aberta'&&ja.indexOf(v.id)<0});
     var s=folha('Convidar '+c.nome.split(' ')[0],ab.length?'<p class="muted" style="margin:0">Escolha a vaga. '+esc(c.nome.split(' ')[0])+' recebe o convite no app e pode aceitar ou recusar.</p><div class="jobs">'+ab.map(function(v){return cardVaga(v).replace('<a class="job','<a data-conv="'+esc(v.id)+'" class="job').replace(/href="[^"]*"/,'href="#" ')}).join('')+'</div>':'<div class="vazio-s">Não há vagas abertas para convidar (ou essa pessoa já está em todas).</div>');
     s.ct.addEventListener('click',async function(e){var b=e.target.closest('[data-conv]');if(!b)return;e.preventDefault();var r=await sb.from('candidaturas').insert({vaga_id:b.dataset.conv,candidato_id:c.id,status:'Convidado'});
-      if(r.error)return toast('Não consegui enviar o convite');(INT[b.dataset.conv]=INT[b.dataset.conv]||[]).push({vaga_id:b.dataset.conv,candidato_id:c.id,status:'Convidado',created_at:new Date().toISOString()});s.fecha();toast('Convite enviado. Avise também pelo WhatsApp.');});});
+      if(r.error)return toast('Não consegui enviar o convite');window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:b.dataset.conv,candidato_id:c.id});(INT[b.dataset.conv]=INT[b.dataset.conv]||[]).push({vaga_id:b.dataset.conv,candidato_id:c.id,status:'Convidado',created_at:new Date().toISOString()});s.fecha();toast('Convite enviado. Avise também pelo WhatsApp.');});});
   ct.querySelector('#fx-salva').addEventListener('click',async function(){var ob=ct.querySelector('#fx-ob').value.trim()||null;var r=await sb.from('candidatos').update({obs_admin:ob}).eq('id',c.id);if(r.error)return toast('Não consegui salvar');c.obs_admin=ob;toast('Observação salva')});
   sb.from('candidatos_dados').select('*').eq('id',c.id).maybeSingle().then(function(r){var x=r.data,box=ct.querySelector('#fx-priv');if(!box)return;
     if(!x){box.innerHTML='<dt>—</dt><dd>Ainda não preencheu.</dd>';return}
@@ -778,7 +792,8 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
     if(row.titulo.length<3)return e.textContent='Escreva o título da vaga.';if(!f.length)return e.textContent='Escolha pelo menos uma função.';
     if(row.local_nome.length<2)return e.textContent='Escreva o local.';if(!row.data_inicio)return e.textContent='Escolha o primeiro dia.';
     if(row.data_fim&&row.data_fim<row.data_inicio)return e.textContent='O último dia não pode ser antes do primeiro.';
-    var b=q('#vg-salva');b.disabled=true;var r=v&&!dup?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(Object.assign({status:'Aberta'},row));b.disabled=false;
+    var b=q('#vg-salva');b.disabled=true;var nova=!(v&&!dup);var r=!nova?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(Object.assign({status:'Aberta'},row)).select('id').single();b.disabled=false;
+    if(nova&&!r.error&&r.data&&r.data.id)window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:r.data.id});
     if(r.error)return e.textContent='Não consegui salvar a vaga. Confira os campos.';
     w.fecha();toast(v&&!dup?'Vaga atualizada':'Vaga publicada');await carrega();});
   q('#vg-titulo').focus();}
@@ -811,7 +826,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
   var w=folha(v.titulo,h),ct=w.ct;
   ct.addEventListener('click',async function(e){
     var s=e.target.closest('.stseg [data-v]');if(s){var box=s.closest('[data-cid]'),cid=box.dataset.cid;var r=await sb.from('candidaturas').update({status:s.dataset.v}).eq('vaga_id',v.id).eq('candidato_id',cid);
-      if(r.error)return toast('Não consegui salvar');(INT[v.id]||[]).forEach(function(c){if(c.candidato_id===cid)c.status=s.dataset.v});toast('Salvo');$('nav-dot').hidden=!pendentes().length;w.fecha();verVaga(v.id);return}
+      if(r.error)return toast('Não consegui salvar');(INT[v.id]||[]).forEach(function(c){if(c.candidato_id===cid)c.status=s.dataset.v});if(s.dataset.v!=='Interessado')window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid});toast('Salvo');$('nav-dot').hidden=!pendentes().length;w.fecha();verVaga(v.id);return}
     var cx=e.target.closest('[data-cancela]');if(cx){var cid2=cx.closest('[data-cid]').dataset.cid;var r3=await sb.from('candidaturas').delete().eq('vaga_id',v.id).eq('candidato_id',cid2);if(r3.error)return toast('Não consegui');INT[v.id]=(INT[v.id]||[]).filter(function(c){return c.candidato_id!==cid2});w.fecha();verVaga(v.id);return}
     var tb=e.target.closest('[data-trab]');if(tb)return trabalho(v,tb.closest('[data-cid]').dataset.cid,function(){w.fecha();verVaga(v.id)});
     var fx=e.target.closest('[data-ficha]');if(fx)return ficha(fx.dataset.ficha);
@@ -842,7 +857,7 @@ function trabalho(v,cid,depois){var i=(INT[v.id]||[]).find(function(x){return x.
     if(row.pago&&row.valor==null)return er.textContent='Coloque o valor pago.';
     this.disabled=true;var r=await sb.from('candidaturas').update(row).eq('vaga_id',v.id).eq('candidato_id',cid);
     if(!r.error&&nota){var r2=await sb.from('avaliacoes_trabalho').upsert({vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null});if(r2.error)r=r2;else AV[v.id+'|'+cid]={vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null}}
-    this.disabled=false;if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';Object.assign(i,row);w.fecha();toast('Salvo');if(depois)depois();});}
+    this.disabled=false;if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';if(row.pago&&!i.pago)window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid,evento:'pago'});Object.assign(i,row);w.fecha();toast('Salvo');if(depois)depois();});}
 async function pdfEquipe(v,cs){var pv={};var r=await sb.from('candidatos_dados').select('id,cpf,rg').in('id',cs.map(function(c){return c.id}));(r.data||[]).forEach(function(x){pv[x.id]=x});
   var linhas=cs.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).map(function(c,k){var x=pv[c.id]||{};return'<tr><td>'+(k+1)+'</td><td>'+esc(c.nome)+'</td><td>'+esc(x.cpf?x.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'')+'</td><td>'+esc(x.rg||'')+'</td><td>'+esc((c.funcoes||[]).filter(function(f){return v.funcoes.indexOf(f)>=0}).join(', ')||v.funcoes[0])+'</td><td>'+esc(tel(c.whatsapp))+'</td><td></td></tr>'}).join('');
   var html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Equipe LISBON - '+esc(v.titulo)+'</title><style>body{font-family:Arial,sans-serif;color:#111;margin:28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ffc400;padding-bottom:12px;margin-bottom:16px}header img{height:34px;filter:invert(1)}h1{font-size:20px;margin:0 0 4px}p{margin:2px 0;font-size:13px;color:#444}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ccc;padding:7px 8px;text-align:left}th{background:#f3f3f1}td:last-child{width:110px}footer{margin-top:24px;font-size:11px;color:#777}@media print{button{display:none}body{margin:12mm}}</style></head><body>'+
@@ -866,9 +881,11 @@ async function csv(l){var pv={};try{var r=await sb.from('candidatos_dados').sele
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='candidatos-lisbon.csv';a.click();}
 
 /* ---------- conta ---------- */
+function pushTxt(){window.LisbonApp.pushAtivo().then(function(on){$('ct-push').textContent=on?'Avisos de candidatura ativados ✓':'Avisar neste aparelho quando alguém se candidatar'})}
 function copia(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)},function(){prompt('Copie:',t)})}
 $('s-conta').addEventListener('click',async function(e){var b=e.target.closest('[data-ac]');if(!b)return;var a=b.dataset.ac;
-  if(a==='instala')window.LisbonApp.instalar();else if(a==='senha')trocaSenha();else if(a==='atualiza'){await carrega();toast('Dados atualizados')}else if(a==='csv')csv(todos);
+  if(a==='push'){var g=await sb.auth.getSession();var rr=await window.LisbonApp.ativarPush(sb,g.data.session.user.id,'painel');toast(rr==='ok'?'Pronto! Você recebe aviso de novas candidaturas.':rr==='negado'?'Notificações bloqueadas no navegador.':rr==='instalar'?'No iPhone, instale o painel como app primeiro.':'Não consegui ativar agora.');pushTxt();}
+  else if(a==='instala')window.LisbonApp.instalar();else if(a==='senha')trocaSenha();else if(a==='atualiza'){await carrega();toast('Dados atualizados')}else if(a==='csv')csv(todos);
   else if(a==='link-cad')copia('Quer trabalhar em feiras e eventos com a LISBON? Faça seu cadastro: https://lisbonservice.com.br/trabalhe-conosco/','Link copiado. Cole no WhatsApp ou no Instagram.');
   else if(a==='ver-cad')window.open('/trabalhe-conosco/','_blank');else if(a==='site')window.open('/','_blank');
   else if(a==='sair'){await sb.auth.signOut();location.hash='';view('v-login')}});
@@ -878,7 +895,7 @@ function rota(){if($('v-app').hidden)return;var h=location.hash.replace(/^#/,'')
   if(/^candidatos\/st\//.test(h)){limpaF();F.status=decodeURIComponent(h.slice(14));history.replaceState(null,'','#candidatos');h='candidatos'}
   if(h==='vagas/nova'){history.replaceState(null,'','#vagas');telaVagas();return formVaga(null)}
   if(/^vaga\//.test(h)){var id=h.slice(5);history.replaceState(null,'','#vagas');document.querySelectorAll('.sheet').forEach(function(s){s.remove()});telaVagas();return verVaga(id)}
-  if(h==='conta'){$('ct-inst').hidden=window.LisbonApp.instalado();return sec('s-conta')}if(h==='candidatos')return telaCand();if(h==='vagas')return telaVagas();telaInicio();}
+  if(h==='conta'){pushTxt();$('ct-inst').hidden=window.LisbonApp.instalado();return sec('s-conta')}if(h==='candidatos')return telaCand();if(h==='vagas')return telaVagas();telaInicio();}
 window.addEventListener('hashchange',function(){document.querySelectorAll('.sheet').forEach(function(s){s.remove()});document.body.style.overflow='';selModo=false;sel.clear();$('bulk').hidden=true;rota();window.scrollTo(0,0)});
 sb.auth.getSession().then(function(g){if(g.data.session)entrar();else view('v-login')}).catch(function(){view('v-login')});
 })();
