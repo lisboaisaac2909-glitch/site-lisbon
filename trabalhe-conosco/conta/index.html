@@ -326,6 +326,8 @@ picture{display:contents}
 .top .btn span{display:inline!important}
 .f .note,.box .note{background:none;padding:0;margin:0;font-weight:500}
 .btn.btn-sm{padding:10px 16px;font-size:15px}
+.end{background:var(--step);border:2px solid #2a2a2a;padding:14px 16px;font-weight:600;line-height:1.4}
+.end b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -391,12 +393,9 @@ picture{display:contents}
         <div><label class="l" for="p-nome">Nome completo</label><input id="p-nome" type="text" autocomplete="name" required maxlength="120"></div>
         <div class="row">
           <div><label class="l" for="p-whats">WhatsApp com DDD</label><input id="p-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></div>
-          <div><label class="l" for="p-cidade">Cidade</label><input id="p-cidade" type="text" autocomplete="address-level2" required maxlength="80" value="São Paulo"></div>
+          <div><label class="l" for="p-cep">CEP da sua casa <span class="opt">(estado de SP)</span></label><input id="p-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required></div>
         </div>
-        <div class="row">
-          <div><label class="l" for="p-regiao">Região</label><select id="p-regiao" required><option value="">Escolha…</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Outra cidade</option></select></div>
-          <div><label class="l" for="p-bairro">Bairro <span class="opt">(opcional)</span></label><input id="p-bairro" type="text" maxlength="80"></div>
-        </div>
+        <div class="end" id="p-end" aria-live="polite"><span class="muted">Digite o CEP para a gente achar sua rua e o bairro. Não pedimos o número da casa: usamos o CEP só para chamar quem mora mais perto de cada trabalho.</span></div>
         <fieldset class="chips"><legend>Funções que você quer fazer</legend><label class="chip"><input type="checkbox" name="funcoes" value="Carregador"><span>Carregador</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Staff de apoio"><span>Staff de apoio</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Limpeza"><span>Limpeza</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Montagem de produtos"><span>Montagem de produtos</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Manuseio de produtos e brindes"><span>Manuseio de produtos e brindes</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Repositor"><span>Repositor</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Auxiliar de estoque"><span>Auxiliar de estoque</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Recepcionista"><span>Recepcionista</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Promotor(a)"><span>Promotor(a)</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Promotor(a) de merchandising"><span>Promotor(a) de merchandising</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Panfletagem"><span>Panfletagem</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Mascote"><span>Mascote</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Recreador(a)"><span>Recreador(a)</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Supervisor de equipe"><span>Supervisor de equipe</span></label><label class="chip"><input type="checkbox" name="funcoes" value="Videomaker ou fotógrafo"><span>Videomaker ou fotógrafo</span></label></fieldset>
         <fieldset class="chips"><legend>Disponibilidade <span class="opt">(opcional)</span></legend><label class="chip"><input type="checkbox" name="disp" value="Dias de semana"><span>Dias de semana</span></label><label class="chip"><input type="checkbox" name="disp" value="Fins de semana"><span>Fins de semana</span></label><label class="chip"><input type="checkbox" name="disp" value="Madrugada (montagem e desmontagem)"><span>Madrugada (montagem e desmontagem)</span></label><label class="chip"><input type="checkbox" name="disp" value="Viagens para outras cidades"><span>Viagens para outras cidades</span></label></fieldset>
         <fieldset class="chips"><legend>Experiência em feiras e eventos</legend><label class="chip"><input type="radio" name="exp" value="Nunca trabalhei"><span>Nunca trabalhei</span></label><label class="chip"><input type="radio" name="exp" value="Já trabalhei algumas vezes"><span>Já trabalhei algumas vezes</span></label><label class="chip"><input type="radio" name="exp" value="Trabalho com frequência"><span>Trabalho com frequência</span></label></fieldset>
@@ -406,7 +405,7 @@ picture{display:contents}
         <fieldset class="chips"><legend>Tamanho de camiseta</legend><label class="chip"><input type="radio" name="uniforme" value="PP"><span>PP</span></label><label class="chip"><input type="radio" name="uniforme" value="P"><span>P</span></label><label class="chip"><input type="radio" name="uniforme" value="M"><span>M</span></label><label class="chip"><input type="radio" name="uniforme" value="G"><span>G</span></label><label class="chip"><input type="radio" name="uniforme" value="GG"><span>GG</span></label><label class="chip"><input type="radio" name="uniforme" value="XG"><span>XG</span></label></fieldset>
         <div class="checks">
           <label class="ck"><input type="checkbox" id="p-maior"> Tenho 18 anos ou mais.</label>
-          <label class="ck"><input type="checkbox" id="p-dados"> Autorizo a LISBON a guardar estes dados e a usá-los para me chamar para trabalhos. Posso apagar meu cadastro quando quiser.</label>
+          <label class="ck"><input type="checkbox" id="p-dados"> Autorizo a LISBON a guardar estes dados, incluindo o CEP para calcular a distância até os trabalhos, e a usá-los para me chamar. Posso apagar meu cadastro quando quiser.</label>
           <label class="ck"><input type="checkbox" id="p-whatsok"> Quero receber avisos de vagas pelo WhatsApp.</label>
         </div>
         <p class="err" id="p-err" role="alert"></p>
@@ -438,14 +437,35 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='Bastidores da operação LISBON no estande da Ventisol';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);});});
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7966716a91f14492a07dc2e4b151e4fc"}'></script><!-- End Cloudflare Web Analytics -->
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
+var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
+function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
+  if(c==='são paulo'){if(p>=10&&p<=19)return'Centro';if(p>=20&&p<=29)return'Zona Norte';if((p>=30&&p<=39)||(p>=80&&p<=84))return'Zona Leste';if((p>=40&&p<=49)||(p>=57&&p<=59))return'Zona Sul';if(p>=50&&p<=56)return'Zona Oeste';return'Centro'}
+  if(GSP.indexOf(c)>=0)return'Grande SP';if(LIT.indexOf(c)>=0)return'Litoral de SP';return'Interior de SP';}
+async function j(u){var r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function cep(c){c=String(c||'').replace(/\D/g,'');if(c.length!==8)return null;var d=await j('https://viacep.com.br/ws/'+c+'/json/');if(!d||d.erro)return null;
+  return{cep:c,logradouro:d.logradouro||'',bairro:d.bairro||'',cidade:d.localidade||'',uf:d.uf||''};}
+function r3(x){return Math.round(x*1000)/1000}
+async function nomi(params){var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&'+params;var d=await j(u);if(d&&d[0])return{lat:r3(+d[0].lat),lng:r3(+d[0].lon)};return null}
+async function coords(e){
+  try{if(e.logradouro){var a=await nomi('street='+encodeURIComponent(e.logradouro)+'&city='+encodeURIComponent(e.cidade)+'&state=S%C3%A3o%20Paulo');if(a)return a}}catch(x){}
+  try{var b=await j('https://brasilapi.com.br/api/cep/v2/'+e.cep);var co=b&&b.location&&b.location.coordinates;if(co&&co.latitude&&co.longitude)return{lat:r3(+co.latitude),lng:r3(+co.longitude)}}catch(x){}
+  try{var q=[e.bairro,e.cidade,'SP','Brasil'].filter(Boolean).join(', ');var c2=await nomi('q='+encodeURIComponent(q));if(c2)return c2}catch(x){}
+  return null;}
+async function lugar(txt){var d=String(txt||'').replace(/\D/g,'');
+  if(d.length===8&&/^\s*[\d.\-\s]+\s*$/.test(txt)){var e=await cep(d);if(!e)return null;var c=await coords(e);return c?{lat:c.lat,lng:c.lng,nome:[e.logradouro,e.bairro,e.cidade].filter(Boolean).join(', ')}:null}
+  var r=await nomi('q='+encodeURIComponent(txt+', São Paulo, Brasil'));return r?{lat:r.lat,lng:r.lng,nome:txt}:null;}
+function km(a,b){var R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
+return{regiao:regiao,cep:cep,coords:coords,lugar:lugar,km:km};})();
+</script><script>(function(){
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key);
 var $=function(id){return document.getElementById(id)};
 var AQUI=location.origin+'/trabalhe-conosco/conta/';
 var views=['carregando','v-auth','v-msg','f-nova','v-interno','f-perfil'];
 function show(id){views.forEach(function(v){$(v).hidden=(v!==id)});window.scrollTo(0,0)}
 function msg(t){$('msg-txt').textContent=t;show('v-msg')}
-var modo='entrar', user=null, fotoBlob=null, fotoPath=null, recuperando=false;
+var modo='entrar', user=null, fotoBlob=null, fotoPath=null, recuperando=false, END=null, cepSeq=0, G=window.LisbonGeo;
 
 function setTab(m){modo=m;document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===m?'true':'false')});
   $('a-btn').textContent=m==='criar'?'Criar conta':'Entrar';$('a-dica').hidden=m!=='criar';$('a-esqueci').hidden=m==='criar';
@@ -511,14 +531,30 @@ async function rota(session){
   var r=await sb.from('candidatos').select('*').eq('id',user.id).maybeSingle();
   var c=r.data;$('p-email').textContent='Conta: '+user.email;$('p-ok').hidden=true;
   $('titulo').textContent=c?'Meu cadastro':'Complete seu cadastro';
-  $('p-nome').value=c?c.nome:'';$('p-whats').value=c?fmtTel(c.whatsapp):'';$('p-cidade').value=c?c.cidade:'São Paulo';
-  $('p-regiao').value=c?c.regiao:'';$('p-bairro').value=c&&c.bairro||'';$('p-sobre').value=c&&c.sobre||'';$('p-outro').value=c&&c.idioma_outro||'';
+  $('p-nome').value=c?c.nome:'';$('p-whats').value=c?fmtTel(c.whatsapp):'';
+  END=c&&c.cep?{cep:c.cep,logradouro:c.logradouro||'',bairro:c.bairro||'',cidade:c.cidade,uf:c.uf||'SP',lat:c.lat,lng:c.lng}:null;$('p-cep').value=c&&c.cep?c.cep.slice(0,5)+'-'+c.cep.slice(5):'';mostraEnd();$('p-sobre').value=c&&c.sobre||'';$('p-outro').value=c&&c.idioma_outro||'';
   marca('funcoes',c&&c.funcoes);marca('disp',c&&c.disponibilidade);marca('idiomas',c&&c.idiomas);marca('exp',c?[c.experiencia]:[]);marca('uniforme',c?[c.uniforme]:[]);
   $('p-maior').checked=!!(c&&c.maior_de_idade);$('p-dados').checked=!!(c&&c.aceite_dados);$('p-whatsok').checked=c?!!c.aceite_whatsapp:true;
   fotoBlob=null;fotoPath=c&&c.foto_path||null;await mostraFoto(fotoPath);
   show('f-perfil');
 }
 
+function mostraEnd(msg,erro){var b=$('p-end');
+  if(msg){b.innerHTML='<span'+(erro?' style="color:#ff8a7a"':' class="muted"')+'>'+msg+'</span>';return}
+  if(!END){b.innerHTML='<span class="muted">Digite o CEP para a gente achar sua rua e o bairro. Não pedimos o número da casa: usamos o CEP só para chamar quem mora mais perto de cada trabalho.</span>';return}
+  var t=[END.logradouro,END.bairro].filter(Boolean).join(' · ');b.textContent='';var s=document.createElement('span');s.innerHTML='<b>✓</b> ';b.appendChild(s);b.appendChild(document.createTextNode((t?t+' · ':'')+END.cidade+' - SP'));}
+async function puxaCep(){var d=$('p-cep').value.replace(/\D/g,'');
+  if(d.length>5)$('p-cep').value=d.slice(0,5)+'-'+d.slice(5,8);
+  if(d.length<8){if(END&&END.cep!==d){END=null;mostraEnd()}return}
+  if(END&&END.cep===d)return;
+  var seq=++cepSeq;mostraEnd('Buscando o CEP…');
+  try{var e=await G.cep(d);if(seq!==cepSeq)return;
+    if(!e){END=null;return mostraEnd('Não encontrei esse CEP. Confira os números.',true)}
+    if(e.uf!=='SP'){END=null;return mostraEnd('Por enquanto o cadastro é só para quem mora no estado de São Paulo.',true)}
+    END=e;mostraEnd();
+    G.coords(e).then(function(c){if(END===e&&c){e.lat=c.lat;e.lng=c.lng}}).catch(function(){});
+  }catch(x){if(seq===cepSeq){END=null;mostraEnd('Não consegui buscar o CEP agora. Confira a internet e tente de novo.',true)}}}
+$('p-cep').addEventListener('input',puxaCep);
 function reduz(file){return new Promise(function(ok,no){var url=URL.createObjectURL(file),img=new Image();
   img.onload=function(){var m=800,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h));var cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);
     cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);cv.toBlob(function(b){b?ok(b):no(new Error('foto'))},'image/jpeg',.85)};
@@ -532,8 +568,7 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
   var funcoes=lidos('funcoes'),exp=lidos('exp')[0],uni=lidos('uniforme')[0];
   if(nome.length<3)return err.textContent='Digite seu nome completo.';
   if(w.length<10||w.length>11)return err.textContent='Digite o WhatsApp com DDD, por exemplo (11) 90000-0000.';
-  if(!$('p-cidade').value.trim())return err.textContent='Digite sua cidade.';
-  if(!$('p-regiao').value)return err.textContent='Escolha sua região.';
+  if(!END)return err.textContent='Digite o CEP da sua casa (estado de São Paulo).';
   if(!funcoes.length)return err.textContent='Escolha pelo menos uma função.';
   if(!exp)return err.textContent='Conte sua experiência em feiras e eventos.';
   if(!uni)return err.textContent='Escolha o tamanho da camiseta.';
@@ -542,7 +577,8 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
   $('p-btn').disabled=true;$('p-btn').textContent='Salvando…';
   try{
     if(fotoBlob){var path=user.id+'/foto.jpg';var up=await sb.storage.from('candidatos').upload(path,fotoBlob,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;fotoPath=path;fotoBlob=null}
-    var row={id:user.id,nome:nome,whatsapp:w,cidade:$('p-cidade').value.trim(),regiao:$('p-regiao').value,bairro:$('p-bairro').value.trim()||null,
+    if(END.lat==null){try{var cc=await G.coords(END);if(cc){END.lat=cc.lat;END.lng=cc.lng}}catch(x){}}
+    var row={id:user.id,nome:nome,whatsapp:w,cep:END.cep,logradouro:END.logradouro||null,uf:'SP',cidade:END.cidade,regiao:G.regiao(END.cep,END.cidade),bairro:END.bairro||null,lat:END.lat==null?null:END.lat,lng:END.lng==null?null:END.lng,
       funcoes:funcoes,disponibilidade:lidos('disp'),experiencia:exp,sobre:$('p-sobre').value.trim()||null,idiomas:lidos('idiomas'),idioma_outro:$('p-outro').value.trim()||null,
       uniforme:uni,foto_path:fotoPath,maior_de_idade:true,aceite_dados:true,aceite_whatsapp:$('p-whatsok').checked};
     var r=await sb.from('candidatos').upsert(row);if(r.error)throw r.error;

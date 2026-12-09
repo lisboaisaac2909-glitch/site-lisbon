@@ -326,6 +326,8 @@ picture{display:contents}
 .top .btn span{display:inline!important}
 .f .note,.box .note{background:none;padding:0;margin:0;font-weight:500}
 .btn.btn-sm{padding:10px 16px;font-size:15px}
+.end{background:var(--step);border:2px solid #2a2a2a;padding:14px 16px;font-weight:600;line-height:1.4}
+.end b{color:var(--accent)}
 .pm{padding-block:40px 96px}
 .pm .wrap{max-width:1360px}
 .pm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -403,6 +405,26 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
 .drawer .ph{aspect-ratio:auto;height:240px;max-height:none}
 .drawer input[type=password]{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
 .drawer .err{color:#ff8a7a;font-weight:600;margin:0;min-height:1.2em}
+.dist{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.mapa{width:100%;height:auto;display:block}
+.mapa .zona{cursor:pointer;outline:none}
+.mapa .zona rect{transition:stroke .15s ease,filter .15s ease}
+.mapa .zona:hover rect,.mapa .zona:focus-visible rect{stroke:#ffc400;stroke-width:3}
+.mapa .zn{font-family:var(--f-display);font-weight:900}
+.mapa .zl{font:700 12px var(--f-text);letter-spacing:.06em}
+.mapa .zc{font:700 11px var(--f-text);letter-spacing:.2em;fill:#6d6d68}
+.mapa-tot{margin:12px 0 0;color:var(--soft);font-size:var(--s-small)}
+.mapa-tot b{color:var(--accent);font-family:var(--f-display);font-size:22px}
+.mapa-dica{font-size:12px;margin-top:4px}
+@media(max-width:900px){.dist{grid-template-columns:minmax(0,1fr)}}
+.perto{background:var(--step);border:2px solid var(--accent);padding:18px 20px;margin-bottom:20px}
+.perto h2{font:800 20px/1 var(--f-display);letter-spacing:.04em;margin:0 0 14px;text-transform:uppercase}
+.perto-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) auto auto;gap:12px;align-items:end}
+.perto .btn{padding:12px 18px;font-size:15px}
+.perto input[type=text],.perto select{background:var(--ground)}
+.perto #v-info{margin-top:10px;font-size:var(--s-small)}
+.dist-km{font-family:var(--f-display);font-weight:900;font-size:20px;color:var(--accent);white-space:nowrap}
+@media(max-width:900px){.perto-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.perto-row>:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -440,13 +462,15 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
       </div>
       <div id="v-painel" hidden>
         <div class="pm-head"><div><p class="muted">Painel mestre</p><h1>Candidatos</h1></div><div class="acts" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">Conectado como <b id="who"></b></span><button class="btn ghost btn-sm" type="button" id="recarregar">Atualizar</button><button class="btn ghost btn-sm" type="button" id="trocar">Alterar senha</button><button class="btn ghost btn-sm" type="button" id="sair">Sair da conta</button></div></div>
+        <section class="perto" aria-label="Quem mora mais perto da vaga"><h2>Quem mora mais perto da vaga?</h2><div class="perto-row"><div><label class="s" for="v-end">CEP ou endereço da vaga</label><input id="v-end" type="text" placeholder="Ex.: 04329-900 ou Rod. dos Imigrantes km 1,5"></div><div><label class="s" for="v-raio">Distância</label><select id="v-raio"><option value="">Qualquer</option><option value="5">Até 5 km</option><option value="10">Até 10 km</option><option value="20">Até 20 km</option><option value="50">Até 50 km</option></select></div><button class="btn" type="button" id="v-buscar">Buscar</button><button class="linkbtn" type="button" id="v-limpar" hidden>Tirar a vaga</button></div><p class="muted" id="v-info"></p></section>
         <div class="kpis"><div class="kpi"><b id="k-total">0</b><span>Candidatos</span></div><div class="kpi hl"><b id="k-novos">0</b><span>Novos nos últimos 7 dias</span></div><div class="kpi"><b id="k-aval">0</b><span>Esperando avaliação</span></div><div class="kpi"><b id="k-equipe">0</b><span>Na equipe</span></div></div>
-        <div class="dist"><section><h2>Por função</h2><div id="d-funcao"></div></section><section><h2>Por região</h2><div id="d-regiao"></div></section></div>
+        <div class="dist"><section class="mapa-sec"><h2>Candidatos no estado de São Paulo</h2><div id="d-mapa"></div><p class="muted mapa-dica">Toque numa região para filtrar.</p></section><section><h2>Por função</h2><div id="d-funcao"></div></section></div>
+        
         <div class="toolbar">
           <div class="flt">
             <div><label class="s" for="q">Buscar</label><input id="q" type="text" placeholder="Nome, bairro, cidade, telefone, observação…"></div>
             <div><label class="s" for="ff">Função</label><select id="ff"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Videomaker ou fotógrafo</option></select></div>
-            <div><label class="s" for="fr">Região</label><select id="fr"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Outra cidade</option></select></div>
+            <div><label class="s" for="fr">Região</label><select id="fr"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Interior de SP</option><option>Litoral de SP</option></select></div>
             <div><label class="s" for="fs">Status</label><select id="fs"><option value="">Todos</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select></div>
             <div><label class="s" for="fd">Disponibilidade</label><select id="fd"><option value="">Qualquer</option><option>Dias de semana</option><option>Fins de semana</option><option>Madrugada (montagem e desmontagem)</option><option>Viagens para outras cidades</option></select></div>
           </div>
@@ -487,11 +511,32 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='Bastidores da operação LISBON no estande da Ventisol';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);});});
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7966716a91f14492a07dc2e4b151e4fc"}'></script><!-- End Cloudflare Web Analytics -->
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
+var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
+function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
+  if(c==='são paulo'){if(p>=10&&p<=19)return'Centro';if(p>=20&&p<=29)return'Zona Norte';if((p>=30&&p<=39)||(p>=80&&p<=84))return'Zona Leste';if((p>=40&&p<=49)||(p>=57&&p<=59))return'Zona Sul';if(p>=50&&p<=56)return'Zona Oeste';return'Centro'}
+  if(GSP.indexOf(c)>=0)return'Grande SP';if(LIT.indexOf(c)>=0)return'Litoral de SP';return'Interior de SP';}
+async function j(u){var r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function cep(c){c=String(c||'').replace(/\D/g,'');if(c.length!==8)return null;var d=await j('https://viacep.com.br/ws/'+c+'/json/');if(!d||d.erro)return null;
+  return{cep:c,logradouro:d.logradouro||'',bairro:d.bairro||'',cidade:d.localidade||'',uf:d.uf||''};}
+function r3(x){return Math.round(x*1000)/1000}
+async function nomi(params){var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&'+params;var d=await j(u);if(d&&d[0])return{lat:r3(+d[0].lat),lng:r3(+d[0].lon)};return null}
+async function coords(e){
+  try{if(e.logradouro){var a=await nomi('street='+encodeURIComponent(e.logradouro)+'&city='+encodeURIComponent(e.cidade)+'&state=S%C3%A3o%20Paulo');if(a)return a}}catch(x){}
+  try{var b=await j('https://brasilapi.com.br/api/cep/v2/'+e.cep);var co=b&&b.location&&b.location.coordinates;if(co&&co.latitude&&co.longitude)return{lat:r3(+co.latitude),lng:r3(+co.longitude)}}catch(x){}
+  try{var q=[e.bairro,e.cidade,'SP','Brasil'].filter(Boolean).join(', ');var c2=await nomi('q='+encodeURIComponent(q));if(c2)return c2}catch(x){}
+  return null;}
+async function lugar(txt){var d=String(txt||'').replace(/\D/g,'');
+  if(d.length===8&&/^\s*[\d.\-\s]+\s*$/.test(txt)){var e=await cep(d);if(!e)return null;var c=await coords(e);return c?{lat:c.lat,lng:c.lng,nome:[e.logradouro,e.bairro,e.cidade].filter(Boolean).join(', ')}:null}
+  var r=await nomi('q='+encodeURIComponent(txt+', São Paulo, Brasil'));return r?{lat:r.lat,lng:r.lng,nome:txt}:null;}
+function km(a,b){var R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
+return{regiao:regiao,cep:cep,coords:coords,lugar:lugar,km:km};})();
+</script><script>(function(){
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key);
 var $=function(id){return document.getElementById(id)};
 var STATUS=['Novo','Avaliado','Na equipe','Inativo'];
-var todos=[], fotos={}, sel=new Set(), vista='tabela', ordem={k:'created_at',d:-1};
+var todos=[], fotos={}, sel=new Set(), vista='tabela', ordem={k:'created_at',d:-1}, VAGA=null, G=window.LisbonGeo;
 function show(id){['carregando','v-login','v-painel'].forEach(function(v){$(v).hidden=(v!==id)})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function data(d){return new Date(d).toLocaleDateString('pt-BR')}
@@ -536,36 +581,53 @@ function indicadores(){var sem=Date.now()-7*864e5;
   $('k-equipe').textContent=todos.filter(function(c){return c.status==='Na equipe'}).length;
   $('k-aval').textContent=todos.filter(function(c){return c.status==='Novo'}).length;
   barras('d-funcao','ff',todos.reduce(function(m,c){c.funcoes.forEach(function(f){m[f]=(m[f]||0)+1});return m},{}));
-  barras('d-regiao','fr',todos.reduce(function(m,c){m[c.regiao]=(m[c.regiao]||0)+1;return m},{}));}
+  mapa(todos.reduce(function(m,c){m[c.regiao]=(m[c.regiao]||0)+1;return m},{}));}
+
+var ZONAS=[['Interior de SP',12,12,196,292],['Grande SP',220,12,368,292],['Zona Norte',330,58,148,58],['Zona Oeste',244,122,112,84],['Centro',362,122,94,84],['Zona Leste',462,122,112,84],['Zona Sul',330,212,148,80],['Litoral de SP',12,316,576,72]];
+function mapa(m){var max=Math.max.apply(null,ZONAS.map(function(z){return m[z[0]]||0}).concat([1])),atual=$('fr').value,tot=ZONAS.reduce(function(s,z){return s+(m[z[0]]||0)},0);
+  var g=ZONAS.map(function(z){var n=m[z[0]]||0,k=n/max,on=atual===z[0],outer=z[0]==='Grande SP';
+    var fill=outer?(n?'rgba(255,196,0,'+(0.08+0.32*k).toFixed(2)+')':'#121211'):(n?'rgba(255,196,0,'+(0.22+0.78*k).toFixed(2)+')':'#1a1a19');
+    var dark=!outer&&k>0.55,tc=dark?'#0b0b0b':'#f3f3f1',sc=dark?'#0b0b0b':'#b4b4ae';
+    var cx=z[1]+z[3]/2,ty=outer?z[2]+30:z[2]+z[4]/2-6,big=z[3]>180&&!outer?40:outer?22:30;
+    var lbl=outer?'GRANDE SP '+n:null;
+    return'<g class="zona'+(on?' on':'')+'" data-v="'+esc(z[0])+'" tabindex="0" role="button" aria-label="'+esc(z[0])+': '+n+' candidatos"><rect x="'+z[1]+'" y="'+z[2]+'" width="'+z[3]+'" height="'+z[4]+'" rx="6" fill="'+fill+'" stroke="'+(on?'#ffc400':'#2a2a2a')+'" stroke-width="'+(on?4:2)+'"/>'+
+     (outer?'<text x="'+(z[1]+16)+'" y="'+(z[2]+28)+'" fill="#f3f3f1" class="zl">GRANDE SP</text><text x="'+(z[1]+z[3]-16)+'" y="'+(z[2]+30)+'" text-anchor="end" fill="#ffc400" class="zn" style="font-size:30px">'+n+'</text>'
+      :'<text x="'+cx+'" y="'+ty+'" text-anchor="middle" fill="'+tc+'" class="zn" style="font-size:'+big+'px">'+n+'</text><text x="'+cx+'" y="'+(ty+22)+'" text-anchor="middle" fill="'+sc+'" class="zl">'+esc(z[0].toUpperCase())+'</text>')+'</g>';}).join('');
+  $('d-mapa').innerHTML='<svg viewBox="0 0 600 400" class="mapa" role="img" aria-label="Candidatos por região do estado de São Paulo">'+g+'<rect x="238" y="48" width="342" height="250" rx="10" fill="none" stroke="#55554f" stroke-dasharray="6 6" pointer-events="none"/>'+'<text x="572" y="68" text-anchor="end" class="zc">CAPITAL</text></svg><p class="mapa-tot"><b>'+tot+'</b> candidatos no estado de SP'+(atual?' · filtrando <b>'+esc(atual)+'</b>':'')+'</p>';}
+
 function barras(id,filtro,m){var a=Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,8),max=a.length?a[0][1]:1,atual=$(filtro).value;
   $(id).innerHTML=a.length?a.map(function(x){return'<button type="button" class="bar'+(atual===x[0]?' on':'')+'" data-f="'+filtro+'" data-v="'+esc(x[0])+'"><span><span class="t">'+esc(x[0])+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x[1]/max*100))+'%"></span></span></span><span class="n">'+x[1]+'</span></button>'}).join(''):'<p class="muted">Ainda sem candidatos.</p>';}
-document.querySelector('.dist').addEventListener('click',function(ev){var b=ev.target.closest('.bar');if(!b)return;var s=$(b.dataset.f);s.value=(s.value===b.dataset.v?'':b.dataset.v);indicadores();desenha();});
+document.querySelector('.dist').addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest('.zona')){ev.preventDefault();ev.target.closest('.zona').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.querySelector('.dist').addEventListener('click',function(ev){var zz=ev.target.closest('.zona');if(zz){var f=$('fr');f.value=(f.value===zz.dataset.v?'':zz.dataset.v);indicadores();desenha();return}var b=ev.target.closest('.bar');if(!b)return;var s=$(b.dataset.f);s.value=(s.value===b.dataset.v?'':b.dataset.v);indicadores();desenha();});
 
 function filtrados(){var q=$('q').value.trim().toLowerCase(),f=$('ff').value,rg=$('fr').value,st=$('fs').value,d=$('fd').value,i=$('fi').value,u=$('fu').value,w=$('fw').value,ft=$('ft').value;
   var l=todos.filter(function(c){
-    if(q&&[c.nome,c.bairro,c.cidade,c.sobre,c.obs_admin,c.whatsapp].join(' ').toLowerCase().indexOf(q)<0)return false;
+    if(q&&[c.nome,c.bairro,c.cidade,c.logradouro,c.cep,c.sobre,c.obs_admin,c.whatsapp].join(' ').toLowerCase().indexOf(q)<0)return false;
     if(f&&c.funcoes.indexOf(f)<0)return false; if(rg&&c.regiao!==rg)return false; if(st&&c.status!==st)return false;
     if(d&&c.disponibilidade.indexOf(d)<0)return false; if(u&&c.uniforme!==u)return false; if(w&&!c.aceite_whatsapp)return false;
     if(ft==='1'&&!c.foto_path)return false; if(ft==='0'&&c.foto_path)return false;
     if(i==='__outro'){if(!c.idioma_outro)return false}else if(i&&c.idiomas.indexOf(i)<0)return false;
     return true;});
+  l.forEach(function(c){c._km=(VAGA&&c.lat!=null)?G.km(VAGA,c):null});var raio=+$('v-raio').value;if(VAGA&&raio)l=l.filter(function(c){return c._km!=null&&c._km<=raio});
+  if(VAGA&&ordem.k==='_km'){l.sort(function(a,b){return(a._km==null?1e9:a._km)-(b._km==null?1e9:b._km)});return l}
   var k=ordem.k;l.sort(function(a,b){var x=a[k],y=b[k];if(Array.isArray(x)){x=x.join();y=y.join()}x=(x||'').toString().toLowerCase();y=(y||'').toString().toLowerCase();return x<y?-ordem.d:x>y?ordem.d:0});
   return l;}
 
 function linha(c){var f=c.foto_path&&fotos[c.foto_path],idi=c.idiomas.concat(c.idioma_outro?[c.idioma_outro]:[]);
   return'<tr class="row'+(sel.has(c.id)?' sel':'')+'" data-id="'+esc(c.id)+'"><td><input type="checkbox" data-ck aria-label="Selecionar '+esc(c.nome)+'"'+(sel.has(c.id)?' checked':'')+'></td>'+
   '<td><div class="av">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'—')+'</div></td>'+
-  '<td><div class="nm">'+esc(c.nome)+'</div><div class="sm">'+esc(tel(c.whatsapp))+'</div></td>'+
+  '<td><div class="nm">'+esc(c.nome)+'</div><div class="sm">'+esc(tel(c.whatsapp))+'</div></td>'+(VAGA?'<td>'+(c._km!=null?'<span class="dist-km">'+fmtKm(c._km)+'</span>':'<span class="sm">sem CEP</span>')+'</td>':'')+
   '<td>'+esc(c.regiao)+'<div class="sm">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+'</div></td>'+
   '<td>'+c.funcoes.map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+'</td>'+
   '<td class="sm">'+esc(c.experiencia)+'</td><td class="sm">'+esc(idi.join(', ')||'—')+'</td><td>'+esc(c.uniforme)+'</td>'+
   '<td><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></td><td class="sm">'+esc(data(c.created_at))+'</td></tr>';}
+function fmtKm(k){return k<1?'menos de 1 km':(k<10?k.toFixed(1).replace('.',','):Math.round(k))+' km'}
 function cartao(c){var f=c.foto_path&&fotos[c.foto_path];
-  return'<button type="button" class="card" data-id="'+esc(c.id)+'"><div class="im">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'Sem foto')+'</div><div class="bd"><b>'+esc(c.nome)+'</b><span class="sm muted">'+esc(c.regiao)+(c.bairro?' · '+esc(c.bairro):'')+'</span><div>'+c.funcoes.slice(0,3).map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+(c.funcoes.length>3?'<span class="pill">+'+(c.funcoes.length-3)+'</span>':'')+'</div><div><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></div></div></button>';}
+  return'<button type="button" class="card" data-id="'+esc(c.id)+'"><div class="im">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'Sem foto')+'</div><div class="bd"><b>'+esc(c.nome)+'</b><span class="sm muted">'+(VAGA&&c._km!=null?'<span class="dist-km">'+fmtKm(c._km)+'</span> · ':'')+esc(c.regiao)+(c.bairro?' · '+esc(c.bairro):'')+'</span><div>'+c.funcoes.slice(0,3).map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+(c.funcoes.length>3?'<span class="pill">+'+(c.funcoes.length-3)+'</span>':'')+'</div><div><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></div></div></button>';}
 
 function desenha(){var l=filtrados();
   $('cnt-txt').textContent=l.length+' de '+todos.length+' candidatos';
-  var cols=[['','nos'],['','nos'],['Nome','nome'],['Região','regiao'],['Funções','funcoes'],['Experiência','experiencia'],['Idiomas','idiomas'],['Camiseta','uniforme'],['Status','status'],['Cadastro','created_at']];
+  var cols=[['','nos'],['','nos'],['Nome','nome']].concat(VAGA?[['Distância','_km']]:[]).concat([['Região','regiao'],['Funções','funcoes'],['Experiência','experiencia'],['Idiomas','idiomas'],['Camiseta','uniforme'],['Status','status'],['Cadastro','created_at']]);
   if(!l.length){$('lista').innerHTML='<div class="empty">'+(todos.length?'Nenhum candidato com esses filtros.':'Ainda não há candidatos cadastrados. Divulgue a página lisbonservice.com.br/trabalhe-conosco/')+'</div>'}
   else if(vista==='tabela'){$('lista').innerHTML='<div class="tbl-wrap"><table class="tbl"><thead><tr>'+cols.map(function(c,ix){if(ix===0)return'<th class="nos"><input type="checkbox" id="ck-all" aria-label="Selecionar todos"></th>';return'<th'+(c[1]==='nos'?' class="nos"':' data-ord="'+c[1]+'"')+'>'+c[0]+(ordem.k===c[1]?(ordem.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+l.map(linha).join('')+'</tbody></table></div>';
     var all=$('ck-all');all.checked=l.length>0&&l.every(function(c){return sel.has(c.id)});all.addEventListener('change',function(){l.forEach(function(c){all.checked?sel.add(c.id):sel.delete(c.id)});desenha()});}
@@ -584,7 +646,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   var d=document.createElement('div');d.className='drawer';d.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Ficha do candidato"><button class="close" type="button" data-fecha>Fechar ✕</button>'+
    '<div class="ph">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><h2>'+esc(c.nome)+'</h2>'+
    '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+esc(wa(c))+'">Chamar no WhatsApp</a><span class="sm muted">'+esc(tel(c.whatsapp))+'</span></div>'+
-   '<dl><dt>Região</dt><dd>'+esc(c.regiao)+'</dd><dt>Cidade / bairro</dt><dd>'+esc([c.cidade,c.bairro].filter(Boolean).join(' · '))+'</dd>'+
+   '<dl><dt>Região</dt><dd>'+esc(c.regiao)+(VAGA&&c._km!=null?' · <b style="color:var(--accent)">'+fmtKm(c._km)+' da vaga</b>':'')+'</dd><dt>Endereço</dt><dd>'+esc([c.logradouro,c.bairro,c.cidade].filter(Boolean).join(' · '))+(c.cep?' · CEP '+esc(c.cep.slice(0,5)+'-'+c.cep.slice(5)):'')+'</dd>'+
    '<dt>Funções</dt><dd>'+c.funcoes.map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+'</dd>'+
    '<dt>Disponibilidade</dt><dd>'+esc(c.disponibilidade.join(', ')||'—')+'</dd><dt>Experiência</dt><dd>'+esc(c.experiencia)+'</dd>'+
    '<dt>Sobre</dt><dd style="white-space:pre-wrap">'+esc(c.sobre||'—')+'</dd><dt>Idiomas</dt><dd>'+esc(idi.join(', ')||'—')+'</dd><dt>Camiseta</dt><dd>'+esc(c.uniforme)+'</dd>'+
@@ -611,8 +673,17 @@ $('bulk-csv').addEventListener('click',function(){csv(selecionados())});
 $('bulk-limpa').addEventListener('click',function(){sel.clear();desenha()});
 $('csv').addEventListener('click',function(){csv(filtrados())});
 
+async function buscaVaga(){var t=$('v-end').value.trim();if(!t)return;$('v-info').textContent='Procurando o endereço da vaga…';
+  try{var v=await G.lugar(t);if(!v){$('v-info').textContent='Não encontrei esse endereço. Tente o CEP do local.';return}
+    VAGA=v;ordem={k:'_km',d:1};$('v-limpar').hidden=false;
+    var sem=todos.filter(function(c){return c.lat==null}).length;
+    $('v-info').textContent='Vaga: '+v.nome+'. Candidatos ordenados do mais perto para o mais longe (distância em linha reta).'+(sem?' '+sem+(sem===1?' candidato sem CEP fica':' candidatos sem CEP ficam')+' no fim da lista.':'');desenha();}
+  catch(x){$('v-info').textContent='Não consegui buscar o endereço agora. Tente de novo.'}}
+$('v-buscar').addEventListener('click',buscaVaga);$('v-end').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();buscaVaga()}});
+$('v-raio').addEventListener('input',desenha);
+$('v-limpar').addEventListener('click',function(){VAGA=null;$('v-end').value='';$('v-raio').value='';$('v-info').textContent='';this.hidden=true;ordem={k:'created_at',d:-1};desenha()});
 function csv(l){
-  var cols=[['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Região','regiao'],['Bairro','bairro'],['Funções','funcoes'],['Disponibilidade','disponibilidade'],['Experiência','experiencia'],['Sobre','sobre'],['Idiomas','idiomas'],['Outro idioma','idioma_outro'],['Camiseta','uniforme'],['Aceita vagas no WhatsApp','aceite_whatsapp'],['Status','status'],['Observações','obs_admin'],['Cadastro','created_at']];
+  var cols=[['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Região','regiao'],['Bairro','bairro'],['CEP','cep'],['Rua','logradouro'],['Funções','funcoes'],['Disponibilidade','disponibilidade'],['Experiência','experiencia'],['Sobre','sobre'],['Idiomas','idiomas'],['Outro idioma','idioma_outro'],['Camiseta','uniforme'],['Aceita vagas no WhatsApp','aceite_whatsapp'],['Status','status'],['Observações','obs_admin'],['Cadastro','created_at']];
   function cel(v){if(Array.isArray(v))v=v.join(', ');if(v===true)v='Sim';if(v===false)v='Não';v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
   var s='﻿'+cols.map(function(c){return cel(c[0])}).join(';')+'\n'+l.map(function(r){return cols.map(function(c){return cel(c[1]==='created_at'?data(r.created_at):c[1]==='whatsapp'?tel(r.whatsapp):r[c[1]])}).join(';')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='candidatos-lisbon.csv';a.click();}
