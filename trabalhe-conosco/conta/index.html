@@ -267,6 +267,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .maior-box.campo-erro{border-color:var(--red);outline:none;background:rgba(255,107,91,.08)}
 .msg-campo{color:var(--red);font-weight:600;margin:6px 0 0;font-size:15px}
 @keyframes treme{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.nt-c{display:grid;gap:6px;min-width:0}
+.nt-t{white-space:pre-line;line-height:1.45;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -514,7 +517,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209110837"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209112925"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -800,7 +803,7 @@ function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
 function visto(){try{return localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){return''}}
 function pontoNotif(){var s=visto();$('notif-dot').hidden=!CAD||!eventos().some(function(e){return e.t>s})}
 function telaNotif(){nav('notif');sec('s-notif');estadoPush();var s=visto(),ev=eventos();
-  $('notif-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para receber avisos de vagas.</div>':ev.length?ev.map(function(e){return'<a class="nt'+(e.t>s?' novo':'')+'" href="'+(e.v?'#vaga/'+esc(e.v):'#notif')+'"><span class="ico">'+e.ico+'</span><span><b>'+esc(e.tit)+'</b><span>'+esc(e.txt)+'</span><br><small>'+esc(new Date(e.t).toLocaleDateString('pt-BR'))+'</small></span></a>'}).join(''):'<div class="vazio">Nenhuma notificação ainda. Quando sair uma vaga para o seu perfil ou a LISBON responder sua candidatura, aparece aqui.</div>';
+  $('notif-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para receber avisos de vagas.</div>':ev.length?ev.map(function(e){return'<a class="nt'+(e.t>s?' novo':'')+'" href="'+(e.v?'#vaga/'+esc(e.v):'#notif')+'"><span class="ico">'+e.ico+'</span><span class="nt-c"><b>'+esc(e.tit)+'</b><span class="nt-t">'+esc(e.txt)+'</span><small>'+esc(new Date(e.t).toLocaleDateString('pt-BR'))+'</small></span></a>'}).join(''):'<div class="vazio">Nenhuma notificação ainda. Quando sair uma vaga para o seu perfil ou a LISBON responder sua candidatura, aparece aqui.</div>';
   try{localStorage.setItem('lisbon_nt_'+user.id,new Date().toISOString())}catch(e){}$('notif-dot').hidden=true;}
 function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
   $('pf-cid').innerHTML='<svg class="ic"><use href="#i-pin"/></svg>'+esc(CAD.cidade||'');
