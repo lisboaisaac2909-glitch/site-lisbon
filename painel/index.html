@@ -325,6 +325,82 @@ picture{display:contents}
 @media(max-width:767px){.row4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foto-row{grid-template-columns:100px minmax(0,1fr)}.foto{width:100px;height:100px}.box{padding:20px}}
 .top .btn span{display:inline!important}
 .f .note,.box .note{background:none;padding:0;margin:0;font-weight:500}
+.btn.btn-sm{padding:10px 16px;font-size:15px}
+.pm{padding-block:40px 96px}
+.pm .wrap{max-width:1360px}
+.pm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.pm-head h1{font:900 clamp(40px,5vw,64px)/.9 var(--f-display);text-transform:uppercase;margin:0}
+.pm-head .who{color:var(--soft);font-size:var(--s-small)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--step);border:2px solid #2a2a2a;padding:18px 20px}
+.kpi b{display:block;font:900 44px/1 var(--f-display);color:var(--ink)}
+.kpi span{color:var(--soft);font-size:var(--s-small);font-weight:600}
+.kpi.hl b{color:var(--accent)}
+.dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.dist section{background:var(--step);border:2px solid #2a2a2a;padding:18px 20px}
+.dist h2{font:800 18px/1 var(--f-display);letter-spacing:.04em;margin:0 0 14px;text-transform:uppercase}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:5px 0;color:var(--ink);font:600 14px/1.2 var(--f-text);text-align:left;cursor:pointer}
+.bar .t{display:block;margin-bottom:5px}
+.bar .tr{display:block;height:8px;background:var(--ground)}
+.bar .fi{display:block;height:100%;background:var(--accent)}
+.bar .n{text-align:right;color:var(--soft)}
+.bar:hover .t,.bar.on .t{color:var(--accent)}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--ground);padding:14px 0;border-bottom:2px solid #2a2a2a;display:grid;gap:12px}
+.flt{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px}
+.flt2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.pm input[type=text],.pm input[type=email],.pm input[type=password],.pm select,.pm textarea{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
+.pm label.s{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:flex}
+.seg button{background:var(--step);color:var(--soft);border:2px solid #2a2a2a;padding:11px 14px;font:700 14px/1 var(--f-text);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ground);border-color:var(--accent)}
+.bulk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--accent);color:var(--ground);padding:10px 14px;font-weight:700}
+.bulk select{width:auto;background:var(--ground);color:var(--ink)}
+.bulk button{background:var(--ground);color:var(--ink);border:0;padding:10px 14px;font:700 14px/1 var(--f-text);cursor:pointer}
+.bulk .x{background:none;color:var(--ground);text-decoration:underline;padding:0 4px}
+.cnt{color:var(--soft);font-size:var(--s-small);margin:16px 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cnt .linkbtn{font-size:var(--s-small)}
+.tbl-wrap{overflow-x:auto;border:2px solid #2a2a2a}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
+.tbl th{position:sticky;top:0;background:var(--step);text-align:left;padding:12px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);white-space:nowrap;cursor:pointer;user-select:none}
+.tbl th.nos{cursor:default}
+.tbl td{padding:10px;border-top:1px solid #222;vertical-align:middle}
+.tbl tr.row{cursor:pointer}
+.tbl tr.row:hover td{background:#141413}
+.tbl tr.sel td{background:#1d1a0d}
+.tbl .av{width:40px;height:40px;background:var(--step);display:grid;place-items:center;overflow:hidden;font-size:11px;color:var(--soft)}
+.tbl .av img{width:100%;height:100%;object-fit:cover}
+.tbl .nm{font-weight:700;color:var(--ink)}
+.tbl .sm{color:var(--soft);font-size:12px}
+.tbl input[type=checkbox],.pm .ckx{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.pill{display:inline-block;padding:3px 8px;font-size:12px;font-weight:700;background:var(--ground);margin:2px 4px 2px 0;white-space:nowrap}
+.pill.a{background:var(--accent);color:var(--ground)}
+.st{display:inline-block;padding:4px 8px;font-size:12px;font-weight:800;white-space:nowrap}
+.st-Novo{background:var(--accent);color:var(--ground)}.st-Avaliado{background:#3a3a36;color:var(--ink)}.st-Na\ equipe{background:#1f7a4d;color:#fff}.st-Inativo{background:#2a2a2a;color:var(--soft)}
+.drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(0,0,0,.6)}
+.drawer .pn{width:min(520px,100%);height:100%;overflow:auto;background:var(--ground);border-left:2px solid var(--accent);padding:24px;display:grid;gap:16px;align-content:start}
+.drawer .ph{width:100%;aspect-ratio:1/1;max-height:340px;background:var(--step);display:grid;place-items:center;overflow:hidden;color:var(--soft)}
+.drawer .ph img{width:100%;height:100%;object-fit:cover}
+.drawer h2{font:900 36px/.95 var(--f-display);text-transform:uppercase;margin:0}
+.drawer dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 12px;margin:0;font-size:15px}
+.drawer dt{color:var(--soft);font-weight:600}.drawer dd{margin:0}
+.drawer .close{justify-self:end;background:none;border:2px solid #2a2a2a;color:var(--ink);padding:8px 12px;font-weight:700;cursor:pointer}
+.drawer .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.drawer .acts .btn{padding:12px 16px;font-size:15px}
+.pm .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pm .card{background:var(--step);border:2px solid #2a2a2a;padding:0;cursor:pointer;display:grid;text-align:left;color:var(--ink);font:inherit}
+.pm .card .im{aspect-ratio:4/3;background:#111;display:grid;place-items:center;overflow:hidden;color:var(--soft);font-size:13px}
+.pm .card .im img{width:100%;height:100%;object-fit:cover}
+.pm .card .bd{padding:14px;display:grid;gap:6px}
+.pm .card b{font:900 22px/1 var(--f-display);text-transform:uppercase}
+.empty{padding:40px;text-align:center;color:var(--soft);border:2px dashed #2a2a2a}
+.login{max-width:440px;background:var(--step);border:2px solid #2a2a2a;padding:28px;display:grid;gap:16px;margin-top:20px}
+.login h1{font:900 44px/.9 var(--f-display);text-transform:uppercase;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:var(--ground);padding:12px 18px;font-weight:800;z-index:60}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dist{grid-template-columns:minmax(0,1fr)}.flt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flt>:first-child{grid-column:1/-1}.flt2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toolbar{position:static}}
+.drawer select,.drawer textarea{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
+.drawer label.s{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.drawer .ph{max-height:300px}
+.drawer .ph{aspect-ratio:auto;height:240px;max-height:none}
 </style>
 </head>
 <body>
@@ -340,45 +416,49 @@ picture{display:contents}
       <a href="/#duvidas">Dúvidas</a>
       <a href="/#contato">Contato</a>
       <a href="/orcamento/">Orçamento</a>
+      <a href="/trabalhe-conosco/">Trabalhe conosco</a>
     </nav>
     <a class="btn" href="/orcamento/"><span>Pedir orçamento</span></a>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="hero">
+  <section class="pm">
     <div class="wrap">
-      <p class="crumb"><a href="/">Início</a> / Painel</p>
-      <h1>Candidatos</h1>
-    </div>
-  </section>
-  <div class="stripe" aria-hidden="true"></div>
-  <section class="tc">
-    <div class="wrap wide">
       <p id="carregando" class="muted">Carregando…</p>
-      <form id="f-login" class="f box" hidden novalidate>
-        <div><label class="l" for="l-user">Usuário ou e-mail</label><input id="l-user" type="text" autocomplete="username" autocapitalize="none" required></div>
-        <div><label class="l" for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
-        <p class="err" id="l-err" role="alert"></p>
-        <button class="btn" type="submit">Entrar</button>
-      </form>
+      <div id="v-login" hidden>
+        <form id="f-login" class="login" novalidate>
+          <h1>Painel LISBON</h1>
+          <p class="muted">Acesso do administrador. Use o mesmo usuário do app LISBON Visitas.</p>
+          <div><label class="s" for="l-user">Usuário ou e-mail</label><input id="l-user" type="text" autocomplete="username" autocapitalize="none" required></div>
+          <div><label class="s" for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
+          <p class="err" id="l-err" role="alert"></p>
+          <button class="btn" type="submit">Entrar</button>
+        </form>
+      </div>
       <div id="v-painel" hidden>
-        <div class="topline"><p class="muted" id="contagem"></p><span><button class="linkbtn" type="button" id="csv">Baixar planilha (CSV)</button> · <button class="linkbtn" type="button" data-sair>Sair</button></span></div>
-        <div class="filtros f">
-          <div class="row4">
-            <div><label class="l" for="q">Buscar</label><input id="q" type="text" placeholder="Nome, bairro, cidade…"></div>
-            <div><label class="l" for="ff">Função</label><select id="ff"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Videomaker ou fotógrafo</option></select></div>
-            <div><label class="l" for="fr">Região</label><select id="fr"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Outra cidade</option></select></div>
-            <div><label class="l" for="fs">Status</label><select id="fs"><option value="">Todos</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select></div>
+        <div class="pm-head"><div><p class="muted">Painel mestre</p><h1>Candidatos</h1></div><div class="acts" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">Conectado como <b id="who"></b></span><button class="btn ghost btn-sm" type="button" id="recarregar">Atualizar</button><button class="btn ghost btn-sm" type="button" id="sair">Sair da conta</button></div></div>
+        <div class="kpis"><div class="kpi"><b id="k-total">0</b><span>Candidatos</span></div><div class="kpi hl"><b id="k-novos">0</b><span>Novos nos últimos 7 dias</span></div><div class="kpi"><b id="k-aval">0</b><span>Esperando avaliação</span></div><div class="kpi"><b id="k-equipe">0</b><span>Na equipe</span></div></div>
+        <div class="dist"><section><h2>Por função</h2><div id="d-funcao"></div></section><section><h2>Por região</h2><div id="d-regiao"></div></section></div>
+        <div class="toolbar">
+          <div class="flt">
+            <div><label class="s" for="q">Buscar</label><input id="q" type="text" placeholder="Nome, bairro, cidade, telefone, observação…"></div>
+            <div><label class="s" for="ff">Função</label><select id="ff"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Videomaker ou fotógrafo</option></select></div>
+            <div><label class="s" for="fr">Região</label><select id="fr"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Outra cidade</option></select></div>
+            <div><label class="s" for="fs">Status</label><select id="fs"><option value="">Todos</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select></div>
+            <div><label class="s" for="fd">Disponibilidade</label><select id="fd"><option value="">Qualquer</option><option>Dias de semana</option><option>Fins de semana</option><option>Madrugada (montagem e desmontagem)</option><option>Viagens para outras cidades</option></select></div>
           </div>
-          <div class="row4">
-            <div><label class="l" for="fd">Disponibilidade</label><select id="fd"><option value="">Qualquer</option><option>Dias de semana</option><option>Fins de semana</option><option>Madrugada (montagem e desmontagem)</option><option>Viagens para outras cidades</option></select></div>
-            <div><label class="l" for="fi">Idioma</label><select id="fi"><option value="">Qualquer</option><option>Inglês</option><option>Espanhol</option><option value="__outro">Outro</option></select></div>
-            <div><label class="l" for="fu">Camiseta</label><select id="fu"><option value="">Qualquer</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></div>
-            <div><label class="l" for="fw">Aceita vagas no WhatsApp</label><select id="fw"><option value="">Todos</option><option value="1">Só quem aceitou</option></select></div>
+          <div class="flt2">
+            <div><label class="s" for="fi">Idioma</label><select id="fi"><option value="">Qualquer</option><option>Inglês</option><option>Espanhol</option><option value="__outro">Outro</option></select></div>
+            <div><label class="s" for="fu">Camiseta</label><select id="fu"><option value="">Qualquer</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></div>
+            <div><label class="s" for="fw">Avisos de vaga</label><select id="fw"><option value="">Todos</option><option value="1">Só quem aceitou</option></select></div>
+            <div><label class="s" for="ft">Foto</label><select id="ft"><option value="">Todos</option><option value="1">Com foto</option><option value="0">Sem foto</option></select></div>
+            <div class="seg" role="group" aria-label="Visualização"><button type="button" data-vista="tabela" aria-pressed="true">Tabela</button><button type="button" data-vista="cartoes" aria-pressed="false">Fotos</button></div>
           </div>
+          <div class="bulk" id="bulk" hidden><span id="bulk-n"></span><select id="bulk-st" aria-label="Mudar status dos selecionados"><option value="">Mudar status para…</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select><button type="button" id="bulk-copia">Copiar nomes e WhatsApps</button><button type="button" id="bulk-csv">Baixar selecionados</button><button type="button" class="x" id="bulk-limpa">Limpar seleção</button></div>
         </div>
-        <div id="lista" class="cards"></div>
+        <div class="cnt"><span id="cnt-txt"></span><span><button class="linkbtn" type="button" id="limpar">Limpar filtros</button> · <button class="linkbtn" type="button" id="csv">Baixar planilha (CSV)</button></span></div>
+        <div id="lista"></div>
       </div>
     </div>
   </section>
@@ -408,68 +488,125 @@ document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('c
 <script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>(function(){
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key);
 var $=function(id){return document.getElementById(id)};
-var todos=[], fotos={};
-function show(id){['carregando','f-login','v-painel'].forEach(function(v){$(v).hidden=(v!==id)})}
+var STATUS=['Novo','Avaliado','Na equipe','Inativo'];
+var todos=[], fotos={}, sel=new Set(), vista='tabela', ordem={k:'created_at',d:-1};
+function show(id){['carregando','v-login','v-painel'].forEach(function(v){$(v).hidden=(v!==id)})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function data(d){var x=new Date(d);return x.toLocaleDateString('pt-BR')}
+function data(d){return new Date(d).toLocaleDateString('pt-BR')}
 function tel(d){d=d||'';if(d.length===11)return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return d}
+function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2200)}
+function wa(c,txt){return'https://wa.me/55'+c.whatsapp+'?text='+encodeURIComponent(txt||('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos. Vi seu cadastro e tenho uma vaga que combina com o seu perfil.'))}
 
 $('f-login').addEventListener('submit',async function(ev){ev.preventDefault();var u=$('l-user').value.trim().toLowerCase(),s=$('l-senha').value;$('l-err').textContent='';
   if(u&&u.indexOf('@')<0)u=u+'@lisbon.app';
   var r=await sb.auth.signInWithPassword({email:u,password:s});
   if(r.error){$('l-err').textContent='Usuário ou senha incorretos.';return}
   entrar();});
-document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',async function(){await sb.auth.signOut();show('f-login')})});
+$('sair').addEventListener('click',async function(){await sb.auth.signOut();show('v-login')});
 
 async function entrar(){
   var p=await sb.rpc('meu_papel');
-  if(p.error||p.data!=='admin'){await sb.auth.signOut();$('l-err').textContent='Este acesso é só para o administrador da LISBON.';show('f-login');return}
-  show('v-painel');$('contagem').textContent='Carregando candidatos…';
-  var r=await sb.from('candidatos').select('*').order('created_at',{ascending:false}).limit(5000);
-  if(r.error){$('contagem').textContent='Não consegui carregar os candidatos.';return}
-  todos=r.data||[];
+  if(p.error||p.data!=='admin'){await sb.auth.signOut();$('l-err').textContent='Este acesso é só para o administrador da LISBON.';show('v-login');return}
+  var g=await sb.auth.getSession();$('who').textContent=g.data.session?g.data.session.user.email.replace('@lisbon.app',''):'';
+  show('v-painel');await carrega();}
+async function carrega(){
+  $('cnt-txt').textContent='Carregando candidatos…';
+  var r=await sb.from('candidatos').select('*').order('created_at',{ascending:false}).limit(10000);
+  if(r.error){$('cnt-txt').textContent='Não consegui carregar os candidatos.';return}
+  todos=r.data||[];fotos={};
   var paths=todos.map(function(c){return c.foto_path}).filter(Boolean);
-  if(paths.length){var s=await sb.storage.from('candidatos').createSignedUrls(paths,3600);(s.data||[]).forEach(function(x){if(x.signedUrl)fotos[x.path]=x.signedUrl})}
-  desenha();}
+  for(var i=0;i<paths.length;i+=200){var s=await sb.storage.from('candidatos').createSignedUrls(paths.slice(i,i+200),3600);(s.data||[]).forEach(function(x){if(x.signedUrl)fotos[x.path]=x.signedUrl})}
+  indicadores();desenha();}
+$('recarregar').addEventListener('click',carrega);
 
-function filtrados(){var q=$('q').value.trim().toLowerCase(),f=$('ff').value,rg=$('fr').value,st=$('fs').value,d=$('fd').value,i=$('fi').value,u=$('fu').value,w=$('fw').value;
-  return todos.filter(function(c){
-    if(q&&[c.nome,c.bairro,c.cidade,c.sobre].join(' ').toLowerCase().indexOf(q)<0)return false;
+function indicadores(){var sem=Date.now()-7*864e5;
+  $('k-total').textContent=todos.length;
+  $('k-novos').textContent=todos.filter(function(c){return new Date(c.created_at)>sem}).length;
+  $('k-equipe').textContent=todos.filter(function(c){return c.status==='Na equipe'}).length;
+  $('k-aval').textContent=todos.filter(function(c){return c.status==='Novo'}).length;
+  barras('d-funcao','ff',todos.reduce(function(m,c){c.funcoes.forEach(function(f){m[f]=(m[f]||0)+1});return m},{}));
+  barras('d-regiao','fr',todos.reduce(function(m,c){m[c.regiao]=(m[c.regiao]||0)+1;return m},{}));}
+function barras(id,filtro,m){var a=Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,8),max=a.length?a[0][1]:1,atual=$(filtro).value;
+  $(id).innerHTML=a.length?a.map(function(x){return'<button type="button" class="bar'+(atual===x[0]?' on':'')+'" data-f="'+filtro+'" data-v="'+esc(x[0])+'"><span><span class="t">'+esc(x[0])+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x[1]/max*100))+'%"></span></span></span><span class="n">'+x[1]+'</span></button>'}).join(''):'<p class="muted">Ainda sem candidatos.</p>';}
+document.querySelector('.dist').addEventListener('click',function(ev){var b=ev.target.closest('.bar');if(!b)return;var s=$(b.dataset.f);s.value=(s.value===b.dataset.v?'':b.dataset.v);indicadores();desenha();});
+
+function filtrados(){var q=$('q').value.trim().toLowerCase(),f=$('ff').value,rg=$('fr').value,st=$('fs').value,d=$('fd').value,i=$('fi').value,u=$('fu').value,w=$('fw').value,ft=$('ft').value;
+  var l=todos.filter(function(c){
+    if(q&&[c.nome,c.bairro,c.cidade,c.sobre,c.obs_admin,c.whatsapp].join(' ').toLowerCase().indexOf(q)<0)return false;
     if(f&&c.funcoes.indexOf(f)<0)return false; if(rg&&c.regiao!==rg)return false; if(st&&c.status!==st)return false;
     if(d&&c.disponibilidade.indexOf(d)<0)return false; if(u&&c.uniforme!==u)return false; if(w&&!c.aceite_whatsapp)return false;
+    if(ft==='1'&&!c.foto_path)return false; if(ft==='0'&&c.foto_path)return false;
     if(i==='__outro'){if(!c.idioma_outro)return false}else if(i&&c.idiomas.indexOf(i)<0)return false;
-    return true;})}
+    return true;});
+  var k=ordem.k;l.sort(function(a,b){var x=a[k],y=b[k];if(Array.isArray(x)){x=x.join();y=y.join()}x=(x||'').toString().toLowerCase();y=(y||'').toString().toLowerCase();return x<y?-ordem.d:x>y?ordem.d:0});
+  return l;}
 
-function card(c){var foto=c.foto_path&&fotos[c.foto_path];
-  var wa='https://wa.me/55'+c.whatsapp+'?text='+encodeURIComponent('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos. Vi seu cadastro e tenho uma vaga que combina com o seu perfil.');
-  var idi=c.idiomas.concat(c.idioma_outro?[c.idioma_outro]:[]);
-  return '<article class="card" data-id="'+esc(c.id)+'">'+
-   '<div class="hd"><div class="ph">'+(foto?'<img src="'+esc(foto)+'" alt="" loading="lazy">':'Sem foto')+'</div><div><h3>'+esc(c.nome)+'</h3>'+
-   '<p class="meta">'+esc(c.regiao)+(c.bairro?' · '+esc(c.bairro):'')+' · '+esc(c.cidade)+'</p><p class="meta">'+esc(tel(c.whatsapp))+' · cadastro em '+esc(data(c.created_at))+'</p></div></div>'+
-   '<div class="tg">'+c.funcoes.map(function(x){return'<span class="a">'+esc(x)+'</span>'}).join('')+'</div>'+
-   '<div class="tg">'+[c.experiencia,'Camiseta '+c.uniforme].concat(c.disponibilidade,idi.map(function(x){return'Fala '+x})).map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+(c.aceite_whatsapp?'':'<span>Não quer avisos de vaga</span>')+'</div>'+
-   (c.sobre?'<p class="sobre">'+esc(c.sobre)+'</p>':'')+
-   '<select aria-label="Status" data-k="status">'+['Novo','Avaliado','Na equipe','Inativo'].map(function(s){return'<option'+(s===c.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'+
-   '<textarea aria-label="Observações" data-k="obs" placeholder="Observações internas">'+esc(c.obs_admin||'')+'</textarea>'+
-   '<div class="act"><a class="btn" href="'+esc(wa)+'" target="_blank" rel="noopener">Chamar no WhatsApp</a><button class="linkbtn" type="button" data-salvar>Salvar</button><span class="salvo" hidden>Salvo</span></div></article>';}
+function linha(c){var f=c.foto_path&&fotos[c.foto_path],idi=c.idiomas.concat(c.idioma_outro?[c.idioma_outro]:[]);
+  return'<tr class="row'+(sel.has(c.id)?' sel':'')+'" data-id="'+esc(c.id)+'"><td><input type="checkbox" data-ck aria-label="Selecionar '+esc(c.nome)+'"'+(sel.has(c.id)?' checked':'')+'></td>'+
+  '<td><div class="av">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'—')+'</div></td>'+
+  '<td><div class="nm">'+esc(c.nome)+'</div><div class="sm">'+esc(tel(c.whatsapp))+'</div></td>'+
+  '<td>'+esc(c.regiao)+'<div class="sm">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+'</div></td>'+
+  '<td>'+c.funcoes.map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+'</td>'+
+  '<td class="sm">'+esc(c.experiencia)+'</td><td class="sm">'+esc(idi.join(', ')||'—')+'</td><td>'+esc(c.uniforme)+'</td>'+
+  '<td><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></td><td class="sm">'+esc(data(c.created_at))+'</td></tr>';}
+function cartao(c){var f=c.foto_path&&fotos[c.foto_path];
+  return'<button type="button" class="card" data-id="'+esc(c.id)+'"><div class="im">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'Sem foto')+'</div><div class="bd"><b>'+esc(c.nome)+'</b><span class="sm muted">'+esc(c.regiao)+(c.bairro?' · '+esc(c.bairro):'')+'</span><div>'+c.funcoes.slice(0,3).map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+(c.funcoes.length>3?'<span class="pill">+'+(c.funcoes.length-3)+'</span>':'')+'</div><div><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></div></div></button>';}
 
-function desenha(){var l=filtrados();$('contagem').textContent=l.length+' de '+todos.length+' candidatos';
-  $('lista').innerHTML=l.length?l.map(card).join(''):'<p class="muted">Nenhum candidato com esses filtros.</p>';}
-['q','ff','fr','fs','fd','fi','fu','fw'].forEach(function(id){$(id).addEventListener('input',desenha)});
+function desenha(){var l=filtrados();
+  $('cnt-txt').textContent=l.length+' de '+todos.length+' candidatos';
+  var cols=[['','nos'],['','nos'],['Nome','nome'],['Região','regiao'],['Funções','funcoes'],['Experiência','experiencia'],['Idiomas','idiomas'],['Camiseta','uniforme'],['Status','status'],['Cadastro','created_at']];
+  if(!l.length){$('lista').innerHTML='<div class="empty">'+(todos.length?'Nenhum candidato com esses filtros.':'Ainda não há candidatos cadastrados. Divulgue a página lisbonservice.com.br/trabalhe-conosco/')+'</div>'}
+  else if(vista==='tabela'){$('lista').innerHTML='<div class="tbl-wrap"><table class="tbl"><thead><tr>'+cols.map(function(c,ix){if(ix===0)return'<th class="nos"><input type="checkbox" id="ck-all" aria-label="Selecionar todos"></th>';return'<th'+(c[1]==='nos'?' class="nos"':' data-ord="'+c[1]+'"')+'>'+c[0]+(ordem.k===c[1]?(ordem.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+l.map(linha).join('')+'</tbody></table></div>';
+    var all=$('ck-all');all.checked=l.length>0&&l.every(function(c){return sel.has(c.id)});all.addEventListener('change',function(){l.forEach(function(c){all.checked?sel.add(c.id):sel.delete(c.id)});desenha()});}
+  else{$('lista').innerHTML='<div class="cards">'+l.map(cartao).join('')+'</div>'}
+  $('bulk').hidden=sel.size===0;$('bulk-n').textContent=sel.size+(sel.size===1?' selecionado':' selecionados');}
+['q','ff','fr','fs','fd','fi','fu','fw','ft'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='ff'||id==='fr')indicadores();desenha()})});
+$('limpar').addEventListener('click',function(){['q','ff','fr','fs','fd','fi','fu','fw','ft'].forEach(function(id){$(id).value=''});indicadores();desenha()});
+document.querySelectorAll('[data-vista]').forEach(function(b){b.addEventListener('click',function(){vista=b.dataset.vista;document.querySelectorAll('[data-vista]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});desenha()})});
 
-$('lista').addEventListener('click',async function(ev){var b=ev.target.closest('[data-salvar]');if(!b)return;var el=b.closest('.card'),id=el.dataset.id;
-  var st=el.querySelector('[data-k=status]').value,ob=el.querySelector('[data-k=obs]').value.trim()||null;
-  b.disabled=true;var r=await sb.from('candidatos').update({status:st,obs_admin:ob}).eq('id',id);b.disabled=false;
-  if(r.error){alert('Não consegui salvar.');return}
-  var c=todos.find(function(x){return x.id===id});c.status=st;c.obs_admin=ob;var s=el.querySelector('.salvo');s.hidden=false;setTimeout(function(){s.hidden=true},1800);});
+$('lista').addEventListener('click',function(ev){
+  var th=ev.target.closest('th[data-ord]');if(th){var k=th.dataset.ord;ordem=ordem.k===k?{k:k,d:-ordem.d}:{k:k,d:k==='created_at'?-1:1};desenha();return}
+  var ck=ev.target.closest('[data-ck]');if(ck){var id=ck.closest('[data-id]').dataset.id;ck.checked?sel.add(id):sel.delete(id);desenha();return}
+  var r=ev.target.closest('[data-id]');if(r)ficha(r.dataset.id);});
 
-$('csv').addEventListener('click',function(){var l=filtrados();
-  var cols=[['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Região','regiao'],['Bairro','bairro'],['Funções','funcoes'],['Disponibilidade','disponibilidade'],['Experiência','experiencia'],['Idiomas','idiomas'],['Outro idioma','idioma_outro'],['Camiseta','uniforme'],['Aceita vagas no WhatsApp','aceite_whatsapp'],['Status','status'],['Observações','obs_admin'],['Cadastro','created_at']];
+function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;var f=c.foto_path&&fotos[c.foto_path],idi=c.idiomas.concat(c.idioma_outro?[c.idioma_outro]:[]);
+  var d=document.createElement('div');d.className='drawer';d.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Ficha do candidato"><button class="close" type="button" data-fecha>Fechar ✕</button>'+
+   '<div class="ph">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><h2>'+esc(c.nome)+'</h2>'+
+   '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+esc(wa(c))+'">Chamar no WhatsApp</a><span class="sm muted">'+esc(tel(c.whatsapp))+'</span></div>'+
+   '<dl><dt>Região</dt><dd>'+esc(c.regiao)+'</dd><dt>Cidade / bairro</dt><dd>'+esc([c.cidade,c.bairro].filter(Boolean).join(' · '))+'</dd>'+
+   '<dt>Funções</dt><dd>'+c.funcoes.map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+'</dd>'+
+   '<dt>Disponibilidade</dt><dd>'+esc(c.disponibilidade.join(', ')||'—')+'</dd><dt>Experiência</dt><dd>'+esc(c.experiencia)+'</dd>'+
+   '<dt>Sobre</dt><dd style="white-space:pre-wrap">'+esc(c.sobre||'—')+'</dd><dt>Idiomas</dt><dd>'+esc(idi.join(', ')||'—')+'</dd><dt>Camiseta</dt><dd>'+esc(c.uniforme)+'</dd>'+
+   '<dt>Avisos de vaga</dt><dd>'+(c.aceite_whatsapp?'Aceita pelo WhatsApp':'Não quer avisos')+'</dd><dt>Cadastro</dt><dd>'+esc(data(c.created_at))+(c.updated_at?' · atualizado '+esc(data(c.updated_at)):'')+'</dd></dl>'+
+   '<div><label class="s" for="d-st">Status</label><select id="d-st">'+STATUS.map(function(s){return'<option'+(s===c.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
+   '<div><label class="s" for="d-ob">Observações internas</label><textarea id="d-ob" rows="4" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea></div>'+
+   '<div class="acts"><button class="btn" type="button" data-salva>Salvar</button></div></div>';
+  document.body.appendChild(d);document.body.style.overflow='hidden';
+  function fecha(){d.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc_)}
+  function esc_(e){if(e.key==='Escape')fecha()}document.addEventListener('keydown',esc_);
+  d.addEventListener('click',async function(ev){if(ev.target===d||ev.target.closest('[data-fecha]'))return fecha();
+    if(ev.target.closest('[data-salva]')){var st=d.querySelector('#d-st').value,ob=d.querySelector('#d-ob').value.trim()||null;
+      var r=await sb.from('candidatos').update({status:st,obs_admin:ob}).eq('id',c.id);if(r.error){toast('Não consegui salvar');return}
+      c.status=st;c.obs_admin=ob;toast('Salvo');fecha();indicadores();desenha();}});
+  d.querySelector('[data-fecha]').focus();}
+
+function selecionados(){return todos.filter(function(c){return sel.has(c.id)})}
+$('bulk-st').addEventListener('change',async function(){var st=this.value;if(!st)return;var ids=Array.from(sel);
+  var r=await sb.from('candidatos').update({status:st}).in('id',ids);this.value='';if(r.error){toast('Não consegui mudar o status');return}
+  todos.forEach(function(c){if(sel.has(c.id))c.status=st});toast('Status alterado em '+ids.length);indicadores();desenha();});
+$('bulk-copia').addEventListener('click',function(){var t=selecionados().map(function(c){return c.nome+' — '+tel(c.whatsapp)}).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Lista copiada')},function(){prompt('Copie a lista:',t)})});
+$('bulk-csv').addEventListener('click',function(){csv(selecionados())});
+$('bulk-limpa').addEventListener('click',function(){sel.clear();desenha()});
+$('csv').addEventListener('click',function(){csv(filtrados())});
+
+function csv(l){
+  var cols=[['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Região','regiao'],['Bairro','bairro'],['Funções','funcoes'],['Disponibilidade','disponibilidade'],['Experiência','experiencia'],['Sobre','sobre'],['Idiomas','idiomas'],['Outro idioma','idioma_outro'],['Camiseta','uniforme'],['Aceita vagas no WhatsApp','aceite_whatsapp'],['Status','status'],['Observações','obs_admin'],['Cadastro','created_at']];
   function cel(v){if(Array.isArray(v))v=v.join(', ');if(v===true)v='Sim';if(v===false)v='Não';v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
-  var csv='﻿'+cols.map(function(c){return cel(c[0])}).join(';')+'\n'+l.map(function(r){return cols.map(function(c){return cel(c[1]==='created_at'?data(r.created_at):r[c[1]])}).join(';')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='candidatos-lisbon.csv';a.click();});
+  var s='﻿'+cols.map(function(c){return cel(c[0])}).join(';')+'\n'+l.map(function(r){return cols.map(function(c){return cel(c[1]==='created_at'?data(r.created_at):c[1]==='whatsapp'?tel(r.whatsapp):r[c[1]])}).join(';')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='candidatos-lisbon.csv';a.click();}
 
-sb.auth.getSession().then(function(g){if(g.data.session)entrar();else show('f-login')}).catch(function(){show('f-login')});
+sb.auth.getSession().then(function(g){if(g.data.session)entrar();else show('v-login')}).catch(function(){show('v-login')});
 })();
 </script>
 </body>

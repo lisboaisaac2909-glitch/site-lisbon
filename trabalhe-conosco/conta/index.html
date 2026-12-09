@@ -325,6 +325,7 @@ picture{display:contents}
 @media(max-width:767px){.row4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foto-row{grid-template-columns:100px minmax(0,1fr)}.foto{width:100px;height:100px}.box{padding:20px}}
 .top .btn span{display:inline!important}
 .f .note,.box .note{background:none;padding:0;margin:0;font-weight:500}
+.btn.btn-sm{padding:10px 16px;font-size:15px}
 </style>
 </head>
 <body>
@@ -340,6 +341,7 @@ picture{display:contents}
       <a href="/#duvidas">Dúvidas</a>
       <a href="/#contato">Contato</a>
       <a href="/orcamento/">Orçamento</a>
+      <a href="/trabalhe-conosco/">Trabalhe conosco</a>
     </nav>
     <a class="btn" href="/orcamento/"><span>Pedir orçamento</span></a>
   </div>
@@ -377,10 +379,10 @@ picture{display:contents}
         <button class="btn" type="submit">Salvar senha</button>
       </form>
 
-      <div id="v-interno" hidden><div class="box"><p>Esta conta é da equipe interna da LISBON. Para ver os candidatos, use o <a href="/painel/">painel</a>.</p><button class="linkbtn" type="button" data-sair>Sair</button></div></div>
+      <div id="v-interno" hidden><div class="box"><p>Esta conta é da equipe interna da LISBON. Para ver os candidatos, use o <a href="/painel/">painel</a>.</p><button class="btn ghost btn-sm" type="button" data-sair>Sair da conta</button></div></div>
 
       <form id="f-perfil" class="f" hidden novalidate>
-        <div class="topline"><p class="muted" id="p-email"></p><button class="linkbtn" type="button" data-sair>Sair</button></div>
+        <div class="topline"><p class="muted" id="p-email"></p><button class="btn ghost btn-sm" type="button" data-sair>Sair da conta</button></div>
         <div class="ok" id="p-ok" role="status" hidden></div>
         <div class="foto-row">
           <div class="foto" id="p-foto"><span>Sem foto</span></div>
