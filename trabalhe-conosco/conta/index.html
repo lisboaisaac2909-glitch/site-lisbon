@@ -299,6 +299,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .vlin em{font-style:normal;font-family:var(--fd);font-weight:900;font-size:27px;color:var(--ac);white-space:nowrap}
 /* barra de baixo no estilo novo (celular) */
 @media(max-width:979px){.nav{background:#0b0b0b}.nav a[aria-current="page"]{background:transparent;color:var(--ac);font-weight:700}.nav a[aria-current="page"]:hover{color:var(--ac)}}
+.vd-inf{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.vd-inf div{min-width:0}.vd-inf dt{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.vd-inf dd{margin:2px 0 0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.vlin .pgd{color:var(--green)!important;font-weight:600}
 </style>
 </head>
 <body>
@@ -550,7 +553,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209163500"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209164021"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -802,17 +805,25 @@ function nova(v){return v.created_at&&(Date.now()-new Date(v.created_at).getTime
 function quando(v){var n=dias(v);return dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:'')}
 function destaque(v){var r=valorV(v);
   return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+(nova(v)?'<span class="nv">NOVA</span>':'<span></span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
-    '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+
+    '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+infoV(v)+
     '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">Candidatar</span></div></a>'}
+function pagoEm(v){if(!v.data_pagamento)return'';var d=d0(v.data_pagamento);return['dom','seg','ter','qua','qui','sex','sáb'][d.getUTCDay()]+', '+dBr(v.data_pagamento).slice(0,5)}
+function infoV(v){var n=dias(v),it=[];
+  if(v.funcoes&&v.funcoes.length)it.push(['Função',v.funcoes.join(', ')]);
+  it.push(['Duração',n+(n===1?' diária':' diárias')]);
+  if(v.quantidade)it.push(['Vagas',v.quantidade+(v.quantidade==1?' pessoa':' pessoas')]);
+  if(v.data_pagamento)it.push(['Pagamento em',pagoEm(v)]);
+  if(v.uniforme)it.push(['Uniforme',v.uniforme]);
+  return'<dl class="vd-inf">'+it.map(function(x){return'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>'}
 function linhaVaga(v){var r=valorV(v);
-  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+'</b><span>'+esc(dCurta(v.data_inicio)+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span></div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
+  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+'</b><span>'+esc(dCurta(v.data_inicio)+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
 function telaJobs(){nav('jobs');sec('s-jobs');var m=minhas();
   $('jobs-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para se candidatar aos trabalhos.<br><br><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>':
     m.length?m.map(cartao).join(''):'<div class="vazio">Você ainda não se candidatou a nenhum trabalho.<br><br><a class="btn" href="#inicio">Ver trabalhos perto de você</a></div>';}
 function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.id===id});
   if(!v){$('vaga-box').innerHTML='<div class="vazio">Essa vaga não está mais disponível.</div>';return}
   var n=dias(v),m=MIN[v.id],h='';
-  h+='<div class="vh">'+(v._km==null?'<div class="circ nd">— km</div>':'<div class="circ">'+kmTxt(v._km)+' km</div>')+'<div><h1>'+esc(v.titulo)+'</h1><div class="cid">'+esc(v.cidade?v.cidade+'/SP':'')+'</div>'+(v.remuneracao?'<div class="pg"><small>Pagamento</small><b>'+esc(v.remuneracao)+'</b></div>':'')+'</div></div>';
+  h+='<div class="vh">'+(v._km==null?'<div class="circ nd">— km</div>':'<div class="circ">'+kmTxt(v._km)+' km</div>')+'<div><h1>'+esc(v.titulo)+'</h1><div class="cid">'+esc(v.cidade?v.cidade+'/SP':'')+'</div>'+(v.remuneracao||v.data_pagamento?'<div class="pg"><small>Pagamento</small><b>'+esc(v.remuneracao||'A combinar')+'</b>'+(v.data_pagamento?'<small style="display:block;margin-top:4px">Cai no dia '+esc(dBr(v.data_pagamento))+'</small>':'')+'</div>':'')+'</div></div>';
   h+='<div class="sec"><h2 class="h">Detalhes</h2><div class="dias"><b>'+esc(dCurta(v.data_inicio))+(n>1?' a '+esc(dCurta(v.data_fim)):'')+'</b><span class="muted">'+[v.horario,n+(n===1?' diária':' diárias'),v.quantidade?v.quantidade+(v.quantidade==1?' vaga':' vagas'):''].filter(Boolean).map(esc).join(' · ')+'</span>'+
      '<span>'+(v.funcoes||[]).map(esc).join(' · ')+'</span></div></div>';
   h+='<div class="sec"><h2 class="h">Local</h2><p style="margin:0 0 4px;font-size:19px">'+esc(v.local_nome)+(v.cidade?', '+esc(v.cidade)+'/SP':'')+'</p><p class="txt">O endereço completo e o ponto de encontro são passados pela LISBON para quem for selecionado.</p>';
