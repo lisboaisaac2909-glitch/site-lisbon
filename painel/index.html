@@ -1,565 +1,466 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Painel de candidatos | LISBON</title>
-<meta name="description" content="Painel interno da LISBON.">
-<link rel="canonical" href="https://lisbonservice.com.br/painel/">
+<title>Painel | LISBON</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0b0b">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/icon-512.png">
-<link rel="apple-touch-icon" href="/icon-512.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="LISBON Agência de Eventos">
-<meta property="og:title" content="Painel de candidatos | LISBON">
-<meta property="og:description" content="Painel interno da LISBON.">
-<meta property="og:url" content="https://lisbonservice.com.br/painel/">
-<meta property="og:image" content="https://lisbonservice.com.br/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Painel de candidatos | LISBON">
-<meta name="twitter:description" content="Painel interno da LISBON.">
-<meta name="twitter:image" content="https://lisbonservice.com.br/og.jpg">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/big-shoulders-display-latin-900-normal.woff2" crossorigin>
-<style>@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:900;src:url(/fonts/big-shoulders-display-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/archivo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/archivo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/archivo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/archivo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<style>
-/* Layout: uma coluna larga com margens iguais; cada seção muda de composição (foto grande, linhas de serviço, galeria, campo amarelo, contato em tipo grande). Faixa de sinalização = marca. */
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --ground:#0b0b0b;      /* preto total */
-  --step:#161615;        /* degrau de tom para separar superfícies */
-  --ink:#f3f3f1;         /* texto principal */
-  --soft:#b4b4ae;        /* notas secundárias */
-  --accent:#ffc400;      /* amarelo sinalização */
-  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --f-text:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --s-display:clamp(40px,8.4vw,132px);
-  --s-h2:clamp(40px,5.6vw,80px);
-  --s-h3:32px;
-  --s-lead:21px;
-  --s-body:18px;
-  --s-small:15px;
-  --gap-section:clamp(88px,10vw,160px);
-  color-scheme:dark;
-}
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico">
+<style>@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/archivo-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#0b0b0b;--card:#161615;--card2:#1e1e1c;--line:#2c2c29;--ac:#ffc400;--ink:#f3f3f1;--soft:#b4b4ae;--red:#ff6b5b;--green:#5fd08a;--fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ft:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{background:var(--ground);color:var(--ink);font-family:var(--f-text);font-size:var(--s-body);line-height:1.55;-webkit-font-smoothing:antialiased;touch-action:manipulation}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:break-word;letter-spacing:-.01em}
-h2{font-size:var(--s-h2);line-height:.92}
-h3{font-size:var(--s-h3);line-height:1;font-weight:800}
-p{margin:0}
-section[id]{scroll-margin-top:84px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--ground);padding:10px 16px;font-weight:700;z-index:30}
-.skip:focus{left:16px;top:calc(16px + env(safe-area-inset-top,0px))}
-/* faixa de sinalização da marca */
-.stripe{height:22px;background:repeating-linear-gradient(-45deg,var(--accent) 0 18px,var(--ground) 18px 36px)} /* taste-skill-ignore: faixa amarela e preta é a identidade da LISBON */
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ft);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+a{color:var(--ac)}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:#0f0f0e;border:1.5px solid var(--line);border-radius:12px;padding:14px 15px;width:100%;min-height:52px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.muted{color:var(--soft)}
+.err{color:var(--red);min-height:0;margin:0;font-size:15px}
+.err:empty{display:none}
+.ok{background:rgba(95,208,138,.12);border:1px solid rgba(95,208,138,.4);color:#c9f2d7;padding:12px 14px;border-radius:12px;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;border:0;background:var(--ac);color:#0b0b0b;font-weight:600;font-size:17px;text-decoration:none;padding:0 22px}
+.btn:disabled{opacity:.6}
+.btn.out{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.dark{background:var(--card2);color:var(--ink)}
+.btn.sm{min-height:42px;width:auto;font-size:15px;padding:0 18px}
+.link{background:none;border:0;padding:6px 0;color:var(--ac);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.link.red{color:var(--red)}
 
-/* botões */
-.btn{display:inline-flex;align-items:center;gap:10px;font:700 var(--s-body)/1 var(--f-text);text-decoration:none;border:0;border-radius:0;padding:18px 26px;cursor:pointer;background:var(--accent);color:var(--ground);transition:transform .18s ease,background-color .18s ease,color .18s ease}
-.btn:hover{transform:translateY(-3px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.dark{background:var(--ground);color:var(--accent)}
-.btn.dark:hover{background:#000}
-.btn.plain{background:var(--step);color:var(--ink)}
-.btn.plain:hover{background:#232321}
-.ico{width:20px;height:20px;flex:none}
+/* ---------- entrar / cadastro ---------- */
+.auth{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(120% 70% at 50% 0%,#1d1a0e 0%,var(--bg) 60%)}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card .logo{display:block;margin:0 auto 26px;width:170px;height:auto}
+.card h1{font-family:var(--fd);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.01em;text-align:center;margin:0 0 6px}
+.card .sub{text-align:center;color:var(--soft);margin:0 0 22px;font-size:15px}
+.f{display:grid;gap:14px}
+.f label.l{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--soft)}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--soft);font-size:13px;padding:8px}
+.lembrar{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft)}
+.lembrar input{width:20px;height:20px;min-height:0;accent-color:var(--ac);margin:0}
+.center{text-align:center}
+.sep{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;margin:4px 0}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.termos{font-size:13px;color:var(--soft);text-align:center;margin:2px 0 0}
+.voltar-site{display:block;text-align:center;margin-top:18px;font-size:14px;color:var(--soft)}
 
-/* topo */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ground)}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ground)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px}
-.mark img{height:38px;width:auto}
-.top nav{display:flex;gap:28px;font-size:var(--s-small);font-weight:600}
-.top nav a{text-decoration:none;color:var(--soft);transition:color .15s ease}
-.top nav a:hover{color:var(--ink)}
-.top .btn{padding:12px 18px;font-size:var(--s-small)}
+/* ---------- app ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#000;border-bottom:3px solid var(--ac)}
+.top img.lg{height:34px;width:auto;display:block}
+.ola{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px;max-width:65%}
+.ola .nm{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ola .nm:after{content:" ▾";color:var(--ac);font-size:13px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--card2);border:2px solid var(--ac);overflow:hidden;flex:none;display:grid;place-items:center;font-weight:600;color:var(--ac)}
+.av img{width:100%;height:100%;object-fit:cover}
+.menu{position:absolute;right:12px;top:64px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:210px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.menu button,.menu a{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:16px}
+.menu button:hover,.menu a:hover{background:var(--card2)}
+.menu .sair{color:var(--red)}
+main.app{max-width:680px;margin:0 auto;padding:22px 16px calc(110px + env(safe-area-inset-bottom))}
+.h{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:500;margin:6px 0 14px}
+.h:before{content:"";width:4px;height:26px;background:var(--ac);border-radius:2px}
+.sec+.sec{margin-top:30px}
+.vazio{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px 18px;color:var(--soft);text-align:center}
+.alerta{background:#211c08;border:1px solid #5a4a10;border-radius:16px;padding:18px;display:grid;gap:12px}
+.alerta b{font-size:18px}
 
-/* hero */
-.hero .wrap{padding-block:56px 72px}
-.hero h1{font-size:var(--s-display);line-height:.86;max-width:12.5em}
-.hero-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;margin-top:44px;align-items:end}
-.hero-row > *{min-width:0}
-.hero .lead{font-size:var(--s-lead);max-width:30ch}
-.hero .lead strong{color:var(--accent);font-weight:700}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero figure{margin:0;overflow:hidden;aspect-ratio:4/3}
-.hero figure img{width:100%;height:100%;object-fit:cover;animation:drift 14s ease-out both}
-@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* cartão de vaga */
+.jobs{display:grid;gap:14px}
+.job{display:flex;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;min-height:118px}
+.job .km{flex:none;width:92px;background:var(--ac);color:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;line-height:1;text-transform:uppercase}
+.job .km b{font-size:30px}
+.job .km span{font-size:15px;margin-top:2px}
+.job .km.nd{background:var(--card2);color:var(--soft)}
+.job .km.nd b{font-size:20px}
+.job .bd{flex:1;min-width:0;padding:14px 14px 14px 16px;display:grid;gap:3px;align-content:center}
+.job .t{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.job h3{margin:0;font-size:19px;font-weight:600;line-height:1.2}
+.job .ln{font-size:15px;display:flex;gap:6px;align-items:center}
+.job .cid{color:var(--soft);font-size:14px}
+.ic{width:16px;height:16px;flex:none;fill:var(--ac)}
+.pill{flex:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;white-space:nowrap;background:var(--card2);color:var(--soft)}
+.pill.int{background:#3a3110;color:var(--ac)}
+.pill.sel{background:rgba(95,208,138,.16);color:var(--green)}
+.pill.nao{background:rgba(255,107,91,.15);color:var(--red)}
+.pill.enc{background:#262624;color:var(--soft)}
+.pill.match{background:var(--ac);color:#0b0b0b}
+.mais{margin:18px auto 0;max-width:420px}
 
-/* quem somos */
-.about .wrap{padding-block:var(--gap-section);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
-.about .wrap > *{min-width:0}
-.about p{font-size:var(--s-lead);margin-top:28px;max-width:34ch}
-.about p + p{font-size:var(--s-body);color:var(--soft);margin-top:18px}
-.about figure{margin:0}
-.about img{width:100%;aspect-ratio:3/4;object-fit:cover}
-figcaption{font-size:var(--s-small);color:var(--soft);margin-top:12px}
+/* detalhe da vaga */
+.back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--soft);padding:4px 0 14px;font-size:16px}
+.vh{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.circ{flex:none;width:104px;height:104px;border-radius:50%;background:var(--ac);color:#0b0b0b;display:grid;place-items:center;text-align:center;font-family:var(--fd);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
+.circ.nd{background:var(--card2);color:var(--soft);font-size:18px}
+.vh h1{margin:0;font-size:26px;line-height:1.15}
+.vh .cid{color:var(--soft)}
+.vh .pg{margin-top:6px}
+.vh .pg small{display:block;color:var(--soft);font-size:13px}
+.vh .pg b{font-size:20px;font-weight:600}
+.dias{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.dias b{font-size:18px}
+.txt{color:var(--soft);white-space:pre-line;margin:0}
+.mapa{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:220px;background:var(--card)}
+.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(.95)}
+.cta{margin-top:28px;display:grid;gap:8px;justify-items:center}
+.cta .btn{max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.cta .estado{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:center;width:100%;max-width:420px}
 
-/* serviços em linhas */
-.services{background:var(--step)}
-.services .wrap{padding-block:var(--gap-section)}
-.services .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:64px}
-.services .intro p{font-size:var(--s-lead);color:var(--ink)}
-.op{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:40px;padding-block:40px;align-items:start}
-.op + .op{border-top:4px solid var(--ground)}
-.op > *{min-width:0}
-.code{display:inline-block;background:var(--accent);color:var(--ground);font:700 var(--s-small)/1 var(--f-text);letter-spacing:0;padding:7px 10px;margin-right:12px;vertical-align:6px}
-.op p{color:var(--ink)}
-.tags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:var(--s-small);font-weight:600;color:var(--soft)}
-.tags li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:10px;vertical-align:1px}
-.note{margin-top:18px;background:var(--ground);padding:14px 16px;font-size:var(--s-small);font-weight:600}
+/* perfil */
+.pf{display:flex;align-items:center;gap:18px;padding:6px 0 22px;border-bottom:1px solid var(--line)}
+.pf .av{width:96px;height:96px;font-size:30px}
+.pf h1{margin:0;font-size:26px;line-height:1.15}
+.pf .cid{color:var(--ac);display:flex;gap:6px;align-items:center;margin-top:4px}
+.pf .tr{margin-left:auto;text-align:center;flex:none}
+.pf .tr b{display:block;font-size:28px;font-family:var(--fd);font-weight:800}
+.pf .tr span{font-size:13px;color:var(--soft)}
+.ttl{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:26px;color:var(--ac);margin:26px 0 4px;letter-spacing:.01em}
+.lista{display:grid}
+.lista button{display:flex;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 4px;text-align:left;font-size:18px;width:100%}
+.lista button svg{width:24px;height:24px;fill:none;stroke:var(--ac);stroke-width:1.8;flex:none}
+.lista button .ch{margin-left:auto;color:var(--soft)}
+.lista button .fl{margin-left:auto;font-size:12px;font-weight:600;color:#0b0b0b;background:var(--ac);border-radius:999px;padding:3px 9px}
+.lista button .fl+.ch{margin-left:8px}
 
-/* expositores de fora de SP */
-.away .wrap{padding-block:var(--gap-section);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.away .wrap > *{min-width:0}
-.away .wrap > div:first-child p{font-size:var(--s-lead);margin:24px 0 32px;max-width:34ch}
-.away h3{margin-bottom:20px}
-.venues{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:4px}
-.venues a{color:inherit;text-decoration:none;display:block}
-.venues a:hover{color:var(--accent)}
-.venues li{background:var(--step);padding:16px 20px;font-family:var(--f-display);font-weight:800;font-size:var(--s-h3);text-transform:uppercase;line-height:1}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:var(--soft)}
-.checks li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:12px;vertical-align:1px}
-.more{display:inline-block;margin-top:14px;margin-right:12px;font-weight:700;font-size:var(--s-small);color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
-.more:hover{color:var(--ink);border-color:var(--ink)}
-
-/* em campo */
-.field .wrap{padding-block:var(--gap-section)}
-.field h2{margin-bottom:12px}
-.field .sub{font-size:var(--s-lead);color:var(--soft);margin-bottom:44px}
-.shots{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
-.shots figure{margin:0;min-width:0;overflow:hidden}
-.shots img{width:100%;height:clamp(320px,38vw,540px);object-fit:cover;transition:transform .5s ease}
-.shots figure:hover img{transform:scale(1.04)}
-
-
-/* vídeo */
-.vid{position:relative;aspect-ratio:16/9;background:#000;margin-bottom:12px;overflow:hidden}
-.vid button{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
-.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.vid button:hover img{transform:scale(1.03)}
-.vid .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--accent);display:grid;place-items:center}
-.vid .play::after{content:"";border-left:30px solid #0b0b0b;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
-.vid button:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vidcap{font-size:var(--s-small);color:var(--soft);margin-bottom:28px}
-
-/* como funciona */
-.how .wrap{padding-block:0 var(--gap-section)}
-.how h2{margin-bottom:48px}
-.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.how li{border-top:8px solid var(--accent);padding-top:24px;min-width:0}
-.how li p{margin-top:12px;color:var(--soft)}
-
-/* clientes */
-.clients{background:var(--step)}
-.clients .wrap{padding-block:var(--gap-section);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
-.clients .wrap > *{min-width:0}
-.clients .side p{margin-top:20px;font-size:var(--s-lead);max-width:24ch}
-.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.logos > div{min-width:0}
-.plate{background:#fff;height:150px;display:flex;align-items:center;justify-content:center;padding:24px 32px}
-.plate img{max-height:60px;width:auto}
-.logos p{margin-top:16px;color:var(--soft)}
-
-/* montadoras: campo amarelo */
-.builders{background:var(--accent);color:var(--ground)}
-.builders .wrap{padding-block:var(--gap-section);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
-.builders .wrap > *{min-width:0}
-.builders p{font-size:var(--s-lead);font-weight:500;max-width:34ch}
-.builders ul{list-style:none;padding:0;margin:24px 0 32px;display:flex;flex-wrap:wrap;gap:8px}
-.builders li{background:var(--ground);color:var(--accent);font-weight:700;font-size:var(--s-small);padding:8px 12px}
-
-/* perguntas frequentes */
-.faq .wrap{padding-block:var(--gap-section) 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
-.faq .wrap > *{min-width:0}
-.qa{display:grid;gap:4px}
-.qa details{background:var(--step);padding:22px 24px}
-.qa summary{cursor:pointer;font-weight:700;font-size:var(--s-lead);list-style:none;display:flex;justify-content:space-between;gap:16px}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";color:var(--accent);font-weight:700;flex:none;transition:transform .2s ease}
-.qa details[open] summary::after{transform:rotate(45deg)}
-.qa summary:hover{color:var(--accent)}
-.qa p{margin-top:12px;color:var(--soft);max-width:60ch}
-
-/* contato */
-.contact .wrap{padding-block:var(--gap-section) 64px}
-.contact h2{font-size:var(--s-display);line-height:.86;max-width:11em}
-.lines{margin-top:56px;display:grid;gap:4px}
-.line{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--step);padding:22px 24px}
-.line > *{min-width:0}
-.line .k{color:var(--soft);font-size:var(--s-small);font-weight:600}
-.line .v{font-family:var(--f-display);font-weight:800;font-size:var(--s-h3);line-height:1.05;overflow-wrap:anywhere;text-decoration:none}
-.line .v:hover{color:var(--accent)}
-.line button{font:600 var(--s-small) var(--f-text);background:var(--ground);color:var(--ink);border:0;padding:10px 14px;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.line button:hover{background:var(--accent);color:var(--ground)}
-
-/* rodapé */
-footer .wrap{padding-block:48px 40px;display:grid;gap:28px}
-.foot-nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:var(--s-small)}
-.foot-nav a{color:var(--soft);text-decoration:none}
-.foot-nav a:hover{color:var(--accent)}
-footer .big{width:100%;max-width:1190px;height:auto;opacity:.95}
-footer p{font-size:var(--s-small);color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer p a{color:var(--text,inherit);text-decoration:underline;text-underline-offset:3px}footer p a:hover{color:var(--accent)}
-
-/* WhatsApp fixo no celular */
-.float{display:none}
-
-/* entrada das seções (só onde o navegador suporta; sem suporte, tudo fica visível) */
-@supports (animation-timeline: view()){
-  .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-  .rise.d1{animation-range:entry 10% entry 70%}
-  .rise.d2{animation-range:entry 20% entry 80%}
-}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.hero h1{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.hero .lead{animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) both}
-.hero .actions{animation:rise .7s .22s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-@media (max-width:960px){
-  .top nav{display:none}
-  .hero-row,.about .wrap,.services .intro,.clients .wrap,.builders .wrap,.faq .wrap,.away .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
-  .op{grid-template-columns:minmax(0,1fr);gap:16px}
-  .how ol{grid-template-columns:minmax(0,1fr)}
-  .shots{grid-template-columns:minmax(0,1fr)}
-  .shots img{height:clamp(240px,60vw,420px)}
-  .line{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
-  .line .v{grid-column:1 / -1;grid-row:1}
-  .float{display:inline-flex;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;padding:14px 18px}
-  footer .wrap{padding-bottom:104px}
-}
-@media (max-width:480px){
-  .mark img{height:30px}
-  .top .btn span{display:none}
-  .line .v{font-size:26px}
-  .logos{grid-template-columns:minmax(0,1fr)}
-}
-
-picture{display:contents}
-.prose-sec .wrap{padding-block:var(--gap-section) 0}
-.prose{max-width:760px}
-.prose h2{margin:48px 0 16px;overflow-wrap:normal;word-break:normal;hyphens:manual}@media(max-width:600px){.prose h2{font-size:clamp(26px,7.4vw,34px)}}
-.prose h2:first-child{margin-top:0}
-.prose p{font-size:var(--s-lead);color:var(--soft);margin:0 0 16px}.prose ul,.prose ol{font-size:var(--s-lead);color:var(--soft);margin:0 0 16px;padding-left:1.2em}.prose li{margin:0 0 10px}.prose li strong{color:var(--ink,#fff)}
-.prose a{color:var(--accent);text-underline-offset:3px}
-.prose a:hover{color:var(--ink)}
-/* páginas de serviço */
-.fact{margin-top:18px;color:var(--soft);max-width:44ch}
-.crumb{font-size:var(--s-small);color:var(--soft);margin-bottom:20px}
-.crumb a{color:var(--accent)}
-.incl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.incl li{background:var(--step);padding:18px 22px;font-size:var(--s-lead)}
-.incl li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:14px;vertical-align:2px}
-.others{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.others a{display:inline-block;background:var(--step);padding:12px 16px;text-decoration:none;font-weight:600}
-.others a:hover{background:var(--accent);color:var(--ground)}
-</style>
-<style>.orc .wrap{padding-block:var(--gap-section);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}.orc .wrap>*{min-width:0}.f{display:grid;gap:22px}.f .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}.f .row>*{min-width:0}.f label.l{display:block;font-weight:700;margin-bottom:8px}.f .opt{font-weight:500;color:var(--soft)}.f input[type=text],.f input[type=date],.f input[type=number],.f select,.f textarea{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:14px 16px;font:500 var(--s-body)/1.3 var(--f-text);color-scheme:dark}.f textarea{min-height:120px;resize:vertical}.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-color:var(--accent)}.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.chips legend{font-weight:700;margin-bottom:10px;padding:0}.chip{position:relative;cursor:pointer}.chip input{position:absolute;opacity:0;width:1px;height:1px}.chip span{display:inline-block;background:var(--step);border:2px solid #2a2a2a;padding:12px 16px;font-weight:600}.chip input:checked+span{background:var(--accent);color:var(--ground);border-color:var(--accent)}.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}.f .err{color:#ff8a7a;font-weight:600;min-height:1.2em;margin:0}.f .note{color:var(--soft);font-size:var(--s-small);margin:0}.why{background:var(--step);padding:32px}.why h2{font-size:var(--s-h3);margin-bottom:18px}.why .incl li{background:var(--ground)}.why p{color:var(--soft);margin:24px 0 16px}@media (max-width:860px){.orc .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.f .row{grid-template-columns:minmax(0,1fr)}}</style>
-<style>.others-g{display:grid;gap:28px;margin-top:24px}@media(min-width:900px){.others-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}}.others-g h4{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:20px;color:var(--accent);margin:0}.others-g .others{margin-top:12px}@media(max-width:767px){body{padding-bottom:84px}.line span.v{font-size:clamp(17px,5.4vw,26px);overflow-wrap:normal;word-break:normal}}</style>
-<style>[hidden]{display:none!important}
-.tc .wrap{padding-block:var(--gap-section);max-width:920px}
-.tc .wrap.wide{max-width:1240px}
-.tc h2{margin-bottom:20px}
-.tc .sub{color:var(--soft);font-size:var(--s-lead);margin:0 0 24px}
-.h3{font-size:var(--s-h3);line-height:1}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--ground)}
-.steps{margin:0;padding-left:1.3em;display:grid;gap:16px;font-size:var(--s-lead);color:var(--soft)}
-.steps strong{color:var(--ink)}
-.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tags li{background:var(--step);border:2px solid #2a2a2a;padding:10px 14px;font-weight:600}
-.fine{margin-top:28px;color:var(--soft)}
-.fine a,.box a{color:var(--accent)}
-.muted{color:var(--soft);margin:0}
-.box{background:var(--step);border:2px solid #2a2a2a;padding:28px;display:grid;gap:18px;max-width:520px}
-.tabs{display:flex;gap:0;margin-bottom:-2px;max-width:520px}
-.tabs button{flex:1;font:800 20px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;padding:16px;background:transparent;color:var(--soft);border:2px solid #2a2a2a;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--accent);color:var(--ground);border-color:var(--accent)}
-.f input[type=email],.f input[type=password],.f input[type=tel],.f input[type=file]{width:100%;background:var(--ground);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:14px 16px;font:500 var(--s-body)/1.3 var(--f-text);color-scheme:dark}
-.f input[type=file]{padding:12px}
-.box input[type=text],.box input[type=email],.box input[type=password]{background:var(--ground)}
-.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:600 var(--s-body)/1.4 var(--f-text);text-decoration:underline;cursor:pointer;justify-self:start}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.ok{background:var(--accent);color:var(--ground);padding:16px 18px;font-weight:700}
-.foto-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center}
-.foto{width:140px;height:140px;background:var(--step);border:2px solid #2a2a2a;display:grid;place-items:center;overflow:hidden;color:var(--soft);font-size:var(--s-small)}
+/* formulário do perfil */
+.form{display:grid;gap:18px}
+.form h2{margin:0;font-size:24px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px;padding:0}
+.opt{font-weight:400;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chip span{display:inline-block;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;background:#0f0f0e}
+.chip input:checked+span{background:var(--ac);color:#0b0b0b;border-color:var(--ac);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:grid;gap:14px}
+@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.end{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}
+.end b{color:var(--green)}
+.foto-row{display:flex;gap:16px;align-items:center}
+.foto{width:112px;height:112px;border-radius:50%;background:var(--card);border:2px dashed var(--line);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--soft);font-size:13px;text-align:center}
 .foto img{width:100%;height:100%;object-fit:cover}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.ck input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--ac)}
 .checks{display:grid;gap:14px}
-.ck{display:flex;gap:12px;align-items:flex-start;font-weight:600;line-height:1.4;cursor:pointer}
-.ck input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--accent);margin-top:1px}
-.danger{border-top:2px solid #2a2a2a;padding-top:22px;margin-top:12px}
-.danger .linkbtn{color:#ff8a7a}
-.f fieldset .opt{font-weight:500;color:var(--soft)}
-.filtros{margin:18px 0 28px;gap:14px}
-.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--step);border:2px solid #2a2a2a;padding:18px;display:grid;gap:12px;align-content:start}
-.card .hd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
-.card .ph{width:72px;height:72px;background:var(--ground);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-size:12px}
-.card .ph img{width:100%;height:100%;object-fit:cover}
-.card h3{font-size:24px;line-height:1;margin:0 0 4px}
-.card .meta{color:var(--soft);font-size:var(--s-small);margin:0}
-.card .tg{display:flex;flex-wrap:wrap;gap:6px}
-.card .tg span{background:var(--ground);padding:5px 9px;font-size:13px;font-weight:600}
-.card .tg span.a{background:var(--accent);color:var(--ground)}
-.card p.sobre{margin:0;font-size:var(--s-small);color:var(--soft);white-space:pre-wrap}
-.card select,.card textarea{width:100%;background:var(--ground);color:var(--ink);border:2px solid #2a2a2a;padding:10px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
-.card textarea{min-height:64px;resize:vertical}
-.card .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.card .act .btn{padding:10px 14px;font-size:15px}
-.card .salvo{color:var(--accent);font-size:13px;font-weight:700}
-@media(max-width:767px){.row4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foto-row{grid-template-columns:100px minmax(0,1fr)}.foto{width:100px;height:100px}.box{padding:20px}}
-.top .btn span{display:inline!important}
-.f .note,.box .note{background:none;padding:0;margin:0;font-weight:500}
-.btn.btn-sm{padding:10px 16px;font-size:15px}
-.end{background:var(--step);border:2px solid #2a2a2a;padding:14px 16px;font-weight:600;line-height:1.4}
-.end b{color:var(--accent)}
-.area-tabs{max-width:none;margin:8px 0 28px}
-.area-tabs button{flex:0 1 220px}
-.vg-lista{display:grid;gap:14px}
-.vg{background:var(--step);border:2px solid #2a2a2a;padding:20px;display:grid;gap:12px}
-.vg.match{border-color:var(--accent)}
-.vg .tp{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.vg h3{font:900 28px/1 var(--f-display);text-transform:uppercase;margin:0}
-.vg .badge{background:var(--accent);color:var(--ground);font-weight:800;font-size:13px;padding:5px 9px;white-space:nowrap}
-.vg .badge.ok{background:#1f7a4d;color:#fff}.vg .badge.no{background:#2a2a2a;color:var(--soft)}
-.vg dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:0;font-size:16px}
-.vg dt{color:var(--soft);font-weight:600}.vg dd{margin:0}
-.vg .ds{margin:0;color:var(--soft);white-space:pre-wrap}
-.vg .fn{display:flex;flex-wrap:wrap;gap:6px}
-.vg .fn span{background:var(--ground);padding:5px 9px;font-size:13px;font-weight:700}
-.vg .fn span.m{background:var(--accent);color:var(--ground)}
-.vg .ac{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.vg .ac .btn{padding:12px 18px;font-size:16px}
-.vg .km{font:900 22px/1 var(--f-display);color:var(--accent)}
-.vazio{padding:28px;border:2px dashed #2a2a2a;color:var(--soft);text-align:center}
-@media(max-width:767px){.vg dl{grid-template-columns:96px minmax(0,1fr)}.area-tabs button{flex:1}}
-.pm{padding-block:40px 96px}
-.pm .wrap{max-width:1360px}
-.pm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.pm-head h1{font:900 clamp(40px,5vw,64px)/.9 var(--f-display);text-transform:uppercase;margin:0}
-.pm-head .who{color:var(--soft);font-size:var(--s-small)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.kpi{background:var(--step);border:2px solid #2a2a2a;padding:18px 20px}
-.kpi b{display:block;font:900 44px/1 var(--f-display);color:var(--ink)}
-.kpi span{color:var(--soft);font-size:var(--s-small);font-weight:600}
-.kpi.hl b{color:var(--accent)}
-.dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.dist section{background:var(--step);border:2px solid #2a2a2a;padding:18px 20px}
-.dist h2{font:800 18px/1 var(--f-display);letter-spacing:.04em;margin:0 0 14px;text-transform:uppercase}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:5px 0;color:var(--ink);font:600 14px/1.2 var(--f-text);text-align:left;cursor:pointer}
-.bar .t{display:block;margin-bottom:5px}
-.bar .tr{display:block;height:8px;background:var(--ground)}
-.bar .fi{display:block;height:100%;background:var(--accent)}
-.bar .n{text-align:right;color:var(--soft)}
-.bar:hover .t,.bar.on .t{color:var(--accent)}
-.toolbar{position:sticky;top:0;z-index:5;background:var(--ground);padding:14px 0;border-bottom:2px solid #2a2a2a;display:grid;gap:12px}
-.flt{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px}
-.flt2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
-.pm input[type=text],.pm input[type=email],.pm input[type=password],.pm select,.pm textarea{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
-.pm label.s{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
-.seg{display:flex}
-.seg button{background:var(--step);color:var(--soft);border:2px solid #2a2a2a;padding:11px 14px;font:700 14px/1 var(--f-text);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--ground);border-color:var(--accent)}
-.bulk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--accent);color:var(--ground);padding:10px 14px;font-weight:700}
-.bulk select{width:auto;background:var(--ground);color:var(--ink)}
-.bulk button{background:var(--ground);color:var(--ink);border:0;padding:10px 14px;font:700 14px/1 var(--f-text);cursor:pointer}
-.bulk .x{background:none;color:var(--ground);text-decoration:underline;padding:0 4px}
-.cnt{color:var(--soft);font-size:var(--s-small);margin:16px 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cnt .linkbtn{font-size:var(--s-small)}
-.tbl-wrap{overflow-x:auto;border:2px solid #2a2a2a}
-table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
-.tbl th{position:sticky;top:0;background:var(--step);text-align:left;padding:12px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);white-space:nowrap;cursor:pointer;user-select:none}
-.tbl th.nos{cursor:default}
-.tbl td{padding:10px;border-top:1px solid #222;vertical-align:middle}
-.tbl tr.row{cursor:pointer}
-.tbl tr.row:hover td{background:#141413}
-.tbl tr.sel td{background:#1d1a0d}
-.tbl .av{width:40px;height:40px;background:var(--step);display:grid;place-items:center;overflow:hidden;font-size:11px;color:var(--soft)}
-.tbl .av img{width:100%;height:100%;object-fit:cover}
-.tbl .nm{font-weight:700;color:var(--ink)}
-.tbl .sm{color:var(--soft);font-size:12px}
-.tbl input[type=checkbox],.pm .ckx{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
-.pill{display:inline-block;padding:3px 8px;font-size:12px;font-weight:700;background:var(--ground);margin:2px 4px 2px 0;white-space:nowrap}
-.pill.a{background:var(--accent);color:var(--ground)}
-.st{display:inline-block;padding:4px 8px;font-size:12px;font-weight:800;white-space:nowrap}
-.st-Novo{background:var(--accent);color:var(--ground)}.st-Avaliado{background:#3a3a36;color:var(--ink)}.st-Na\ equipe{background:#1f7a4d;color:#fff}.st-Inativo{background:#2a2a2a;color:var(--soft)}
-.drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(0,0,0,.6)}
-.drawer .pn{width:min(520px,100%);height:100%;overflow:auto;background:var(--ground);border-left:2px solid var(--accent);padding:24px;display:grid;gap:16px;align-content:start}
-.drawer .ph{width:100%;aspect-ratio:1/1;max-height:340px;background:var(--step);display:grid;place-items:center;overflow:hidden;color:var(--soft)}
-.drawer .ph img{width:100%;height:100%;object-fit:cover}
-.drawer h2{font:900 36px/.95 var(--f-display);text-transform:uppercase;margin:0}
-.drawer dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 12px;margin:0;font-size:15px}
-.drawer dt{color:var(--soft);font-weight:600}.drawer dd{margin:0}
-.drawer .close{justify-self:end;background:none;border:2px solid #2a2a2a;color:var(--ink);padding:8px 12px;font-weight:700;cursor:pointer}
-.drawer .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.drawer .acts .btn{padding:12px 16px;font-size:15px}
-.pm .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.pm .card{background:var(--step);border:2px solid #2a2a2a;padding:0;cursor:pointer;display:grid;text-align:left;color:var(--ink);font:inherit}
-.pm .card .im{aspect-ratio:4/3;background:#111;display:grid;place-items:center;overflow:hidden;color:var(--soft);font-size:13px}
-.pm .card .im img{width:100%;height:100%;object-fit:cover}
-.pm .card .bd{padding:14px;display:grid;gap:6px}
-.pm .card b{font:900 22px/1 var(--f-display);text-transform:uppercase}
-.empty{padding:40px;text-align:center;color:var(--soft);border:2px dashed #2a2a2a}
-.login{max-width:440px;background:var(--step);border:2px solid #2a2a2a;padding:28px;display:grid;gap:16px;margin-top:20px}
-.login h1{font:900 44px/.9 var(--f-display);text-transform:uppercase;margin:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:var(--ground);padding:12px 18px;font-weight:800;z-index:60}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dist{grid-template-columns:minmax(0,1fr)}.flt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flt>:first-child{grid-column:1/-1}.flt2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toolbar{position:static}}
-.drawer select,.drawer textarea{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
-.drawer label.s{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
-.drawer .ph{max-height:300px}
-.drawer .ph{aspect-ratio:auto;height:240px;max-height:none}
-.drawer input[type=password]{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
-.drawer .err{color:#ff8a7a;font-weight:600;margin:0;min-height:1.2em}
-.dist{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.mapa{width:100%;height:auto;display:block}
-.mapa .zona{cursor:pointer;outline:none}
-.mapa .zona rect{transition:stroke .15s ease,filter .15s ease}
-.mapa .zona:hover rect,.mapa .zona:focus-visible rect{stroke:#ffc400;stroke-width:3}
-.mapa .zn{font-family:var(--f-display);font-weight:900}
-.mapa .zl{font:700 12px var(--f-text);letter-spacing:.06em}
-.mapa .zc{font:700 11px var(--f-text);letter-spacing:.2em;fill:#6d6d68}
-.mapa-tot{margin:12px 0 0;color:var(--soft);font-size:var(--s-small)}
-.mapa-tot b{color:var(--accent);font-family:var(--f-display);font-size:22px}
-.mapa-dica{font-size:12px;margin-top:4px}
-@media(max-width:900px){.dist{grid-template-columns:minmax(0,1fr)}}
-.perto{background:var(--step);border:2px solid var(--accent);padding:18px 20px;margin-bottom:20px}
-.perto h2{font:800 20px/1 var(--f-display);letter-spacing:.04em;margin:0 0 14px;text-transform:uppercase}
-.perto-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) auto auto;gap:12px;align-items:end}
-.perto .btn{padding:12px 18px;font-size:15px}
-.perto input[type=text],.perto select{background:var(--ground)}
-.perto #v-info{margin-top:10px;font-size:var(--s-small)}
-.dist-km{font-family:var(--f-display);font-weight:900;font-size:20px;color:var(--accent);white-space:nowrap}
-@media(max-width:900px){.perto-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.perto-row>:first-child{grid-column:1/-1}}
-.pm-tabs{margin:0 0 24px}
-.vg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.vgl{display:grid;gap:12px}
-.vgi{background:var(--step);border:2px solid #2a2a2a;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
-.vgi:hover{border-color:var(--accent)}
-.vgi h3{font:900 26px/1 var(--f-display);text-transform:uppercase;margin:0 0 6px}
-.vgi .m{color:var(--soft);font-size:var(--s-small)}
-.vgi .n{text-align:right}.vgi .n b{display:block;font:900 36px/1 var(--f-display);color:var(--accent)}.vgi .n span{font-size:12px;color:var(--soft)}
-.vgi.enc{opacity:.6}
-.drawer .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.drawer input[type=text],.drawer input[type=date],.drawer input[type=number]{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
-.drawer label.s span,.drawer legend.s{font-weight:600;text-transform:none;letter-spacing:0}
-.drawer legend.s{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-.vchips{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
-.vchips .chip span{padding:8px 10px;font-size:13px}
-.drawer .sm{font-size:13px;margin:6px 0 0}
-.ints{display:grid;gap:8px}
-.int{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--step);padding:10px}
-.int .av{width:44px;height:44px;background:var(--ground);overflow:hidden;display:grid;place-items:center;font-size:10px;color:var(--soft)}
-.int .av img{width:100%;height:100%;object-fit:cover}
-.int b{display:block}.int .sm{color:var(--soft)}
-.int select{width:auto;padding:6px;font-size:13px}
-.int a{color:var(--accent);font-weight:700;font-size:13px}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.danger{border-top:1px solid var(--line);padding-top:16px}
+
+/* barra de baixo */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#000;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px 12px;color:var(--soft);text-decoration:none;font-size:14px}
+.nav a svg{width:24px;height:24px;fill:currentColor}
+.nav a[aria-current="page"]{color:#0b0b0b;background:var(--ac);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#0b0b0b;padding:12px 18px;border-radius:999px;font-weight:600;z-index:50;width:max-content;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:380px){.job .km{width:78px}.job .km b{font-size:26px}.circ{width:88px;height:88px;font-size:24px}}
+
+.idi{display:grid;grid-template-columns:1fr 1fr;gap:12px}.idi label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.lista button .fl{margin-left:auto;font-size:12px;font-weight:600;color:#0b0b0b;background:var(--ac);border-radius:999px;padding:3px 9px}
+.nav a{position:relative;font-size:13px}
+.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #000}
+.sub3{margin:10px 0 0;font-size:18px}
+.gal{background:var(--card);border-radius:14px;padding:14px}
+.gal-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gal-h .btn{cursor:pointer}
+.gal-l{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.gal-l:empty{display:none}
+.gal-l .th{position:relative;width:92px;height:92px;border-radius:10px;overflow:hidden;background:#000}
+.gal-l .th img{width:100%;height:100%;object-fit:cover}
+.gal-l .th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:14px;line-height:1}
+.notifs{display:grid;gap:10px}
+.nt{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+.nt.novo{border-color:var(--ac)}
+.nt .ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-size:18px}
+.nt b{display:block}
+.nt small{color:var(--soft)}
+/* ---------- painel (sobre conta-app.css) ---------- */
+.adm .nav{grid-template-columns:repeat(4,1fr)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .tag{font-size:12px;font-weight:600;color:#0b0b0b;background:var(--ac);border-radius:6px;padding:3px 7px;text-transform:uppercase;letter-spacing:.04em}
+.adm main.app{max-width:1180px}
+.sm{font-size:14px}
+.h1{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:34px;line-height:1;margin:0}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
+.oi{margin:0 0 18px}
+.oi small{color:var(--soft);display:block}
+.oi b{font-size:26px;font-weight:600}
+
+/* indicadores */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:grid;gap:4px;text-decoration:none;color:inherit}
+.kpi b{font-family:var(--fd);font-weight:800;font-size:42px;line-height:1}
+.kpi span{color:var(--soft);font-size:14px}
+.kpi.hl{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
+.kpi.hl span{color:#3a3000}
+.kpi.al b{color:var(--ac)}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+
+.grid2{display:grid;gap:30px}
+@media(min-width:980px){.grid2{grid-template-columns:1.15fr 1fr;align-items:start}}
+.painel-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+/* pendências */
+.pend{display:grid;gap:10px}
+.pend a{display:flex;align-items:center;gap:12px;background:#211c08;border:1px solid #5a4a10;border-radius:14px;padding:14px;color:inherit;text-decoration:none}
+.pend .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ac);color:#0b0b0b;display:grid;place-items:center;font-weight:700}
+.pend small{display:block;color:var(--soft)}
+.pend .go{margin-left:auto;color:var(--ac)}
+
+/* mapa e barras */
+.mapa svg{width:100%;height:auto;display:block}
+.mapa .zona{cursor:pointer}
+.mapa .zona:focus{outline:none}
+.mapa .zona:hover rect{stroke:#ffc400}
+.mapa .zn{font-family:var(--fd);font-weight:800}
+.mapa .zl{font-size:12px;font-weight:600;letter-spacing:.06em}
+.mapa .zc{font-size:11px;fill:#8a8a84;letter-spacing:.1em}
+.bars{display:grid;gap:10px}
+.barra{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:none;border:0;padding:0;text-align:left;width:100%}
+.barra .t{font-size:15px}
+.barra .n{font-weight:600}
+.barra .tr{grid-column:1/-1;height:8px;background:#262624;border-radius:99px;overflow:hidden}
+.barra .fi{display:block;height:100%;background:var(--ac);border-radius:99px}
+
+/* lista de candidatos */
+.bar-busca{position:sticky;top:57px;z-index:15;display:flex;gap:8px;background:var(--bg);padding:6px 0 10px}
+.busca{flex:1;display:flex;align-items:center;gap:8px;background:#0f0f0e;border:1.5px solid var(--line);border-radius:999px;padding:0 14px}
+.busca:focus-within{border-color:var(--ac)}
+.busca svg{width:20px;height:20px;fill:var(--soft);flex:none}
+.busca input{border:0;background:none;padding:12px 0;min-height:48px}
+.btn-f{display:flex;align-items:center;gap:6px;background:var(--card2);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;font-weight:600}
+.btn-f svg{width:18px;height:18px;fill:currentColor}
+.btn-f .n{background:var(--ac);color:#0b0b0b;border-radius:99px;font-size:12px;padding:1px 7px}
+.chips-st{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips-st::-webkit-scrollbar{display:none}
+.chips-st button{flex:none;border:1.5px solid var(--line);background:#0f0f0e;border-radius:999px;padding:8px 14px;font-size:15px}
+.chips-st button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b;font-weight:600}
+.chips-st button .c{opacity:.7;margin-left:4px}
+.ativos{display:flex;flex-wrap:wrap;gap:6px}
+.ativos:empty{display:none}
+.ativos button{background:#211c08;border:1px solid #5a4a10;color:var(--ac);border-radius:999px;padding:6px 12px;font-size:14px}
+.linha-cnt{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin:10px 0}
+.linha-cnt .acoes{display:flex;gap:14px}
+.cands{display:grid;gap:10px}
+@media(min-width:760px){.cands{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.cands{grid-template-columns:repeat(3,1fr)}}
+.cand{position:relative;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;width:100%;color:inherit}
+.cand:hover{border-color:#4a4a45}
+.cand.on{border-color:var(--ac);background:#1c1a10}
+.cand .ft{flex:none;width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--card2);display:grid;place-items:center;color:var(--ac);font-weight:700;font-size:22px}
+.cand .ft img{width:100%;height:100%;object-fit:cover}
+.cand .bd{flex:1;min-width:0;display:grid;gap:3px}
+.cand .nm{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand .lc{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand .fn{display:flex;gap:4px;flex-wrap:wrap}
+.tg{font-size:12px;background:var(--card2);border-radius:6px;padding:2px 7px;color:var(--ink)}
+.tg.km{background:var(--ac);color:#0b0b0b;font-weight:700}
+.st{font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.st-Novo{background:#3a3110;color:var(--ac)}
+.st-Avaliado{background:#16283a;color:#8cc4ff}
+.st-Na\ equipe{background:rgba(95,208,138,.16);color:var(--green)}
+.st-Inativo{background:#262624;color:var(--soft)}
+.wa{flex:none;width:44px;height:44px;border-radius:50%;background:#1f3a2a;display:grid;place-items:center}
+.wa svg{width:24px;height:24px;fill:#5fd08a}
+.cand .ckb{width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.cand.on .ckb{background:var(--ac);border-color:var(--ac);color:#0b0b0b;font-weight:700}
+.bulk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--ink);color:#0b0b0b;border-radius:18px;padding:10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.6);width:max-content;max-width:94vw}
+.bulk select,.bulk button{min-height:40px;width:auto;border-radius:99px;border:0;background:#0b0b0b;color:var(--ink);padding:0 14px;font-size:14px}
+.bulk .x{background:none;color:#0b0b0b;font-size:18px}
+
+/* vagas */
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 18px;color:var(--soft);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--ac);color:#0b0b0b}
+@media(min-width:760px){.adm .jobs{grid-template-columns:repeat(2,1fr)}}
+.job .dt{flex:none;width:84px;background:var(--ac);color:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-family:var(--fd);font-weight:800;text-transform:uppercase}
+.job .dt b{font-size:34px}
+.job .dt span{font-size:15px;margin-top:2px}
+.job.enc .dt{background:var(--card2);color:var(--soft)}
+.prog{height:6px;background:#262624;border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--green)}
+.badge-n{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ac)}
+
+/* folha (ficha, vaga, filtros) */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
+.sheet .pn{background:var(--bg);width:100%;max-width:620px;height:100%;overflow:auto;padding:0 0 40px;border-left:1px solid var(--line);animation:entra .18s ease-out}
+@keyframes entra{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.sheet .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#000;border-bottom:1px solid var(--line);padding:12px 16px}
+.sheet .hd b{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .hd button{background:var(--card2);border:0;border-radius:99px;padding:8px 14px}
+.sheet .ct{padding:18px 16px;display:grid;gap:18px}
+.sheet .row2{display:grid;gap:12px}
+@media(min-width:520px){.sheet .row2{grid-template-columns:1fr 1fr}}
+.foto-g{width:100%;aspect-ratio:4/3;max-height:340px;border-radius:16px;overflow:hidden;background:var(--card2);display:grid;place-items:center;color:var(--soft)}
+.foto-g img{width:100%;height:100%;object-fit:cover}
+.nome-g{font-size:28px;font-weight:600;margin:0;line-height:1.15}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{width:auto;flex:1;min-width:150px}
+.btn.wa-b{background:#25d366;color:#05230f}
+.stseg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stseg.c3{grid-template-columns:repeat(3,1fr)}
+.stseg button{border:1.5px solid var(--line);background:#0f0f0e;border-radius:12px;padding:10px 4px;font-size:14px;font-weight:600;color:var(--soft)}
+.stseg button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
+.stseg button[data-v="Selecionado"][aria-pressed="true"],.stseg button[data-v="Na equipe"][aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.stseg button[data-v="Não selecionado"][aria-pressed="true"],.stseg button[data-v="Inativo"][aria-pressed="true"]{background:#3a3a36;border-color:#3a3a36;color:var(--ink)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.blk h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+.dl dt{color:var(--soft);font-size:14px}
+.dl dd{margin:0;font-size:15px;word-break:break-word}
+.gal-a{display:flex;gap:8px;flex-wrap:wrap}
+.gal-a img{width:96px;height:96px;object-fit:cover;border-radius:10px}
+.int{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.int .ft{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--card2);display:grid;place-items:center;color:var(--ac);font-weight:700}
+.int .ft img{width:100%;height:100%;object-fit:cover}
+.int .bd{flex:1;min-width:0;display:grid;gap:8px}
+.int .top-i{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vazio-s{color:var(--soft);text-align:center;padding:16px}
+.perto{background:#211c08;border:1px solid #5a4a10;border-radius:14px;padding:14px;display:grid;gap:8px}
+.perto p{margin:0}
+.perto .row2{grid-template-columns:1.4fr 1fr}
+@media(min-width:980px){.adm .nav{max-width:720px;margin:0 auto;left:0;right:0;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden}.adm main.app{padding:28px 28px 120px}}
+.adm .toast{bottom:auto;top:76px}
 </style>
 </head>
-<body>
-<a class="skip" href="/#inicio">Pular para o conteúdo</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="/" aria-label="LISBON, início"><picture><source srcset="/img/logo-lisbon-330.webp 330w, /img/logo-lisbon.webp 640w" sizes="165px" type="image/webp"><img src="/img/logo-lisbon.png" alt="LISBON" width="640" height="147"></picture></a>
-    <nav aria-label="Seções">
-      <a href="/#servicos">Serviços</a>
-      <a href="/#fora-de-sp">Fora de SP</a>
-      <a href="/#clientes">Clientes</a>
-      <a href="/#montadoras">Montadoras</a>
-      <a href="/#duvidas">Dúvidas</a>
-      <a href="/#contato">Contato</a>
-      <a href="/orcamento/">Orçamento</a>
-      <a href="/trabalhe-conosco/">Trabalhe conosco</a>
-    </nav>
-    <a class="btn" href="/orcamento/"><span>Pedir orçamento</span></a>
-  </div>
-</header>
+<body class="adm">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM9 13c-3.3 0-7 1.6-7 4.5V20h14v-2.5C16 14.6 12.3 13 9 13zm7.5 0c-.6 0-1.2.1-1.8.2 1.4 1 2.3 2.4 2.3 4.3V20H22v-2.5c0-2.7-3-4.5-5.5-4.5z"/></symbol>
+  <symbol id="i-job" viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9zM2 13.5h8V15h4v-1.5h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a8 8 0 0 1-6.2-3c1-1.8 3.6-3 6.2-3s5.2 1.2 6.2 3A8 8 0 0 1 12 20z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 7v10h14V9z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></symbol>
+</svg>
 
-<main id="inicio">
-  <section class="pm">
-    <div class="wrap">
-      <p id="carregando" class="muted">Carregando…</p>
-      <div id="v-login" hidden>
-        <form id="f-login" class="login" novalidate>
-          <h1>Painel LISBON</h1>
-          <p class="muted">Acesso do administrador. Use o mesmo usuário do app LISBON Visitas.</p>
-          <div><label class="s" for="l-user">Usuário ou e-mail</label><input id="l-user" type="text" autocomplete="username" autocapitalize="none" required></div>
-          <div><label class="s" for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
-          <p class="err" id="l-err" role="alert"></p>
-          <button class="btn" type="submit">Entrar</button>
-        </form>
-      </div>
-      <div id="v-painel" hidden>
-        <div class="pm-head"><div><p class="muted">Painel mestre</p><h1>Candidatos</h1></div><div class="acts" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">Conectado como <b id="who"></b></span><button class="btn ghost btn-sm" type="button" id="recarregar">Atualizar</button><button class="btn ghost btn-sm" type="button" id="trocar">Alterar senha</button><button class="btn ghost btn-sm" type="button" id="sair">Sair da conta</button></div></div>
-        <div class="tabs area-tabs pm-tabs" role="tablist"><button type="button" role="tab" data-aba="cand" aria-selected="true">Candidatos</button><button type="button" role="tab" data-aba="vagas" aria-selected="false">Vagas</button></div>
-        <div id="aba-cand"><section class="perto" aria-label="Quem mora mais perto da vaga"><h2>Quem mora mais perto da vaga?</h2><div class="perto-row"><div><label class="s" for="v-end">CEP ou endereço da vaga</label><input id="v-end" type="text" placeholder="Ex.: 04329-900 ou Rod. dos Imigrantes km 1,5"></div><div><label class="s" for="v-raio">Distância</label><select id="v-raio"><option value="">Qualquer</option><option value="5">Até 5 km</option><option value="10">Até 10 km</option><option value="20">Até 20 km</option><option value="50">Até 50 km</option></select></div><button class="btn" type="button" id="v-buscar">Buscar</button><button class="linkbtn" type="button" id="v-limpar" hidden>Tirar a vaga</button></div><p class="muted" id="v-info"></p></section>
-        <div class="kpis"><div class="kpi"><b id="k-total">0</b><span>Candidatos</span></div><div class="kpi hl"><b id="k-novos">0</b><span>Novos nos últimos 7 dias</span></div><div class="kpi"><b id="k-aval">0</b><span>Esperando avaliação</span></div><div class="kpi"><b id="k-equipe">0</b><span>Na equipe</span></div></div>
-        <div class="dist"><section class="mapa-sec"><h2>Candidatos no estado de São Paulo</h2><div id="d-mapa"></div><p class="muted mapa-dica">Toque numa região para filtrar.</p></section><section><h2>Por função</h2><div id="d-funcao"></div></section></div>
-        
-        <div class="toolbar">
-          <div class="flt">
-            <div><label class="s" for="q">Buscar</label><input id="q" type="text" placeholder="Nome, bairro, cidade, telefone, observação…"></div>
-            <div><label class="s" for="ff">Função</label><select id="ff"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Videomaker ou fotógrafo</option></select></div>
-            <div><label class="s" for="fr">Região</label><select id="fr"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Interior de SP</option><option>Litoral de SP</option></select></div>
-            <div><label class="s" for="fs">Status</label><select id="fs"><option value="">Todos</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select></div>
-            <div><label class="s" for="fd">Disponibilidade</label><select id="fd"><option value="">Qualquer</option><option>Dias de semana</option><option>Fins de semana</option><option>Madrugada (montagem e desmontagem)</option><option>Viagens para outras cidades</option></select></div>
-          </div>
-          <div class="flt2">
-            <div><label class="s" for="fi">Idioma</label><select id="fi"><option value="">Qualquer</option><option>Inglês</option><option>Espanhol</option><option value="__outro">Outro</option></select></div>
-            <div><label class="s" for="fu">Camiseta</label><select id="fu"><option value="">Qualquer</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></div>
-            <div><label class="s" for="fw">Avisos de vaga</label><select id="fw"><option value="">Todos</option><option value="1">Só quem aceitou</option></select></div>
-            <div><label class="s" for="ft">Foto</label><select id="ft"><option value="">Todos</option><option value="1">Com foto</option><option value="0">Sem foto</option></select></div>
-            <div class="seg" role="group" aria-label="Visualização"><button type="button" data-vista="tabela" aria-pressed="true">Tabela</button><button type="button" data-vista="cartoes" aria-pressed="false">Fotos</button></div>
-          </div>
-          <div class="bulk" id="bulk" hidden><span id="bulk-n"></span><select id="bulk-st" aria-label="Mudar status dos selecionados"><option value="">Mudar status para…</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select><button type="button" id="bulk-copia">Copiar nomes e WhatsApps</button><button type="button" id="bulk-csv">Baixar selecionados</button><button type="button" class="x" id="bulk-limpa">Limpar seleção</button></div>
-        </div>
-        <div class="cnt"><span id="cnt-txt"></span><span><button class="linkbtn" type="button" id="limpar">Limpar filtros</button> · <button class="linkbtn" type="button" id="csv">Baixar planilha (CSV)</button></span></div>
-        <div id="lista"></div></div>
-        <div id="aba-vagas" hidden>
-          <div class="vg-head"><p class="muted" id="vg-cnt"></p><button class="btn" type="button" id="vg-nova">+ Nova vaga</button></div>
-          <div id="vg-lista" class="vgl"></div>
-        </div>
-        <template id="tpl-vaga"><div class="drawer"><div class="pn" role="dialog" aria-modal="true" aria-label="Vaga"><button class="close" type="button" data-fecha>Fechar ✕</button><h2 data-t>Nova vaga</h2><div><label class="s" for="vg-titulo">Título da vaga</label><input id="vg-titulo" type="text" maxlength="120" placeholder="Ex.: Carregadores para montagem de feira"></div><fieldset class="chips vchips"><legend class="s">Funções</legend><label class="chip"><input type="checkbox" name="vf" value="Carregador"><span>Carregador</span></label><label class="chip"><input type="checkbox" name="vf" value="Staff de apoio"><span>Staff de apoio</span></label><label class="chip"><input type="checkbox" name="vf" value="Limpeza"><span>Limpeza</span></label><label class="chip"><input type="checkbox" name="vf" value="Montagem de produtos"><span>Montagem de produtos</span></label><label class="chip"><input type="checkbox" name="vf" value="Manuseio de produtos e brindes"><span>Manuseio de produtos e brindes</span></label><label class="chip"><input type="checkbox" name="vf" value="Repositor"><span>Repositor</span></label><label class="chip"><input type="checkbox" name="vf" value="Auxiliar de estoque"><span>Auxiliar de estoque</span></label><label class="chip"><input type="checkbox" name="vf" value="Recepcionista"><span>Recepcionista</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a)"><span>Promotor(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a) de merchandising"><span>Promotor(a) de merchandising</span></label><label class="chip"><input type="checkbox" name="vf" value="Panfletagem"><span>Panfletagem</span></label><label class="chip"><input type="checkbox" name="vf" value="Mascote"><span>Mascote</span></label><label class="chip"><input type="checkbox" name="vf" value="Recreador(a)"><span>Recreador(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Supervisor de equipe"><span>Supervisor de equipe</span></label><label class="chip"><input type="checkbox" name="vf" value="Videomaker ou fotógrafo"><span>Videomaker ou fotógrafo</span></label></fieldset><div><label class="s" for="vg-local">Local (nome que o candidato vai ver)</label><input id="vg-local" type="text" maxlength="120" placeholder="Ex.: Pavilhão na Zona Sul"></div><div><label class="s" for="vg-cep">CEP do local <span>(para calcular a distância)</span></label><input id="vg-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"><p class="muted sm" id="vg-cep-info"></p></div><div class="two"><div><label class="s" for="vg-ini">Primeiro dia</label><input id="vg-ini" type="date"></div><div><label class="s" for="vg-fim">Último dia</label><input id="vg-fim" type="date"></div></div><div class="two"><div><label class="s" for="vg-hor">Horário</label><input id="vg-hor" type="text" maxlength="120" placeholder="Ex.: 7h às 17h"></div><div><label class="s" for="vg-qtd">Quantas pessoas</label><input id="vg-qtd" type="number" min="1" max="1000"></div></div><div><label class="s" for="vg-rem">Pagamento <span>(opcional)</span></label><input id="vg-rem" type="text" maxlength="120" placeholder="Ex.: R$ 150 por diária"></div><div><label class="s" for="vg-uni">Uniforme necessário <span>(opcional)</span></label><input id="vg-uni" type="text" maxlength="200" placeholder="Ex.: Calça e camiseta pretas, tênis preto"></div><div><label class="s" for="vg-extra">Informações extras <span>(opcional)</span></label><textarea id="vg-extra" rows="3" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos no pagamento."></textarea></div><div><label class="s" for="vg-pag">Data de pagamento <span>(opcional)</span></label><input id="vg-pag" type="date"></div><div><label class="s" for="vg-desc">Descrição <span>(opcional)</span></label><textarea id="vg-desc" rows="4" maxlength="2000" placeholder="O que a pessoa vai fazer, roupa, ponto de encontro…"></textarea></div><div><label class="s" for="vg-st">Situação</label><select id="vg-st"><option>Aberta</option><option>Encerrada</option></select></div><p class="err" id="vg-err" role="alert"></p><div class="acts"><button class="btn" type="button" data-salvavaga>Salvar vaga</button></div></div></div></template>
-      </div>
+<div id="v-carregando" class="auth"><p class="muted">Carregando…</p></div>
+
+<div id="v-login" class="auth" hidden>
+  <div class="card">
+    <img class="logo" src="/img/logo-lisbon.png" alt="LISBON" width="170" height="60">
+    <h1>Painel</h1>
+    <p class="sub">Acesso do administrador</p>
+    <form id="f-login" class="f" novalidate>
+      <div><label class="l" for="l-user">Usuário</label><input id="l-user" type="text" autocomplete="username" autocapitalize="none" required></div>
+      <div><label class="l" for="l-senha">Senha</label><div class="pw"><input id="l-senha" type="password" autocomplete="current-password" required><button type="button" data-olho="l-senha">Mostrar</button></div></div>
+      <p class="err" id="l-err" role="alert"></p>
+      <button class="btn" type="submit" id="l-btn">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<div id="v-app" hidden>
+  <header class="top">
+    <a href="#inicio" aria-label="Início" class="brand"><img class="lg" src="/img/logo-lisbon.png" alt="LISBON" width="96" height="34"><span class="tag">Painel</span></a>
+    <button class="ola" type="button" id="ola" aria-haspopup="true" aria-expanded="false"><span class="av" id="top-av">I</span><span class="nm" id="top-nm">Olá</span></button>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="m-atualiza">Atualizar dados</button>
+      <button type="button" id="m-senha">Alterar senha</button>
+      <a href="/trabalhe-conosco/" target="_blank" rel="noopener">Ver página de cadastro</a>
+      <button type="button" class="sair" id="m-sair">Sair da conta</button>
     </div>
-  </section>
-</main>
+  </header>
 
-<div class="stripe" aria-hidden="true"></div>
-<footer>
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="Páginas de serviço"><a href="/orcamento/">Pedir orçamento</a><a href="/guia-expositor-de-fora-sao-paulo/">Guia para expositores de fora</a><a href="/recepcionista-promotora-ou-staff/">Recepcionista, promotora ou staff?</a><a href="/carregadores-para-feiras-sao-paulo/">Carregadores para feiras</a><a href="/staff-para-feiras-sao-paulo/">Staff para feiras</a><a href="/montagem-de-produtos-no-estande/">Montagem de produtos</a><a href="/limpeza-de-estande-sao-paulo/">Limpeza de estande</a><a href="/recepcionistas-e-promotores-para-feiras/">Recepcionistas bilíngues</a><a href="/video-e-fotos-de-estande/">Vídeo e fotos de estande</a><a href="/videomaker-para-eventos-sao-paulo/">Videomaker para eventos</a><a href="/manuseio-de-produtos-feiras-sao-paulo/">Manuseio de produtos</a><a href="/manuseio-de-brindes-feiras-sao-paulo/">Manuseio de brindes</a><a href="/repositor-de-mercadorias-sao-paulo/">Repositor de mercadorias</a><a href="/promotor-de-merchandising-sao-paulo/">Promotor de merchandising</a><a href="/auxiliar-de-estoque-sao-paulo/">Auxiliar de estoque</a><a href="/visual-merchandising-sao-paulo/">Visual merchandising</a><a href="/produtor-de-eventos-sao-paulo/">Produtor de eventos</a><a href="/panfletagem-sao-paulo/">Panfletagem</a><a href="/supervisor-de-equipe-para-eventos/">Supervisor de equipe</a><a href="/mascote-para-eventos-sao-paulo/">Mascote para eventos</a><a href="/recreadores-para-eventos-sao-paulo/">Recreadores</a><a href="/promotores-e-promotoras-para-eventos-sao-paulo/">Promotores e promotoras</a><a href="/equipe-de-apoio-para-montadoras/">Apoio para montadoras</a><a href="/staff-para-congressos-e-eventos-corporativos/">Congressos e eventos corporativos</a><a href="/equipe-para-expositores-sao-paulo-expo/">São Paulo Expo</a><a href="/equipe-para-expositores-expo-center-norte/">Expo Center Norte</a><a href="/equipe-para-expositores-distrito-anhembi/">Distrito Anhembi</a><a href="/equipe-para-expositores-transamerica-expo-center/">Transamérica Expo Center</a><a href="/trabalhe-conosco/">Trabalhe com a LISBON</a></nav>
-    <p><span>LISBON Agência de Eventos · CNPJ 58.132.438/0001-03 · Taboão da Serra, SP · Atendemos São Paulo e região</span><span>Fundada por <a href="https://www.linkedin.com/in/isaaclisboa/" target="_blank" rel="noopener">Isaac Lisboa</a> · Siga a LISBON: <a href="https://www.linkedin.com/company/lisbon-agencia-de-eventos/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/lisbonservice_/" target="_blank" rel="noopener">Instagram</a></span></p>
+  <nav class="nav" aria-label="Menu">
+    <a href="#inicio" data-nav="inicio"><svg><use href="#i-home"/></svg>Início</a>
+    <a href="#candidatos" data-nav="candidatos"><svg><use href="#i-users"/></svg>Candidatos</a>
+    <a href="#vagas" data-nav="vagas"><svg><use href="#i-job"/></svg>Vagas<span class="dot" id="nav-dot" hidden></span></a>
+    <a href="#conta" data-nav="conta"><svg><use href="#i-user"/></svg>Conta</a>
+  </nav>
+
+  <main class="app">
+    <section id="s-inicio" hidden></section>
+    <section id="s-candidatos" hidden>
+      <div class="bar-busca">
+        <label class="busca"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar nome, bairro, telefone…" autocomplete="off"></label>
+        <button class="btn-f" type="button" id="b-filtros"><svg><use href="#i-filter"/></svg>Filtros<span class="n" id="f-n" hidden></span></button>
+      </div>
+      <div class="chips-st" id="chips-st"></div>
+      <div class="ativos" id="ativos"></div>
+      <div class="linha-cnt"><span id="cnt"></span><span class="acoes"><button class="link" type="button" id="b-sel">Selecionar</button><button class="link" type="button" id="b-csv">Baixar planilha</button></span></div>
+      <div class="cands" id="cands"></div>
+    </section>
+    <section id="s-vagas" hidden>
+      <div class="cab"><h1 class="h1">Vagas</h1><button class="btn sm" type="button" id="b-nova">+ Nova vaga</button></div>
+      <div class="seg" id="seg-vagas"><button type="button" data-sv="Aberta" aria-pressed="true">Abertas</button><button type="button" data-sv="Encerrada" aria-pressed="false">Encerradas</button></div>
+      <div class="jobs" id="vg-lista"></div>
+    </section>
+    <section id="s-conta" hidden>
+      <div class="pf"><span class="av" id="ct-av">I</span><div><h1 id="ct-nome">Isaac</h1><div class="muted sm">Administrador da LISBON</div></div></div>
+      <h2 class="ttl">Minha conta</h2>
+      <div class="lista">
+        <button type="button" data-ac="senha"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Alterar senha<span class="ch">›</span></button>
+        <button type="button" data-ac="atualiza"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Atualizar dados<span class="ch">›</span></button>
+        <button type="button" data-ac="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Baixar planilha de todos os candidatos<span class="ch">›</span></button>
+      </div>
+      <h2 class="ttl">Links</h2>
+      <div class="lista">
+        <button type="button" data-ac="link-cad"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copiar link de cadastro para divulgar<span class="ch">›</span></button>
+        <button type="button" data-ac="ver-cad"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver a página de cadastro<span class="ch">›</span></button>
+        <button type="button" data-ac="site"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Site da LISBON<span class="ch">›</span></button>
+      </div>
+      <div style="margin-top:28px"><button class="btn out" type="button" data-ac="sair" style="color:var(--red);border-color:var(--red)">Sair da conta</button></div>
+    </section>
+  </main>
+
+  <div class="bulk" id="bulk" hidden>
+    <b id="bulk-n"></b>
+    <select id="bulk-st" aria-label="Mudar status"><option value="">Mudar status…</option><option>Novo</option><option>Avaliado</option><option>Na equipe</option><option>Inativo</option></select>
+    <button type="button" id="bulk-copia">Copiar contatos</button>
+    <button type="button" id="bulk-csv">Planilha</button>
+    <button type="button" class="x" id="bulk-x" aria-label="Cancelar seleção">✕</button>
   </div>
-</footer>
+</div>
 
+<template id="tpl-filtros">
+  <div class="f">
+    <div class="perto"><b>Perto de um local</b><p class="muted sm">Digite o CEP ou endereço do trabalho para ver quem mora mais perto.</p>
+      <div class="row2"><input id="f-local" type="text" placeholder="CEP ou endereço"><select id="f-raio" aria-label="Distância"><option value="">Qualquer distância</option><option value="5">Até 5 km</option><option value="10">Até 10 km</option><option value="20">Até 20 km</option><option value="50">Até 50 km</option></select></div>
+      <p class="muted sm" id="f-local-info"></p></div>
+    <div class="row2">
+      <div><label class="l" for="f-funcao">Função</label><select id="f-funcao"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Videomaker ou fotógrafo</option></select></div>
+      <div><label class="l" for="f-regiao">Região</label><select id="f-regiao"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Interior de SP</option><option>Litoral de SP</option></select></div>
+      <div><label class="l" for="f-disp">Disponibilidade</label><select id="f-disp"><option value="">Qualquer</option><option>Dias de semana</option><option>Fins de semana</option><option>Madrugada (montagem e desmontagem)</option><option>Viagens para outras cidades</option></select></div>
+      <div><label class="l" for="f-idioma">Idioma</label><select id="f-idioma"><option value="">Qualquer</option><option>Inglês</option><option>Espanhol</option><option>Francês</option><option>Italiano</option><option>Mandarim</option><option>Alemão</option></select></div>
+      <div><label class="l" for="f-genero">Gênero</label><select id="f-genero"><option value="">Todos</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></div>
+      <div><label class="l" for="f-uni">Camiseta</label><select id="f-uni"><option value="">Qualquer</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></div>
+      <div><label class="l" for="f-veic">Veículo próprio</label><select id="f-veic"><option value="">Tanto faz</option><option value="1">Só quem tem</option></select></div>
+      <div><label class="l" for="f-foto">Foto</label><select id="f-foto"><option value="">Todos</option><option value="1">Com foto</option><option value="0">Sem foto</option></select></div>
+      <div><label class="l" for="f-wa">Avisos de vaga</label><select id="f-wa"><option value="">Todos</option><option value="1">Só quem aceitou</option></select></div>
+      <div><label class="l" for="f-ordem">Ordenar por</label><select id="f-ordem"><option value="recentes">Mais recentes</option><option value="nome">Nome (A-Z)</option><option value="km">Mais perto do local</option></select></div>
+    </div>
+    <div class="row2"><button class="btn out" type="button" data-limpa>Limpar filtros</button><button class="btn" type="button" data-aplica>Ver resultados</button></div>
+  </div>
+</template>
 
-<script>
-document.querySelectorAll('[data-copy]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var t=b.getAttribute('data-copy'),o=b.textContent,live=document.getElementById('copied');
-    function done(){b.textContent='Copiado';live.textContent='Copiado: '+t;setTimeout(function(){b.textContent=o},1600)}
-    function sel(){var v=b.parentNode.querySelector('.v');var r=document.createRange();r.selectNodeContents(v);var s=getSelection();s.removeAllRanges();s.addRange(r)}
-    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
-  });
-});
-document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='Bastidores da operação LISBON no estande da Ventisol';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);});});
-</script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7966716a91f14492a07dc2e4b151e4fc"}'></script><!-- End Cloudflare Web Analytics -->
+<template id="tpl-vaga">
+  <form class="f" novalidate>
+    <div><label class="l" for="vg-titulo">Título da vaga</label><input id="vg-titulo" type="text" maxlength="120" placeholder="Ex.: Carregadores para montagem de feira"></div>
+    <fieldset><legend>Funções</legend><div class="chips"><label class="chip"><input type="checkbox" name="vf" value="Carregador"><span>Carregador</span></label><label class="chip"><input type="checkbox" name="vf" value="Staff de apoio"><span>Staff de apoio</span></label><label class="chip"><input type="checkbox" name="vf" value="Limpeza"><span>Limpeza</span></label><label class="chip"><input type="checkbox" name="vf" value="Montagem de produtos"><span>Montagem de produtos</span></label><label class="chip"><input type="checkbox" name="vf" value="Manuseio de produtos e brindes"><span>Manuseio de produtos e brindes</span></label><label class="chip"><input type="checkbox" name="vf" value="Repositor"><span>Repositor</span></label><label class="chip"><input type="checkbox" name="vf" value="Auxiliar de estoque"><span>Auxiliar de estoque</span></label><label class="chip"><input type="checkbox" name="vf" value="Recepcionista"><span>Recepcionista</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a)"><span>Promotor(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a) de merchandising"><span>Promotor(a) de merchandising</span></label><label class="chip"><input type="checkbox" name="vf" value="Panfletagem"><span>Panfletagem</span></label><label class="chip"><input type="checkbox" name="vf" value="Mascote"><span>Mascote</span></label><label class="chip"><input type="checkbox" name="vf" value="Recreador(a)"><span>Recreador(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Supervisor de equipe"><span>Supervisor de equipe</span></label><label class="chip"><input type="checkbox" name="vf" value="Videomaker ou fotógrafo"><span>Videomaker ou fotógrafo</span></label></div></fieldset>
+    <div><label class="l" for="vg-local">Local (nome que o candidato vê)</label><input id="vg-local" type="text" maxlength="120" placeholder="Ex.: Pavilhão na Zona Sul"></div>
+    <div><label class="l" for="vg-cep">CEP do local <span class="opt">(para calcular a distância)</span></label><input id="vg-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"><p class="muted sm" id="vg-cep-info"></p></div>
+    <div class="row2"><div><label class="l" for="vg-ini">Primeiro dia</label><input id="vg-ini" type="date"></div><div><label class="l" for="vg-fim">Último dia</label><input id="vg-fim" type="date"></div></div>
+    <div class="row2"><div><label class="l" for="vg-hor">Horário</label><input id="vg-hor" type="text" maxlength="120" placeholder="Ex.: 7h às 17h"></div><div><label class="l" for="vg-qtd">Quantas pessoas</label><input id="vg-qtd" type="number" min="1" max="1000" inputmode="numeric"></div></div>
+    <div class="row2"><div><label class="l" for="vg-rem">Pagamento</label><input id="vg-rem" type="text" maxlength="120" placeholder="Ex.: R$ 150 por dia"></div><div><label class="l" for="vg-pag">Data de pagamento</label><input id="vg-pag" type="date"></div></div>
+    <div><label class="l" for="vg-desc">Descrição do trabalho</label><textarea id="vg-desc" rows="3" maxlength="2000" placeholder="O que a pessoa vai fazer"></textarea></div>
+    <div><label class="l" for="vg-uni">Uniforme necessário</label><input id="vg-uni" type="text" maxlength="200" placeholder="Ex.: Calça e camiseta pretas, tênis preto"></div>
+    <div><label class="l" for="vg-extra">Informações extras</label><textarea id="vg-extra" rows="2" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos"></textarea></div>
+    <p class="err" id="vg-err" role="alert"></p>
+    <button class="btn" type="submit" id="vg-salva">Publicar vaga</button>
+  </form>
+</template>
+
+<div class="toast" id="toast" role="status" hidden></div>
 <script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
@@ -582,230 +483,270 @@ async function lugar(txt){var d=String(txt||'').replace(/\D/g,'');
 function km(a,b){var R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x))}
 return{regiao:regiao,cep:cep,coords:coords,lugar:lugar,km:km};})();
 </script><script>(function(){
-var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key);
+var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key), G=window.LisbonGeo;
 var $=function(id){return document.getElementById(id)};
-var STATUS=['Novo','Avaliado','Na equipe','Inativo'];
-var todos=[], fotos={}, sel=new Set(), vista='tabela', ordem={k:'created_at',d:-1}, VAGA=null, G=window.LisbonGeo;
-function show(id){['carregando','v-login','v-painel'].forEach(function(v){$(v).hidden=(v!==id)})}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function data(d){return new Date(d).toLocaleDateString('pt-BR')}
-function tel(d){d=d||'';if(d.length===11)return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return d}
-function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2200)}
-function wa(c,txt){return'https://wa.me/55'+c.whatsapp+'?text='+encodeURIComponent(txt||('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos. Vi seu cadastro e tenho uma vaga que combina com o seu perfil.'))}
+var STATUS=['Novo','Avaliado','Na equipe','Inativo'], SC=['Interessado','Selecionado','Não selecionado'];
+var todos=[], fotos={}, VAGAS=[], INT={}, sel=new Set(), selModo=false, LOCAL=null, segV='Aberta', usuario='';
+var F={q:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',raio:'',ordem:'recentes'};
+var NOMEF={funcao:'Função',regiao:'Região',disp:'Disponibilidade',idioma:'Idioma',genero:'Gênero',uni:'Camiseta',veic:'Veículo',foto:'Foto',wa:'Avisos',raio:'Distância'};
 
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function view(id){['v-carregando','v-login','v-app'].forEach(function(v){$(v).hidden=v!==id})}
+function sec(id){['s-inicio','s-candidatos','s-vagas','s-conta'].forEach(function(s){$(s).hidden=s!==id});document.querySelectorAll('[data-nav]').forEach(function(a){if('s-'+a.dataset.nav===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){x.hidden=true},2400)}
+function data(d){return d?new Date(d).toLocaleDateString('pt-BR'):''}
+function dt(d){if(!d)return'';var x=d.split('-');return x[2]+'/'+x[1]+'/'+x[0]}
+var MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],DS=['dom','seg','ter','qua','qui','sex','sáb'];
+function d0(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function dCurta(s){var d=d0(s);return DS[d.getUTCDay()]+', '+d.getUTCDate()+' de '+MS[d.getUTCMonth()]}
+function tel(d){d=d||'';if(d.length===11)return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return d}
+function fmtKm(k){return k<1?'<1 km':(k<10?k.toFixed(1).replace('.',','):Math.round(k))+' km'}
+function wa(c,txt){return'https://wa.me/55'+c.whatsapp+'?text='+encodeURIComponent(txt||('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos. Vi seu cadastro e tenho um trabalho que combina com o seu perfil.'))}
+function ini(n){return esc((n||'?').trim()[0].toUpperCase())}
+function foto(c){var f=c.foto_path&&fotos[c.foto_path];return f?'<img src="'+esc(f)+'" alt="" loading="lazy">':ini(c.nome)}
+function obj(o){o=o||{};var k=Object.keys(o);return k.length?k.map(function(n){return n+' ('+o[n].toLowerCase()+')'}).join(', '):''}
+document.querySelectorAll('[data-olho]').forEach(function(b){b.addEventListener('click',function(){var i=$(b.dataset.olho);var v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Esconder':'Mostrar'})});
+
+/* ---------- folha lateral ---------- */
+function folha(titulo,html){var w=document.createElement('div');w.className='sheet';
+  w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="'+esc(titulo)+'"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>'+esc(titulo)+'</b></div><div class="ct"></div></div>';
+  var ct=w.querySelector('.ct');if(typeof html==='string')ct.innerHTML=html;else ct.appendChild(html);
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  function fecha(){w.remove();if(!document.querySelector('.sheet'))document.body.style.overflow='';document.removeEventListener('keydown',k)}
+  function k(e){if(e.key==='Escape'&&document.querySelector('.sheet:last-of-type')===w)fecha()}document.addEventListener('keydown',k);
+  w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))fecha()});
+  return{el:w,ct:ct,fecha:fecha};}
+
+/* ---------- entrar / sair ---------- */
 $('f-login').addEventListener('submit',async function(ev){ev.preventDefault();var u=$('l-user').value.trim().toLowerCase(),s=$('l-senha').value;$('l-err').textContent='';
-  if(u&&u.indexOf('@')<0)u=u+'@lisbon.app';
-  var r=await sb.auth.signInWithPassword({email:u,password:s});
-  if(r.error){$('l-err').textContent='Usuário ou senha incorretos.';return}
-  entrar();});
-$('trocar').addEventListener('click',function(){
-  var d=document.createElement('div');d.className='drawer';d.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Alterar senha"><button class="close" type="button" data-fecha>Fechar ✕</button><h2>Alterar senha</h2><p class="muted">A nova senha também vale para o app LISBON Visitas.</p><div><label class="s" for="ns1">Nova senha</label><input id="ns1" type="password" autocomplete="new-password" minlength="8"></div><div><label class="s" for="ns2">Repita a nova senha</label><input id="ns2" type="password" autocomplete="new-password" minlength="8"></div><p class="err" id="ns-err" role="alert"></p><div class="acts"><button class="btn" type="button" data-ok>Salvar nova senha</button></div></div>';
-  document.body.appendChild(d);function fecha(){d.remove()}
-  d.addEventListener('click',async function(ev){if(ev.target===d||ev.target.closest('[data-fecha]'))return fecha();
-    if(ev.target.closest('[data-ok]')){var a=d.querySelector('#ns1').value,b2=d.querySelector('#ns2').value,e=d.querySelector('#ns-err');
-      if(a.length<8){e.textContent='Use pelo menos 8 caracteres.';return}if(a!==b2){e.textContent='As duas senhas não são iguais.';return}
-      var r=await sb.auth.updateUser({password:a});if(r.error){e.textContent='Não consegui trocar a senha. Tente outra senha.';return}
-      fecha();toast('Senha alterada');}});
-  d.querySelector('#ns1').focus();});
-$('sair').addEventListener('click',async function(){await sb.auth.signOut();show('v-login')});
+  if(!u||!s)return $('l-err').textContent='Digite usuário e senha.';
+  if(u.indexOf('@')<0)u=u+'@lisbon.app';$('l-btn').disabled=true;
+  var r=await sb.auth.signInWithPassword({email:u,password:s});$('l-btn').disabled=false;
+  if(r.error)return $('l-err').textContent='Usuário ou senha incorretos.';
+  $('l-senha').value='';entrar();});
+$('ola').addEventListener('click',function(e){e.stopPropagation();$('menu').hidden=!$('menu').hidden});
+document.addEventListener('click',function(e){if(!e.target.closest('#menu'))$('menu').hidden=true});
+$('m-sair').addEventListener('click',async function(){await sb.auth.signOut();location.hash='';view('v-login')});
+$('m-atualiza').addEventListener('click',async function(){$('menu').hidden=true;await carrega();toast('Dados atualizados')});
+function trocaSenha(){$('menu').hidden=true;
+  var h=folha('Alterar senha','<p class="muted" style="margin:0">A nova senha também vale para o app LISBON Visitas.</p><div><label class="l" for="ns1">Nova senha</label><input id="ns1" type="password" autocomplete="new-password"></div><div><label class="l" for="ns2">Repita a nova senha</label><input id="ns2" type="password" autocomplete="new-password"></div><p class="err" id="ns-err"></p><button class="btn" type="button" data-ok>Salvar nova senha</button>');
+  h.ct.querySelector('[data-ok]').addEventListener('click',async function(){var a=h.ct.querySelector('#ns1').value,b=h.ct.querySelector('#ns2').value,e=h.ct.querySelector('#ns-err');
+    if(a.length<8)return e.textContent='Use pelo menos 8 caracteres.';if(a!==b)return e.textContent='As duas senhas não são iguais.';
+    var r=await sb.auth.updateUser({password:a});if(r.error)return e.textContent='Não consegui trocar a senha. Tente outra.';h.fecha();toast('Senha alterada');});}
+$('m-senha').addEventListener('click',trocaSenha);
 
 async function entrar(){
   var p=await sb.rpc('meu_papel');
-  if(p.error||p.data!=='admin'){await sb.auth.signOut();$('l-err').textContent='Este acesso é só para o administrador da LISBON.';show('v-login');return}
-  var g=await sb.auth.getSession();$('who').textContent=g.data.session?g.data.session.user.email.replace('@lisbon.app',''):'';
-  show('v-painel');await carrega();}
+  if(p.error||p.data!=='admin'){await sb.auth.signOut();$('l-err').textContent='Este acesso é só para o administrador da LISBON.';view('v-login');return}
+  var g=await sb.auth.getSession();usuario=g.data.session?g.data.session.user.email.replace('@lisbon.app',''):'';
+  var nome=/^isaac/i.test(usuario)?'Isaac':usuario;$('top-nm').textContent='Olá, '+nome;$('top-av').textContent=$('ct-av').textContent=(nome[0]||'A').toUpperCase();$('ct-nome').textContent=nome;
+  view('v-app');sec('s-inicio');$('s-inicio').innerHTML='<p class="muted">Carregando…</p>';await carrega();}
 async function carrega(){
-  $('cnt-txt').textContent='Carregando candidatos…';
   var r=await sb.from('candidatos').select('*').order('created_at',{ascending:false}).limit(10000);
-  if(r.error){$('cnt-txt').textContent='Não consegui carregar os candidatos.';return}
   todos=r.data||[];fotos={};
   var paths=todos.map(function(c){return c.foto_path}).filter(Boolean);
   for(var i=0;i<paths.length;i+=200){var s=await sb.storage.from('candidatos').createSignedUrls(paths.slice(i,i+200),3600);(s.data||[]).forEach(function(x){if(x.signedUrl)fotos[x.path]=x.signedUrl})}
-  indicadores();desenha();}
-$('recarregar').addEventListener('click',carrega);
+  var a=await sb.from('vagas').select('*').order('data_inicio',{ascending:true});
+  var b=await sb.from('candidaturas').select('vaga_id,candidato_id,status,created_at,updated_at');
+  VAGAS=a.data||[];INT={};(b.data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
+  $('nav-dot').hidden=!pendentes().length;rota();}
+function pendentes(){return VAGAS.filter(function(v){return v.status==='Aberta'&&(INT[v.id]||[]).some(function(c){return c.status==='Interessado'})})}
 
-function indicadores(){var sem=Date.now()-7*864e5;
-  $('k-total').textContent=todos.length;
-  $('k-novos').textContent=todos.filter(function(c){return new Date(c.created_at)>sem}).length;
-  $('k-equipe').textContent=todos.filter(function(c){return c.status==='Na equipe'}).length;
-  $('k-aval').textContent=todos.filter(function(c){return c.status==='Novo'}).length;
-  barras('d-funcao','ff',todos.reduce(function(m,c){c.funcoes.forEach(function(f){m[f]=(m[f]||0)+1});return m},{}));
-  mapa(todos.reduce(function(m,c){m[c.regiao]=(m[c.regiao]||0)+1;return m},{}));}
-
+/* ---------- início ---------- */
 var ZONAS=[['Interior de SP',12,12,196,292],['Grande SP',220,12,368,292],['Zona Norte',330,58,148,58],['Zona Oeste',244,122,112,84],['Centro',362,122,94,84],['Zona Leste',462,122,112,84],['Zona Sul',330,212,148,80],['Litoral de SP',12,316,576,72]];
-function mapa(m){var max=Math.max.apply(null,ZONAS.map(function(z){return m[z[0]]||0}).concat([1])),atual=$('fr').value,tot=ZONAS.reduce(function(s,z){return s+(m[z[0]]||0)},0);
-  var g=ZONAS.map(function(z){var n=m[z[0]]||0,k=n/max,on=atual===z[0],outer=z[0]==='Grande SP';
-    var fill=outer?(n?'rgba(255,196,0,'+(0.08+0.32*k).toFixed(2)+')':'#121211'):(n?'rgba(255,196,0,'+(0.22+0.78*k).toFixed(2)+')':'#1a1a19');
-    var dark=!outer&&k>0.55,tc=dark?'#0b0b0b':'#f3f3f1',sc=dark?'#0b0b0b':'#b4b4ae';
-    var cx=z[1]+z[3]/2,ty=outer?z[2]+30:z[2]+z[4]/2-6,big=z[3]>180&&!outer?40:outer?22:30;
-    var lbl=outer?'GRANDE SP '+n:null;
-    return'<g class="zona'+(on?' on':'')+'" data-v="'+esc(z[0])+'" tabindex="0" role="button" aria-label="'+esc(z[0])+': '+n+' candidatos"><rect x="'+z[1]+'" y="'+z[2]+'" width="'+z[3]+'" height="'+z[4]+'" rx="6" fill="'+fill+'" stroke="'+(on?'#ffc400':'#2a2a2a')+'" stroke-width="'+(on?4:2)+'"/>'+
-     (outer?'<text x="'+(z[1]+16)+'" y="'+(z[2]+28)+'" fill="#f3f3f1" class="zl">GRANDE SP</text><text x="'+(z[1]+z[3]-16)+'" y="'+(z[2]+30)+'" text-anchor="end" fill="#ffc400" class="zn" style="font-size:30px">'+n+'</text>'
-      :'<text x="'+cx+'" y="'+ty+'" text-anchor="middle" fill="'+tc+'" class="zn" style="font-size:'+big+'px">'+n+'</text><text x="'+cx+'" y="'+(ty+22)+'" text-anchor="middle" fill="'+sc+'" class="zl">'+esc(z[0].toUpperCase())+'</text>')+'</g>';}).join('');
-  $('d-mapa').innerHTML='<svg viewBox="0 0 600 400" class="mapa" role="img" aria-label="Candidatos por região do estado de São Paulo">'+g+'<rect x="238" y="48" width="342" height="250" rx="10" fill="none" stroke="#55554f" stroke-dasharray="6 6" pointer-events="none"/>'+'<text x="572" y="68" text-anchor="end" class="zc">CAPITAL</text></svg><p class="mapa-tot"><b>'+tot+'</b> candidatos no estado de SP'+(atual?' · filtrando <b>'+esc(atual)+'</b>':'')+'</p>';}
+function mapa(m){var max=Math.max.apply(null,ZONAS.map(function(z){return m[z[0]]||0}).concat([1]));
+  return'<svg viewBox="0 0 600 400" role="img" aria-label="Candidatos por região">'+ZONAS.map(function(z){var n=m[z[0]]||0,k=n/max,outer=z[0]==='Grande SP';
+    var fill=outer?(n?'rgba(255,196,0,'+(0.08+0.3*k).toFixed(2)+')':'#121211'):(n?'rgba(255,196,0,'+(0.22+0.78*k).toFixed(2)+')':'#1a1a19');
+    var dark=!outer&&k>0.55,tc=dark?'#0b0b0b':'#f3f3f1',scl=dark?'#0b0b0b':'#b4b4ae',cx=z[1]+z[3]/2,ty=z[2]+z[4]/2-4,big=z[3]>180&&!outer?40:30;
+    return'<g class="zona" data-reg="'+esc(z[0])+'" tabindex="0" role="button" aria-label="'+esc(z[0])+': '+n+'"><rect x="'+z[1]+'" y="'+z[2]+'" width="'+z[3]+'" height="'+z[4]+'" rx="8" fill="'+fill+'" stroke="#2a2a2a" stroke-width="2"/>'+
+      (outer?'<text x="'+(z[1]+16)+'" y="'+(z[2]+30)+'" fill="#f3f3f1" class="zl">GRANDE SP</text><text x="'+(z[1]+z[3]-16)+'" y="'+(z[2]+32)+'" text-anchor="end" fill="#ffc400" class="zn" style="font-size:30px">'+n+'</text>'
+      :'<text x="'+cx+'" y="'+ty+'" text-anchor="middle" fill="'+tc+'" class="zn" style="font-size:'+big+'px">'+n+'</text><text x="'+cx+'" y="'+(ty+22)+'" text-anchor="middle" fill="'+scl+'" class="zl">'+esc(z[0].toUpperCase())+'</text>')+'</g>'}).join('')+
+    '<rect x="238" y="48" width="342" height="250" rx="10" fill="none" stroke="#55554f" stroke-dasharray="6 6" pointer-events="none"/><text x="572" y="68" text-anchor="end" class="zc">CAPITAL</text></svg>';}
+function cardVaga(v){var it=INT[v.id]||[],sl=it.filter(function(c){return c.status==='Selecionado'}).length,ag=it.filter(function(c){return c.status==='Interessado'}).length,d=d0(v.data_inicio),q=v.quantidade||0;
+  return'<a class="job'+(v.status!=='Aberta'?' enc':'')+'" href="#vaga/'+esc(v.id)+'" style="text-decoration:none;color:inherit"><div class="dt"><b>'+d.getUTCDate()+'</b><span>'+MS[d.getUTCMonth()]+'</span></div><div class="bd"><div class="t"><h3>'+esc(v.titulo)+'</h3>'+(ag?'<span class="pill match">'+ag+' novo'+(ag>1?'s':'')+'</span>':'')+'</div>'+
+    '<div class="cid">'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+'</div><div class="ln sm">'+it.length+' interessado'+(it.length===1?'':'s')+' · '+sl+(q?' de '+q:'')+' selecionado'+(sl===1?'':'s')+'</div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div></a>';}
+function telaInicio(){sec('s-inicio');var sem=Date.now()-7*864e5,ab=VAGAS.filter(function(v){return v.status==='Aberta'}),pd=pendentes();
+  var porReg=todos.reduce(function(m,c){m[c.regiao]=(m[c.regiao]||0)+1;return m},{}),porF=todos.reduce(function(m,c){(c.funcoes||[]).forEach(function(f){m[f]=(m[f]||0)+1});return m},{});
+  var fs=Object.keys(porF).map(function(k){return[k,porF[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8),mx=fs.length?fs[0][1]:1;
+  var h='<div class="oi"><small>'+esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+'</small><b>'+esc($('top-nm').textContent)+'</b></div>';
+  h+='<div class="kpis"><a class="kpi" href="#candidatos"><b>'+todos.length+'</b><span>Candidatos</span></a><a class="kpi hl" href="#candidatos/novos"><b>'+todos.filter(function(c){return new Date(c.created_at)>sem}).length+'</b><span>Novos nesta semana</span></a>'+
+     '<a class="kpi al" href="#candidatos/st/Novo"><b>'+todos.filter(function(c){return c.status==='Novo'}).length+'</b><span>Para avaliar</span></a><a class="kpi" href="#vagas"><b>'+ab.length+'</b><span>Vagas abertas</span></a></div>';
+  h+='<div class="grid2" style="margin-top:28px"><div>';
+  if(pd.length)h+='<div class="sec"><h2 class="h">Responder candidaturas</h2><div class="pend">'+pd.map(function(v){var n=(INT[v.id]||[]).filter(function(c){return c.status==='Interessado'}).length;return'<a href="#vaga/'+esc(v.id)+'"><span class="n">'+n+'</span><span><b>'+esc(v.titulo)+'</b><small>'+n+(n===1?' pessoa esperando':' pessoas esperando')+' resposta · '+esc(dCurta(v.data_inicio))+'</small></span><span class="go">›</span></a>'}).join('')+'</div></div>';
+  h+='<div class="sec"><div class="cab" style="margin:0 0 14px"><h2 class="h" style="margin:0">Vagas abertas</h2><a class="btn sm" href="#vagas/nova">+ Nova vaga</a></div><div class="jobs">'+(ab.length?ab.slice(0,4).map(cardVaga).join(''):'<div class="vazio">Nenhuma vaga aberta. Publique uma vaga e ela aparece para todos os profissionais cadastrados.</div>')+'</div></div>';
+  var ult=todos.slice(0,5);
+  h+='<div class="sec"><div class="cab" style="margin:0 0 14px"><h2 class="h" style="margin:0">Últimos cadastros</h2><a class="link" href="#candidatos">Ver todos</a></div><div class="cands" style="grid-template-columns:1fr">'+(ult.length?ult.map(cardCand).join(''):'<div class="vazio">Ainda não há cadastros. Divulgue lisbonservice.com.br/trabalhe-conosco</div>')+'</div></div>';
+  h+='</div><div><div class="sec"><h2 class="h">Onde moram</h2><div class="painel-box mapa" id="ini-mapa">'+mapa(porReg)+'<p class="muted sm" style="margin:8px 0 0">Toque numa região para ver os candidatos dela.</p></div></div>';
+  h+='<div class="sec"><h2 class="h">Por função</h2><div class="painel-box bars">'+(fs.length?fs.map(function(x){return'<button type="button" class="barra" data-fun="'+esc(x[0])+'"><span class="t">'+esc(x[0])+'</span><span class="n">'+x[1]+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x[1]/mx*100))+'%"></span></span></button>'}).join(''):'<p class="muted" style="margin:0">Ainda sem dados.</p>')+'</div></div></div></div>';
+  $('s-inicio').innerHTML=h;}
+$('s-inicio').addEventListener('click',function(e){var z=e.target.closest('[data-reg]');if(z){limpaF();F.regiao=z.dataset.reg;location.hash='candidatos';return}
+  var b=e.target.closest('[data-fun]');if(b){limpaF();F.funcao=b.dataset.fun;location.hash='candidatos';return}
+  var c=e.target.closest('.cand');if(c&&!e.target.closest('.wa'))ficha(c.dataset.id);});
+$('s-inicio').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-reg]')){e.preventDefault();e.target.closest('[data-reg]').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
-function barras(id,filtro,m){var a=Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,8),max=a.length?a[0][1]:1,atual=$(filtro).value;
-  $(id).innerHTML=a.length?a.map(function(x){return'<button type="button" class="bar'+(atual===x[0]?' on':'')+'" data-f="'+filtro+'" data-v="'+esc(x[0])+'"><span><span class="t">'+esc(x[0])+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x[1]/max*100))+'%"></span></span></span><span class="n">'+x[1]+'</span></button>'}).join(''):'<p class="muted">Ainda sem candidatos.</p>';}
-document.querySelector('.dist').addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest('.zona')){ev.preventDefault();ev.target.closest('.zona').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-document.querySelector('.dist').addEventListener('click',function(ev){var zz=ev.target.closest('.zona');if(zz){var f=$('fr');f.value=(f.value===zz.dataset.v?'':zz.dataset.v);indicadores();desenha();return}var b=ev.target.closest('.bar');if(!b)return;var s=$(b.dataset.f);s.value=(s.value===b.dataset.v?'':b.dataset.v);indicadores();desenha();});
-
-function filtrados(){var q=$('q').value.trim().toLowerCase(),f=$('ff').value,rg=$('fr').value,st=$('fs').value,d=$('fd').value,i=$('fi').value,u=$('fu').value,w=$('fw').value,ft=$('ft').value;
+/* ---------- candidatos ---------- */
+function limpaF(){Object.keys(F).forEach(function(k){F[k]=k==='ordem'?'recentes':''});LOCAL=null;$('q').value=''}
+function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
   var l=todos.filter(function(c){
     if(q&&[c.nome,c.bairro,c.cidade,c.logradouro,c.cep,c.sobre,c.obs_admin,c.whatsapp].join(' ').toLowerCase().indexOf(q)<0)return false;
-    if(f&&c.funcoes.indexOf(f)<0)return false; if(rg&&c.regiao!==rg)return false; if(st&&c.status!==st)return false;
-    if(d&&c.disponibilidade.indexOf(d)<0)return false; if(u&&c.uniforme!==u)return false; if(w&&!c.aceite_whatsapp)return false;
-    if(ft==='1'&&!c.foto_path)return false; if(ft==='0'&&c.foto_path)return false;
-    if(i==='__outro'){if(!c.idioma_outro)return false}else if(i&&c.idiomas.indexOf(i)<0)return false;
-    return true;});
-  l.forEach(function(c){c._km=(VAGA&&c.lat!=null)?G.km(VAGA,c):null});var raio=+$('v-raio').value;if(VAGA&&raio)l=l.filter(function(c){return c._km!=null&&c._km<=raio});
-  if(VAGA&&ordem.k==='_km'){l.sort(function(a,b){return(a._km==null?1e9:a._km)-(b._km==null?1e9:b._km)});return l}
-  var k=ordem.k;l.sort(function(a,b){var x=a[k],y=b[k];if(Array.isArray(x)){x=x.join();y=y.join()}x=(x||'').toString().toLowerCase();y=(y||'').toString().toLowerCase();return x<y?-ordem.d:x>y?ordem.d:0});
+    if(F.status==='__novos'){if(new Date(c.created_at)<=sem)return false}else if(F.status&&c.status!==F.status)return false;
+    if(F.funcao&&(c.funcoes||[]).indexOf(F.funcao)<0)return false;if(F.regiao&&c.regiao!==F.regiao)return false;
+    if(F.disp&&(c.disponibilidade||[]).indexOf(F.disp)<0)return false;if(F.uni&&c.uniforme!==F.uni)return false;
+    if(F.idioma&&!((c.idiomas_nivel||{})[F.idioma]||(c.idiomas||[]).indexOf(F.idioma)>=0))return false;
+    if(F.genero&&c.genero!==F.genero)return false;if(F.veic&&!c.veiculo_proprio)return false;if(F.wa&&!c.aceite_whatsapp)return false;
+    if(F.foto==='1'&&!c.foto_path)return false;if(F.foto==='0'&&c.foto_path)return false;return true;});
+  l.forEach(function(c){c._km=(LOCAL&&c.lat!=null)?G.km(LOCAL,c):null});
+  if(LOCAL&&F.raio)l=l.filter(function(c){return c._km!=null&&c._km<=+F.raio});
+  if(F.ordem==='km'&&LOCAL)l.sort(function(a,b){return(a._km==null?1e9:a._km)-(b._km==null?1e9:b._km)});
+  else if(F.ordem==='nome')l.sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')});
   return l;}
-
-function linha(c){var f=c.foto_path&&fotos[c.foto_path],idi=c.idiomas.concat(c.idioma_outro?[c.idioma_outro]:[]);
-  return'<tr class="row'+(sel.has(c.id)?' sel':'')+'" data-id="'+esc(c.id)+'"><td><input type="checkbox" data-ck aria-label="Selecionar '+esc(c.nome)+'"'+(sel.has(c.id)?' checked':'')+'></td>'+
-  '<td><div class="av">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'—')+'</div></td>'+
-  '<td><div class="nm">'+esc(c.nome)+'</div><div class="sm">'+esc(tel(c.whatsapp))+'</div></td>'+(VAGA?'<td>'+(c._km!=null?'<span class="dist-km">'+fmtKm(c._km)+'</span>':'<span class="sm">sem CEP</span>')+'</td>':'')+
-  '<td>'+esc(c.regiao)+'<div class="sm">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+'</div></td>'+
-  '<td>'+c.funcoes.map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+'</td>'+
-  '<td class="sm">'+esc(c.experiencia)+'</td><td class="sm">'+esc(idi.join(', ')||'—')+'</td><td>'+esc(c.uniforme)+'</td>'+
-  '<td><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></td><td class="sm">'+esc(data(c.created_at))+'</td></tr>';}
-function fmtKm(k){return k<1?'menos de 1 km':(k<10?k.toFixed(1).replace('.',','):Math.round(k))+' km'}
-function cartao(c){var f=c.foto_path&&fotos[c.foto_path];
-  return'<button type="button" class="card" data-id="'+esc(c.id)+'"><div class="im">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'Sem foto')+'</div><div class="bd"><b>'+esc(c.nome)+'</b><span class="sm muted">'+(VAGA&&c._km!=null?'<span class="dist-km">'+fmtKm(c._km)+'</span> · ':'')+esc(c.regiao)+(c.bairro?' · '+esc(c.bairro):'')+'</span><div>'+c.funcoes.slice(0,3).map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+(c.funcoes.length>3?'<span class="pill">+'+(c.funcoes.length-3)+'</span>':'')+'</div><div><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span></div></div></button>';}
-
-function desenha(){var l=filtrados();
-  $('cnt-txt').textContent=l.length+' de '+todos.length+' candidatos';
-  var cols=[['','nos'],['','nos'],['Nome','nome']].concat(VAGA?[['Distância','_km']]:[]).concat([['Região','regiao'],['Funções','funcoes'],['Experiência','experiencia'],['Idiomas','idiomas'],['Camiseta','uniforme'],['Status','status'],['Cadastro','created_at']]);
-  if(!l.length){$('lista').innerHTML='<div class="empty">'+(todos.length?'Nenhum candidato com esses filtros.':'Ainda não há candidatos cadastrados. Divulgue a página lisbonservice.com.br/trabalhe-conosco/')+'</div>'}
-  else if(vista==='tabela'){$('lista').innerHTML='<div class="tbl-wrap"><table class="tbl"><thead><tr>'+cols.map(function(c,ix){if(ix===0)return'<th class="nos"><input type="checkbox" id="ck-all" aria-label="Selecionar todos"></th>';return'<th'+(c[1]==='nos'?' class="nos"':' data-ord="'+c[1]+'"')+'>'+c[0]+(ordem.k===c[1]?(ordem.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+l.map(linha).join('')+'</tbody></table></div>';
-    var all=$('ck-all');all.checked=l.length>0&&l.every(function(c){return sel.has(c.id)});all.addEventListener('change',function(){l.forEach(function(c){all.checked?sel.add(c.id):sel.delete(c.id)});desenha()});}
-  else{$('lista').innerHTML='<div class="cards">'+l.map(cartao).join('')+'</div>'}
-  $('bulk').hidden=sel.size===0;$('bulk-n').textContent=sel.size+(sel.size===1?' selecionado':' selecionados');}
-['q','ff','fr','fs','fd','fi','fu','fw','ft'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='ff'||id==='fr')indicadores();desenha()})});
-$('limpar').addEventListener('click',function(){['q','ff','fr','fs','fd','fi','fu','fw','ft'].forEach(function(id){$(id).value=''});indicadores();desenha()});
-document.querySelectorAll('[data-vista]').forEach(function(b){b.addEventListener('click',function(){vista=b.dataset.vista;document.querySelectorAll('[data-vista]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});desenha()})});
-
-$('lista').addEventListener('click',function(ev){
-  var th=ev.target.closest('th[data-ord]');if(th){var k=th.dataset.ord;ordem=ordem.k===k?{k:k,d:-ordem.d}:{k:k,d:k==='created_at'?-1:1};desenha();return}
-  var ck=ev.target.closest('[data-ck]');if(ck){var id=ck.closest('[data-id]').dataset.id;ck.checked?sel.add(id):sel.delete(id);desenha();return}
-  var r=ev.target.closest('[data-id]');if(r)ficha(r.dataset.id);});
-
-function obj(o){o=o||{};var k=Object.keys(o);return k.length?k.map(function(n){return n+' ('+o[n]+')'}).join(', '):'—'}
-function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;var f=c.foto_path&&fotos[c.foto_path],idi=c.idiomas.concat(c.idioma_outro?[c.idioma_outro]:[]);
-  var d=document.createElement('div');d.className='drawer';d.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Ficha do candidato"><button class="close" type="button" data-fecha>Fechar ✕</button>'+
-   '<div class="ph">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><h2>'+esc(c.nome)+'</h2>'+
-   '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+esc(wa(c))+'">Chamar no WhatsApp</a><span class="sm muted">'+esc(tel(c.whatsapp))+'</span></div>'+
-   '<dl><dt>Região</dt><dd>'+esc(c.regiao)+(VAGA&&c._km!=null?' · <b style="color:var(--accent)">'+fmtKm(c._km)+' da vaga</b>':'')+'</dd><dt>Endereço</dt><dd>'+esc([c.logradouro,c.bairro,c.cidade].filter(Boolean).join(' · '))+(c.cep?' · CEP '+esc(c.cep.slice(0,5)+'-'+c.cep.slice(5)):'')+'</dd>'+
-   '<dt>Funções</dt><dd>'+c.funcoes.map(function(x){return'<span class="pill a">'+esc(x)+'</span>'}).join('')+'</dd>'+
-   '<dt>Disponibilidade</dt><dd>'+esc(c.disponibilidade.join(', ')||'—')+'</dd><dt>Experiência</dt><dd>'+esc(c.experiencia)+'</dd>'+
-   '<dt>Sobre</dt><dd style="white-space:pre-wrap">'+esc(c.sobre||'—')+'</dd><dt>Idiomas</dt><dd>'+esc(c.idiomas_nivel&&Object.keys(c.idiomas_nivel).length?obj(c.idiomas_nivel)+(c.idioma_outro?', '+c.idioma_outro:''):(idi.join(', ')||'—'))+'</dd><dt>Habilidades</dt><dd>'+esc(obj(c.habilidades))+'</dd><dt>Gênero</dt><dd>'+esc(c.genero||'—')+'</dd><dt>Altura</dt><dd>'+esc(c.altura?String(c.altura).replace('.',',')+' m':'—')+'</dd><dt>Veículo próprio</dt><dd>'+(c.veiculo_proprio==null?'—':c.veiculo_proprio?'Sim':'Não')+'</dd><dt>Camiseta</dt><dd>'+esc(c.uniforme)+'</dd>'+
-   '<dt>Avisos de vaga</dt><dd>'+(c.aceite_whatsapp?'Aceita pelo WhatsApp':'Não quer avisos')+'</dd><dt>Cadastro</dt><dd>'+esc(data(c.created_at))+(c.updated_at?' · atualizado '+esc(data(c.updated_at)):'')+'</dd></dl>'+
-   '<div id="d-gal"></div><h3 style="margin:8px 0 0">Documentos e pagamento</h3><dl id="d-priv"><dt>…</dt><dd>Carregando…</dd></dl>'+
-   '<div><label class="s" for="d-st">Status</label><select id="d-st">'+STATUS.map(function(s){return'<option'+(s===c.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
-   '<div><label class="s" for="d-ob">Observações internas</label><textarea id="d-ob" rows="4" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea></div>'+
-   '<div class="acts"><button class="btn" type="button" data-salva>Salvar</button></div></div>';
-  document.body.appendChild(d);document.body.style.overflow='hidden';
-  sb.from('candidatos_dados').select('*').eq('id',c.id).maybeSingle().then(function(r){var x=r.data,box=d.querySelector('#d-priv');if(!box)return;
-    if(!x){box.innerHTML='<dt>—</dt><dd>Ainda não preencheu.</dd>';return}
-    function li(k,v){return'<dt>'+k+'</dt><dd>'+esc(v||'—')+'</dd>'}
-    box.innerHTML=li('Nascimento',x.data_nascimento?dt(x.data_nascimento):'')+li('CPF',x.cpf?x.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'')+li('RG',x.rg)+li('CNPJ',x.cnpj)+
-      li('Endereço completo',[c.logradouro,x.numero,x.complemento,c.bairro,c.cidade].filter(Boolean).join(', '))+li('Pix',x.pix_chave?(x.pix_tipo?x.pix_tipo+': ':'')+x.pix_chave:'')+
-      li('Banco',[x.banco,x.tipo_conta,x.agencia?'Ag. '+x.agencia:'',x.conta?'Conta '+x.conta:''].filter(Boolean).join(' · '))+li('Aparência',[x.etnia,x.cor_olhos?'olhos '+x.cor_olhos.toLowerCase():'',x.cor_cabelo?'cabelo '+x.cor_cabelo.toLowerCase():''].filter(Boolean).join(' · '));});
-  (function(){var fe=c.fotos_extra||{},ps=[];['evento','modelo','elenco'].forEach(function(k){(fe[k]||[]).forEach(function(p){ps.push(p)})});if(!ps.length)return;
-    sb.storage.from('candidatos').createSignedUrls(ps,3600).then(function(r){var g=d.querySelector('#d-gal');if(!g||!r.data)return;
-      g.innerHTML='<h3 style="margin:8px 0">Fotos de trabalhos</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+r.data.map(function(u){return'<a href="'+esc(u.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(u.signedUrl)+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></a>'}).join('')+'</div>'})})();
-  function fecha(){d.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc_)}
-  function esc_(e){if(e.key==='Escape')fecha()}document.addEventListener('keydown',esc_);
-  d.addEventListener('click',async function(ev){if(ev.target===d||ev.target.closest('[data-fecha]'))return fecha();
-    if(ev.target.closest('[data-salva]')){var st=d.querySelector('#d-st').value,ob=d.querySelector('#d-ob').value.trim()||null;
-      var r=await sb.from('candidatos').update({status:st,obs_admin:ob}).eq('id',c.id);if(r.error){toast('Não consegui salvar');return}
-      c.status=st;c.obs_admin=ob;toast('Salvo');fecha();indicadores();desenha();}});
-  d.querySelector('[data-fecha]').focus();}
-
+function cardCand(c){var on=sel.has(c.id);
+  return'<div class="cand'+(on?' on':'')+'" data-id="'+esc(c.id)+'" role="button" tabindex="0">'+(selModo?'<span class="ckb">'+(on?'✓':'')+'</span>':'')+'<div class="ft">'+foto(c)+'</div><div class="bd"><div class="nm">'+esc(c.nome)+'</div>'+
+    '<div class="lc">'+(c._km!=null?'<span class="tg km">'+fmtKm(c._km)+'</span> ':'')+esc([c.bairro,c.regiao].filter(Boolean).join(' · '))+'</div>'+
+    '<div class="fn"><span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span>'+(c.funcoes||[]).slice(0,2).map(function(f){return'<span class="tg">'+esc(f)+'</span>'}).join('')+((c.funcoes||[]).length>2?'<span class="tg">+'+(c.funcoes.length-2)+'</span>':'')+'</div></div>'+
+    (selModo?'':'<a class="wa" href="'+esc(wa(c))+'" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(c.nome)+'"><svg><use href="#i-wa"/></svg></a>')+'</div>';}
+function telaCand(){sec('s-candidatos');
+  var sem=Date.now()-7*864e5,cnt=function(s){return todos.filter(function(c){return s==='__novos'?new Date(c.created_at)>sem:c.status===s}).length};
+  $('chips-st').innerHTML=[['','Todos',todos.length],['__novos','Novos da semana',cnt('__novos')]].concat(STATUS.map(function(s){return[s,s==='Novo'?'Para avaliar':s,cnt(s)]})).map(function(x){return'<button type="button" data-st="'+x[0]+'" aria-pressed="'+(F.status===x[0])+'">'+esc(x[1])+'<span class="c">'+x[2]+'</span></button>'}).join('');
+  var at=Object.keys(NOMEF).filter(function(k){return F[k]});if(LOCAL)at.unshift('local');
+  $('f-n').hidden=!at.length;$('f-n').textContent=at.length;
+  $('ativos').innerHTML=at.map(function(k){var v=k==='local'?'Perto de: '+LOCAL.nome:k==='raio'?'Até '+F.raio+' km':k==='veic'?'Com veículo':k==='wa'?'Aceita avisos':k==='foto'?(F.foto==='1'?'Com foto':'Sem foto'):F[k];return'<button type="button" data-tira="'+k+'">'+esc(v)+' ✕</button>'}).join('')+(at.length?'<button type="button" data-tira="__tudo" style="background:none;border-color:var(--line);color:var(--soft)">Limpar tudo</button>':'');
+  var l=filtrados();$('cnt').textContent=l.length+(l.length===1?' candidato':' candidatos')+(l.length!==todos.length?' de '+todos.length:'');
+  $('b-sel').textContent=selModo?'Cancelar seleção':'Selecionar';
+  $('cands').innerHTML=l.length?l.map(cardCand).join(''):'<div class="vazio">'+(todos.length?'Ninguém com esses filtros.':'Ainda não há candidatos. Divulgue lisbonservice.com.br/trabalhe-conosco')+'</div>';
+  $('bulk').hidden=!selModo||!sel.size;$('bulk-n').textContent=sel.size+(sel.size===1?' selecionado':' selecionados');}
+var qT;$('q').addEventListener('input',function(){clearTimeout(qT);var v=this.value;qT=setTimeout(function(){F.q=v.trim();telaCand()},150)});
+$('chips-st').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;F.status=b.dataset.st;telaCand()});
+$('ativos').addEventListener('click',function(e){var b=e.target.closest('[data-tira]');if(!b)return;var k=b.dataset.tira;if(k==='__tudo'){var q=F.q,s=F.status;limpaF();F.q=q;F.status=s;$('q').value=q}else if(k==='local'){LOCAL=null;F.raio='';if(F.ordem==='km')F.ordem='recentes'}else F[k]='';telaCand()});
+$('b-sel').addEventListener('click',function(){selModo=!selModo;sel.clear();telaCand()});
+$('cands').addEventListener('click',function(e){if(e.target.closest('.wa'))return;var c=e.target.closest('.cand');if(!c)return;
+  if(selModo){sel.has(c.dataset.id)?sel.delete(c.dataset.id):sel.add(c.dataset.id);telaCand();return}ficha(c.dataset.id)});
+$('cands').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('cand'))e.target.click()});
+$('b-csv').addEventListener('click',function(){csv(filtrados())});
 function selecionados(){return todos.filter(function(c){return sel.has(c.id)})}
-$('bulk-st').addEventListener('change',async function(){var st=this.value;if(!st)return;var ids=Array.from(sel);
-  var r=await sb.from('candidatos').update({status:st}).in('id',ids);this.value='';if(r.error){toast('Não consegui mudar o status');return}
-  todos.forEach(function(c){if(sel.has(c.id))c.status=st});toast('Status alterado em '+ids.length);indicadores();desenha();});
+$('bulk-st').addEventListener('change',async function(){var st=this.value;if(!st)return;var ids=Array.from(sel);this.value='';
+  var r=await sb.from('candidatos').update({status:st}).in('id',ids);if(r.error)return toast('Não consegui mudar o status');
+  todos.forEach(function(c){if(sel.has(c.id))c.status=st});toast('Status alterado em '+ids.length);telaCand();});
 $('bulk-copia').addEventListener('click',function(){var t=selecionados().map(function(c){return c.nome+' — '+tel(c.whatsapp)}).join('\n');
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Lista copiada')},function(){prompt('Copie a lista:',t)})});
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Contatos copiados')},function(){prompt('Copie a lista:',t)})});
 $('bulk-csv').addEventListener('click',function(){csv(selecionados())});
-$('bulk-limpa').addEventListener('click',function(){sel.clear();desenha()});
-$('csv').addEventListener('click',function(){csv(filtrados())});
+$('bulk-x').addEventListener('click',function(){selModo=false;sel.clear();telaCand()});
 
-async function buscaVaga(){var t=$('v-end').value.trim();if(!t)return;$('v-info').textContent='Procurando o endereço da vaga…';
-  try{var v=await G.lugar(t);if(!v){$('v-info').textContent='Não encontrei esse endereço. Tente o CEP do local.';return}
-    VAGA=v;ordem={k:'_km',d:1};$('v-limpar').hidden=false;
-    var sem=todos.filter(function(c){return c.lat==null}).length;
-    $('v-info').textContent='Vaga: '+v.nome+'. Candidatos ordenados do mais perto para o mais longe (distância em linha reta).'+(sem?' '+sem+(sem===1?' candidato sem CEP fica':' candidatos sem CEP ficam')+' no fim da lista.':'');desenha();}
-  catch(x){$('v-info').textContent='Não consegui buscar o endereço agora. Tente de novo.'}}
-$('v-buscar').addEventListener('click',buscaVaga);$('v-end').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();buscaVaga()}});
-$('v-raio').addEventListener('input',desenha);
-$('v-limpar').addEventListener('click',function(){VAGA=null;$('v-end').value='';$('v-raio').value='';$('v-info').textContent='';this.hidden=true;ordem={k:'created_at',d:-1};desenha()});
-async function csv(l){var pv={};try{var r=await sb.from('candidatos_dados').select('*');(r.data||[]).forEach(function(x){pv[x.id]=x})}catch(e){}
-  l=l.map(function(r){var x=pv[r.id]||{};return Object.assign({},r,{_nasc:x.data_nascimento?dt(x.data_nascimento):'',_cpf:x.cpf,_rg:x.rg,_cnpj:x.cnpj,_num:x.numero,_comp:x.complemento,_pix:x.pix_chave?(x.pix_tipo||'')+' '+x.pix_chave:'',_banco:[x.banco,x.tipo_conta,x.agencia,x.conta].filter(Boolean).join(' / '),_gen:r.genero,_alt:r.altura,_veic:r.veiculo_proprio})});
-  var cols=[['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Região','regiao'],['Bairro','bairro'],['CEP','cep'],['Rua','logradouro'],['Funções','funcoes'],['Disponibilidade','disponibilidade'],['Experiência','experiencia'],['Sobre','sobre'],['Idiomas','idiomas'],['Outro idioma','idioma_outro'],['Camiseta','uniforme'],['Gênero','_gen'],['Nascimento','_nasc'],['CPF','_cpf'],['RG','_rg'],['CNPJ','_cnpj'],['Número','_num'],['Complemento','_comp'],['Pix','_pix'],['Banco','_banco'],['Altura','_alt'],['Veículo próprio','_veic'],['Aceita vagas no WhatsApp','aceite_whatsapp'],['Status','status'],['Observações','obs_admin'],['Cadastro','created_at']];
-  function cel(v){if(Array.isArray(v))v=v.join(', ');if(v===true)v='Sim';if(v===false)v='Não';v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
-  var s='﻿'+cols.map(function(c){return cel(c[0])}).join(';')+'\n'+l.map(function(r){return cols.map(function(c){return cel(c[1]==='created_at'?data(r.created_at):c[1]==='whatsapp'?tel(r.whatsapp):r[c[1]])}).join(';')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='candidatos-lisbon.csv';a.click();}
+$('b-filtros').addEventListener('click',function(){var h=folha('Filtros',$('tpl-filtros').content.cloneNode(true)),ct=h.ct,q=function(s){return ct.querySelector(s)};
+  var map={funcao:'#f-funcao',regiao:'#f-regiao',disp:'#f-disp',idioma:'#f-idioma',genero:'#f-genero',uni:'#f-uni',veic:'#f-veic',foto:'#f-foto',wa:'#f-wa',raio:'#f-raio',ordem:'#f-ordem'};
+  Object.keys(map).forEach(function(k){q(map[k]).value=F[k]});var novoLocal=LOCAL;if(LOCAL){q('#f-local').value=LOCAL.nome;q('#f-local-info').textContent='✓ '+LOCAL.nome}
+  q('[data-limpa]').addEventListener('click',function(){Object.keys(map).forEach(function(k){q(map[k]).value=k==='ordem'?'recentes':''});q('#f-local').value='';q('#f-local-info').textContent='';novoLocal=null});
+  q('[data-aplica]').addEventListener('click',async function(){var t=q('#f-local').value.trim();
+    if(t&&(!novoLocal||t!==novoLocal.nome)){q('#f-local-info').textContent='Procurando o endereço…';try{var v=await G.lugar(t);if(!v){q('#f-local-info').textContent='Não encontrei. Tente o CEP do local.';return}novoLocal=v}catch(x){q('#f-local-info').textContent='Não consegui buscar agora. Tente de novo.';return}}
+    if(!t)novoLocal=null;Object.keys(map).forEach(function(k){F[k]=q(map[k]).value});LOCAL=novoLocal;if(LOCAL&&F.ordem==='recentes')F.ordem='km';if(!LOCAL&&F.ordem==='km')F.ordem='recentes';h.fecha();telaCand();});});
 
-/* ---------- abas e vagas ---------- */
-var VAGAS=[],INT={},aba='cand';
-document.querySelectorAll('[data-aba]').forEach(function(b){b.addEventListener('click',function(){aba=b.dataset.aba;document.querySelectorAll('[data-aba]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});$('aba-cand').hidden=aba!=='cand';$('aba-vagas').hidden=aba!=='vagas';if(aba==='vagas')carregaVagas()})});
-function dt(d){if(!d)return'';var x=d.split('-');return x[2]+'/'+x[1]+'/'+x[0]}
-async function carregaVagas(){$('vg-cnt').textContent='Carregando vagas…';
-  var a=await sb.from('vagas').select('*').order('data_inicio',{ascending:false});
-  var b=await sb.from('candidaturas').select('vaga_id,candidato_id,status,created_at');
-  if(a.error){$('vg-cnt').textContent='Não consegui carregar as vagas.';return}
-  VAGAS=a.data||[];INT={};(b.data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});desenhaVagas();}
-function desenhaVagas(){var ab=VAGAS.filter(function(v){return v.status==='Aberta'}).length;
-  $('vg-cnt').textContent=VAGAS.length?ab+(ab===1?' vaga aberta':' vagas abertas')+' · '+VAGAS.length+' no total':'';
-  if(!VAGAS.length){$('vg-lista').innerHTML='<div class="empty">Nenhuma vaga ainda. Toque em "+ Nova vaga" para publicar a primeira. Ela aparece para todos os candidatos cadastrados.</div>';return}
-  $('vg-lista').innerHTML=VAGAS.map(function(v){var n=(INT[v.id]||[]).length,s=(INT[v.id]||[]).filter(function(c){return c.status==='Selecionado'}).length;
-    return'<button type="button" class="vgi'+(v.status!=='Aberta'?' enc':'')+'" data-vaga="'+esc(v.id)+'"><div><h3>'+esc(v.titulo)+'</h3><div class="m">'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+' · '+esc(dt(v.data_inicio))+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+esc(dt(v.data_fim)):'')+(v.quantidade?' · '+esc(v.quantidade)+' pessoas':'')+'</div><div style="margin-top:8px">'+v.funcoes.map(function(f){return'<span class="pill a">'+esc(f)+'</span>'}).join('')+'<span class="st st-'+(v.status==='Aberta'?'Novo':'Inativo')+'">'+esc(v.status)+'</span></div></div><div class="n"><b>'+n+'</b><span>interessados'+(s?' · '+s+' selecionados':'')+'</span></div></button>'}).join('');}
-$('vg-nova').addEventListener('click',function(){formVaga(null)});
-$('vg-lista').addEventListener('click',function(ev){var b=ev.target.closest('[data-vaga]');if(b)verVaga(b.dataset.vaga)});
-function abreDrawer(node){document.body.appendChild(node);document.body.style.overflow='hidden';var d=document.body.lastElementChild;
-  function fecha(){d.remove();document.body.style.overflow='';document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')fecha()}document.addEventListener('keydown',k);
-  d.addEventListener('click',function(ev){if(ev.target===d||ev.target.closest('[data-fecha]'))fecha()});return{d:d,fecha:fecha};}
-function formVaga(v){var h=abreDrawer($('tpl-vaga').content.cloneNode(true)),d=h.d,q=function(s){return d.querySelector(s)},LOC=v&&v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null;
-  if(v){q('[data-t]').textContent='Editar vaga';q('#vg-titulo').value=v.titulo;q('#vg-local').value=v.local_nome;q('#vg-cep').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'';q('#vg-ini').value=v.data_inicio||'';q('#vg-fim').value=v.data_fim||'';q('#vg-hor').value=v.horario||'';q('#vg-qtd').value=v.quantidade||'';q('#vg-rem').value=v.remuneracao||'';q('#vg-desc').value=v.descricao||'';q('#vg-uni').value=v.uniforme||'';q('#vg-extra').value=v.info_extra||'';q('#vg-pag').value=v.data_pagamento||'';q('#vg-st').value=v.status;
-    d.querySelectorAll('input[name=vf]').forEach(function(i){i.checked=v.funcoes.indexOf(i.value)>=0});q('#vg-cep-info').textContent=v.cidade?v.cidade:'';}
+/* ---------- ficha ---------- */
+function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
+  var vg=VAGAS.filter(function(v){return(INT[v.id]||[]).some(function(i){return i.candidato_id===c.id})});
+  var f=c.foto_path&&fotos[c.foto_path],idi=obj(c.idiomas_nivel)||(c.idiomas||[]).join(', ');if(c.idioma_outro)idi=(idi?idi+', ':'')+c.idioma_outro;
+  function li(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''}
+  var h='<div class="foto-g">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><div><h2 class="nome-g">'+esc(c.nome)+'</h2><p class="muted" style="margin:4px 0 0">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+(c._km!=null?' · <b style="color:var(--ac)">'+fmtKm(c._km)+'</b>':'')+'</p></div>'+
+    '<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a></div>'+
+    '<div><p class="l" style="font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px">Situação</p><div class="stseg" id="fx-st">'+STATUS.map(function(s){return'<button type="button" data-v="'+s+'" aria-pressed="'+(c.status===s)+'">'+s+'</button>'}).join('')+'</div></div>'+
+    '<div class="blk"><h3>Perfil</h3><dl class="dl">'+li('Funções',(c.funcoes||[]).join(', '))+li('Disponível',(c.disponibilidade||[]).join(', '))+li('Experiência',c.experiencia)+li('Sobre',c.sobre)+li('Idiomas',idi)+li('Habilidades',obj(c.habilidades))+
+      li('Gênero',c.genero)+li('Altura',c.altura?String(c.altura).replace('.',',')+' m':'')+li('Veículo',c.veiculo_proprio==null?'':c.veiculo_proprio?'Tem veículo próprio':'Não tem')+li('Camiseta',c.uniforme)+li('Avisos',c.aceite_whatsapp?'Aceita avisos de vaga no WhatsApp':'Não quer avisos')+li('Cadastro',data(c.created_at))+'</dl></div>'+
+    '<div class="blk"><h3>Documentos e pagamento</h3><dl class="dl" id="fx-priv"><dt>…</dt><dd>Carregando…</dd></dl></div>'+
+    '<div id="fx-gal"></div>'+
+    (vg.length?'<div class="blk"><h3>Candidaturas</h3><div style="display:grid;gap:8px">'+vg.map(function(v){var s=(INT[v.id]||[]).find(function(i){return i.candidato_id===c.id}).status;return'<a href="#vaga/'+esc(v.id)+'" data-fecha style="display:flex;justify-content:space-between;gap:10px;color:inherit;text-decoration:none"><span>'+esc(v.titulo)+' · <span class="muted">'+esc(dt(v.data_inicio))+'</span></span><b class="sm">'+esc(s==='Interessado'?'Aguardando':s)+'</b></a>'}).join('')+'</div></div>':'')+
+    '<div><label class="l" for="fx-ob" style="font-size:14px;font-weight:600;color:var(--soft)">Observações internas <span class="opt">(só você vê)</span></label><textarea id="fx-ob" rows="3" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea><button class="btn out" type="button" id="fx-salva" style="margin-top:10px">Salvar observação</button></div>';
+  var w=folha(c.nome,h),ct=w.ct;
+  ct.querySelector('#fx-st').addEventListener('click',async function(e){var b=e.target.closest('[data-v]');if(!b||b.dataset.v===c.status)return;var r=await sb.from('candidatos').update({status:b.dataset.v}).eq('id',c.id);
+    if(r.error)return toast('Não consegui salvar');c.status=b.dataset.v;ct.querySelectorAll('#fx-st button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});toast('Situação: '+c.status);rota();});
+  ct.querySelector('#fx-salva').addEventListener('click',async function(){var ob=ct.querySelector('#fx-ob').value.trim()||null;var r=await sb.from('candidatos').update({obs_admin:ob}).eq('id',c.id);if(r.error)return toast('Não consegui salvar');c.obs_admin=ob;toast('Observação salva')});
+  sb.from('candidatos_dados').select('*').eq('id',c.id).maybeSingle().then(function(r){var x=r.data,box=ct.querySelector('#fx-priv');if(!box)return;
+    if(!x){box.innerHTML='<dt>—</dt><dd>Ainda não preencheu.</dd>';return}
+    box.innerHTML=li('Nascimento',x.data_nascimento?dt(x.data_nascimento):'')+li('CPF',x.cpf?x.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'')+li('RG',x.rg)+li('CNPJ',x.cnpj)+
+      li('Endereço',[c.logradouro,x.numero,x.complemento,c.bairro,c.cidade].filter(Boolean).join(', ')+(c.cep?' · CEP '+c.cep.slice(0,5)+'-'+c.cep.slice(5):''))+li('Pix',x.pix_chave?(x.pix_tipo?x.pix_tipo+': ':'')+x.pix_chave:'')+
+      li('Banco',[x.banco,x.tipo_conta,x.agencia?'Ag. '+x.agencia:'',x.conta?'Conta '+x.conta:''].filter(Boolean).join(' · '))+li('Aparência',[x.etnia,x.cor_olhos?'olhos '+x.cor_olhos.toLowerCase():'',x.cor_cabelo?'cabelo '+x.cor_cabelo.toLowerCase():''].filter(Boolean).join(' · '))||'<dt>—</dt><dd>Sem dados.</dd>';});
+  var fe=c.fotos_extra||{},ps=[];['evento','modelo','elenco'].forEach(function(k){(fe[k]||[]).forEach(function(p){ps.push(p)})});
+  if(ps.length)sb.storage.from('candidatos').createSignedUrls(ps,3600).then(function(r){var g=ct.querySelector('#fx-gal');if(!g||!r.data)return;
+    g.innerHTML='<div class="blk"><h3>Fotos de trabalhos</h3><div class="gal-a">'+r.data.map(function(u){return'<a href="'+esc(u.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(u.signedUrl)+'" alt=""></a>'}).join('')+'</div></div>'});}
+
+/* ---------- vagas ---------- */
+function telaVagas(){sec('s-vagas');document.querySelectorAll('[data-sv]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.sv===segV))});
+  var l=VAGAS.filter(function(v){return v.status===segV});if(segV==='Encerrada')l=l.slice().reverse();
+  $('vg-lista').innerHTML=l.length?l.map(cardVaga).join(''):'<div class="vazio">'+(segV==='Aberta'?'Nenhuma vaga aberta. Toque em "+ Nova vaga".':'Nenhuma vaga encerrada.')+'</div>';}
+document.querySelectorAll('[data-sv]').forEach(function(b){b.addEventListener('click',function(){segV=b.dataset.sv;telaVagas()})});
+$('b-nova').addEventListener('click',function(){formVaga(null)});
+function formVaga(v){var w=folha(v?'Editar vaga':'Nova vaga',$('tpl-vaga').content.cloneNode(true)),ct=w.ct,q=function(s){return ct.querySelector(s)},LOC=v&&v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null;
+  if(v){q('#vg-titulo').value=v.titulo;q('#vg-local').value=v.local_nome;q('#vg-cep').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'';q('#vg-ini').value=v.data_inicio||'';q('#vg-fim').value=v.data_fim||'';q('#vg-hor').value=v.horario||'';q('#vg-qtd').value=v.quantidade||'';
+    q('#vg-rem').value=v.remuneracao||'';q('#vg-pag').value=v.data_pagamento||'';q('#vg-desc').value=v.descricao||'';q('#vg-uni').value=v.uniforme||'';q('#vg-extra').value=v.info_extra||'';q('#vg-cep-info').textContent=v.cidade||'';q('#vg-salva').textContent='Salvar alterações';
+    ct.querySelectorAll('input[name=vf]').forEach(function(i){i.checked=v.funcoes.indexOf(i.value)>=0});}
   q('#vg-cep').addEventListener('input',async function(){var x=this.value.replace(/\D/g,'');if(x.length>5)this.value=x.slice(0,5)+'-'+x.slice(5,8);if(x.length<8){LOC=null;q('#vg-cep-info').textContent='';return}
     q('#vg-cep-info').textContent='Buscando o CEP…';try{var e=await G.cep(x);if(!e){LOC=null;q('#vg-cep-info').textContent='CEP não encontrado.';return}
-      q('#vg-cep-info').textContent=[e.logradouro,e.bairro,e.cidade+' - '+e.uf].filter(Boolean).join(' · ');var c=await G.coords(e);LOC={cep:x,cidade:e.cidade,lat:c?c.lat:null,lng:c?c.lng:null};
+      q('#vg-cep-info').textContent='✓ '+[e.logradouro,e.bairro,e.cidade+' - '+e.uf].filter(Boolean).join(' · ');var c=await G.coords(e);LOC={cep:x,cidade:e.cidade,lat:c?c.lat:null,lng:c?c.lng:null};
       if(!c)q('#vg-cep-info').textContent+=' (sem localização: a distância não será calculada)';}catch(er){LOC=null;q('#vg-cep-info').textContent='Não consegui buscar o CEP agora.'}});
-  q('[data-salvavaga]').addEventListener('click',async function(){var e=q('#vg-err');e.textContent='';
-    var f=Array.prototype.slice.call(d.querySelectorAll('input[name=vf]:checked')).map(function(i){return i.value});
-    var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,horario:q('#vg-hor').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,remuneracao:q('#vg-rem').value.trim()||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,data_pagamento:q('#vg-pag').value||null,status:q('#vg-st').value,
+  ct.querySelector('form').addEventListener('submit',async function(ev){ev.preventDefault();var e=q('#vg-err');e.textContent='';
+    var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return i.value});
+    var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,horario:q('#vg-hor').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,
+      remuneracao:q('#vg-rem').value.trim()||null,data_pagamento:q('#vg-pag').value||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,
       cep:LOC?LOC.cep:null,cidade:LOC?LOC.cidade:null,lat:LOC?LOC.lat:null,lng:LOC?LOC.lng:null};
     if(row.titulo.length<3)return e.textContent='Escreva o título da vaga.';if(!f.length)return e.textContent='Escolha pelo menos uma função.';
     if(row.local_nome.length<2)return e.textContent='Escreva o local.';if(!row.data_inicio)return e.textContent='Escolha o primeiro dia.';
     if(row.data_fim&&row.data_fim<row.data_inicio)return e.textContent='O último dia não pode ser antes do primeiro.';
-    this.disabled=true;var r=v?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(row);this.disabled=false;
-    if(r.error){e.textContent='Não consegui salvar a vaga. Confira os campos.';return}
-    h.fecha();toast(v?'Vaga atualizada':'Vaga publicada');carregaVagas();});
+    var b=q('#vg-salva');b.disabled=true;var r=v?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(Object.assign({status:'Aberta'},row));b.disabled=false;
+    if(r.error)return e.textContent='Não consegui salvar a vaga. Confira os campos.';
+    w.fecha();toast(v?'Vaga atualizada':'Vaga publicada');await carrega();});
   q('#vg-titulo').focus();}
-function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v)return;var ints=(INT[id]||[]).slice(),loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null;
-  var lista=ints.map(function(i){var c=todos.find(function(x){return x.id===i.candidato_id});return{i:i,c:c,km:(c&&loc&&c.lat!=null)?G.km(loc,c):null}}).filter(function(x){return x.c});
+function textoDivulga(v){var n=v.data_fim&&v.data_fim>v.data_inicio?Math.round((d0(v.data_fim)-d0(v.data_inicio))/864e5)+1:1;
+  return'*VAGA LISBON: '+v.titulo+'*\n📍 '+v.local_nome+(v.cidade?' ('+v.cidade+')':'')+'\n📅 '+dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:'')+'\n'+(v.remuneracao?'💰 '+v.remuneracao+'\n':'')+(v.uniforme?'👕 '+v.uniforme+'\n':'')+
+    '\nCandidate-se pelo app da LISBON:\nhttps://lisbonservice.com.br/trabalhe-conosco/conta/#vaga/'+v.id;}
+function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toast('Vaga não encontrada');location.hash='vagas';return}
+  var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null;
+  var lista=(INT[id]||[]).map(function(i){var c=todos.find(function(x){return x.id===i.candidato_id});return{i:i,c:c,km:(c&&loc&&c.lat!=null)?G.km(loc,c):null}}).filter(function(x){return x.c});
   lista.sort(function(a,b){return(a.km==null?1e9:a.km)-(b.km==null?1e9:b.km)});
-  var w=document.createElement('div');w.className='drawer';w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Vaga"><button class="close" type="button" data-fecha>Fechar ✕</button><h2>'+esc(v.titulo)+'</h2>'+
-   '<dl><dt>Local</dt><dd>'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+'</dd><dt>Data</dt><dd>'+esc(dt(v.data_inicio))+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+esc(dt(v.data_fim)):'')+'</dd>'+(v.horario?'<dt>Horário</dt><dd>'+esc(v.horario)+'</dd>':'')+(v.quantidade?'<dt>Pessoas</dt><dd>'+esc(v.quantidade)+'</dd>':'')+(v.remuneracao?'<dt>Pagamento</dt><dd>'+esc(v.remuneracao)+'</dd>':'')+(v.uniforme?'<dt>Uniforme</dt><dd>'+esc(v.uniforme)+'</dd>':'')+(v.data_pagamento?'<dt>Paga em</dt><dd>'+esc(dt(v.data_pagamento))+'</dd>':'')+(v.info_extra?'<dt>Extras</dt><dd>'+esc(v.info_extra)+'</dd>':'')+'<dt>Funções</dt><dd>'+v.funcoes.map(function(f){return'<span class="pill a">'+esc(f)+'</span>'}).join('')+'</dd><dt>Situação</dt><dd>'+esc(v.status)+'</dd></dl>'+
-   '<div class="acts"><button class="btn" type="button" data-perto>Buscar candidatos perto</button><button class="btn ghost btn-sm" type="button" data-edita>Editar</button><button class="btn ghost btn-sm" type="button" data-encerra>'+(v.status==='Aberta'?'Encerrar vaga':'Reabrir vaga')+'</button></div>'+
-   '<h2 style="font-size:24px;margin-top:8px">Interessados ('+lista.length+')</h2><div class="ints">'+(lista.length?lista.map(function(x){var c=x.c,f=c.foto_path&&fotos[c.foto_path];
-     return'<div class="int"><div class="av">'+(f?'<img src="'+esc(f)+'" alt="">':'—')+'</div><div><b>'+esc(c.nome)+'</b><span class="sm">'+(x.km!=null?esc(fmtKm(x.km))+' · ':'')+esc(c.regiao)+' · '+esc(tel(c.whatsapp))+'</span><br><a target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Vi que você tem interesse na vaga "'+v.titulo+'" ('+dt(v.data_inicio)+'). Podemos conversar?'))+'">Chamar no WhatsApp</a></div>'+
-       '<select data-cst="'+esc(c.id)+'" aria-label="Situação de '+esc(c.nome)+'">'+['Interessado','Selecionado','Não selecionado'].map(function(s){return'<option'+(s===x.i.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'}).join(''):'<p class="muted">Ninguém marcou interesse ainda. Use "Buscar candidatos perto" para chamar quem combina.</p>')+'</div></div>';
-  var h=abreDrawer(w),d=h.d;
-  d.addEventListener('change',async function(ev){var s=ev.target.closest('[data-cst]');if(!s)return;var r=await sb.from('candidaturas').update({status:s.value}).eq('vaga_id',v.id).eq('candidato_id',s.dataset.cst);
-    if(r.error){toast('Não consegui salvar');return}(INT[v.id]||[]).forEach(function(c){if(c.candidato_id===s.dataset.cst)c.status=s.value});toast('Salvo');desenhaVagas();});
-  d.querySelector('[data-edita]').addEventListener('click',function(){h.fecha();formVaga(v)});
-  d.querySelector('[data-encerra]').addEventListener('click',async function(){var st=v.status==='Aberta'?'Encerrada':'Aberta';var r=await sb.from('vagas').update({status:st}).eq('id',v.id);if(r.error){toast('Não consegui');return}h.fecha();toast(st==='Aberta'?'Vaga reaberta':'Vaga encerrada');carregaVagas();});
-  d.querySelector('[data-perto]').addEventListener('click',function(){h.fecha();document.querySelector('[data-aba=cand]').click();
-    $('ff').value=v.funcoes.length===1?v.funcoes[0]:'';indicadores();
-    if(loc){VAGA={lat:loc.lat,lng:loc.lng,nome:v.local_nome};ordem={k:'_km',d:1};$('v-end').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):v.local_nome;$('v-limpar').hidden=false;$('v-info').textContent='Vaga: '+v.titulo+' ('+v.local_nome+'). Candidatos ordenados do mais perto para o mais longe.'}
-    else{$('v-info').textContent='Essa vaga não tem CEP, então não dá para calcular a distância. Edite a vaga e coloque o CEP do local.'}
-    desenha();window.scrollTo(0,0);});}
-sb.auth.getSession().then(function(g){if(g.data.session)entrar();else show('v-login')}).catch(function(){show('v-login')});
+  var sl=lista.filter(function(x){return x.i.status==='Selecionado'}).length;
+  function li(k,val){return val?'<dt>'+k+'</dt><dd>'+esc(val)+'</dd>':''}
+  var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+sl+(v.quantidade?' de '+v.quantidade:'')+' selecionado'+(sl===1?'':'s')+'</p></div>'+
+    '<div class="acts"><button class="btn" type="button" data-perto>Buscar candidatos perto</button><button class="btn wa-b" type="button" data-divulga>Copiar para o WhatsApp</button></div>'+
+    '<div class="acts"><button class="btn out sm" type="button" data-edita>Editar</button><button class="btn out sm" type="button" data-encerra>'+(v.status==='Aberta'?'Encerrar vaga':'Reabrir vaga')+'</button></div>'+
+    '<div class="blk"><h3>Detalhes</h3><dl class="dl">'+li('Local',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Data',dt(v.data_inicio)+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+dt(v.data_fim):''))+li('Horário',v.horario)+li('Pessoas',v.quantidade)+li('Pagamento',v.remuneracao)+li('Paga em',v.data_pagamento?dt(v.data_pagamento):'')+li('Funções',v.funcoes.join(', '))+li('Uniforme',v.uniforme)+li('Descrição',v.descricao)+li('Extras',v.info_extra)+'</dl></div>'+
+    '<h3 class="h" style="margin:4px 0 0">Interessados ('+lista.length+')</h3>'+
+    (lista.length?lista.map(function(x){var c=x.c;return'<div class="int" data-cid="'+esc(c.id)+'"><div class="ft">'+foto(c)+'</div><div class="bd"><div class="top-i"><b class="lk" data-ficha="'+esc(c.id)+'" style="cursor:pointer">'+esc(c.nome)+'</b><a class="wa" style="width:38px;height:38px" target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Sobre a vaga "'+v.titulo+'" ('+dt(v.data_inicio)+'): '))+'" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>'+
+      '<span class="muted sm">'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao)+'</span><div class="stseg c3">'+SC.map(function(s){return'<button type="button" data-v="'+s+'" aria-pressed="'+(x.i.status===s)+'">'+(s==='Interessado'?'Aguardando':s==='Não selecionado'?'Não':s)+'</button>'}).join('')+'</div></div></div>'}).join(''):'<div class="vazio-s">Ninguém se candidatou ainda. Use "Buscar candidatos perto" ou divulgue no WhatsApp.</div>');
+  var w=folha(v.titulo,h),ct=w.ct;
+  ct.addEventListener('click',async function(e){
+    var s=e.target.closest('.stseg [data-v]');if(s){var box=s.closest('[data-cid]'),cid=box.dataset.cid;var r=await sb.from('candidaturas').update({status:s.dataset.v}).eq('vaga_id',v.id).eq('candidato_id',cid);
+      if(r.error)return toast('Não consegui salvar');(INT[v.id]||[]).forEach(function(c){if(c.candidato_id===cid)c.status=s.dataset.v});box.querySelectorAll('.stseg button').forEach(function(b){b.setAttribute('aria-pressed',String(b===s))});toast('Salvo');$('nav-dot').hidden=!pendentes().length;rota();return}
+    var fx=e.target.closest('[data-ficha]');if(fx)return ficha(fx.dataset.ficha);
+    if(e.target.closest('[data-edita]')){w.fecha();formVaga(v);return}
+    if(e.target.closest('[data-encerra]')){var st=v.status==='Aberta'?'Encerrada':'Aberta';if(st==='Encerrada'&&!confirm('Encerrar esta vaga? Ela some do app dos profissionais.'))return;var r2=await sb.from('vagas').update({status:st}).eq('id',v.id);if(r2.error)return toast('Não consegui');w.fecha();toast(st==='Aberta'?'Vaga reaberta':'Vaga encerrada');await carrega();return}
+    if(e.target.closest('[data-divulga]')){var t=textoDivulga(v);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Texto copiado. Cole no grupo do WhatsApp.')},function(){prompt('Copie o texto:',t)});return}
+    if(e.target.closest('[data-perto]')){w.fecha();limpaF();F.funcao=v.funcoes.length===1?v.funcoes[0]:'';if(loc){LOCAL={lat:loc.lat,lng:loc.lng,nome:v.local_nome};F.ordem='km'}else toast('Essa vaga não tem CEP. Edite e coloque o CEP do local.');
+      if(location.hash==='#candidatos')telaCand();else location.hash='candidatos';}});}
+
+/* ---------- planilha ---------- */
+async function csv(l){var pv={};try{var r=await sb.from('candidatos_dados').select('*');(r.data||[]).forEach(function(x){pv[x.id]=x})}catch(e){}
+  var cols=[['Nome',function(c){return c.nome}],['WhatsApp',function(c){return tel(c.whatsapp)}],['Status',function(c){return c.status}],['Funções',function(c){return(c.funcoes||[]).join(', ')}],['Região',function(c){return c.regiao}],['Cidade',function(c){return c.cidade}],['Bairro',function(c){return c.bairro}],
+    ['Rua',function(c){return c.logradouro}],['Número',function(c,x){return x.numero}],['Complemento',function(c,x){return x.complemento}],['CEP',function(c){return c.cep}],['Gênero',function(c){return c.genero}],['Nascimento',function(c,x){return x.data_nascimento?dt(x.data_nascimento):''}],
+    ['CPF',function(c,x){return x.cpf}],['RG',function(c,x){return x.rg}],['CNPJ',function(c,x){return x.cnpj}],['Pix',function(c,x){return x.pix_chave?(x.pix_tipo||'')+' '+x.pix_chave:''}],['Banco',function(c,x){return[x.banco,x.tipo_conta,x.agencia,x.conta].filter(Boolean).join(' / ')}],
+    ['Disponibilidade',function(c){return(c.disponibilidade||[]).join(', ')}],['Experiência',function(c){return c.experiencia}],['Idiomas',function(c){return obj(c.idiomas_nivel)||(c.idiomas||[]).join(', ')}],['Habilidades',function(c){return obj(c.habilidades)}],
+    ['Camiseta',function(c){return c.uniforme}],['Altura',function(c){return c.altura}],['Veículo próprio',function(c){return c.veiculo_proprio}],['Aceita avisos',function(c){return c.aceite_whatsapp}],['Distância',function(c){return c._km!=null?fmtKm(c._km):''}],['Observações',function(c){return c.obs_admin}],['Cadastro',function(c){return data(c.created_at)}]];
+  function cel(v){if(v===true)v='Sim';if(v===false)v='Não';v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
+  var s='﻿'+cols.map(function(c){return cel(c[0])}).join(';')+'\n'+l.map(function(c){var x=pv[c.id]||{};return cols.map(function(k){return cel(k[1](c,x))}).join(';')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='candidatos-lisbon.csv';a.click();}
+
+/* ---------- conta ---------- */
+function copia(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)},function(){prompt('Copie:',t)})}
+$('s-conta').addEventListener('click',async function(e){var b=e.target.closest('[data-ac]');if(!b)return;var a=b.dataset.ac;
+  if(a==='senha')trocaSenha();else if(a==='atualiza'){await carrega();toast('Dados atualizados')}else if(a==='csv')csv(todos);
+  else if(a==='link-cad')copia('Quer trabalhar em feiras e eventos com a LISBON? Faça seu cadastro: https://lisbonservice.com.br/trabalhe-conosco/','Link copiado. Cole no WhatsApp ou no Instagram.');
+  else if(a==='ver-cad')window.open('/trabalhe-conosco/','_blank');else if(a==='site')window.open('/','_blank');
+  else if(a==='sair'){await sb.auth.signOut();location.hash='';view('v-login')}});
+/* ---------- rotas ---------- */
+function rota(){if($('v-app').hidden)return;var h=location.hash.replace(/^#/,'');
+  if(h==='candidatos/novos'){limpaF();F.status='__novos';history.replaceState(null,'','#candidatos');h='candidatos'}
+  if(/^candidatos\/st\//.test(h)){limpaF();F.status=decodeURIComponent(h.slice(14));history.replaceState(null,'','#candidatos');h='candidatos'}
+  if(h==='vagas/nova'){history.replaceState(null,'','#vagas');telaVagas();return formVaga(null)}
+  if(/^vaga\//.test(h)){var id=h.slice(5);history.replaceState(null,'','#vagas');document.querySelectorAll('.sheet').forEach(function(s){s.remove()});telaVagas();return verVaga(id)}
+  if(h==='conta')return sec('s-conta');if(h==='candidatos')return telaCand();if(h==='vagas')return telaVagas();telaInicio();}
+window.addEventListener('hashchange',function(){document.querySelectorAll('.sheet').forEach(function(s){s.remove()});document.body.style.overflow='';selModo=false;sel.clear();$('bulk').hidden=true;rota();window.scrollTo(0,0)});
+sb.auth.getSession().then(function(g){if(g.data.session)entrar();else view('v-login')}).catch(function(){view('v-login')});
 })();
 </script>
 </body>
