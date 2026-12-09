@@ -326,6 +326,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <!-- início -->
     <section id="s-inicio" hidden>
       <div id="ini-alerta" class="alerta" hidden><b>Complete seu perfil</b><span class="muted">Para ver as vagas e se candidatar, preencha seus dados. Leva uns 3 minutos.</span><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>
+      <div class="alerta" id="ini-push" hidden><b>🔔 Ative as notificações</b><span class="muted">Receba no celular as vagas perto de você e o aviso quando for aprovado(a).</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-push>Ativar</button><button class="btn dark" type="button" id="push-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="alerta inst" id="ini-inst" hidden><b>Instale o app da LISBON</b><span class="muted">Abra as vagas direto da tela do seu celular, como um aplicativo.</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-instala>Instalar</button><button class="btn dark" type="button" id="inst-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="sec" id="ini-cand" hidden><h2 class="h">Minhas candidaturas</h2><div class="jobs" id="ini-cand-l"></div><a class="btn dark mais" href="#jobs">Ver todas as candidaturas</a></div>
       <div class="sec" id="ini-perto" hidden><h2 class="h">Trabalhos perto de você</h2><div class="jobs" id="ini-perto-l"></div></div>
@@ -617,7 +618,7 @@ function dBr(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function dias(v){if(!v.data_fim||v.data_fim<=v.data_inicio)return 1;return Math.round((d0(v.data_fim)-d0(v.data_inicio))/864e5)+1}
 function kmTxt(k){return k<1?'<1':(k<10?k.toFixed(1).replace('.',','):String(Math.round(k)))}
 function kmBloco(v){return v._km==null?'<div class="km nd"><b>—</b><span>km</span></div>':'<div class="km"><b>'+kmTxt(v._km)+'</b><span>km</span></div>'}
-var ST={Convidado:['Convite!','match'],Recusou:['Recusado','enc'],Interessado:['Aguardando','int'],Selecionado:['Selecionado(a)','sel'],'Não selecionado':['Não selecionado(a)','nao']};
+var ST={Convidado:['Convite!','match'],Recusou:['Recusado','enc'],Interessado:['Aguardando aprovação','int'],Selecionado:['Aprovado(a)','sel'],'Não selecionado':['Não aprovado(a)','nao']};
 function pill(v){var m=MIN[v.id];if(m&&m.status==='Selecionado'&&m.pago)return'<span class="pill sel">Pago</span>';if(m&&m.status==='Selecionado'&&m.valor!=null&&m.compareceu!==false)return'<span class="pill int">A receber</span>';if(m)return'<span class="pill '+ST[m.status][1]+'">'+ST[m.status][0]+'</span>';
   if(v.status!=='Aberta')return'<span class="pill enc">Encerrada</span>';return v._match?'<span class="pill match">Combina</span>':''}
 function cartao(v){var n=dias(v);
@@ -632,9 +633,11 @@ function falta(){return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
 document.addEventListener('click',async function(e){if(!e.target.closest('[data-push]')||!user)return;var r=await window.LisbonApp.ativarPush(sb,user.id,'conta');
   toast(r==='ok'?'Notificações ativadas!':r==='negado'?'Você bloqueou as notificações. Libere nas configurações do navegador.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':'Não consegui ativar agora.');estadoPush();});
-async function estadoPush(){var on=await window.LisbonApp.pushAtivo();$('push-box').hidden=on||!CAD;$('pf-push-t').textContent=on?'Notificações ativadas ✓':'Ativar notificações';}
+async function pushInicio(){var b=$('ini-push');if(!b)return;var nao=false;try{nao=!!localStorage.getItem('lisbon_push_nao')}catch(x){}b.hidden=true;if(!CAD||nao)return;var on=await window.LisbonApp.pushAtivo();b.hidden=on||!$('ini-inst').hidden;}
+async function estadoPush(){pushInicio();var on=await window.LisbonApp.pushAtivo();$('push-box').hidden=on||!CAD;$('pf-push-t').textContent=on?'Notificações ativadas ✓':'Ativar notificações';}
+$('push-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_push_nao','1')}catch(x){}$('ini-push').hidden=true});
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
-function telaInicio(){nav('inicio');sec('s-inicio');var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
+function telaInicio(){nav('inicio');sec('s-inicio');pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
   $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Faltam alguns dados no seu perfil';$('ini-alerta').querySelector('.muted').textContent='Agora pedimos também data de nascimento, CPF, número da casa e Pix. Complete para ser chamado.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
   var p=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
@@ -658,12 +661,12 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   h+='<div class="cta">';
   if(!CAD)h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
   else if(!m)h+=v.status==='Aberta'?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">Esta vaga foi encerrada.</div>';
-  else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada.</b><br><span class="muted">Se você for escolhido(a), a LISBON chama você no WhatsApp.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
+  else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada. Aguardando aprovação.</b><br><span class="muted">Você recebe um aviso quando a LISBON aprovar. Acompanhe em Meus jobs.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
   else if(m.status==='Convidado')h+='<div class="estado" style="border-color:var(--ac)"><b style="color:var(--ac)">A LISBON convidou você para este trabalho!</b><br><span class="muted">Se aceitar, você já entra na equipe.</span></div><button class="btn" type="button" data-resp="1">Aceitar convite</button><button class="link red" type="button" data-resp="0">Recusar</button>';
   else if(m.status==='Recusou')h+='<div class="estado muted">Você recusou este convite.</div>';
   else if(m.status==='Selecionado')h+=m.compareceu===false?'<div class="estado muted">Falta registrada neste trabalho.</div>':m.valor!=null?'<div class="estado"><b>Pagamento: '+brl(m.valor)+'</b><br><span class="'+(m.pago?'':'muted')+'" style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(v.data_pagamento?' em '+dBr(v.data_pagamento):''))+'</span>'+(m.diarias?'<br><span class="muted sm">'+String(m.diarias).replace('.',',')+' diária(s) trabalhada(s)</span>':'')+'</div>'
-     :'<div class="estado" style="border-color:rgba(95,208,138,.5)"><b style="color:var(--green)">Você está na equipe!</b><br><span class="muted">A LISBON vai chamar você no WhatsApp com o endereço e o horário.</span></div>';
-  else h+='<div class="estado muted">Desta vez você não foi selecionado(a). Continue de olho nas próximas vagas.</div>';
+     :'<div class="estado" style="border-color:rgba(95,208,138,.5)"><b style="color:var(--green)">Você foi aprovado(a)! Está na equipe.</b><br><span class="muted">A LISBON vai chamar você no WhatsApp com o endereço e o horário.</span></div>';
+  else h+='<div class="estado muted">Desta vez você não foi aprovado(a). Continue de olho nas próximas vagas.</div>';
   $('vaga-box').innerHTML=h+'</div>';}
 $('voltar').addEventListener('click',function(){if(history.length>1)history.back();else ir('inicio')});
 function brl(n){return'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -679,8 +682,8 @@ $('vaga-box').addEventListener('click',async function(ev){var rs=ev.target.close
 function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
     if(m&&m.status==='Convidado')ev.push({t:m.created_at,ico:'✉️',tit:'Você recebeu um convite!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. Toque para aceitar ou recusar.',v:v.id});
     if(m&&m.pago)ev.push({t:(m.pago_em?m.pago_em+'T12:00:00':m.updated_at),ico:'💰',tit:'Pagamento feito',txt:brl(m.valor||0)+' · '+v.titulo,v:v.id});
-    if(m&&m.status==='Selecionado'&&!m.pago)ev.push({t:m.updated_at||m.created_at,ico:'✅',tit:'Você foi selecionado(a)!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. A LISBON vai chamar você no WhatsApp.',v:v.id});
-    else if(m&&m.status==='Não selecionado')ev.push({t:m.updated_at||m.created_at,ico:'•',tit:'Vaga preenchida',txt:'Desta vez você não foi selecionado(a) para '+v.titulo+'.',v:v.id});
+    if(m&&m.status==='Selecionado'&&!m.pago)ev.push({t:m.updated_at||m.created_at,ico:'✅',tit:'Você foi aprovado(a)!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. A LISBON vai chamar você no WhatsApp.',v:v.id});
+    else if(m&&m.status==='Não selecionado')ev.push({t:m.updated_at||m.created_at,ico:'•',tit:'Candidatura não aprovada',txt:'Desta vez você não foi aprovado(a) para '+v.titulo+'.',v:v.id});
     else if(!m&&v.status==='Aberta'&&v._match)ev.push({t:v.created_at,ico:'📣',tit:'Nova vaga para você',txt:v.titulo+' · '+dCurta(v.data_inicio)+(v._km!=null?' · '+kmTxt(v._km)+' km':''),v:v.id});});
   return ev.filter(function(e){return e.t}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,30)}
 function visto(){try{return localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){return''}}
