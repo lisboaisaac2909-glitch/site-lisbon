@@ -603,6 +603,25 @@ button.kpi{font:inherit;cursor:pointer}
 .ae-t em{font-style:normal;font-size:12px;color:var(--ac);font-weight:600}
 .ae-b{flex:none;font:inherit;font-weight:700;font-size:14px;background:var(--ac);color:#0b0b0b;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
 .ae-b:disabled{opacity:.5}
+/* ações da vaga */
+.va-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.va-p{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;border:0;border-radius:16px;padding:14px 16px;min-height:64px;cursor:pointer;color:#0b0b0b}
+.va-p svg{width:26px;height:26px;flex:none}
+.va-p span{display:flex;flex-direction:column;font-weight:700;font-size:16px;line-height:1.2}
+.va-p small{font-weight:500;font-size:12.5px;opacity:.75;margin-top:2px}
+.va-p.va-am{background:var(--ac)}.va-p.va-wa{background:#25d366}
+.va-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.va-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;min-height:92px;cursor:pointer;text-align:center}
+.va-t svg{width:26px;height:26px;color:var(--ac)}
+.va-t span{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;line-height:1.2}
+.va-t small{font-weight:500;font-size:11px;color:var(--soft);margin-top:2px}
+.va-t:hover{border-color:var(--ac)}
+.va-t.hoje{border-color:var(--ac);background:rgba(255,196,0,.1)}
+.va-f{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.va-f button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:14px;background:transparent;border:0;color:var(--soft);padding:10px 6px;min-height:44px;border-radius:10px;cursor:pointer}
+.va-f button:hover{background:var(--card);color:var(--ink)}
+.va-f button.x{color:#ff8a7a}
+.va-f svg{width:18px;height:18px}
 </style>
 </head>
 <body class="adm">
@@ -755,7 +774,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209202044"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209202733"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1304,6 +1323,19 @@ function presenca(v,depois){var ds=diasLista(v),h0=hoje(),dia=ds.indexOf(h0)>=0?
     if(ds.length===1){var comp=novo==='c'?true:novo==='f'?false:null,i=(INT[v.id]||[]).find(function(x){return x.candidato_id===cid});
       if(i&&i.compareceu!==comp){var r2=await sb.from('candidaturas').update({compareceu:comp}).eq('vaga_id',v.id).eq('candidato_id',cid);if(!r2.error){i.compareceu=comp;calcHist()}}}
     render()})}
+var VI={ok:'<path d="M5 12l5 5L20 7"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 .8-.4 1.8c-3.6.3-7.7-3.8-7.4-7.4L10.2 7l.8 2z"/>',pres:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12l2 2 4-4"/>',rel:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',add:'<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.5-6 7-6s4.5 1 5.5 2M19 14v6M16 17h6"/>',perto:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',div:'<path d="M4 12l15-7-4 15-3-6z"/><path d="M12 14l7-9"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',fim:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',abre:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',din:'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>'};
+function vi(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+VI[n]+'</svg>'}
+function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
+  if(nInt||sl)h+='<div class="va-top">'+(nInt?'<button class="va-p va-am" type="button" data-varios>'+vi('ok')+'<span>Aprovar<small>'+nInt+' aguardando</small></span></button>':'')+
+    (sl?'<button class="va-p va-wa" type="button" data-confwa>'+vi('wa')+'<span>WhatsApp da equipe<small>'+nEnv+' de '+sl+' avisados</small></span></button>':'')+'</div>';
+  var T=[];
+  if(sl)T.push(['data-presenca','pres','Presença',nesteDia]);
+  if(sl)T.push(['data-pdf','rel','Relatório',false,'nome e CPF']);
+  if(sl)T.push(['data-irpag','din','Pagar']);
+  T.push(['data-addeq','add','Colocar pessoa']);T.push(['data-perto','perto','Buscar perto']);T.push(['data-divulga','div','Divulgar']);
+  h+='<div class="va-g">'+T.map(function(t){return'<button class="va-t'+(t[3]?' hoje':'')+'" type="button" '+t[0]+'>'+vi(t[1])+'<span>'+t[2]+(t[4]?'<small>'+t[4]+'</small>':'')+'</span></button>'}).join('')+'</div>';
+  h+='<div class="va-f"><button type="button" data-edita>'+vi('edit')+'Editar</button><button type="button" data-dup>'+vi('dup')+'Duplicar</button><button type="button" data-encerra class="'+(v.status==='Aberta'?'x':'')+'">'+vi(v.status==='Aberta'?'fim':'abre')+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>';
+  return h}
 function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toast('Vaga não encontrada');location.hash='vagas';return}
   var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null,lista=listaVaga(v),vp=VPRIV[v.id]||{};
   var sls=lista.filter(function(x){return x.i.status==='Selecionado'}),sl=sls.length,q=v.quantidade||0,cheia=q&&sl>=q;
@@ -1313,10 +1345,8 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
   function li(k,val){return val?'<dt>'+k+'</dt><dd>'+esc(val)+'</dd>':''}
   var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(dCurta(v.data_inicio))+(diasV(v)>1?' a '+esc(dCurta(v.data_fim)):'')+'</p></div>'+
     '<div class="cont'+(cheia?' ok':'')+'"><div class="cn"><b>'+sl+'</b>'+(q?'<span>/'+q+'</span>':'')+'</div><div><strong>'+(cheia?'Equipe completa ✓':q?'Faltam '+(q-sl)+' para completar':sl===1?'aprovado':'aprovados')+'</strong><small>'+nInt+' aguardando · '+nRes+' na reserva</small></div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div>'+
-    ((nInt||sl)?'<div class="acts">'+(nInt?'<button class="btn" type="button" data-varios>Aprovar vários ('+nInt+')</button>':'')+(sl?'<button class="btn wa-b" type="button" data-confwa>WhatsApp da equipe ('+sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length+'/'+sl+')</button>':'')+(sl?'<button class="btn'+(nesteDia?'':' out')+'" type="button" data-presenca>Lista de presença</button>':'')+(sl?'<button class="btn out" type="button" data-pdf>📋 Relatório da equipe (nome e CPF)</button>':'')+'</div>':'')+
-    '<div class="acts"><button class="btn out sm" type="button" data-addeq>+ Colocar pessoa na equipe</button><button class="btn out sm" type="button" data-perto>Buscar perto</button><button class="btn out sm" type="button" data-divulga>Divulgar no WhatsApp</button></div>'+
-    '<div class="acts"><button class="btn out sm" type="button" data-edita>Editar</button><button class="btn out sm" type="button" data-dup>Duplicar</button><button class="btn out sm" type="button" data-encerra>'+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>'+
-    (sl?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="acts" style="margin-top:12px">'+(aPagar||sls.some(function(x){return x.i.compareceu!==false&&!x.i.pago})?'<button class="btn sm pg-b" type="button" data-irpag>💰 Pagar a equipe</button>':'')+'<button class="btn out sm" type="button" data-pdf>📋 Relatório da equipe</button><button class="btn out sm" type="button" data-pix>Copiar lista de Pix</button></div></div>':'')+
+    vaAcoes(v,nInt,sl,sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length,nesteDia)+
+    (sl?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="va-f" style="border:0;padding-top:6px;justify-content:flex-start"><button type="button" data-pix style="flex:0 1 auto">'+vi('rel')+'Copiar lista de Pix</button></div></div>':'')+
     '<div class="blk"><h3>Detalhes</h3><dl class="dl">'+li('No app',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Endereço completo',vp.endereco)+li('Encontro / contato',vp.contato)+li('Data',dt(v.data_inicio)+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+dt(v.data_fim):''))+li('Horário',v.horario)+li('Pessoas',v.quantidade)+li('Pagamento',v.remuneracao)+li('Paga em',v.data_pagamento?dt(v.data_pagamento):'')+li('Funções',v.funcoes.join(', '))+li('Uniforme',v.uniforme)+li('Descrição',v.descricao)+li('Extras',v.info_extra)+'</dl></div>';
   if(!lista.length)h+='<h3 class="h gh">Candidatos da vaga</h3><div class="vazio-s">Ninguém na vaga ainda. Use "Buscar candidatos perto", convide pela ficha do candidato ou divulgue no WhatsApp.</div>';
   GRUPOS.forEach(function(g){var it=lista.filter(function(x){return grupoDe(x.i.status)===g[0]});if(!it.length)return;
