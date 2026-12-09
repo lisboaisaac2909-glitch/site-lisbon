@@ -684,7 +684,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209112925"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209113301"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1318,7 +1318,8 @@ function recado(ids){var semBloq=function(l){return l.filter(function(c){return!
     this.disabled=true;var r=await sb.from('recados').insert({titulo:t,texto:x,para:para}).select().single();
     if(r.error){this.disabled=false;return er.textContent='Não consegui enviar. Tente de novo.'}RECADOS.unshift(r.data);
     var f=await sb.functions.invoke('avisar',{body:{tipo:'recado',recado_id:r.data.id}});this.disabled=false;s.fecha();
-    var d=f.data||{};toast(f.error?'Recado salvo no app. O aviso no celular falhou.':'Recado enviado: '+(d.enviados||0)+' celular(es) avisado(s)');});}
+    var d=f.data||{};if(f.error){toast('Recado salvo no app. O aviso no celular falhou.');return}
+    folha('Recado enviado','<p style="margin:0;font-size:18px">✅ Recado enviado para <b>'+(d.pessoas||0)+(d.pessoas===1?' pessoa':' pessoas')+'</b></p><p style="margin:0">📱 <b>'+(d.ok||0)+'</b> '+((d.ok||0)===1?'celular recebeu':'celulares receberam')+' a notificação agora'+(d.falhou?' · '+d.falhou+' não '+(d.falhou===1?'entregue (celular desativado ou desinstalado)':'entregues (celulares desativados ou desinstalados)'):'')+'.</p><p class="muted" style="margin:0">Quem não ativou as notificações vê o recado na aba Notificações quando abrir o app.</p><button class="btn" type="button" data-fecha>Ok</button>');});}
 var PASSOS_N=['Seus dados','Contato e endereço','Trabalho e experiência','Sua foto','Pagamento e privacidade'];
 function faltaCad(c){var f=[];if(!c.foto_path)f.push('foto');if(!OKPAG.has(c.id))f.push('Pix');return f}
 async function semCadastro(){var r=await sb.rpc('contas_sem_cadastro');if(r.error)return toast('Não consegui buscar agora');var l=r.data||[];
