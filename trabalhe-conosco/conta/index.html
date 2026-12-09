@@ -272,6 +272,33 @@ html,body{overflow-x:hidden;max-width:100%}
 .nt-t{white-space:pre-line;line-height:1.45;overflow-wrap:anywhere}
 
 .aviso-vaga{background:rgba(245,196,0,.12);border:1px solid rgba(245,196,0,.45);color:var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.4}
+/* início: vagas em destaque */
+.itopo{margin:2px 0 16px}
+.it-l{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:16px}
+.it-l .st{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.it-l .st.ok{background:rgba(95,208,138,.13);color:var(--green)}.it-l .st.av{background:rgba(255,196,0,.13);color:var(--ac)}
+.it-h{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:46px;line-height:.95;margin:8px 0 14px}
+.it-h span{display:block;color:var(--ac)}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.fchips::-webkit-scrollbar{display:none}
+.fchips button{flex:none;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);white-space:nowrap}
+.fchips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
+.vdest{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px 18px}
+.vd-tag{display:flex;justify-content:space-between;align-items:center;min-height:26px;margin-bottom:6px}
+.nv{display:inline-block;background:var(--ac);color:#0b0b0b;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em;vertical-align:middle}
+.kmb{background:var(--card2);color:var(--ink);font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.vdest h3{margin:4px 0 8px;font-size:21px;line-height:1.25}
+.vd-ln{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--soft);font-size:14px}
+.vd-ln span{display:inline-flex;align-items:center;gap:6px}.vd-ln .ic{width:16px;height:16px;fill:currentColor}
+.vd-pe{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.vd-v{font-family:var(--fd);font-weight:900;font-size:38px;color:var(--ac);line-height:1;white-space:nowrap}
+.vd-v small{font-family:var(--ft);font-weight:500;font-size:14px;color:var(--soft);margin-left:4px}
+.vd-t{color:var(--ink);font-weight:600;font-size:15px}
+.vd-b{flex:none;width:auto!important;padding:13px 22px;min-height:48px}
+.vlin{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.vlin div{min-width:0;display:flex;flex-direction:column;gap:3px}.vlin b{font-size:17px}.vlin span{color:var(--soft);font-size:13.5px}
+.vlin em{font-style:normal;font-family:var(--fd);font-weight:900;font-size:27px;color:var(--ac);white-space:nowrap}
+/* barra de baixo no estilo novo (celular) */
+@media(max-width:979px){.nav{background:#0b0b0b}.nav a[aria-current="page"]{background:transparent;color:var(--ac);font-weight:700}.nav a[aria-current="page"]:hover{color:var(--ac)}}
 </style>
 </head>
 <body>
@@ -384,12 +411,14 @@ html,body{overflow-x:hidden;max-width:100%}
   <main class="app">
     <!-- início -->
     <section id="s-inicio" hidden>
+      <div class="itopo" id="ini-topo" hidden><div class="it-l"><span id="ini-oi"></span><span class="st" id="ini-st"></span></div><h1 class="it-h" id="ini-h"></h1><div class="fchips" id="ini-f" role="group" aria-label="Filtrar vagas"></div></div>
+      <div class="sec" id="ini-perto" hidden><div class="jobs" id="ini-perto-l"></div></div>
       <div id="ini-alerta" class="alerta" hidden><b>Complete seu perfil</b><span class="muted">Para ver as vagas e se candidatar, preencha seus dados. Leva uns 3 minutos.</span><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>
       <div class="alerta" id="ini-bloq" hidden style="border-color:rgba(255,107,91,.5);background:rgba(255,107,91,.08)"><b style="color:var(--red)">Sua conta está bloqueada</b><span class="muted">No momento você não pode se candidatar às vagas da LISBON. Se acha que houve um engano, fale com a gente.</span><a class="btn" href="https://wa.me/5511961941858" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
       <div class="alerta" id="ini-push" hidden><b>🔔 Ative as notificações</b><span class="muted">Receba no celular as vagas perto de você e o aviso quando for aprovado(a).</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-push>Ativar</button><button class="btn dark" type="button" id="push-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="alerta inst" id="ini-inst" hidden><b>Instale o app da LISBON</b><span class="muted">Abra as vagas direto da tela do seu celular, como um aplicativo.</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-instala>Instalar</button><button class="btn dark" type="button" id="inst-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="sec" id="ini-cand" hidden><h2 class="h">Minhas candidaturas</h2><div class="jobs" id="ini-cand-l"></div><a class="btn dark mais" href="#jobs">Ver todas as candidaturas</a></div>
-      <div class="sec" id="ini-perto" hidden><h2 class="h">Trabalhos perto de você</h2><div class="jobs" id="ini-perto-l"></div></div>
+
     </section>
 
     <!-- meus jobs -->
@@ -515,13 +544,13 @@ html,body{overflow-x:hidden;max-width:100%}
 
   <nav class="nav" aria-label="Menu">
     <a href="#inicio" data-nav="inicio"><svg><use href="#i-home"/></svg>Início</a>
-    <a href="#jobs" data-nav="jobs"><svg><use href="#i-job"/></svg>Meus jobs</a>
-    <a href="#notif" data-nav="notif"><svg><use href="#i-bell"/></svg>Notificações<span class="dot" id="notif-dot" hidden></span></a>
+    <a href="#jobs" data-nav="jobs"><svg><use href="#i-job"/></svg>Trabalhos</a>
+    <a href="#notif" data-nav="notif"><svg><use href="#i-bell"/></svg>Avisos<span class="dot" id="notif-dot" hidden></span></a>
     <a href="#perfil" data-nav="perfil"><svg><use href="#i-user"/></svg>Perfil</a>
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209154747"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209163500"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -751,11 +780,32 @@ async function pushInicio(){var b=$('ini-push');if(!b)return;var nao=false;try{n
 async function estadoPush(){pushInicio();var on=await window.LisbonApp.pushAtivo();$('push-box').hidden=on||!CAD;$('pf-push-t').textContent=on?'Notificações ativadas ✓':'Ativar notificações';}
 $('push-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_push_nao','1')}catch(x){}$('ini-push').hidden=true});
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
-function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
-  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
+function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto','ini-topo'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
+  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;$('ini-topo').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
-  var p=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
-  $('ini-perto-l').innerHTML=p.length?p.map(cartao).join(''):'<div class="vazio">Nenhuma vaga aberta agora. Quando a LISBON publicar um trabalho, ele aparece aqui.</div>';}
+  var todas=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
+  var temKm=CAD.lat!=null,FL=[['todas','Todas']];if(todas.some(function(v){return v._match})&&todas.some(function(v){return!v._match}))FL.push(['funcao',(CAD.funcoes&&CAD.funcoes.length===1)?CAD.funcoes[0]:'Minhas funções']);if(temKm)FL.push(['15','Até 15 km']);FL.push(['fds','Fim de semana']);
+  if(!FL.some(function(f){return f[0]===FINI}))FINI='todas';
+  function fds(v){var d=d0(v.data_inicio),f=v.data_fim&&v.data_fim>v.data_inicio?d0(v.data_fim):d;for(var x=new Date(d);x<=f;x.setUTCDate(x.getUTCDate()+1)){var w=x.getUTCDay();if(w===0||w===6)return true}return false}
+  var p=todas.filter(function(v){return FINI==='funcao'?v._match:FINI==='15'?(v._km!=null&&v._km<=15):FINI==='fds'?fds(v):true});
+  var hr=new Date().getHours(),nome=(CAD.nome||'').trim().split(/\s+/)[0]||'';
+  $('ini-topo').hidden=false;$('ini-oi').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(nome?', '+nome:'');
+  var st=$('ini-st');if(falta()){st.textContent='● Falta pouco';st.className='st av'}else{st.textContent='● Perfil completo';st.className='st ok'}
+  var n=p.length,l2=FINI==='todas'?(temKm?'perto de você':'abertas agora'):FINI==='15'?'até 15 km':FINI==='fds'?'no fim de semana':'na sua função';
+  $('ini-h').innerHTML=n?esc(n+(n===1?' vaga':' vagas'))+'<span>'+esc(l2)+'</span>':'Nenhuma vaga<span>'+esc(FINI==='todas'?'aberta agora':l2)+'</span>';
+  $('ini-f').innerHTML=todas.length?FL.map(function(f){return'<button type="button" data-fini="'+f[0]+'" aria-pressed="'+(f[0]===FINI)+'">'+esc(f[1])+'</button>'}).join(''):'';
+  $('ini-perto-l').innerHTML=n?p.map(function(v,i){return i===0?destaque(v):linhaVaga(v)}).join(''):'<div class="vazio">'+(todas.length?'Nenhuma vaga com esse filtro. Toque em <b>Todas</b> para ver as outras.':'Nenhuma vaga aberta agora. Quando a LISBON publicar um trabalho, ele aparece aqui.')+'</div>';}
+var FINI='todas';
+document.addEventListener('click',function(e){var b=e.target.closest('[data-fini]');if(!b)return;FINI=b.dataset.fini;telaInicio()});
+function valorV(v){var t=v.remuneracao||'',m=t.match(/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?/);if(!m)return null;return{v:'R$ '+m[1]+(m[2]&&m[2]!=='00'?','+m[2]:''),dia:/di[aá]ri|por dia|\/dia/i.test(t)}}
+function nova(v){return v.created_at&&(Date.now()-new Date(v.created_at).getTime())<48*36e5}
+function quando(v){var n=dias(v);return dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:'')}
+function destaque(v){var r=valorV(v);
+  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+(nova(v)?'<span class="nv">NOVA</span>':'<span></span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
+    '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+
+    '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">Candidatar</span></div></a>'}
+function linhaVaga(v){var r=valorV(v);
+  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+'</b><span>'+esc(dCurta(v.data_inicio)+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span></div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
 function telaJobs(){nav('jobs');sec('s-jobs');var m=minhas();
   $('jobs-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para se candidatar aos trabalhos.<br><br><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>':
     m.length?m.map(cartao).join(''):'<div class="vazio">Você ainda não se candidatou a nenhum trabalho.<br><br><a class="btn" href="#inicio">Ver trabalhos perto de você</a></div>';}

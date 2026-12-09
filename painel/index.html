@@ -269,6 +269,33 @@ html,body{overflow-x:hidden;max-width:100%}
 .nt-t{white-space:pre-line;line-height:1.45;overflow-wrap:anywhere}
 
 .aviso-vaga{background:rgba(245,196,0,.12);border:1px solid rgba(245,196,0,.45);color:var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.4}
+/* início: vagas em destaque */
+.itopo{margin:2px 0 16px}
+.it-l{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:16px}
+.it-l .st{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.it-l .st.ok{background:rgba(95,208,138,.13);color:var(--green)}.it-l .st.av{background:rgba(255,196,0,.13);color:var(--ac)}
+.it-h{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:46px;line-height:.95;margin:8px 0 14px}
+.it-h span{display:block;color:var(--ac)}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.fchips::-webkit-scrollbar{display:none}
+.fchips button{flex:none;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);white-space:nowrap}
+.fchips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
+.vdest{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px 18px}
+.vd-tag{display:flex;justify-content:space-between;align-items:center;min-height:26px;margin-bottom:6px}
+.nv{display:inline-block;background:var(--ac);color:#0b0b0b;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em;vertical-align:middle}
+.kmb{background:var(--card2);color:var(--ink);font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.vdest h3{margin:4px 0 8px;font-size:21px;line-height:1.25}
+.vd-ln{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--soft);font-size:14px}
+.vd-ln span{display:inline-flex;align-items:center;gap:6px}.vd-ln .ic{width:16px;height:16px;fill:currentColor}
+.vd-pe{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.vd-v{font-family:var(--fd);font-weight:900;font-size:38px;color:var(--ac);line-height:1;white-space:nowrap}
+.vd-v small{font-family:var(--ft);font-weight:500;font-size:14px;color:var(--soft);margin-left:4px}
+.vd-t{color:var(--ink);font-weight:600;font-size:15px}
+.vd-b{flex:none;width:auto!important;padding:13px 22px;min-height:48px}
+.vlin{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.vlin div{min-width:0;display:flex;flex-direction:column;gap:3px}.vlin b{font-size:17px}.vlin span{color:var(--soft);font-size:13.5px}
+.vlin em{font-style:normal;font-family:var(--fd);font-weight:900;font-size:27px;color:var(--ac);white-space:nowrap}
+/* barra de baixo no estilo novo (celular) */
+@media(max-width:979px){.nav{background:#0b0b0b}.nav a[aria-current="page"]{background:transparent;color:var(--ac);font-weight:700}.nav a[aria-current="page"]:hover{color:var(--ac)}}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -711,7 +738,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209154747"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209163500"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
