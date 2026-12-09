@@ -604,7 +604,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209044914"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -630,6 +630,20 @@ var evt=null,ouvintes=[];
 var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
 var reg=null;
+/* atualização automática: quando sai versão nova do site, recarrega (ou mostra aviso se a pessoa está preenchendo algo) */
+var verVista='';
+function checaVersao(){if(!window.LISBON_VER||!window.fetch)return;fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(!j||!j.v||j.v===window.LISBON_VER||j.v<window.LISBON_VER||j.v===verVista)return;verVista=j.v;
+  var ir=function(){location.replace(location.pathname+'?v='+j.v+location.hash)};
+  var ocupado=document.querySelector('.sheet')||document.body.classList.contains('travado')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+  var tentou='';try{tentou=sessionStorage.getItem('lisbon_ver_tentou')||''}catch(e){}
+  if(!ocupado&&tentou!==j.v){try{sessionStorage.setItem('lisbon_ver_tentou',j.v)}catch(e){}return ir()}
+  if(tentou===j.v&&!ocupado)return;
+  if(document.getElementById('lisbon-nova'))return;var b=document.createElement('button');b.id='lisbon-nova';b.type='button';b.textContent='Nova versão disponível · toque para atualizar';
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:200;background:#ffc400;color:#0b0b0b;border:0;border-radius:999px;padding:12px 18px;font:600 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)';
+  b.addEventListener('click',ir);document.body.appendChild(b)}).catch(function(){})}
+setTimeout(checaVersao,2500);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checaVersao()});setInterval(checaVersao,10*60e3);
+if(/[?&]v=/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(r){reg=r}).catch(function(){})}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;ouvintes.forEach(function(f){f()})});
 window.addEventListener('appinstalled',function(){evt=null;ouvintes.forEach(function(f){f()})});
