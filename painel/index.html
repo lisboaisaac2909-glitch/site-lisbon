@@ -31,11 +31,11 @@ textarea{min-height:110px;resize:vertical}
 .err{color:var(--red);min-height:0;margin:0;font-size:15px}
 .err:empty{display:none}
 .ok{background:rgba(95,208,138,.12);border:1px solid rgba(95,208,138,.4);color:#c9f2d7;padding:12px 14px;border-radius:12px;font-size:15px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;border:0;background:var(--ac);color:#0b0b0b;font-weight:600;font-size:17px;text-decoration:none;padding:0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--ac);color:#0b0b0b;font-weight:600;font-size:17px;text-decoration:none;padding:0 22px}
 .btn:disabled{opacity:.6}
-.btn.out{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.out{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.out:hover{border-color:var(--ac);color:var(--ac)}
 .btn.dark{background:var(--card2);color:var(--ink)}
-.btn.sm{min-height:42px;width:auto;font-size:15px;padding:0 18px}
+.btn.sm{min-height:42px;width:auto;font-size:15px;padding:0 16px;border-radius:12px}
 .link{background:none;border:0;padding:6px 0;color:var(--ac);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .link.red{color:var(--red)}
 
@@ -622,6 +622,20 @@ button.kpi{font:inherit;cursor:pointer}
 .va-f button:hover{background:var(--card);color:var(--ink)}
 .va-f button.x{color:#ff8a7a}
 .va-f svg{width:18px;height:18px}
+/* botões no estilo novo (painel) */
+.btn{border-radius:12px;font-size:15px;font-weight:700;min-height:48px;padding:0 16px;line-height:1.2;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.out{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.out:hover{border-color:var(--ac);color:var(--ac)}
+.btn.sm{min-height:42px;font-size:14px;padding:0 14px;border-radius:10px}
+.btn.wa-b,.btn.pg-b{border-radius:12px}
+.cand .btn.pg-b{border-radius:10px}
+.acts{gap:10px}.acts .btn{min-width:0;flex:1 1 140px}
+.fin-bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fin-bt .btn{width:100%}
+.btn-f{border-radius:10px}
+.seg{border-radius:14px}.seg button{border-radius:10px;padding:10px 16px}
+.pagar-card{border-radius:16px}
 </style>
 </head>
 <body class="adm">
@@ -686,7 +700,7 @@ button.kpi{font:inherit;cursor:pointer}
     </section>
     <section id="s-vagas" hidden>
       <div class="cab"><h1 class="h1">Vagas</h1><button class="btn sm" type="button" id="b-nova">+ Nova vaga</button></div>
-      <div class="seg" id="seg-vagas"><button type="button" data-sv="Aberta" aria-pressed="true">Abertas</button><button type="button" data-sv="Encerrada" aria-pressed="false">Encerradas</button><button type="button" data-sv="pag" aria-pressed="false">💰 Pagamentos</button></div>
+      <div class="seg" id="seg-vagas"><button type="button" data-sv="Aberta" aria-pressed="true">Abertas</button><button type="button" data-sv="Encerrada" aria-pressed="false">Encerradas</button><button type="button" data-sv="pag" aria-pressed="false">Pagamentos</button></div>
       <div class="jobs" id="vg-lista"></div>
     </section>
     <section id="s-conta" hidden>
@@ -774,7 +788,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209202733"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209203935"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1064,7 +1078,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
     '<div id="fx-gal"></div>'+
     (vg.length?'<div class="blk"><h3>Histórico na LISBON</h3>'+(function(){var x=HIST[c.id];return x?'<p class="sm" style="margin:0 0 12px">'+seloHtml(c.id)+' '+x.t+(x.t===1?' trabalho feito':' trabalhos feitos')+' · '+x.f+(x.f===1?' falta':' faltas')+(x.rec?' · recebeu '+brl(x.rec):'')+'</p>':''})()+'<div style="display:grid;gap:12px">'+vg.map(function(v){var it=(INT[v.id]||[]).find(function(i){return i.candidato_id===c.id}),a=AV[v.id+'|'+c.id];
       return'<a href="#vaga/'+esc(v.id)+'" style="display:grid;gap:2px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:10px"><span style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(v.titulo)+'</b><span class="sm">'+esc(ROT[it.status])+'</span></span><span class="muted sm">'+esc(dt(v.data_inicio))+(it.compareceu===false?' · faltou':it.diarias?' · '+String(it.diarias).replace('.',',')+' diária(s)':'')+(it.valor!=null&&it.compareceu!==false?' · '+brl(it.valor)+(it.pago?' pago':' a pagar'):'')+'</span>'+(a?'<span>'+estrelas(a.nota)+(a.comentario?' <span class="muted sm">'+esc(a.comentario)+'</span>':'')+'</span>':'')+'</a>'}).join('')+'</div></div>':'')+
-    '<button class="btn out" type="button" id="fx-senha">🔑 Senha da conta (esqueceu a senha)</button><div><label class="l" for="fx-ob" style="font-size:14px;font-weight:600;color:var(--soft)">Observações internas <span class="opt">(só você vê)</span></label><textarea id="fx-ob" rows="3" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea><button class="btn out" type="button" id="fx-salva" style="margin-top:10px">Salvar observação</button></div>'+(c.bloqueado?'':'<div style="border-top:1px solid var(--line);padding-top:16px"><button class="btn out" type="button" id="fx-bloq" style="color:var(--red);border-color:var(--red)">🚫 Bloquear conta</button><p class="muted sm" style="margin:8px 0 0">Use quando a pessoa faltar sem avisar ou não cumprir o combinado. Ela não poderá mais se candidatar.</p></div>');
+    '<button class="btn out" type="button" id="fx-senha">Senha da conta</button><div><label class="l" for="fx-ob" style="font-size:14px;font-weight:600;color:var(--soft)">Observações internas <span class="opt">(só você vê)</span></label><textarea id="fx-ob" rows="3" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea><button class="btn out" type="button" id="fx-salva" style="margin-top:10px">Salvar observação</button></div>'+(c.bloqueado?'':'<div style="border-top:1px solid var(--line);padding-top:16px"><button class="btn out" type="button" id="fx-bloq" style="color:var(--red);border-color:var(--red)">Bloquear conta</button><p class="muted sm" style="margin:8px 0 0">Use quando a pessoa faltar sem avisar ou não cumprir o combinado. Ela não poderá mais se candidatar.</p></div>');
   var w=folha(c.nome,h),ct=w.ct;
   if(c.foto_path)sb.storage.from('candidatos').createSignedUrl(c.foto_path,3600).then(function(r){var g=ct.querySelector('.foto-g img');if(g&&r.data)g.src=r.data.signedUrl});
   ct.querySelector('#fx-st').addEventListener('click',async function(e){var b=e.target.closest('[data-v]');if(!b||b.dataset.v===c.status)return;var r=await sb.from('candidatos').update({status:b.dataset.v}).eq('id',c.id);
@@ -1119,11 +1133,11 @@ function telaFin(){if(!mesFin)mesFin=hoje().slice(0,7);var it=[],pagos=[],custo=
     if(v.data_inicio.slice(0,7)===mesFin&&i.compareceu!==false&&i.valor!=null)custo+= +i.valor})});
   var tot=it.reduce(function(s,x){return s+ +(x.i.valor||0)},0),totP=pagos.reduce(function(s,x){return s+ +(x.i.valor||0)},0),sem=it.filter(function(x){return x.i.valor==null}).length;
   var grupos=[];it.forEach(function(x){var g=grupos.find(function(y){return y.v.id===x.v.id});if(!g)grupos.push(g={v:x.v,l:[]});g.l.push(x)});
-  function linha(x,pg){return'<button type="button" class="cand" data-pg="'+esc(x.v.id)+'|'+esc(x.c.id)+'"><div class="ft">'+foto(x.c)+'</div><div class="bd"><div class="nm">'+esc(x.c.nome)+'</div><div class="lc">'+esc(pg?x.v.titulo+' · pago em '+dt(x.i.pago_em):(x.i.diarias?String(x.i.diarias).replace('.',',')+' diária(s)':'Sem diárias registradas'))+'</div><div class="fn">'+(x.i.valor!=null?'<span class="st '+(pg?'st-Na equipe':'st-Novo')+'">'+brl(x.i.valor)+'</span>':'<span class="st st-Inativo">Sem valor</span>')+'</div></div>'+(pg?'<span class="go" style="color:var(--ac)">›</span>':'<span class="btn sm pg-b" style="pointer-events:none">💰 Pagar</span>')+'</button>'}
+  function linha(x,pg){return'<button type="button" class="cand" data-pg="'+esc(x.v.id)+'|'+esc(x.c.id)+'"><div class="ft">'+foto(x.c)+'</div><div class="bd"><div class="nm">'+esc(x.c.nome)+'</div><div class="lc">'+esc(pg?x.v.titulo+' · pago em '+dt(x.i.pago_em):(x.i.diarias?String(x.i.diarias).replace('.',',')+' diária(s)':'Sem diárias registradas'))+'</div><div class="fn">'+(x.i.valor!=null?'<span class="st '+(pg?'st-Na equipe':'st-Novo')+'">'+brl(x.i.valor)+'</span>':'<span class="st st-Inativo">Sem valor</span>')+'</div></div>'+(pg?'<span class="go" style="color:var(--ac)">›</span>':'<span class="btn sm pg-b" style="pointer-events:none">'+vi('din')+'Pagar</span>')+'</button>'}
   var h='<div class="fin" style="grid-column:1/-1"><div class="fin-m"><label class="l" for="fin-mes">Mês</label><input type="month" id="fin-mes" value="'+esc(mesFin)+'"></div>'+
     '<div class="kpis"><div class="kpi hl"><b>'+brl(tot)+'</b><span>A pagar agora ('+it.length+(it.length===1?' pessoa':' pessoas')+')'+(sem?' · '+sem+' sem valor':'')+'</span></div><div class="kpi"><b>'+brl(totP)+'</b><span>Pago em '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+brl(custo)+'</b><span>Custo das vagas de '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+VAGAS.filter(function(v){return v.data_inicio.slice(0,7)===mesFin}).length+'</b><span>Vagas no mês</span></div></div>';
   h+='<h2 class="h gh">A pagar</h2>'+(grupos.length?grupos.map(function(g){var t=g.l.reduce(function(s,x){return s+ +(x.i.valor||0)},0);
-      return'<div class="fin-g"><div class="fin-h"><div><b>'+esc(g.v.titulo)+'</b><small>'+esc(dt(g.v.data_inicio))+' · '+g.l.length+(g.l.length===1?' pessoa':' pessoas')+' · '+brl(t)+'</small></div><div class="acts"><button class="btn sm" type="button" data-pagatudo="'+esc(g.v.id)+'">Marcar todos como pagos</button><button class="btn out sm" type="button" data-pixv="'+esc(g.v.id)+'">Copiar Pix</button></div></div><div class="cands" style="grid-template-columns:1fr">'+g.l.map(function(x){return linha(x)}).join('')+'</div></div>'}).join('')
+      return'<div class="fin-g"><div class="fin-h"><div><b>'+esc(g.v.titulo)+'</b><small>'+esc(dt(g.v.data_inicio))+' · '+g.l.length+(g.l.length===1?' pessoa':' pessoas')+' · '+brl(t)+'</small></div><div class="fin-bt"><button class="btn sm" type="button" data-pagatudo="'+esc(g.v.id)+'">'+vi('ok')+'Pagar todos</button><button class="btn out sm" type="button" data-pixv="'+esc(g.v.id)+'">'+vi('dup')+'Copiar Pix</button></div></div><div class="cands" style="grid-template-columns:1fr">'+g.l.map(function(x){return linha(x)}).join('')+'</div></div>'}).join('')
     :'<div class="vazio">Nada a pagar. Quando você registrar o trabalho de alguém na vaga, aparece aqui até marcar como pago.</div>');
   h+='<h2 class="h gh">Pagos em '+esc(nomeMes(mesFin))+' <span>'+pagos.length+'</span></h2>'+(pagos.length?'<div class="cands" style="grid-template-columns:1fr">'+pagos.sort(function(a,b){return a.i.pago_em<b.i.pago_em?1:-1}).map(function(x){return linha(x,true)}).join('')+'</div>':'<div class="vazio-s">Nenhum pagamento registrado neste mês.</div>')+'</div>';
   $('vg-lista').innerHTML=h;
@@ -1356,7 +1370,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
       else if(gr==='res')ctrl='<div class="stseg c2"><button type="button" data-mv="Selecionado" class="hl">✓ Chamar para a equipe</button><button type="button" data-mv="Não selecionado">✕ Tirar</button></div>';
       else if(gr==='nao')ctrl='<div class="acts-i"><button class="link" type="button" data-mv="Reserva">Pôr na reserva</button><button class="link" type="button" data-mv="Selecionado">Aprovar</button></div>';
       else{var ok=env.indexOf(c.id)>=0;ctrl='<div class="acts-i"><a class="link" data-wconf="'+esc(c.id)+'" href="'+esc(wa(c,msgAprovado(v,c)))+'" target="_blank" rel="noopener" style="'+(ok?'color:var(--green)':'')+'">'+(ok?'✓ Confirmação enviada':'Mandar confirmação no WhatsApp')+'</a><button class="link" type="button" data-mv="Reserva">Mover p/ reserva</button><button class="link red" type="button" data-mv="Não selecionado">Tirar da equipe</button></div>';
-        trab=(x.i.compareceu!==false&&!x.i.pago?'<button type="button" class="btn sm pg-b" data-pagar>💰 Pagar'+(x.i.valor!=null?' '+brl(x.i.valor):'')+'</button>':'')+'<button type="button" class="trab" data-trab>'+(x.i.compareceu===false?'<span class="st st-Inativo">Faltou</span>':x.i.valor!=null?(x.i.pago?'<span class="st st-Na equipe">Pago '+brl(x.i.valor)+'</span>':'<span class="st st-Novo">A pagar '+brl(x.i.valor)+'</span>'):'<span class="muted sm">Falta, avaliação e detalhes</span>')+(a?' '+estrelas(a.nota):'')+'<span class="go">›</span></button>'}
+        trab=(x.i.compareceu!==false&&!x.i.pago?'<button type="button" class="btn sm pg-b" data-pagar>'+vi('din')+'Pagar'+(x.i.valor!=null?' '+brl(x.i.valor):'')+'</button>':'')+'<button type="button" class="trab" data-trab>'+(x.i.compareceu===false?'<span class="st st-Inativo">Faltou</span>':x.i.valor!=null?(x.i.pago?'<span class="st st-Na equipe">Pago '+brl(x.i.valor)+'</span>':'<span class="st st-Novo">A pagar '+brl(x.i.valor)+'</span>'):'<span class="muted sm">Falta, avaliação e detalhes</span>')+(a?' '+estrelas(a.nota):'')+'<span class="go">›</span></button>'}
       return'<div class="int" data-cid="'+esc(c.id)+'"><div class="ft">'+foto(c)+'</div><div class="bd"><div class="top-i"><b class="lk" data-ficha="'+esc(c.id)+'" style="cursor:pointer">'+esc(c.nome)+'</b><a class="wa" style="width:38px;height:38px" target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Sobre a vaga "'+v.titulo+'" ('+dt(v.data_inicio)+'): '))+'" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>'+
         '<span class="muted sm">'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</span>'+(seloHtml(c.id)?'<span class="fn">'+seloHtml(c.id)+'</span>':'')+ctrl+trab+'</div></div>'}).join('')});
   var w=folha(v.titulo,h),ct=w.ct;function de(){w.fecha();verVaga(v.id)}

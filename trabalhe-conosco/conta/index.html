@@ -34,11 +34,11 @@ textarea{min-height:110px;resize:vertical}
 .err{color:var(--red);min-height:0;margin:0;font-size:15px}
 .err:empty{display:none}
 .ok{background:rgba(95,208,138,.12);border:1px solid rgba(95,208,138,.4);color:#c9f2d7;padding:12px 14px;border-radius:12px;font-size:15px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;border:0;background:var(--ac);color:#0b0b0b;font-weight:600;font-size:17px;text-decoration:none;padding:0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--ac);color:#0b0b0b;font-weight:600;font-size:17px;text-decoration:none;padding:0 22px}
 .btn:disabled{opacity:.6}
-.btn.out{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.out{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.out:hover{border-color:var(--ac);color:var(--ac)}
 .btn.dark{background:var(--card2);color:var(--ink)}
-.btn.sm{min-height:42px;width:auto;font-size:15px;padding:0 18px}
+.btn.sm{min-height:42px;width:auto;font-size:15px;padding:0 16px;border-radius:12px}
 .link{background:none;border:0;padding:6px 0;color:var(--ac);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .link.red{color:var(--red)}
 
@@ -554,7 +554,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209202733"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209203935"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
