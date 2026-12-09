@@ -477,6 +477,19 @@ html,body{overflow-x:hidden;max-width:100%}
 .spark small{font-size:11px;color:var(--ink);order:-1}
 .spark span{font-size:11px;color:var(--soft)}
 button.kpi{font:inherit;cursor:pointer}
+/* pagamento */
+.pagar-card{display:flex;align-items:center;gap:14px;margin-top:18px;background:#0f2417;border:1px solid rgba(95,208,138,.5);border-radius:16px;padding:16px;color:inherit;text-decoration:none}
+.pagar-card>span:first-child{font-size:30px}
+.pagar-card b{font-size:20px;color:var(--green)}
+.pagar-card small{display:block;color:var(--soft)}
+.pagar-card .go{margin-left:auto;color:var(--green);font-size:22px}
+.btn.pg-b{background:var(--green);color:#0b0b0b;min-height:44px;width:100%}
+.cand .btn.pg-b{width:auto;flex:none;min-height:38px;padding:0 12px;font-size:14px}
+.pg-top{display:flex;gap:12px;align-items:center}
+.pg-top .ft{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--card2);display:grid;place-items:center;color:var(--ac);font-weight:700}
+.pg-top .ft img{width:100%;height:100%;object-fit:cover}
+.pg-pix{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.pg-pix .pk{font-size:20px;word-break:break-all}
 </style>
 </head>
 <body class="adm">
@@ -541,7 +554,7 @@ button.kpi{font:inherit;cursor:pointer}
     </section>
     <section id="s-vagas" hidden>
       <div class="cab"><h1 class="h1">Vagas</h1><button class="btn sm" type="button" id="b-nova">+ Nova vaga</button></div>
-      <div class="seg" id="seg-vagas"><button type="button" data-sv="Aberta" aria-pressed="true">Abertas</button><button type="button" data-sv="Encerrada" aria-pressed="false">Encerradas</button><button type="button" data-sv="pag" aria-pressed="false">Financeiro</button></div>
+      <div class="seg" id="seg-vagas"><button type="button" data-sv="Aberta" aria-pressed="true">Abertas</button><button type="button" data-sv="Encerrada" aria-pressed="false">Encerradas</button><button type="button" data-sv="pag" aria-pressed="false">💰 Pagamentos</button></div>
       <div class="jobs" id="vg-lista"></div>
     </section>
     <section id="s-conta" hidden>
@@ -618,7 +631,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209051121"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209052531"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -786,6 +799,7 @@ function telaInicio(){sec('s-inicio');var sem=Date.now()-7*864e5,ab=VAGAS.filter
   var h='<div class="oi"><small>'+esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+'</small><b>'+esc($('top-nm').textContent)+'</b></div>';
   h+='<div class="kpis"><a class="kpi" href="#candidatos"><b>'+todos.length+'</b><span>Candidatos</span></a><a class="kpi hl" href="#candidatos/novos"><b>'+todos.filter(function(c){return new Date(c.created_at)>sem}).length+'</b><span>Novos nesta semana</span></a>'+
      '<a class="kpi al" href="#candidatos/st/Novo"><b>'+todos.filter(function(c){return c.status==='Novo'}).length+'</b><span>Para avaliar</span></a><a class="kpi" href="#vagas"><b>'+ab.length+'</b><span>Vagas abertas</span></a></div>';
+  var ap=aPagarTot();if(ap.n)h+='<a class="pagar-card" href="#vagas/pag"><span>💰</span><span><b>'+brl(ap.t)+' a pagar</b><small>'+ap.n+(ap.n===1?' pessoa esperando pagamento':' pessoas esperando pagamento')+' · toque para pagar</small></span><span class="go">›</span></a>';
   var h0=hoje(),hj=VAGAS.filter(function(v){return v.data_inicio<=h0&&(v.data_fim||v.data_inicio)>=h0&&nAprov(v)});
   if(hj.length)h+='<div class="sec" style="margin-top:24px"><h2 class="h">Hoje</h2><div class="pend">'+hj.map(function(v){var pr=0,n=nAprov(v);(INT[v.id]||[]).forEach(function(i){var p=(PRES[v.id+'|'+i.candidato_id]||{})[h0];if(i.status==='Selecionado'&&p&&p.chegou_em)pr++});
     return'<a href="#" data-pres="'+esc(v.id)+'"><span class="n">'+pr+'/'+n+'</span><span><b>'+esc(v.titulo)+'</b><small>'+pr+' de '+n+' chegaram · toque para a lista de presença</small></span><span class="go">›</span></a>'}).join('')+'</div></div>';
@@ -938,7 +952,7 @@ function telaFin(){if(!mesFin)mesFin=hoje().slice(0,7);var it=[],pagos=[],custo=
     if(v.data_inicio.slice(0,7)===mesFin&&i.compareceu!==false&&i.valor!=null)custo+= +i.valor})});
   var tot=it.reduce(function(s,x){return s+ +(x.i.valor||0)},0),totP=pagos.reduce(function(s,x){return s+ +(x.i.valor||0)},0),sem=it.filter(function(x){return x.i.valor==null}).length;
   var grupos=[];it.forEach(function(x){var g=grupos.find(function(y){return y.v.id===x.v.id});if(!g)grupos.push(g={v:x.v,l:[]});g.l.push(x)});
-  function linha(x,pg){return'<button type="button" class="cand" data-pg="'+esc(x.v.id)+'|'+esc(x.c.id)+'"><div class="ft">'+foto(x.c)+'</div><div class="bd"><div class="nm">'+esc(x.c.nome)+'</div><div class="lc">'+esc(pg?x.v.titulo+' · pago em '+dt(x.i.pago_em):(x.i.diarias?String(x.i.diarias).replace('.',',')+' diária(s)':'Sem diárias registradas'))+'</div><div class="fn">'+(x.i.valor!=null?'<span class="st '+(pg?'st-Na equipe':'st-Novo')+'">'+brl(x.i.valor)+'</span>':'<span class="st st-Inativo">Sem valor</span>')+'</div></div><span class="go" style="color:var(--ac)">›</span></button>'}
+  function linha(x,pg){return'<button type="button" class="cand" data-pg="'+esc(x.v.id)+'|'+esc(x.c.id)+'"><div class="ft">'+foto(x.c)+'</div><div class="bd"><div class="nm">'+esc(x.c.nome)+'</div><div class="lc">'+esc(pg?x.v.titulo+' · pago em '+dt(x.i.pago_em):(x.i.diarias?String(x.i.diarias).replace('.',',')+' diária(s)':'Sem diárias registradas'))+'</div><div class="fn">'+(x.i.valor!=null?'<span class="st '+(pg?'st-Na equipe':'st-Novo')+'">'+brl(x.i.valor)+'</span>':'<span class="st st-Inativo">Sem valor</span>')+'</div></div>'+(pg?'<span class="go" style="color:var(--ac)">›</span>':'<span class="btn sm pg-b" style="pointer-events:none">💰 Pagar</span>')+'</button>'}
   var h='<div class="fin" style="grid-column:1/-1"><div class="fin-m"><label class="l" for="fin-mes">Mês</label><input type="month" id="fin-mes" value="'+esc(mesFin)+'"></div>'+
     '<div class="kpis"><div class="kpi hl"><b>'+brl(tot)+'</b><span>A pagar agora ('+it.length+(it.length===1?' pessoa':' pessoas')+')'+(sem?' · '+sem+' sem valor':'')+'</span></div><div class="kpi"><b>'+brl(totP)+'</b><span>Pago em '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+brl(custo)+'</b><span>Custo das vagas de '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+VAGAS.filter(function(v){return v.data_inicio.slice(0,7)===mesFin}).length+'</b><span>Vagas no mês</span></div></div>';
   h+='<h2 class="h gh">A pagar</h2>'+(grupos.length?grupos.map(function(g){var t=g.l.reduce(function(s,x){return s+ +(x.i.valor||0)},0);
@@ -961,7 +975,7 @@ document.querySelectorAll('[data-sv]').forEach(function(b){b.setAttribute('aria-
   var l=VAGAS.filter(function(v){return v.status===segV});if(segV==='Encerrada')l=l.slice().reverse();
   $('vg-lista').innerHTML=l.length?l.map(cardVaga).join(''):'<div class="vazio">'+(segV==='Aberta'?'Nenhuma vaga aberta. Toque em "+ Nova vaga".':'Nenhuma vaga encerrada.')+'</div>';}
 document.querySelectorAll('[data-sv]').forEach(function(b){b.addEventListener('click',function(){segV=b.dataset.sv;telaVagas()})});
-$('vg-lista').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b)return;var x=b.dataset.pg.split('|'),v=VAGAS.find(function(z){return z.id===x[0]});if(v)trabalho(v,x[1],telaVagas)});
+$('vg-lista').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b)return;var x=b.dataset.pg.split('|'),v=VAGAS.find(function(z){return z.id===x[0]});if(v)pagar(v,x[1],telaVagas)});
 $('b-nova').addEventListener('click',function(){formVaga(null)});
 function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova vaga',$('tpl-vaga').content.cloneNode(true)),ct=w.ct,q=function(s){return ct.querySelector(s)},LOC=v&&v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null;
   if(v){q('#vg-titulo').value=v.titulo;q('#vg-local').value=v.local_nome;q('#vg-cep').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'';q('#vg-ini').value=v.data_inicio||'';q('#vg-fim').value=v.data_fim||'';q('#vg-hor').value=v.horario||'';q('#vg-qtd').value=v.quantidade||'';
@@ -1085,7 +1099,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     ((nInt||sl)?'<div class="acts">'+(nInt?'<button class="btn" type="button" data-varios>Aprovar vários ('+nInt+')</button>':'')+(sl?'<button class="btn wa-b" type="button" data-confwa>WhatsApp da equipe ('+sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length+'/'+sl+')</button>':'')+(sl?'<button class="btn'+(nesteDia?'':' out')+'" type="button" data-presenca>Lista de presença</button>':'')+'</div>':'')+
     '<div class="acts"><button class="btn out sm" type="button" data-perto>Buscar perto</button><button class="btn out sm" type="button" data-divulga>Divulgar no WhatsApp</button></div>'+
     '<div class="acts"><button class="btn out sm" type="button" data-edita>Editar</button><button class="btn out sm" type="button" data-dup>Duplicar</button><button class="btn out sm" type="button" data-encerra>'+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>'+
-    (sl?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="acts" style="margin-top:12px"><button class="btn out sm" type="button" data-pdf>Lista da equipe (PDF)</button><button class="btn out sm" type="button" data-pix>Copiar lista de Pix</button></div></div>':'')+
+    (sl?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="acts" style="margin-top:12px">'+(aPagar||sls.some(function(x){return x.i.compareceu!==false&&!x.i.pago})?'<button class="btn sm pg-b" type="button" data-irpag>💰 Pagar a equipe</button>':'')+'<button class="btn out sm" type="button" data-pdf>Lista da equipe (PDF)</button><button class="btn out sm" type="button" data-pix>Copiar lista de Pix</button></div></div>':'')+
     '<div class="blk"><h3>Detalhes</h3><dl class="dl">'+li('No app',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Endereço completo',vp.endereco)+li('Encontro / contato',vp.contato)+li('Data',dt(v.data_inicio)+(v.data_fim&&v.data_fim!==v.data_inicio?' a '+dt(v.data_fim):''))+li('Horário',v.horario)+li('Pessoas',v.quantidade)+li('Pagamento',v.remuneracao)+li('Paga em',v.data_pagamento?dt(v.data_pagamento):'')+li('Funções',v.funcoes.join(', '))+li('Uniforme',v.uniforme)+li('Descrição',v.descricao)+li('Extras',v.info_extra)+'</dl></div>';
   if(!lista.length)h+='<h3 class="h gh">Candidatos da vaga</h3><div class="vazio-s">Ninguém na vaga ainda. Use "Buscar candidatos perto", convide pela ficha do candidato ou divulgue no WhatsApp.</div>';
   GRUPOS.forEach(function(g){var it=lista.filter(function(x){return grupoDe(x.i.status)===g[0]});if(!it.length)return;
@@ -1095,7 +1109,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
       else if(gr==='res')ctrl='<div class="stseg c2"><button type="button" data-mv="Selecionado" class="hl">✓ Chamar para a equipe</button><button type="button" data-mv="Não selecionado">✕ Tirar</button></div>';
       else if(gr==='nao')ctrl='<div class="acts-i"><button class="link" type="button" data-mv="Reserva">Pôr na reserva</button><button class="link" type="button" data-mv="Selecionado">Aprovar</button></div>';
       else{var ok=env.indexOf(c.id)>=0;ctrl='<div class="acts-i"><a class="link" data-wconf="'+esc(c.id)+'" href="'+esc(wa(c,msgAprovado(v,c)))+'" target="_blank" rel="noopener" style="'+(ok?'color:var(--green)':'')+'">'+(ok?'✓ Confirmação enviada':'Mandar confirmação no WhatsApp')+'</a><button class="link" type="button" data-mv="Reserva">Mover p/ reserva</button><button class="link red" type="button" data-mv="Não selecionado">Tirar da equipe</button></div>';
-        trab='<button type="button" class="trab" data-trab>'+(x.i.compareceu===false?'<span class="st st-Inativo">Faltou</span>':x.i.valor!=null?(x.i.pago?'<span class="st st-Na equipe">Pago '+brl(x.i.valor)+'</span>':'<span class="st st-Novo">A pagar '+brl(x.i.valor)+'</span>'):'<span class="muted sm">Registrar trabalho e pagamento</span>')+(a?' '+estrelas(a.nota):'')+'<span class="go">›</span></button>'}
+        trab=(x.i.compareceu!==false&&!x.i.pago?'<button type="button" class="btn sm pg-b" data-pagar>💰 Pagar'+(x.i.valor!=null?' '+brl(x.i.valor):'')+'</button>':'')+'<button type="button" class="trab" data-trab>'+(x.i.compareceu===false?'<span class="st st-Inativo">Faltou</span>':x.i.valor!=null?(x.i.pago?'<span class="st st-Na equipe">Pago '+brl(x.i.valor)+'</span>':'<span class="st st-Novo">A pagar '+brl(x.i.valor)+'</span>'):'<span class="muted sm">Falta, avaliação e detalhes</span>')+(a?' '+estrelas(a.nota):'')+'<span class="go">›</span></button>'}
       return'<div class="int" data-cid="'+esc(c.id)+'"><div class="ft">'+foto(c)+'</div><div class="bd"><div class="top-i"><b class="lk" data-ficha="'+esc(c.id)+'" style="cursor:pointer">'+esc(c.nome)+'</b><a class="wa" style="width:38px;height:38px" target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Sobre a vaga "'+v.titulo+'" ('+dt(v.data_inicio)+'): '))+'" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>'+
         '<span class="muted sm">'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</span>'+(seloHtml(c.id)?'<span class="fn">'+seloHtml(c.id)+'</span>':'')+ctrl+trab+'</div></div>'}).join('')});
   var w=folha(v.titulo,h),ct=w.ct;function de(){w.fecha();verVaga(v.id)}
@@ -1110,6 +1124,8 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     if(e.target.closest('[data-confwa]'))return confWa(v);
     if(e.target.closest('[data-presenca]'))return presenca(v,de);
     var cx=e.target.closest('[data-cancela]');if(cx){var cid2=cx.closest('[data-cid]').dataset.cid;var r3=await sb.from('candidaturas').delete().eq('vaga_id',v.id).eq('candidato_id',cid2);if(r3.error)return toast('Não consegui');INT[v.id]=(INT[v.id]||[]).filter(function(c){return c.candidato_id!==cid2});de();return}
+    if(e.target.closest('[data-irpag]')){w.fecha();location.hash='vagas/pag';return}
+    var pb=e.target.closest('[data-pagar]');if(pb)return pagar(v,pb.closest('[data-cid]').dataset.cid,de);
     var tb=e.target.closest('[data-trab]');if(tb)return trabalho(v,tb.closest('[data-cid]').dataset.cid,de);
     var fx=e.target.closest('[data-ficha]');if(fx)return ficha(fx.dataset.ficha);
     if(e.target.closest('[data-edita]')){w.fecha();formVaga(v);return}
@@ -1120,6 +1136,31 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     if(e.target.closest('[data-divulga]')){var t=textoDivulga(v);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Texto copiado. Cole no grupo do WhatsApp.')},function(){prompt('Copie o texto:',t)});return}
     if(e.target.closest('[data-perto]')){w.fecha();limpaF();F.funcao=v.funcoes.length===1?v.funcoes[0]:'';if(loc){LOCAL={lat:loc.lat,lng:loc.lng,nome:v.local_nome};F.ordem='km'}else toast('Essa vaga não tem CEP. Edite e coloque o CEP do local.');
       if(location.hash==='#candidatos')telaCand();else location.hash='candidatos';}});}
+function sugereValor(v,dias){var m=String(v.remuneracao||'').replace(/\./g,'').match(/(\d+(?:,\d{1,2})?)/);if(!m)return null;var n=+m[1].replace(',','.');if(!n)return null;
+  return/dia|di[aá]ria/i.test(v.remuneracao)?n*dias:n}
+function aPagarTot(){var t=0,n=0;VAGAS.forEach(function(v){(INT[v.id]||[]).forEach(function(i){if(i.status==='Selecionado'&&i.compareceu!==false&&!i.pago){n++;t+= +(i.valor||0)}})});return{t:t,n:n}}
+function pagar(v,cid,depois){var i=(INT[v.id]||[]).find(function(x){return x.candidato_id===cid}),c=todos.find(function(x){return x.id===cid});if(!i||!c)return;
+  var pr=PRES[v.id+'|'+cid]||{},np=Object.keys(pr).filter(function(d){return pr[d].chegou_em}).length,dias=i.diarias!=null?+i.diarias:(np||diasV(v)),sug=i.valor!=null?+i.valor:sugereValor(v,dias);
+  var h='<div class="pg-top"><div class="ft">'+foto(c)+'</div><div><b style="font-size:19px">'+esc(c.nome)+'</b><br><span class="muted sm">'+esc(v.titulo)+' · '+esc(dt(v.data_inicio))+'</span></div></div>'+
+    '<div class="pg-pix" id="pg-pix"><span class="muted sm">Carregando o Pix…</span></div>'+
+    '<div class="row2"><div><label class="l" for="pg-d">Diárias</label><input id="pg-d" type="number" step="0.5" min="0" max="60" inputmode="decimal" value="'+dias+'"></div><div><label class="l" for="pg-v">Valor pago (R$)</label><input id="pg-v" type="text" inputmode="decimal" value="'+(sug!=null?String(sug.toFixed(2)).replace('.',','):'')+'" placeholder="Ex.: 300,00"></div></div>'+
+    (i.valor==null&&sug!=null?'<p class="muted sm" style="margin:-8px 0 0">Valor sugerido pela vaga ('+esc(v.remuneracao)+'). Confira antes de confirmar.</p>':'')+
+    '<div><label class="l" for="pg-dt">Data do pagamento</label><input id="pg-dt" type="date" value="'+(i.pago_em||hoje())+'"></div>'+
+    '<p class="err" id="pg-e"></p><button class="btn" type="button" id="pg-ok">✓ Confirmar: já paguei</button>'+(i.pago?'':'<button class="btn out" type="button" id="pg-so">Só salvar o valor (pago depois)</button>')+
+    '<button class="link" type="button" id="pg-det" style="justify-self:center">Marcar falta, avaliar com estrelas e mais detalhes ›</button>';
+  var s=folha(i.pago?'Pagamento':'Pagar '+c.nome.split(' ')[0],h,depois),q=function(x){return s.ct.querySelector(x)};
+  sb.from('candidatos_dados').select('pix_tipo,pix_chave,banco,agencia,conta,tipo_conta').eq('id',cid).maybeSingle().then(function(r){var d=r.data||{},b=q('#pg-pix');if(!b)return;
+    b.innerHTML=d.pix_chave?'<span class="muted sm">Chave Pix'+(d.pix_tipo?' ('+esc(d.pix_tipo)+')':'')+'</span><b class="pk">'+esc(d.pix_chave)+'</b><button class="btn sm" type="button" id="pg-cp">Copiar chave Pix</button>'+(d.conta?'<span class="muted sm">Conta: '+esc([d.banco,d.tipo_conta,'ag '+(d.agencia||''),'cc '+d.conta].filter(Boolean).join(' · '))+'</span>':'')
+      :d.conta?'<span class="muted sm">Sem Pix. Conta bancária:</span><b class="pk">'+esc([d.banco,d.tipo_conta,'ag '+(d.agencia||''),'cc '+d.conta].filter(Boolean).join(' · '))+'</b>':'<span style="color:var(--red)">Essa pessoa ainda não cadastrou Pix.</span><a class="btn sm wa-b" target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Para fazer seu pagamento de "'+v.titulo+'", me passa sua chave Pix, por favor?'))+'">Pedir o Pix no WhatsApp</a>';
+    var cp=q('#pg-cp');if(cp)cp.addEventListener('click',function(){copia(d.pix_chave,'Chave Pix copiada')})});
+  async function salva(pago){var er=q('#pg-e');er.textContent='';var vv=q('#pg-v').value.replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''),d=q('#pg-d').value;
+    if(!vv||isNaN(+vv))return er.textContent='Coloque o valor.';
+    var row={compareceu:true,diarias:d!==''?+d:null,valor:+vv,pago:pago,pago_em:pago?(q('#pg-dt').value||hoje()):null};
+    var r=await sb.from('candidaturas').update(row).eq('vaga_id',v.id).eq('candidato_id',cid);if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';
+    var era=i.pago;Object.assign(i,row);calcHist();if(pago&&!era)window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid,evento:'pago'});
+    s.fecha();toast(pago?'Pago! '+c.nome.split(' ')[0]+' recebe o aviso no app.':'Valor salvo');}
+  q('#pg-ok').addEventListener('click',function(){salva(true)});var so=q('#pg-so');if(so)so.addEventListener('click',function(){salva(false)});
+  q('#pg-det').addEventListener('click',function(){s.fecha();trabalho(v,cid,depois)});}
 function trabalho(v,cid,depois){var i=(INT[v.id]||[]).find(function(x){return x.candidato_id===cid}),c=todos.find(function(x){return x.id===cid}),a=AV[v.id+'|'+cid]||{};if(!i||!c)return;
   var n=diasV(v),pr=PRES[v.id+'|'+cid]||{},np=Object.keys(pr).filter(function(d){return pr[d].chegou_em}).length;if(np)n=np;
   var h='<p class="muted" style="margin:0">'+esc(c.nome)+' · '+esc(v.titulo)+' · '+esc(dt(v.data_inicio))+'</p>'+
@@ -1219,7 +1260,7 @@ function rota(){if($('v-app').hidden)return;var h=location.hash.replace(/^#/,'')
   if(/^candidatos\/st\//.test(h)){limpaF();F.status=decodeURIComponent(h.slice(14));history.replaceState(null,'','#candidatos');h='candidatos'}
   if(h==='vagas/nova'){history.replaceState(null,'','#vagas');telaVagas();return formVaga(null)}
   if(/^vaga\//.test(h)){var id=h.slice(5);history.replaceState(null,'','#vagas');document.querySelectorAll('.sheet').forEach(function(s){s.remove()});telaVagas();return verVaga(id)}
-  if(h==='conta'){pushTxt();$('ct-inst').hidden=window.LisbonApp.instalado();return sec('s-conta')}if(h==='candidatos')return telaCand();if(h==='vagas')return telaVagas();telaInicio();}
+  if(h==='conta'){pushTxt();$('ct-inst').hidden=window.LisbonApp.instalado();return sec('s-conta')}if(h==='candidatos')return telaCand();if(h==='vagas/pag'){segV='pag';history.replaceState(null,'','#vagas');return telaVagas()}if(h==='vagas')return telaVagas();telaInicio();}
 window.addEventListener('hashchange',function(){document.querySelectorAll('.sheet').forEach(function(s){s.remove()});document.body.style.overflow='';selModo=false;sel.clear();$('bulk').hidden=true;rota();window.scrollTo(0,0)});
 sb.auth.getSession().then(function(g){if(g.data.session)entrar();else view('v-login')}).catch(function(){view('v-login')});
 })();
