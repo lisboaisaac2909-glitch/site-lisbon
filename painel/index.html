@@ -258,6 +258,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .sheet .hd button{background:var(--card2);border:0;border-radius:99px;padding:8px 14px;color:var(--ink)}
 .sheet .ct{padding:20px 18px;display:grid;gap:14px}
 @media(min-width:700px){.sheet{align-items:center}.sheet .pn{border-radius:22px;border-bottom:1px solid var(--line)}}
+
+.maior-box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.campo-erro{outline:2px solid var(--red);outline-offset:4px;border-radius:12px;animation:treme .35s}
+.maior-box.campo-erro{border-color:var(--red);outline:none;background:rgba(255,107,91,.08)}
+.msg-campo{color:var(--red);font-weight:600;margin:6px 0 0;font-size:15px}
+@keyframes treme{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -660,7 +666,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209091249"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209092849"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);

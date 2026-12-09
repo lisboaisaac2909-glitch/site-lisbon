@@ -261,6 +261,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .sheet .hd button{background:var(--card2);border:0;border-radius:99px;padding:8px 14px;color:var(--ink)}
 .sheet .ct{padding:20px 18px;display:grid;gap:14px}
 @media(min-width:700px){.sheet{align-items:center}.sheet .pn{border-radius:22px;border-bottom:1px solid var(--line)}}
+
+.maior-box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.campo-erro{outline:2px solid var(--red);outline-offset:4px;border-radius:12px;animation:treme .35s}
+.maior-box.campo-erro{border-color:var(--red);outline:none;background:rgba(255,107,91,.08)}
+.msg-campo{color:var(--red);font-weight:600;margin:6px 0 0;font-size:15px}
+@keyframes treme{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -443,7 +449,7 @@ html,body{overflow-x:hidden;max-width:100%}
           </div>
         </div>
         <div data-sec="basico contato"><label for="p-nome" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Nome completo</label><input id="p-nome" type="text" autocomplete="name" required maxlength="120"></div>
-        <div data-sec="basico"><label class="ck"><input type="checkbox" id="p-maior"> Tenho 18 anos ou mais.</label></div>
+        <div data-sec="basico" class="maior-box"><label class="ck"><input type="checkbox" id="p-maior"> <span><b>Tenho 18 anos ou mais.</b> <span class="muted">Marque para continuar.</span></span></label></div>
         <div data-sec="pessoais" class="row"><div><label for="p-gen" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Gênero <span style="font-weight:400;color:#8a8a84">(opcional)</span></label><select id="p-gen"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div>
           <div><label for="p-nasc" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Data de nascimento</label><input id="p-nasc" type="date" min="1930-01-01"></div></div>
         <div data-sec="pessoais" class="row"><div><label for="p-cpf" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CPF</label><input id="p-cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"></div>
@@ -506,7 +512,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209091249"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209092849"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -835,7 +841,7 @@ var PASSOS=[{n:'Seus dados',s:['basico','contato','endereco']},{n:'Trabalho e ex
 function mostraPasso(){var p=PASSOS[PASSO];$('ed-passo').hidden=false;$('ed-passo-n').textContent='Passo '+(PASSO+1)+' de '+PASSOS.length;$('ed-passo-nome').textContent=p.n;$('ed-passo-i').style.width=Math.round((PASSO+1)/PASSOS.length*100)+'%';
   $('ed-titulo').textContent=PASSO===0?(CAD?'Complete seu perfil':'Crie seu perfil'):p.n;$('ed-intro').hidden=PASSO!==0||!!CAD;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!el.dataset.sec.split(' ').some(function(x){return p.s.indexOf(x)>=0})});
-  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':(!CAD&&PASSO===1)?'Salvar e ver as vagas →':'Próximo →';$('p-err').textContent='';ajuda();window.scrollTo(0,0);progresso();
+  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':(!CAD&&PASSO===1)?'Salvar e ver as vagas →':'Próximo →';$('p-err').textContent='';ajuda();document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});window.scrollTo(0,0);progresso();
   $('ed-aviso').hidden=!(CAD&&PASSO>=2&&falta());}
 function ajuda(erro){var a=$('p-ajuda');if(!a)return;a.hidden=MODO!=='completar';if(a.hidden)return;
   a.href='https://wa.me/5511961941858?text='+encodeURIComponent('Olá! Estou fazendo meu cadastro no app da LISBON e travei no passo "'+PASSOS[PASSO].n+'"'+(erro?': '+erro:'.')+(user&&user.email?' Meu e-mail: '+user.email:''))}
@@ -852,6 +858,15 @@ function erroPasso(i){var nome=$('p-nome').value.trim(),w=$('p-whats').value.rep
   if(i===3){if(!fotoBlob&&!fotoPath)return'Envie uma foto do seu rosto. Ela é obrigatória para se candidatar.';}
   if(i===4){if(!$('p-pix').value.trim())return'Coloque sua chave Pix para receber os pagamentos.';if(!$('p-pixt').value)return'Escolha o tipo da chave Pix.';}
   return'';}
+
+var MAPA_ERRO=[[/nome completo/i,'p-nome'],[/18 anos ou mais/i,'p-maior'],[/WhatsApp/i,'p-whats'],[/CEP/i,'p-cep'],[/número da casa/i,'p-num'],[/função/i,'@funcoes'],[/experiência/i,'@exp'],[/autorize/i,'p-dados'],
+  [/nascimento|maiores de 18/i,'p-nasc'],[/CPF/i,'p-cpf'],[/CNPJ/i,'p-cnpj'],[/altura/i,'p-alt'],[/etnia/i,'p-aceap'],[/foto/i,'p-arq'],[/tipo da chave/i,'p-pixt'],[/chave Pix/i,'p-pix']];
+function marcaErro(msg){document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});
+  var alvo=null;for(var i=0;i<MAPA_ERRO.length;i++)if(MAPA_ERRO[i][0].test(msg)){var id=MAPA_ERRO[i][1];alvo=id[0]==='@'?document.querySelector('#f-perfil input[name="'+id.slice(1)+'"]'):$(id);break}
+  if(!alvo)return;var box=alvo.closest('fieldset')||alvo.closest('.maior-box')||alvo.closest('label.ck')||alvo.closest('div')||alvo;box.classList.add('campo-erro');
+  var m=document.createElement('p');m.className='msg-campo';m.setAttribute('role','alert');m.textContent='⚠️ '+msg;box.after(m);
+  box.scrollIntoView({behavior:'smooth',block:'center'});try{if(alvo.type!=='checkbox'&&alvo.type!=='file'&&alvo.type!=='radio')setTimeout(function(){alvo.focus({preventScroll:true})},350)}catch(x){}
+  var limpa=function(){box.classList.remove('campo-erro');m.remove()};alvo.addEventListener('input',limpa,{once:true});alvo.addEventListener('change',limpa,{once:true});}
 function campos(){var o={};document.querySelectorAll('#f-perfil input,#f-perfil select,#f-perfil textarea').forEach(function(el){if(el.type==='file')return;
   if(el.id)o[el.id]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value;else if(el.name&&el.checked)(o['n:'+el.name]=o['n:'+el.name]||[]).push(el.value)});o._end=END;return o}
 function aplica(o){if(!o)return;document.querySelectorAll('#f-perfil input,#f-perfil select,#f-perfil textarea').forEach(function(el){if(el.type==='file')return;
@@ -918,9 +933,9 @@ $('p-arq').addEventListener('change',async function(){var f=this.files&&this.fil
   catch(e){fotoBlob=null;$('p-err').textContent='Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.';progresso('Foto: o app não conseguiu abrir a imagem')}});
 
 $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();var err=$('p-err');err.textContent='';
-  if(MODO==='completar'){var e1=erroPasso(PASSO);if(e1){progresso(e1);ajuda(e1);return err.textContent=e1}
+  if(MODO==='completar'){var e1=erroPasso(PASSO);if(e1){progresso(e1);ajuda(e1);marcaErro(e1);return err.textContent=e1}
     var fim=PASSO===PASSOS.length-1;
-    if(fim)for(var k=0;k<PASSOS.length;k++){var ek=erroPasso(k);if(ek){PASSO=k;mostraPasso();progresso(ek);ajuda(ek);return $('p-err').textContent=ek}}
+    if(fim)for(var k=0;k<PASSOS.length;k++){var ek=erroPasso(k);if(ek){PASSO=k;mostraPasso();progresso(ek);ajuda(ek);marcaErro(ek);return $('p-err').textContent=ek}}
     if(!CAD&&PASSO===0){salvaRascunho();PASSO++;return mostraPasso()}
     var novo=!CAD;if(!await gravaUI(novo))return;
     if(novo){limpaRascunho();EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',false);toast('Pronto! Você já pode ver as vagas.');setTimeout(function(){boasVindas(true)},1200);try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:2,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}return ir('inicio')}
