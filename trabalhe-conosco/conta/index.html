@@ -190,6 +190,25 @@ html,body{overflow-x:hidden;max-width:100%}
 .ola{min-width:0;flex:0 1 auto}
 .ola .nm{min-width:0}
 @media(max-width:420px){.top img.lg{height:28px}.ola .nm{font-size:15px}}
+
+/* ---------- computador ---------- */
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]:hover{color:#0b0b0b}
+.job:hover,.cand:hover,.nt:hover{border-color:#55554f}
+.lista button:hover{background:var(--card)}
+@media(min-width:980px){
+  .top{padding:12px 28px;height:65px}
+  .nav{top:65px;bottom:0;left:0;right:auto;width:240px;grid-template-columns:1fr!important;align-content:start;gap:4px;padding:20px 0;border-top:0;border-right:1px solid var(--line);background:#000}
+  .nav a{flex-direction:row;justify-content:flex-start;gap:14px;padding:13px 18px;margin:0 14px;font-size:16px;border-radius:12px}
+  .nav .dot{top:10px;left:32px}
+  main.app{margin-left:240px;max-width:none;padding:36px 48px 64px}
+  main.app>section{max-width:1000px;margin:0 auto}
+  #s-inicio .jobs,#s-jobs .jobs{grid-template-columns:repeat(2,1fr)}
+  #s-vaga,#s-perfil,#s-editar,#s-notif,#s-conta{max-width:780px}
+  .mais{margin-left:0}
+  .toast{bottom:32px;left:calc(50% + 120px)}
+  .menu{top:62px;right:24px}
+}
 </style>
 </head>
 <body>
