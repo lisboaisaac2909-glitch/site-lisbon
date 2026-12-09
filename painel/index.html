@@ -520,6 +520,15 @@ button.kpi{font:inherit;cursor:pointer}
 .avs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .avs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:2px}
 .avs span{font-size:18px}.avs b{font-size:17px}.avs small{color:var(--soft);font-size:12px}
+
+.alvo{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.alvo .l{display:block;margin-bottom:6px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3.c2{grid-template-columns:1fr 1fr}
+.seg3 button{border:1.5px solid var(--line);background:#0f0f0e;border-radius:12px;padding:11px 6px;color:var(--soft);font-weight:600;font-size:14px}
+.seg3 button[aria-pressed="true"]{border-color:var(--ac);background:rgba(255,196,0,.12);color:var(--ac)}
+.alcance{margin:0;background:#0f0f0e;border-radius:12px;padding:12px;font-size:16px}
+.alcance small{color:var(--soft)}
 </style>
 </head>
 <body class="adm">
@@ -660,13 +669,18 @@ button.kpi{font:inherit;cursor:pointer}
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
       <label class="ck"><input type="checkbox" id="vg-mail"> Também por e-mail <span class="muted" id="vg-n-mail"></span></label>
       <p class="muted sm" id="vg-cota" style="margin:0"></p></div>
+    <div class="alvo" id="vg-alvo"><b>Quem recebe o aviso</b>
+      <div><span class="l">Gênero</span><div class="seg3" id="vg-gen"><button type="button" data-g="" aria-pressed="true">Todos</button><button type="button" data-g="Masculino" aria-pressed="false">Só homens</button><button type="button" data-g="Feminino" aria-pressed="false">Só mulheres</button></div></div>
+      <div><span class="l">Onde moram</span><div class="seg3 c2" id="vg-onde"><button type="button" data-o="km" aria-pressed="true">Até 60 km do local</button><button type="button" data-o="esc" aria-pressed="false">Escolher regiões / cidades</button></div></div>
+      <div id="vg-lugar" hidden><span class="l">Regiões</span><div class="chips" id="vg-regs"><label class="chip"><input type="checkbox" name="vr" value="Centro"><span>Centro</span></label><label class="chip"><input type="checkbox" name="vr" value="Zona Norte"><span>Zona Norte</span></label><label class="chip"><input type="checkbox" name="vr" value="Zona Sul"><span>Zona Sul</span></label><label class="chip"><input type="checkbox" name="vr" value="Zona Leste"><span>Zona Leste</span></label><label class="chip"><input type="checkbox" name="vr" value="Zona Oeste"><span>Zona Oeste</span></label><label class="chip"><input type="checkbox" name="vr" value="Grande SP"><span>Grande SP</span></label><label class="chip"><input type="checkbox" name="vr" value="Interior de SP"><span>Interior de SP</span></label><label class="chip"><input type="checkbox" name="vr" value="Litoral de SP"><span>Litoral de SP</span></label></div><span class="l" style="margin-top:12px;display:block">Cidades</span><div class="chips" id="vg-cids"></div></div>
+      <p class="alcance" id="vg-alcance"></p></div>
     <p class="err" id="vg-err" role="alert"></p>
     <button class="btn" type="submit" id="vg-salva">Publicar vaga</button>
   </form>
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209092849"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209103021"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1049,6 +1063,8 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
     var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,horario:q('#vg-hor').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,
       remuneracao:q('#vg-rem').value.trim()||null,data_pagamento:q('#vg-pag').value||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,
       cep:LOC?LOC.cep:null,cidade:LOC?LOC.cidade:null,lat:LOC?LOC.lat:null,lng:LOC?LOC.lng:null};
+    var AL=alvoForm();row.alvo_genero=AL.gen||null;row.alvo_regioes=AL.modo==='esc'&&AL.regs.length?AL.regs:null;row.alvo_cidades=AL.modo==='esc'&&AL.cids.length?AL.cids:null;
+    if(AL.modo==='esc'&&!AL.regs.length&&!AL.cids.length)return e.textContent='Escolha pelo menos uma região ou cidade em "Quem recebe o aviso", ou volte para "Até 60 km do local".';
     if(row.titulo.length<3)return e.textContent='Escreva o título da vaga.';if(!f.length)return e.textContent='Escolha pelo menos uma função.';
     if(row.local_nome.length<2)return e.textContent='Escreva o local.';if(!row.data_inicio)return e.textContent='Escolha o primeiro dia.';
     if(row.data_fim&&row.data_fim<row.data_inicio)return e.textContent='O último dia não pode ser antes do primeiro.';
@@ -1061,6 +1077,23 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
   var novaV=!(v&&!dup);q('#vg-avisos').hidden=!novaV;var mp='1';try{mp=localStorage.getItem('lisbon_vg_mail')||'1'}catch(x){}q('#vg-mail').checked=mp==='1';
   if(novaV)sb.rpc('contagem_avisos').then(function(r){var d=r.data;if(!d)return;q('#vg-n-push').textContent='· '+d.push+(d.push===1?' pessoa ativou':' pessoas ativaram');q('#vg-n-mail').textContent='· '+d.email+(d.email===1?' pessoa aceita':' pessoas aceitam');
     q('#vg-cota').textContent='E-mails usados hoje: '+d.emails_hoje+' de 250. Vão só para quem tem a função da vaga e mora até 60 km. Desmarque o e-mail para economizar o limite.'});
+  var cidsBox=q('#vg-cids');porCidade().sort(function(a,b){return b.n-a.n||a.nome.localeCompare(b.nome,'pt')}).forEach(function(x){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" name="vc"><span></span>';l.querySelector('input').value=x.nome;l.querySelector('span').textContent=x.nome+' ('+x.n+')';cidsBox.appendChild(l)});
+  if(!cidsBox.children.length)cidsBox.innerHTML='<span class="muted sm">Ainda não tem ninguém cadastrado com cidade.</span>';
+  function alvoForm(){var g=q('#vg-gen [aria-pressed="true"]'),o=q('#vg-onde [aria-pressed="true"]');return{gen:g?g.dataset.g:'',modo:o?o.dataset.o:'km',
+    regs:Array.prototype.map.call(ct.querySelectorAll('input[name=vr]:checked'),function(i){return i.value}),cids:Array.prototype.map.call(ct.querySelectorAll('input[name=vc]:checked'),function(i){return i.value})}}
+  function seg(box,val,attr){box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset[attr]===val))})}
+  if(v&&(v.alvo_genero||v.alvo_regioes||v.alvo_cidades)){seg(q('#vg-gen'),v.alvo_genero||'','g');if(v.alvo_regioes||v.alvo_cidades){seg(q('#vg-onde'),'esc','o');q('#vg-lugar').hidden=false}
+    ct.querySelectorAll('input[name=vr]').forEach(function(i){i.checked=(v.alvo_regioes||[]).indexOf(i.value)>=0});ct.querySelectorAll('input[name=vc]').forEach(function(i){i.checked=(v.alvo_cidades||[]).some(function(c){return normCid(c)===normCid(i.value)})})}
+  q('#vg-alvo').hidden=!novaV;
+  function alcance(){var A=alvoForm(),f=Array.prototype.map.call(ct.querySelectorAll('input[name=vf]:checked'),function(i){return i.value}),rs=A.regs,cs=A.cids.map(normCid);
+    if(!f.length){q('#vg-alcance').innerHTML='Escolha as funções da vaga para ver quantas pessoas vão receber.';return}
+    var n=todos.filter(function(c){if(c.bloqueado||c.status==='Inativo')return false;if(!(c.funcoes||[]).some(function(x){return f.indexOf(x)>=0}))return false;if(A.gen&&c.genero!==A.gen)return false;
+      if(A.modo==='esc')return rs.indexOf(c.regiao)>=0||cs.indexOf(normCid(c.cidade))>=0;if(LOC&&LOC.lat!=null&&c.lat!=null)return G.km(LOC,c)<=60;return true}).length;
+    var semGen=A.gen?todos.filter(function(c){return!c.genero&&!c.bloqueado}).length:0;
+    q('#vg-alcance').innerHTML='📣 Vai avisar <b>'+n+(n===1?' pessoa':' pessoas')+'</b>'+(A.gen?(A.gen==='Masculino'?' (só homens)':' (só mulheres)'):'')+(A.modo==='esc'?' nas regiões/cidades escolhidas':LOC&&LOC.lat!=null?' até 60 km do local':'')+'.'+(semGen?'<br><small>'+semGen+(semGen===1?' pessoa não informou':' pessoas não informaram')+' o gênero e não recebe'+(semGen===1?'':'m')+'.</small>':'')}
+  q('#vg-gen').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seg(this,b.dataset.g,'g');alcance()});
+  q('#vg-onde').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seg(this,b.dataset.o,'o');q('#vg-lugar').hidden=b.dataset.o!=='esc';alcance()});
+  ct.addEventListener('change',alcance);q('#vg-cep').addEventListener('input',function(){setTimeout(alcance,1500)});alcance();
   q('#vg-titulo').focus();}
 function textoDivulga(v){var n=v.data_fim&&v.data_fim>v.data_inicio?Math.round((d0(v.data_fim)-d0(v.data_inicio))/864e5)+1:1;
   return'*VAGA LISBON: '+v.titulo+'*\n📍 '+v.local_nome+(v.cidade?' ('+v.cidade+')':'')+'\n📅 '+dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:'')+'\n'+(v.remuneracao?'💰 '+v.remuneracao+'\n':'')+(v.uniforme?'👕 '+v.uniforme+'\n':'')+
