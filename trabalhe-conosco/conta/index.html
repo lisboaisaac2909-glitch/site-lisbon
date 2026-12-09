@@ -229,6 +229,20 @@ html,body{overflow-x:hidden;max-width:100%}
 .travado [data-volta-perfil]{display:none}
 .travado #menu a{display:none}
 .job .t{flex-wrap:wrap;row-gap:6px}.job .t h3{flex:1 1 140px;min-width:0}.job .ln,.job .cid{overflow-wrap:anywhere}.job{min-width:0;max-width:100%}
+
+.ajuda{display:block;text-align:center;color:var(--ac);font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.ganhos{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
+.ganhos .gk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ganhos .gk div{display:grid;gap:2px}
+.ganhos .gk b{font-size:17px;white-space:nowrap}
+.ganhos .gk span{color:var(--soft);font-size:13px}
+.ganhos .gl{display:grid;gap:10px}
+.ganhos .gl a{display:flex;justify-content:space-between;gap:10px;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding-top:10px}
+.ganhos .gl small{display:block;color:var(--soft)}
+.ganhos .gl .v{text-align:right;white-space:nowrap}
+.indique{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
+.ind-bts{display:grid;gap:10px}
+@media(min-width:560px){.ind-bts{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -370,6 +384,11 @@ html,body{overflow-x:hidden;max-width:100%}
     <section id="s-perfil" hidden>
       <div class="pf"><span class="av" id="pf-av"></span><div><h1 id="pf-nome"></h1><div class="cid" id="pf-cid"></div></div><div class="tr"><b id="pf-tr">0</b><span>Trabalhos</span></div></div>
       <div class="ok" id="pf-ok" role="status" hidden style="margin-top:16px"></div>
+      <div id="pf-falta"></div>
+      <h2 class="ttl">Meus ganhos</h2>
+      <div class="ganhos" id="pf-ganhos"></div>
+      <h2 class="ttl">Indique um amigo</h2>
+      <div class="indique" id="pf-indique"><p style="margin:0">Conhece alguém bom para trabalhar em feiras e eventos? Mande seu link. Quanto mais gente boa na equipe, mais trabalhos a LISBON consegue pegar.</p><div class="ind-bts"><a class="btn" id="pf-ind-wa" href="#" target="_blank" rel="noopener">Convidar pelo WhatsApp</a><button class="btn dark" type="button" id="pf-ind-cp">Copiar meu link</button></div><p class="muted" id="pf-ind-n" style="margin:0;font-size:14px"></p></div>
       <h2 class="ttl">Meu perfil</h2>
       <div class="lista">
         <button type="button" data-ir="contato"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>Contato<span class="ch">›</span></button>
@@ -396,7 +415,8 @@ html,body{overflow-x:hidden;max-width:100%}
       <form id="f-perfil" class="form" novalidate>
         <div id="ed-passo" class="passo" hidden><div class="passo-t"><span id="ed-passo-n"></span><span id="ed-passo-nome"></span></div><div class="passo-barra"><i id="ed-passo-i"></i></div></div>
         <h2 id="ed-titulo">Meu perfil</h2>
-        <p class="muted" id="ed-intro" hidden style="margin:-8px 0 0">Preencha seus dados. Com eles a LISBON chama você para os trabalhos certos, perto da sua casa.</p>
+        <p class="muted" id="ed-intro" hidden style="margin:-8px 0 0">São só 2 passos rápidos para você já ver as vagas. Documentos, foto e Pix você completa depois, antes de se candidatar.</p>
+        <div id="ed-aviso" class="alerta" hidden style="margin:0"><b>Você já pode ver as vagas</b><span class="muted">Para se candidatar, complete estes últimos passos. Pode sair e voltar depois: o que você já preencheu fica salvo.</span><a class="link" href="#inicio">Ver as vagas agora</a></div>
 
         <div data-sec="foto">
           <div class="foto-row">
@@ -404,7 +424,8 @@ html,body{overflow-x:hidden;max-width:100%}
             <div><label class="l" for="p-arq" style="font-size:14px;font-weight:600;color:var(--soft)">Foto do rosto <span class="opt">(de frente, com boa luz)</span></label><input id="p-arq" type="file" accept="image/jpeg,image/png,image/webp" style="min-height:0;padding:10px"><p class="note">Ajuda a LISBON a escolher a equipe certa para cada evento.</p></div>
           </div>
         </div>
-        <div data-sec="pessoais"><label for="p-nome" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Nome completo</label><input id="p-nome" type="text" autocomplete="name" required maxlength="120"></div>
+        <div data-sec="basico contato"><label for="p-nome" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Nome completo</label><input id="p-nome" type="text" autocomplete="name" required maxlength="120"></div>
+        <div data-sec="basico"><label class="ck"><input type="checkbox" id="p-maior"> Tenho 18 anos ou mais.</label></div>
         <div data-sec="pessoais" class="row"><div><label for="p-gen" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Gênero <span style="font-weight:400;color:#8a8a84">(opcional)</span></label><select id="p-gen"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div>
           <div><label for="p-nasc" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Data de nascimento</label><input id="p-nasc" type="date" min="1930-01-01"></div></div>
         <div data-sec="pessoais" class="row"><div><label for="p-cpf" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CPF</label><input id="p-cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"></div>
@@ -445,6 +466,7 @@ html,body{overflow-x:hidden;max-width:100%}
           <p class="note" style="margin:0">Leia os <a href="/trabalhe-conosco/termos/" target="_blank" rel="noopener">Termos e a Política de Privacidade</a>.</p>
         </div>
         <p class="err" id="p-err" role="alert"></p>
+        <a class="ajuda" id="p-ajuda" href="#" target="_blank" rel="noopener" hidden>💬 Travou? Fale com a LISBON no WhatsApp</a>
         <div class="passo-bts"><button class="btn dark" type="button" id="p-ant" hidden>← Voltar</button><button class="btn" type="submit" id="p-btn">Salvar</button></div>
         <div data-sec="privacidade" class="danger" data-so-edicao><button class="link red" type="button" id="p-apagar">Apagar meu cadastro e minha conta</button></div>
       </form>
@@ -466,7 +488,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209045959"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209051121"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -539,6 +561,8 @@ try{if(localStorage.getItem(TMP)&&!sessionStorage.getItem(TMP)){expirou=true}}ca
 var sb=window.supabase.createClient(C.url,C.key);
 var $=function(id){return document.getElementById(id)};
 var AQUI=location.origin+'/trabalhe-conosco/conta/';
+try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
+var RASC=null,INDICADOS=null;
 var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-app'];
 var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar'];
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
@@ -610,6 +634,7 @@ async function entrou(session){
   INTERNO=!!interno.data;if(INTERNO){view('v-interno');return}
   var r=await sb.from('candidatos').select('*').eq('id',user.id).maybeSingle();CAD=r.data||null;
   var dd=await sb.from('candidatos_dados').select('*').eq('id',user.id).maybeSingle();DADOS=dd.data||null;
+  RASC=null;if(!CAD){try{var rr=await sb.from('cadastro_progresso').select('rascunho').eq('user_id',user.id).maybeSingle();RASC=rr.data&&rr.data.rascunho||null}catch(x){}}
   await carregaGal();
   fotoPath=CAD&&CAD.foto_path||null;fotoUrl=null;
   if(fotoPath){var u=await sb.storage.from('candidatos').createSignedUrl(fotoPath,3600);if(!u.error)fotoUrl=u.data.signedUrl}
@@ -671,7 +696,7 @@ async function estadoPush(){pushInicio();var on=await window.LisbonApp.pushAtivo
 $('push-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_push_nao','1')}catch(x){}$('ini-push').hidden=true});
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
 function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
-  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Faltam alguns dados no seu perfil';$('ini-alerta').querySelector('.muted').textContent='Agora pedimos também data de nascimento, CPF, número da casa e Pix. Complete para ser chamado.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
+  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
   var p=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
   $('ini-perto-l').innerHTML=p.length?p.map(cartao).join(''):'<div class="vazio">Nenhuma vaga aberta agora. Quando a LISBON publicar um trabalho, ele aparece aqui.</div>';}
@@ -730,7 +755,16 @@ function telaNotif(){nav('notif');sec('s-notif');estadoPush();var s=visto(),ev=e
   try{localStorage.setItem('lisbon_nt_'+user.id,new Date().toISOString())}catch(e){}$('notif-dot').hidden=true;}
 function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
   $('pf-cid').innerHTML='<svg class="ic"><use href="#i-pin"/></svg>'+esc(CAD.cidade||'');
-  $('pf-tr').textContent=Object.keys(MIN).filter(function(k){return MIN[k].status==='Selecionado'}).length;$('pf-email').textContent='Conta: '+user.email;}
+  $('pf-tr').textContent=Object.keys(MIN).filter(function(k){return MIN[k].status==='Selecionado'&&MIN[k].compareceu!==false}).length;$('pf-email').textContent='Conta: '+user.email;
+  $('pf-falta').innerHTML=falta()?'<div class="alerta" style="margin-top:16px"><b>Falta pouco para se candidatar</b><span class="muted">Complete documentos, foto e Pix. O que você já preencheu fica salvo.</span><a class="btn" href="#perfil/completar">Completar agora</a></div>':'';
+  var tr=VG.filter(function(v){var m=MIN[v.id];return m&&m.status==='Selecionado'}).map(function(v){return{v:v,m:MIN[v.id]}}).sort(function(a,b){return a.v.data_inicio<b.v.data_inicio?1:-1});
+  var rec=0,arec=0,n=0;tr.forEach(function(x){if(x.m.compareceu===false)return;n++;if(x.m.valor!=null){if(x.m.pago)rec+= +x.m.valor;else arec+= +x.m.valor}});
+  $('pf-ganhos').innerHTML='<div class="gk"><div><b style="color:var(--green)">'+brl(rec)+'</b><span>Recebido</span></div><div><b style="color:var(--ac)">'+brl(arec)+'</b><span>A receber</span></div><div><b>'+n+'</b><span>'+(n===1?'Trabalho':'Trabalhos')+'</span></div></div>'+
+    (tr.length?'<div class="gl">'+tr.slice(0,20).map(function(x){var m=x.m;return'<a href="#vaga/'+esc(x.v.id)+'"><span><b>'+esc(x.v.titulo)+'</b><small>'+esc(dBr(x.v.data_inicio))+(m.diarias?' · '+String(m.diarias).replace('.',',')+' diária(s)':'')+'</small></span><span class="v">'+(m.compareceu===false?'<small style="color:var(--red)">Falta</small>':m.valor!=null?'<b>'+brl(m.valor)+'</b><small style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(x.v.data_pagamento?' em '+dBr(x.v.data_pagamento):''))+'</small>':'<small>Aprovado</small>')+'</span></a>'}).join('')+'</div>':'<p class="muted" style="margin:0">Quando você trabalhar com a LISBON, seus pagamentos aparecem aqui.</p>');
+  var link=AQUI+'?ref='+user.id+'#criar',txt='Oi! Estou trabalhando em feiras e eventos com a LISBON. Eles estão chamando gente para trabalhar (carregador, recepção, staff, limpeza e mais). Cadastre-se pelo meu link: '+link;
+  $('pf-ind-wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('pf-ind-cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast('Link copiado')},function(){prompt('Copie seu link:',link)})};
+  if(INDICADOS==null)sb.rpc('meus_indicados').then(function(r){if(!r.error){INDICADOS=r.data||0;indN()}});else indN();}
+function indN(){$('pf-ind-n').textContent=INDICADOS?INDICADOS+(INDICADOS===1?' pessoa já se cadastrou':' pessoas já se cadastraram')+' pelo seu link. Obrigado!':'Ninguém se cadastrou pelo seu link ainda.'}
 document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){ir('perfil/'+b.dataset.ir)})});
 document.querySelector('[data-volta-perfil]').addEventListener('click',function(){ir(CAD?'perfil':'inicio')});
 
@@ -754,35 +788,64 @@ function preenche(){var c=CAD;
   $('p-num').value=d.numero||'';$('p-comp').value=d.complemento||'';$('p-pixt').value=d.pix_tipo||'';$('p-pix').value=d.pix_chave||'';$('p-banco').value=d.banco||'';$('p-tconta').value=d.tipo_conta||'';$('p-ag').value=d.agencia||'';$('p-conta').value=d.conta||'';
   var niv=c&&c.idiomas_nivel||{};document.querySelectorAll('[data-idioma]').forEach(function(s){var n=s.dataset.idioma;s.value=niv[n]||((c&&c.idiomas||[]).indexOf(n)>=0?'Intermediário':'Não')});
   var hab=c&&c.habilidades||{};document.querySelectorAll('[data-hab]').forEach(function(s){s.value=hab[s.dataset.hab]||'Não'});desenhaGal();
-$('p-dados').checked=!!(c&&c.aceite_dados);$('p-whatsok').checked=c?!!c.aceite_whatsapp:true;$('p-emailok').checked=c?c.aceite_email!==false:true;
+$('p-maior').checked=!!c;$('p-dados').checked=!!(c&&c.aceite_dados);$('p-whatsok').checked=c?!!c.aceite_whatsapp:true;$('p-emailok').checked=c?c.aceite_email!==false:true;
   fotoBlob=null;var f=$('p-foto');f.innerHTML=fotoUrl?'<img src="'+esc(fotoUrl)+'" alt="Sua foto">':'<span>Sem foto</span>';$('p-arq').value='';$('p-err').textContent='';}
-var PASSOS=[{n:'Seus dados',s:['pessoais']},{n:'Contato e endereço',s:['contato','endereco']},{n:'Trabalho e experiência',s:['interesses','experiencia']},{n:'Sua foto',s:['foto']},{n:'Pagamento e privacidade',s:['bancarios','privacidade']}],PASSO=0,MODO='';
+var PASSOS=[{n:'Seus dados',s:['basico','contato','endereco']},{n:'Trabalho e experiência',s:['interesses','experiencia','privacidade']},{n:'Documentos',s:['pessoais']},{n:'Sua foto',s:['foto']},{n:'Pix para receber',s:['bancarios']}],PASSO=0,MODO='';
 function mostraPasso(){var p=PASSOS[PASSO];$('ed-passo').hidden=false;$('ed-passo-n').textContent='Passo '+(PASSO+1)+' de '+PASSOS.length;$('ed-passo-nome').textContent=p.n;$('ed-passo-i').style.width=Math.round((PASSO+1)/PASSOS.length*100)+'%';
-  $('ed-titulo').textContent=PASSO===0?'Complete seu perfil':p.n;$('ed-intro').hidden=PASSO!==0;
+  $('ed-titulo').textContent=PASSO===0?(CAD?'Complete seu perfil':'Crie seu perfil'):p.n;$('ed-intro').hidden=PASSO!==0||!!CAD;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!el.dataset.sec.split(' ').some(function(x){return p.s.indexOf(x)>=0})});
-  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':'Próximo →';$('p-err').textContent='';window.scrollTo(0,0);progresso();}
+  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':(!CAD&&PASSO===1)?'Salvar e ver as vagas →':'Próximo →';$('p-err').textContent='';ajuda();window.scrollTo(0,0);progresso();
+  $('ed-aviso').hidden=!(CAD&&PASSO>=2&&falta());}
+function ajuda(erro){var a=$('p-ajuda');if(!a)return;a.hidden=MODO!=='completar';if(a.hidden)return;
+  a.href='https://wa.me/5511961941858?text='+encodeURIComponent('Olá! Estou fazendo meu cadastro no app da LISBON e travei no passo "'+PASSOS[PASSO].n+'"'+(erro?': '+erro:'.')+(user&&user.email?' Meu e-mail: '+user.email:''))}
 var PROG_ULT='';function progresso(erro){if(!user||MODO!=='completar'||CAD&&!falta())return;var k=PASSO+'|'+(erro||'');if(k===PROG_ULT)return;PROG_ULT=k;
   try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:PASSO,ultimo_erro:erro?String(erro).slice(0,300):null,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}}
 function erroPasso(i){var nome=$('p-nome').value.trim(),w=$('p-whats').value.replace(/\D/g,'');if(w.length>=12&&w.indexOf('55')===0)w=w.slice(2);
-  if(i===0){var nasc=$('p-nasc').value,alt=$('p-alt').value.replace(',','.').trim(),cnpj=$('p-cnpj').value.replace(/\D/g,'');
-    if(nome.length<3)return'Digite seu nome completo.';if(!nasc)return'Coloque sua data de nascimento.';if(idade(nasc)<18)return'O cadastro é só para maiores de 18 anos.';
-    if(!cpfOk($('p-cpf').value.replace(/\D/g,'')))return'Confira o CPF.';if(cnpj&&cnpj.length!==14)return'O CNPJ precisa ter 14 números.';
+  if(i===0){if(nome.length<3)return'Digite seu nome completo.';if(!$('p-maior').checked)return'Confirme que você tem 18 anos ou mais.';
+    if(w.length<10||w.length>11)return'Digite o WhatsApp com DDD, por exemplo (11) 90000-0000.';if(!END)return'Digite o CEP da sua casa (estado de São Paulo).';if(!$('p-num').value.trim())return'Coloque o número da casa.';}
+  if(i===1){if(!lidos('funcoes').length)return'Escolha pelo menos uma função.';if(!lidos('exp')[0])return'Conte sua experiência em feiras e eventos.';if(!$('p-dados').checked)return'Para continuar, autorize a LISBON a guardar seus dados (no fim da página).';}
+  if(i===2){var nasc=$('p-nasc').value,alt=$('p-alt').value.replace(',','.').trim(),cnpj=$('p-cnpj').value.replace(/\D/g,'');
+    if(!nasc)return'Coloque sua data de nascimento.';if(idade(nasc)<18)return'O cadastro é só para maiores de 18 anos.';
+    if(!cpfOk($('p-cpf').value.replace(/\D/g,'')))return'Confira o CPF: algum número está errado.';if(cnpj&&cnpj.length!==14)return'O CNPJ precisa ter 14 números.';
     if(alt&&!(+alt>=1.2&&+alt<=2.3))return'Escreva a altura assim: 1,70.';if($('p-etnia').value&&!$('p-aceap').checked)return'Para guardar a cor/etnia, marque a autorização logo abaixo dela.';}
-  if(i===1){if(w.length<10||w.length>11)return'Digite o WhatsApp com DDD, por exemplo (11) 90000-0000.';if(!END)return'Digite o CEP da sua casa (estado de São Paulo).';if(!$('p-num').value.trim())return'Coloque o número da casa.';}
-  if(i===2){if(!lidos('funcoes').length)return'Escolha pelo menos uma função.';if(!lidos('exp')[0])return'Conte sua experiência em feiras e eventos.';}
   if(i===3){if(!fotoBlob&&!fotoPath)return'Envie uma foto do seu rosto. Ela é obrigatória para se candidatar.';}
-  if(i===4){var pt=$('p-pixt').value,pc=$('p-pix').value.trim(),cc=$('p-conta').value.trim();
-    if(!pc)return'Coloque sua chave Pix para receber os pagamentos.';if(!pt)return'Escolha o tipo da chave Pix.';
-    if(!$('p-dados').checked)return'Para concluir, autorize a LISBON a guardar seus dados.';}
+  if(i===4){if(!$('p-pix').value.trim())return'Coloque sua chave Pix para receber os pagamentos.';if(!$('p-pixt').value)return'Escolha o tipo da chave Pix.';}
   return'';}
+function campos(){var o={};document.querySelectorAll('#f-perfil input,#f-perfil select,#f-perfil textarea').forEach(function(el){if(el.type==='file')return;
+  if(el.id)o[el.id]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value;else if(el.name&&el.checked)(o['n:'+el.name]=o['n:'+el.name]||[]).push(el.value)});o._end=END;return o}
+function aplica(o){if(!o)return;document.querySelectorAll('#f-perfil input,#f-perfil select,#f-perfil textarea').forEach(function(el){if(el.type==='file')return;
+  if(el.id&&el.id in o){if(el.type==='checkbox'||el.type==='radio')el.checked=!!o[el.id];else el.value=o[el.id]}else if(el.name&&!el.id&&o['n:'+el.name])el.checked=o['n:'+el.name].indexOf(el.value)>=0});
+  if(o._end){END=o._end;mostraEnd()}}
+function salvaRascunho(){if(!user||CAD)return;var r=campos();['p-cpf','p-pix','p-conta','p-ag','p-rg','p-cnpj'].forEach(function(k){delete r[k]});RASC=r;
+  try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:PASSO,rascunho:r,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}}
+function limpaRascunho(){RASC=null;try{sb.from('cadastro_progresso').update({rascunho:null}).eq('user_id',user.id).then(function(){},function(){})}catch(x){}}
+async function grava(novo){
+  if(fotoBlob){var path=user.id+'/foto.jpg';var up=await sb.storage.from('candidatos').upload(path,fotoBlob,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;fotoPath=path;try{var mb=await miniFoto(fotoBlob);if(mb)await sb.storage.from('candidatos').upload(user.id+'/foto_mini.jpg',mb,{upsert:true,contentType:'image/jpeg'})}catch(x){}fotoUrl=URL.createObjectURL(fotoBlob);fotoBlob=null}
+  if(END.lat==null){try{var cc=await G.coords(END);if(cc){END.lat=cc.lat;END.lng=cc.lng}}catch(x){}}
+  var w=$('p-whats').value.replace(/\D/g,'');if(w.length>=12&&w.indexOf('55')===0)w=w.slice(2);
+  var alt=$('p-alt').value.replace(',','.').trim(),etnia=$('p-etnia').value,cpf=$('p-cpf').value.replace(/\D/g,''),cnpj=$('p-cnpj').value.replace(/\D/g,''),nasc=$('p-nasc').value;
+  var niv={},hab={};document.querySelectorAll('[data-idioma]').forEach(function(s){if(s.value!=='Não')niv[s.dataset.idioma]=s.value});document.querySelectorAll('[data-hab]').forEach(function(s){if(s.value!=='Não')hab[s.dataset.hab]=s.value});
+  var row={id:user.id,nome:$('p-nome').value.trim(),whatsapp:w,cep:END.cep,logradouro:END.logradouro||null,uf:'SP',cidade:END.cidade,regiao:G.regiao(END.cep,END.cidade),bairro:END.bairro||null,lat:END.lat==null?null:END.lat,lng:END.lng==null?null:END.lng,
+    funcoes:lidos('funcoes'),disponibilidade:lidos('disp'),experiencia:lidos('exp')[0],sobre:$('p-sobre').value.trim()||null,idiomas:Object.keys(niv).filter(function(n){return n==='Inglês'||n==='Espanhol'}),idioma_outro:$('p-outro').value.trim()||null,
+    uniforme:lidos('uniforme')[0]||null,foto_path:fotoPath||null,maior_de_idade:true,genero:$('p-gen').value||null,altura:alt&&+alt>=1.2&&+alt<=2.3?+alt:null,veiculo_proprio:$('p-veic').value==='sim'?true:$('p-veic').value?false:null,fotos_extra:galJson(),
+    idiomas_nivel:niv,habilidades:hab,aceite_dados:true,aceite_whatsapp:$('p-whatsok').checked,aceite_email:$('p-emailok').checked};
+  if(novo){try{var rf=localStorage.getItem('lisbon_ref');if(rf&&rf!==user.id)row.indicado_por=rf}catch(x){}}
+  var r=await sb.from('candidatos').upsert(row);if(r.error)throw r.error;
+  var priv={id:user.id,data_nascimento:nasc&&idade(nasc)>=18?nasc:null,cpf:cpfOk(cpf)?cpf:null,rg:$('p-rg').value.trim()||null,cnpj:cnpj.length===14?cnpj:null,numero:$('p-num').value.trim()||null,complemento:$('p-comp').value.trim()||null,
+    pix_tipo:$('p-pixt').value||null,pix_chave:$('p-pix').value.trim()||null,banco:$('p-banco').value.trim()||null,tipo_conta:$('p-tconta').value||null,agencia:$('p-ag').value.trim()||null,conta:$('p-conta').value.trim()||null,
+    etnia:etnia&&$('p-aceap').checked?etnia:null,cor_olhos:$('p-olhos').value||null,cor_cabelo:$('p-cabelo').value||null,aceite_aparencia:!!etnia&&$('p-aceap').checked};
+  var r2=await sb.from('candidatos_dados').upsert(priv);if(r2.error)throw r2.error;DADOS=priv;CAD=Object.assign({},CAD||{},row);if(novo)delete CAD.indicado_por;}
+async function gravaUI(novo){var b=$('p-btn'),txt=b.textContent,err=$('p-err');b.disabled=true;b.textContent='Salvando…';
+  try{await grava(novo);return true}catch(e){err.textContent='Não consegui salvar. Confira a internet e tente de novo.';progresso('Erro ao salvar: '+((e&&(e.message||e.error))||'desconhecido'));ajuda('não consegui salvar');return false}
+  finally{b.disabled=false;b.textContent=txt}}
 $('p-ant').addEventListener('click',function(){if(PASSO>0){PASSO--;mostraPasso()}});
 var EMCURSO=false;
-function telaEditar(s){if(!TIT[s])s='completar';if(incompleto()&&s!=='senha')s='completar';nav('perfil');sec('s-editar');
+function telaEditar(s){if(!TIT[s])s='completar';if(!CAD&&s!=='senha')s='completar';nav('perfil');sec('s-editar');
   if(s==='completar'&&EMCURSO){MODO=s;$('f-senha').hidden=true;$('f-perfil').hidden=false;return mostraPasso()}
   MODO=s;$('ed-passo').hidden=true;$('p-ant').hidden=true;
   var senha=s==='senha';$('f-senha').hidden=!senha;$('f-perfil').hidden=senha;
   if(senha){$('s-senha').value=$('s-senha2').value='';$('s-err').textContent='';return}
-  preenche();if(s==='completar'){EMCURSO=true;var ini=PASSOS.findIndex(function(_,i){return erroPasso(i)});PASSO=ini<0?0:ini;return mostraPasso()}
+  preenche();if(s==='completar'){EMCURSO=true;if(!CAD&&RASC)aplica(RASC);var ini=PASSOS.findIndex(function(_,i){return erroPasso(i)});PASSO=ini<0?0:ini;return mostraPasso()}
   $('ed-titulo').textContent=TIT[s];$('ed-intro').hidden=true;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!(s==='completar'||el.dataset.sec.split(' ').indexOf(s)>=0)});
   document.querySelector('[data-so-edicao]').hidden=s!=='privacidade';
@@ -790,7 +853,7 @@ function telaEditar(s){if(!TIT[s])s='completar';if(incompleto()&&s!=='senha')s='
 
 function mostraEnd(t,erro){var b=$('p-end');
   if(t){b.innerHTML='<span'+(erro?' style="color:var(--red)"':' class="muted"')+'>'+t+'</span>';return}
-  if(!END){b.innerHTML='<span class="muted">Digite o CEP para a gente achar sua rua e o bairro. Não pedimos o número da casa: usamos o CEP só para chamar quem mora mais perto de cada trabalho.</span>';return}
+  if(!END){b.innerHTML='<span class="muted">Digite o CEP para a gente achar sua rua e o bairro. Usamos o endereço só para chamar quem mora mais perto de cada trabalho.</span>';return}
   b.innerHTML='<b>✓</b> '+esc([END.logradouro,END.bairro].filter(Boolean).concat([END.cidade+' - SP']).join(' · '));}
 async function puxaCep(){var d=$('p-cep').value.replace(/\D/g,'');
   if(d.length>5)$('p-cep').value=d.slice(0,5)+'-'+d.slice(5,8);
@@ -813,44 +876,16 @@ $('p-arq').addEventListener('change',async function(){var f=this.files&&this.fil
   catch(e){fotoBlob=null;$('p-err').textContent='Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.';progresso('Foto: o app não conseguiu abrir a imagem')}});
 
 $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();var err=$('p-err');err.textContent='';
-  if(MODO==='completar'){var e1=erroPasso(PASSO);if(e1){progresso(e1);return err.textContent=e1}if(PASSO<PASSOS.length-1){PASSO++;return mostraPasso()}
-    for(var k=0;k<PASSOS.length;k++){var ek=erroPasso(k);if(ek){PASSO=k;mostraPasso();progresso(ek);return $('p-err').textContent=ek}}}
-  else{for(var k2=0;k2<PASSOS.length;k2++){var e2=erroPasso(k2);if(e2)return err.textContent=e2+' (em "'+PASSOS[k2].n+'")'}}
-  var nome=$('p-nome').value.trim(),w=$('p-whats').value.replace(/\D/g,'');if(w.length>=12&&w.indexOf('55')===0)w=w.slice(2);
-  var funcoes=lidos('funcoes'),exp=lidos('exp')[0],uni=lidos('uniforme')[0];
-  if(nome.length<3)return err.textContent='Digite seu nome completo (em "Informações pessoais").';
-  var nasc=$('p-nasc').value,cpf=$('p-cpf').value.replace(/\D/g,''),cnpj=$('p-cnpj').value.replace(/\D/g,''),alt=$('p-alt').value.replace(',','.').trim(),etnia=$('p-etnia').value;
-  if(!nasc)return err.textContent='Coloque sua data de nascimento (em "Informações pessoais").';
-  if(idade(nasc)<18)return err.textContent='O cadastro é só para maiores de 18 anos.';
-  if(!cpfOk(cpf))return err.textContent='Confira o CPF (em "Informações pessoais").';
-  if(cnpj&&cnpj.length!==14)return err.textContent='O CNPJ precisa ter 14 números.';
-  if(alt&&!(+alt>=1.2&&+alt<=2.3))return err.textContent='Escreva a altura assim: 1,70.';
-  if(etnia&&!$('p-aceap').checked)return err.textContent='Para guardar a cor/etnia, marque a autorização logo abaixo dela.';
-  if(w.length<10||w.length>11)return err.textContent='Digite o WhatsApp com DDD, por exemplo (11) 90000-0000.';
-  if(!END)return err.textContent='Digite o CEP da sua casa (estado de São Paulo).';
-  if(!$('p-num').value.trim())return err.textContent='Coloque o número da casa (em "Endereço").';
-  if(!funcoes.length)return err.textContent='Escolha pelo menos uma função.';
-  if(!exp)return err.textContent='Conte sua experiência em feiras e eventos.';
-  if(!$('p-dados').checked)return err.textContent='Para salvar, é preciso autorizar a LISBON a guardar seus dados (em "Privacidade").';
-  var b=$('p-btn'),txt=b.textContent;b.disabled=true;b.textContent='Salvando…';
-  try{
-    if(fotoBlob){var path=user.id+'/foto.jpg';var up=await sb.storage.from('candidatos').upload(path,fotoBlob,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;fotoPath=path;try{var mb=await miniFoto(fotoBlob);if(mb)await sb.storage.from('candidatos').upload(user.id+'/foto_mini.jpg',mb,{upsert:true,contentType:'image/jpeg'})}catch(x){}fotoUrl=URL.createObjectURL(fotoBlob);fotoBlob=null}
-    if(END.lat==null){try{var cc=await G.coords(END);if(cc){END.lat=cc.lat;END.lng=cc.lng}}catch(x){}}
-    var niv={},hab={};document.querySelectorAll('[data-idioma]').forEach(function(s){if(s.value!=='Não')niv[s.dataset.idioma]=s.value});document.querySelectorAll('[data-hab]').forEach(function(s){if(s.value!=='Não')hab[s.dataset.hab]=s.value});
-    var idi=Object.keys(niv).filter(function(n){return n==='Inglês'||n==='Espanhol'});
-    var row={id:user.id,nome:nome,whatsapp:w,cep:END.cep,logradouro:END.logradouro||null,uf:'SP',cidade:END.cidade,regiao:G.regiao(END.cep,END.cidade),bairro:END.bairro||null,lat:END.lat==null?null:END.lat,lng:END.lng==null?null:END.lng,
-      funcoes:funcoes,disponibilidade:lidos('disp'),experiencia:exp,sobre:$('p-sobre').value.trim()||null,idiomas:idi,idioma_outro:$('p-outro').value.trim()||null,
-      uniforme:uni||null,foto_path:fotoPath,maior_de_idade:true,genero:$('p-gen').value||null,altura:alt?+alt:null,veiculo_proprio:$('p-veic').value==='sim'?true:$('p-veic').value?false:null,fotos_extra:galJson(),
-      idiomas_nivel:niv,habilidades:hab,aceite_dados:true,aceite_whatsapp:$('p-whatsok').checked,aceite_email:$('p-emailok').checked};
-    var r=await sb.from('candidatos').upsert(row);if(r.error)throw r.error;
-    var priv={id:user.id,data_nascimento:nasc,cpf:cpf,rg:$('p-rg').value.trim()||null,cnpj:cnpj||null,numero:$('p-num').value.trim(),complemento:$('p-comp').value.trim()||null,
-      pix_tipo:$('p-pixt').value||null,pix_chave:$('p-pix').value.trim()||null,banco:$('p-banco').value.trim()||null,tipo_conta:$('p-tconta').value||null,agencia:$('p-ag').value.trim()||null,conta:$('p-conta').value.trim()||null,
-      etnia:etnia||null,cor_olhos:$('p-olhos').value||null,cor_cabelo:$('p-cabelo').value||null,aceite_aparencia:!!etnia&&$('p-aceap').checked};
-    var r2=await sb.from('candidatos_dados').upsert(priv);if(r2.error)throw r2.error;DADOS=priv;var novo=!CAD;CAD=Object.assign({},CAD||{},row);
-    await carregaVagas();topo();
-    EMCURSO=false;document.body.classList.toggle('travado',incompleto());if(novo||MODO==='completar'){toast('Cadastro concluído! Veja os trabalhos.');ir('inicio')}else{toast('Salvo');ir('perfil')}
-  }catch(e){err.textContent='Não consegui salvar. Confira os dados e tente de novo.';progresso('Erro ao salvar no fim: '+((e&&(e.message||e.error))||'desconhecido'))}
-  finally{b.disabled=false;b.textContent=txt}});
+  if(MODO==='completar'){var e1=erroPasso(PASSO);if(e1){progresso(e1);ajuda(e1);return err.textContent=e1}
+    var fim=PASSO===PASSOS.length-1;
+    if(fim)for(var k=0;k<PASSOS.length;k++){var ek=erroPasso(k);if(ek){PASSO=k;mostraPasso();progresso(ek);ajuda(ek);return $('p-err').textContent=ek}}
+    if(!CAD&&PASSO===0){salvaRascunho();PASSO++;return mostraPasso()}
+    var novo=!CAD;if(!await gravaUI(novo))return;
+    if(novo){limpaRascunho();EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',false);toast('Pronto! Você já pode ver as vagas.');try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:2,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}return ir('inicio')}
+    if(!fim){PASSO++;return mostraPasso()}
+    EMCURSO=false;await carregaVagas();topo();toast('Cadastro completo! Agora você pode se candidatar.');return ir('inicio')}
+  var lim=falta()?2:PASSOS.length;for(var k2=0;k2<lim;k2++){var e2=erroPasso(k2);if(e2)return err.textContent=e2+' (em "'+PASSOS[k2].n+'")'}
+  if(!await gravaUI(false))return;await carregaVagas();topo();toast('Salvo');ir('perfil');});
 $('p-apagar').addEventListener('click',async function(){
   if(!confirm('Apagar seu cadastro e sua conta na LISBON? Isso não pode ser desfeito.'))return;
   try{var tudo=[fotoPath,fotoPath?user.id+'/foto_mini.jpg':null].concat(Object.values(galJson()).reduce(function(a,b){return a.concat(b)},[])).filter(Boolean);if(tudo.length)await sb.storage.from('candidatos').remove(tudo);
@@ -866,8 +901,8 @@ function rota(){if(recuperando){view('v-nova');return}
   if(!user){view(h==='criar'?'v-criar':h==='esqueci'?'v-esqueci':'v-entrar');window.scrollTo(0,0);return}
   if(INTERNO){view('v-interno');return}
   if(!carregado)return;view('v-app');$('menu').hidden=true;pontoNotif();
-  document.body.classList.toggle('travado',incompleto());
-  if(incompleto()&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
+  document.body.classList.toggle('travado',!CAD);
+  if(!CAD&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
   if(/^vaga\//.test(h))return telaVaga(h.slice(5));
   if(h==='jobs')return telaJobs();
   if(h==='notif')return telaNotif();
