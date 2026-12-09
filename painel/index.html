@@ -240,6 +240,24 @@ html,body{overflow-x:hidden;max-width:100%}
 .indique{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
 .ind-bts{display:grid;gap:10px}
 @media(min-width:560px){.ind-bts{grid-template-columns:1fr 1fr}}
+
+.sheet.bv .pn{max-height:none}
+.sheet.bv .ct{gap:16px}
+.bv-p{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bv-p>div{display:grid;gap:8px;flex:1}
+.bv-p b{font-size:18px}
+.bv-p small{color:var(--soft);font-size:15px;line-height:1.4}
+.bv-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#0b0b0b;font-weight:800;display:grid;place-items:center;font-size:17px}
+.bv-p.ok{border-color:rgba(95,208,138,.5)}
+.bv-p.ok .bv-n{background:var(--green)}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet .pn{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom));animation:sobe .2s ease-out}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .hd{position:sticky;top:0;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.sheet .hd b{font-size:18px;flex:1}
+.sheet .hd button{background:var(--card2);border:0;border-radius:99px;padding:8px 14px;color:var(--ink)}
+.sheet .ct{padding:20px 18px;display:grid;gap:14px}
+@media(min-width:700px){.sheet{align-items:center}.sheet .pn{border-radius:22px;border-bottom:1px solid var(--line)}}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -642,7 +660,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209053939"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209091249"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);

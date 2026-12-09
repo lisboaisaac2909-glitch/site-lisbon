@@ -243,6 +243,24 @@ html,body{overflow-x:hidden;max-width:100%}
 .indique{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
 .ind-bts{display:grid;gap:10px}
 @media(min-width:560px){.ind-bts{grid-template-columns:1fr 1fr}}
+
+.sheet.bv .pn{max-height:none}
+.sheet.bv .ct{gap:16px}
+.bv-p{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bv-p>div{display:grid;gap:8px;flex:1}
+.bv-p b{font-size:18px}
+.bv-p small{color:var(--soft);font-size:15px;line-height:1.4}
+.bv-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#0b0b0b;font-weight:800;display:grid;place-items:center;font-size:17px}
+.bv-p.ok{border-color:rgba(95,208,138,.5)}
+.bv-p.ok .bv-n{background:var(--green)}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet .pn{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom));animation:sobe .2s ease-out}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .hd{position:sticky;top:0;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.sheet .hd b{font-size:18px;flex:1}
+.sheet .hd button{background:var(--card2);border:0;border-radius:99px;padding:8px 14px;color:var(--ink)}
+.sheet .ct{padding:20px 18px;display:grid;gap:14px}
+@media(min-width:700px){.sheet{align-items:center}.sheet .pn{border-radius:22px;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -488,7 +506,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209053939"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209091249"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -640,7 +658,7 @@ async function entrou(session){
   if(fotoPath){var u=await sb.storage.from('candidatos').createSignedUrl(fotoPath,3600);if(!u.error)fotoUrl=u.data.signedUrl}
   await carregaVagas();carregado=true;topo();view('v-app');
   if(!location.hash||/^#(entrar|criar|esqueci)?$/.test(location.hash))history.replaceState(null,'',location.pathname+(CAD?'#inicio':'#perfil/completar'));
-  rota();}
+  rota();setTimeout(function(){boasVindas(false)},900);}
 async function carregaGal(){GAL={evento:[],modelo:[],elenco:[]};var fe=(CAD&&CAD.fotos_extra)||{},todos=[];
   Object.keys(GAL).forEach(function(k){(fe[k]||[]).forEach(function(pth){todos.push([k,pth])})});
   if(!todos.length)return;var r=await sb.storage.from('candidatos').createSignedUrls(todos.map(function(x){return x[1]}),3600);
@@ -691,6 +709,29 @@ function incompleto(){return !CAD||falta()}
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
 document.addEventListener('click',async function(e){if(!e.target.closest('[data-push]')||!user)return;var r=await window.LisbonApp.ativarPush(sb,user.id,'conta');
   toast(r==='ok'?'Notificações ativadas!':r==='negado'?'Você bloqueou as notificações. Libere nas configurações do navegador.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':'Não consegui ativar agora.');estadoPush();});
+
+/* boas-vindas: instalar o app e ativar as notificações logo na entrada */
+var BV_ABERTA=false;
+async function boasVindas(forca){if(!user||BV_ABERTA||(CAD&&CAD.bloqueado))return;var A=window.LisbonApp;if(!A)return;
+  var inst=A.instalado(),push=await A.pushAtivo();if(inst&&push)return;
+  if(!forca){var ult=0;try{ult=+localStorage.getItem('lisbon_bv')||0}catch(x){}if(Date.now()-ult<20*3600e3)return}
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),negado=('Notification' in window)&&Notification.permission==='denied';
+  var w=document.createElement('div');w.className='sheet bv';BV_ABERTA=true;
+  function render(){w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Antes de começar"><div class="ct">'+
+    '<img src="/img/icon-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block"><h2 style="margin:0;font-size:26px">Antes de começar 👋</h2>'+
+    '<p style="margin:0;font-size:17px">Faça estes 2 passos para <b>não perder nenhuma vaga</b>. As vagas são preenchidas rápido, e quem recebe o aviso primeiro sai na frente.</p>'+
+    '<div class="bv-p'+(inst?' ok':'')+'"><span class="bv-n">'+(inst?'✓':'1')+'</span><div><b>Instalar o app</b><small>'+(inst?'Pronto! O app já está no seu celular.':'O ícone da LISBON fica na tela do celular, junto com seus apps.')+'</small>'+(inst?'':'<button class="btn" type="button" data-bv="inst">📲 Instalar agora</button>')+'</div></div>'+
+    '<div class="bv-p'+(push?' ok':'')+'"><span class="bv-n">'+(push?'✓':'2')+'</span><div><b>Ativar as notificações</b><small>'+(push?'Pronto! Você vai receber as vagas no celular.':negado?'As notificações estão bloqueadas. Abra as configurações do celular, procure o app ou o navegador e permita as notificações.':(ios&&!inst)?'No iPhone, primeiro instale o app (passo 1) e abra pelo ícone da LISBON na tela de início. Aí volte aqui e ative.':'Receba no celular as vagas perto de você e o aviso quando for aprovado(a).')+'</small>'+
+      (push||negado||(ios&&!inst)?'':'<button class="btn" type="button" data-bv="push">🔔 Ativar notificações</button>')+'</div></div>'+
+    '<button class="btn dark" type="button" data-bv="depois">'+(inst&&push?'Continuar':'Agora não')+'</button></div></div>'}
+  render();document.body.appendChild(w);
+  function fecha(){try{localStorage.setItem('lisbon_bv',String(Date.now()))}catch(x){}w.remove();BV_ABERTA=false;try{estadoPush()}catch(x){}}
+  w.addEventListener('click',async function(e){var b=e.target.closest('[data-bv]');if(!b)return;var a=b.dataset.bv;
+    if(a==='depois')return fecha();
+    if(a==='inst'){var r=await A.instalar();inst=A.instalado()||r==='accepted';render();if(inst&&push)setTimeout(fecha,900);return}
+    if(a==='push'){b.disabled=true;b.textContent='Ativando…';var r2=await A.ativarPush(sb,user.id,'conta');push=r2==='ok';negado=r2==='negado';render();
+      if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
+  A.ao(function(){inst=A.instalado();if(document.body.contains(w))render()});}
 async function pushInicio(){var b=$('ini-push');if(!b)return;var nao=false;try{nao=!!localStorage.getItem('lisbon_push_nao')}catch(x){}b.hidden=true;if(!CAD||nao)return;var on=await window.LisbonApp.pushAtivo();b.hidden=on||!$('ini-inst').hidden;}
 async function estadoPush(){pushInicio();var on=await window.LisbonApp.pushAtivo();$('push-box').hidden=on||!CAD;$('pf-push-t').textContent=on?'Notificações ativadas ✓':'Ativar notificações';}
 $('push-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_push_nao','1')}catch(x){}$('ini-push').hidden=true});
@@ -882,7 +923,7 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
     if(fim)for(var k=0;k<PASSOS.length;k++){var ek=erroPasso(k);if(ek){PASSO=k;mostraPasso();progresso(ek);ajuda(ek);return $('p-err').textContent=ek}}
     if(!CAD&&PASSO===0){salvaRascunho();PASSO++;return mostraPasso()}
     var novo=!CAD;if(!await gravaUI(novo))return;
-    if(novo){limpaRascunho();EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',false);toast('Pronto! Você já pode ver as vagas.');try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:2,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}return ir('inicio')}
+    if(novo){limpaRascunho();EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',false);toast('Pronto! Você já pode ver as vagas.');setTimeout(function(){boasVindas(true)},1200);try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:2,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}return ir('inicio')}
     if(!fim){PASSO++;return mostraPasso()}
     EMCURSO=false;await carregaVagas();topo();toast('Cadastro completo! Agora você pode se candidatar.');return ir('inicio')}
   var lim=falta()?2:PASSOS.length;for(var k2=0;k2<lim;k2++){var e2=erroPasso(k2);if(e2)return err.textContent=e2+' (em "'+PASSOS[k2].n+'")'}
