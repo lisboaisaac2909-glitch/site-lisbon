@@ -407,6 +407,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <div data-sec="foto" class="gal" data-gal="elenco"><div class="gal-h"><b>Fotos de elenco / corpo inteiro</b><label class="btn sm out">Adicionar<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div><div class="gal-l"></div></div>
         <div data-sec="contato"><label for="p-whats" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">WhatsApp com DDD</label><input id="p-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></div>
         <div data-sec="contato"><label class="ck"><input type="checkbox" id="p-whatsok"> Quero receber avisos de vagas pelo WhatsApp.</label></div>
+        <div data-sec="contato"><label class="ck"><input type="checkbox" id="p-emailok"> Quero receber vagas e avisos da LISBON por e-mail.</label></div>
         <div data-sec="endereco"><label for="p-cep" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CEP da sua casa <span class="opt">(estado de SP)</span></label><input id="p-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required></div>
         <div data-sec="endereco" class="end" id="p-end" aria-live="polite"></div>
         <div data-sec="endereco" class="row"><div><label for="p-num" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Número</label><input id="p-num" type="text" maxlength="10" inputmode="numeric"></div><div><label for="p-comp" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Complemento <span class="opt">(opcional)</span></label><input id="p-comp" type="text" maxlength="60" placeholder="Apto, bloco…"></div></div>
@@ -713,7 +714,7 @@ function preenche(){var c=CAD;
   $('p-num').value=d.numero||'';$('p-comp').value=d.complemento||'';$('p-pixt').value=d.pix_tipo||'';$('p-pix').value=d.pix_chave||'';$('p-banco').value=d.banco||'';$('p-tconta').value=d.tipo_conta||'';$('p-ag').value=d.agencia||'';$('p-conta').value=d.conta||'';
   var niv=c&&c.idiomas_nivel||{};document.querySelectorAll('[data-idioma]').forEach(function(s){var n=s.dataset.idioma;s.value=niv[n]||((c&&c.idiomas||[]).indexOf(n)>=0?'Intermediário':'Não')});
   var hab=c&&c.habilidades||{};document.querySelectorAll('[data-hab]').forEach(function(s){s.value=hab[s.dataset.hab]||'Não'});desenhaGal();
-$('p-dados').checked=!!(c&&c.aceite_dados);$('p-whatsok').checked=c?!!c.aceite_whatsapp:true;
+$('p-dados').checked=!!(c&&c.aceite_dados);$('p-whatsok').checked=c?!!c.aceite_whatsapp:true;$('p-emailok').checked=c?c.aceite_email!==false:true;
   fotoBlob=null;var f=$('p-foto');f.innerHTML=fotoUrl?'<img src="'+esc(fotoUrl)+'" alt="Sua foto">':'<span>Sem foto</span>';$('p-arq').value='';$('p-err').textContent='';}
 function telaEditar(s){if(!TIT[s])s='completar';if(!CAD&&s!=='senha')s='completar';nav('perfil');sec('s-editar');
   var senha=s==='senha';$('f-senha').hidden=!senha;$('f-perfil').hidden=senha;
@@ -775,7 +776,7 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
     var row={id:user.id,nome:nome,whatsapp:w,cep:END.cep,logradouro:END.logradouro||null,uf:'SP',cidade:END.cidade,regiao:G.regiao(END.cep,END.cidade),bairro:END.bairro||null,lat:END.lat==null?null:END.lat,lng:END.lng==null?null:END.lng,
       funcoes:funcoes,disponibilidade:lidos('disp'),experiencia:exp,sobre:$('p-sobre').value.trim()||null,idiomas:idi,idioma_outro:$('p-outro').value.trim()||null,
       uniforme:uni,foto_path:fotoPath,maior_de_idade:true,genero:$('p-gen').value,altura:alt?+alt:null,veiculo_proprio:$('p-veic').value==='sim',fotos_extra:galJson(),
-      idiomas_nivel:niv,habilidades:hab,aceite_dados:true,aceite_whatsapp:$('p-whatsok').checked};
+      idiomas_nivel:niv,habilidades:hab,aceite_dados:true,aceite_whatsapp:$('p-whatsok').checked,aceite_email:$('p-emailok').checked};
     var r=await sb.from('candidatos').upsert(row);if(r.error)throw r.error;
     var priv={id:user.id,data_nascimento:nasc,cpf:cpf,rg:$('p-rg').value.trim()||null,cnpj:cnpj||null,numero:$('p-num').value.trim(),complemento:$('p-comp').value.trim()||null,
       pix_tipo:$('p-pixt').value||null,pix_chave:$('p-pix').value.trim()||null,banco:$('p-banco').value.trim()||null,tipo_conta:$('p-tconta').value||null,agencia:$('p-ag').value.trim()||null,conta:$('p-conta').value.trim()||null,
