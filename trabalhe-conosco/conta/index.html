@@ -340,6 +340,7 @@ html,body{overflow-x:hidden;max-width:100%}
     <!-- início -->
     <section id="s-inicio" hidden>
       <div id="ini-alerta" class="alerta" hidden><b>Complete seu perfil</b><span class="muted">Para ver as vagas e se candidatar, preencha seus dados. Leva uns 3 minutos.</span><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>
+      <div class="alerta" id="ini-bloq" hidden style="border-color:rgba(255,107,91,.5);background:rgba(255,107,91,.08)"><b style="color:var(--red)">Sua conta está bloqueada</b><span class="muted">No momento você não pode se candidatar às vagas da LISBON. Se acha que houve um engano, fale com a gente.</span><a class="btn" href="https://wa.me/5511961941858" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
       <div class="alerta" id="ini-push" hidden><b>🔔 Ative as notificações</b><span class="muted">Receba no celular as vagas perto de você e o aviso quando for aprovado(a).</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-push>Ativar</button><button class="btn dark" type="button" id="push-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="alerta inst" id="ini-inst" hidden><b>Instale o app da LISBON</b><span class="muted">Abra as vagas direto da tela do seu celular, como um aplicativo.</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-instala>Instalar</button><button class="btn dark" type="button" id="inst-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="sec" id="ini-cand" hidden><h2 class="h">Minhas candidaturas</h2><div class="jobs" id="ini-cand-l"></div><a class="btn dark mais" href="#jobs">Ver todas as candidaturas</a></div>
@@ -653,7 +654,7 @@ async function pushInicio(){var b=$('ini-push');if(!b)return;var nao=false;try{n
 async function estadoPush(){pushInicio();var on=await window.LisbonApp.pushAtivo();$('push-box').hidden=on||!CAD;$('pf-push-t').textContent=on?'Notificações ativadas ✓':'Ativar notificações';}
 $('push-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_push_nao','1')}catch(x){}$('ini-push').hidden=true});
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
-function telaInicio(){nav('inicio');sec('s-inicio');pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
+function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
   $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Faltam alguns dados no seu perfil';$('ini-alerta').querySelector('.muted').textContent='Agora pedimos também data de nascimento, CPF, número da casa e Pix. Complete para ser chamado.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
   var p=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
@@ -675,7 +676,8 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   if(v.info_extra)h+='<div class="sec"><h2 class="h">Informações extras</h2><p class="txt">'+esc(v.info_extra)+'</p></div>';
   if(v.data_pagamento){var dp=d0(v.data_pagamento);h+='<div class="sec"><h2 class="h">Data de pagamento</h2><p class="txt">'+dBr(v.data_pagamento)+' ('+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][dp.getUTCDay()]+')</p></div>'}
   h+='<div class="cta">';
-  if(incompleto())h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
+  if(CAD&&CAD.bloqueado)h+='<div class="estado muted">Sua conta está bloqueada. Fale com a LISBON pelo WhatsApp.</div>';
+  else if(incompleto())h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
   else if(!m)h+=v.status==='Aberta'?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">Esta vaga foi encerrada.</div>';
   else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada. Aguardando aprovação.</b><br><span class="muted">Você recebe um aviso quando a LISBON aprovar. Acompanhe em Meus jobs.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
   else if(m.status==='Convidado')h+='<div class="estado" style="border-color:var(--ac)"><b style="color:var(--ac)">A LISBON convidou você para este trabalho!</b><br><span class="muted">Se aceitar, você já entra na equipe.</span></div><button class="btn" type="button" data-resp="1">Aceitar convite</button><button class="link red" type="button" data-resp="0">Recusar</button>';
