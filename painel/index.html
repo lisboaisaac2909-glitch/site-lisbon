@@ -165,7 +165,7 @@ legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px;paddin
 .nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px 12px;color:var(--soft);text-decoration:none;font-size:14px}
 .nav a svg{width:24px;height:24px;fill:currentColor}
 .nav a[aria-current="page"]{color:#0b0b0b;background:var(--ac);font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#0b0b0b;padding:12px 18px;border-radius:999px;font-weight:600;z-index:50;width:max-content;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#0b0b0b;padding:12px 18px;border-radius:999px;font-weight:600;z-index:200;width:max-content;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media(max-width:380px){.job .km{width:78px}.job .km b{font-size:26px}.circ{width:88px;height:88px;font-size:24px}}
 
 .idi{display:grid;grid-template-columns:1fr 1fr;gap:12px}.idi label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
@@ -684,7 +684,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209122922"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209124917"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1232,7 +1232,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     if(e.target.closest('[data-pdf]'))return pdfEquipe(v,sls.map(function(x){return x.c}));
     if(e.target.closest('[data-pix]'))return listaPix(v,sls);
     if(e.target.closest('[data-encerra]')){var st2=v.status==='Aberta'?'Encerrada':'Aberta';if(st2==='Encerrada'&&!confirm('Encerrar esta vaga? Ela some do app para quem não se candidatou.'))return;var r2=await sb.from('vagas').update({status:st2}).eq('id',v.id);if(r2.error)return toast('Não consegui');w.fecha();toast(st2==='Aberta'?'Vaga reaberta':'Vaga encerrada');await carrega();return}
-    if(e.target.closest('[data-divulga]')){var t=textoDivulga(v);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Texto copiado. Cole no grupo do WhatsApp.')},function(){prompt('Copie o texto:',t)});return}
+    if(e.target.closest('[data-divulga]')){var t=textoDivulga(v);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(_){}var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast('Abrindo o WhatsApp: escolha o grupo e envie. O texto também foi copiado.');return}
     if(e.target.closest('[data-perto]')){w.fecha();limpaF();F.funcao=v.funcoes.length===1?v.funcoes[0]:'';if(loc){LOCAL={lat:loc.lat,lng:loc.lng,nome:v.local_nome};F.ordem='km'}else toast('Essa vaga não tem CEP. Edite e coloque o CEP do local.');
       if(location.hash==='#candidatos')telaCand();else location.hash='candidatos';}});}
 function sugereValor(v,dias){var m=String(v.remuneracao||'').replace(/\./g,'').match(/(\d+(?:,\d{1,2})?)/);if(!m)return null;var n=+m[1].replace(',','.');if(!n)return null;
