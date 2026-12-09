@@ -181,6 +181,12 @@ legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px;paddin
 .nt .ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-size:18px}
 .nt b{display:block}
 .nt small{color:var(--soft)}
+html,body{overflow-x:hidden;max-width:100%}
+.top{min-width:0}
+.top>a{flex:none}
+.ola{min-width:0;flex:0 1 auto}
+.ola .nm{min-width:0}
+@media(max-width:420px){.top img.lg{height:28px}.ola .nm{font-size:15px}}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -328,6 +334,8 @@ legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px;paddin
 .perto .row2{grid-template-columns:1.4fr 1fr}
 @media(min-width:980px){.adm .nav{max-width:720px;margin:0 auto;left:0;right:0;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden}.adm main.app{padding:28px 28px 120px}}
 .adm .toast{bottom:auto;top:76px}
+.brand .tag{flex:none}
+@media(max-width:480px){.adm .ola .nm{display:none}.adm .ola .av{width:40px;height:40px}}
 </style>
 </head>
 <body class="adm">
