@@ -604,7 +604,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209045736"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209045904"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -738,7 +738,7 @@ async function carrega(){
   VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
   VPRIV={};(x[3].data||[]).forEach(function(p){VPRIV[p.vaga_id]=p});
   PRES={};(x[4].data||[]).forEach(function(p){var k=p.vaga_id+'|'+p.candidato_id;(PRES[k]=PRES[k]||{})[p.dia]=p});
-  OKPAG=new Set((x[5].data||[]).filter(function(d){return d.pix_chave||d.conta}).map(function(d){return d.id}));
+  OKPAG=new Set((x[5].data||[]).filter(function(d){return d.pix_chave}).map(function(d){return d.id}));
   RECADOS=x[6].data||[];calcHist();
   $('nav-dot').hidden=!pendentes().length;rota();}
 function mini(p){return p.replace(/\.[a-z0-9]+$/i,'')+'_mini.jpg'}
