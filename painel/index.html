@@ -401,6 +401,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
 .drawer label.s{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
 .drawer .ph{max-height:300px}
 .drawer .ph{aspect-ratio:auto;height:240px;max-height:none}
+.drawer input[type=password]{width:100%;background:var(--step);color:var(--ink);border:2px solid #2a2a2a;border-radius:0;padding:11px 12px;font:500 15px/1.3 var(--f-text);color-scheme:dark}
+.drawer .err{color:#ff8a7a;font-weight:600;margin:0;min-height:1.2em}
 </style>
 </head>
 <body>
@@ -437,7 +439,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
         </form>
       </div>
       <div id="v-painel" hidden>
-        <div class="pm-head"><div><p class="muted">Painel mestre</p><h1>Candidatos</h1></div><div class="acts" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">Conectado como <b id="who"></b></span><button class="btn ghost btn-sm" type="button" id="recarregar">Atualizar</button><button class="btn ghost btn-sm" type="button" id="sair">Sair da conta</button></div></div>
+        <div class="pm-head"><div><p class="muted">Painel mestre</p><h1>Candidatos</h1></div><div class="acts" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">Conectado como <b id="who"></b></span><button class="btn ghost btn-sm" type="button" id="recarregar">Atualizar</button><button class="btn ghost btn-sm" type="button" id="trocar">Alterar senha</button><button class="btn ghost btn-sm" type="button" id="sair">Sair da conta</button></div></div>
         <div class="kpis"><div class="kpi"><b id="k-total">0</b><span>Candidatos</span></div><div class="kpi hl"><b id="k-novos">0</b><span>Novos nos últimos 7 dias</span></div><div class="kpi"><b id="k-aval">0</b><span>Esperando avaliação</span></div><div class="kpi"><b id="k-equipe">0</b><span>Na equipe</span></div></div>
         <div class="dist"><section><h2>Por função</h2><div id="d-funcao"></div></section><section><h2>Por região</h2><div id="d-regiao"></div></section></div>
         <div class="toolbar">
@@ -502,6 +504,15 @@ $('f-login').addEventListener('submit',async function(ev){ev.preventDefault();va
   var r=await sb.auth.signInWithPassword({email:u,password:s});
   if(r.error){$('l-err').textContent='Usuário ou senha incorretos.';return}
   entrar();});
+$('trocar').addEventListener('click',function(){
+  var d=document.createElement('div');d.className='drawer';d.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Alterar senha"><button class="close" type="button" data-fecha>Fechar ✕</button><h2>Alterar senha</h2><p class="muted">A nova senha também vale para o app LISBON Visitas.</p><div><label class="s" for="ns1">Nova senha</label><input id="ns1" type="password" autocomplete="new-password" minlength="8"></div><div><label class="s" for="ns2">Repita a nova senha</label><input id="ns2" type="password" autocomplete="new-password" minlength="8"></div><p class="err" id="ns-err" role="alert"></p><div class="acts"><button class="btn" type="button" data-ok>Salvar nova senha</button></div></div>';
+  document.body.appendChild(d);function fecha(){d.remove()}
+  d.addEventListener('click',async function(ev){if(ev.target===d||ev.target.closest('[data-fecha]'))return fecha();
+    if(ev.target.closest('[data-ok]')){var a=d.querySelector('#ns1').value,b2=d.querySelector('#ns2').value,e=d.querySelector('#ns-err');
+      if(a.length<8){e.textContent='Use pelo menos 8 caracteres.';return}if(a!==b2){e.textContent='As duas senhas não são iguais.';return}
+      var r=await sb.auth.updateUser({password:a});if(r.error){e.textContent='Não consegui trocar a senha. Tente outra senha.';return}
+      fecha();toast('Senha alterada');}});
+  d.querySelector('#ns1').focus();});
 $('sair').addEventListener('click',async function(){await sb.auth.signOut();show('v-login')});
 
 async function entrar(){
