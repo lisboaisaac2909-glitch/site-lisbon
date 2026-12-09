@@ -212,6 +212,20 @@ html,body{overflow-x:hidden;max-width:100%}
   .toast{bottom:32px;left:calc(50% + 120px)}
   .menu{top:62px;right:24px}
 }
+
+/* cadastro em etapas */
+.passo{display:grid;gap:8px;margin-bottom:4px}
+.passo-t{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.passo-t #ed-passo-n{color:var(--ac);font-weight:600}
+.passo-barra{height:8px;background:#262624;border-radius:99px;overflow:hidden}
+.passo-barra i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .25s}
+.passo-bts{display:flex;gap:10px}
+.passo-bts .btn.dark{max-width:140px}
+.travado .nav{display:none}
+.travado main.app{padding-bottom:48px}
+.travado [data-volta-perfil]{display:none}
+.travado #menu a{display:none}
+.job .t{flex-wrap:wrap;row-gap:6px}.job .t h3{flex:1 1 140px;min-width:0}.job .ln,.job .cid{overflow-wrap:anywhere}.job{min-width:0;max-width:100%}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
