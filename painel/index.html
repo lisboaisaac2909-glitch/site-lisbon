@@ -590,6 +590,19 @@ button.kpi{font:inherit;cursor:pointer}
   body.imp-rel .rel-doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{margin:14mm}
 }
+/* colocar na equipe */
+.ae-l{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ae-r{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card)}
+.ae-r+.ae-r{border-top:1px solid var(--line)}
+.ae-r.off{opacity:.5}
+.ae-f{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ac)}
+.ae-f img{width:100%;height:100%;object-fit:cover}
+.ae-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ae-t b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ae-t small{color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ae-t em{font-style:normal;font-size:12px;color:var(--ac);font-weight:600}
+.ae-b{flex:none;font:inherit;font-weight:700;font-size:14px;background:var(--ac);color:#0b0b0b;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.ae-b:disabled{opacity:.5}
 </style>
 </head>
 <body class="adm">
@@ -742,7 +755,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209201712"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209202044"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1237,12 +1250,13 @@ function addEquipe(v,depois){
   var s=folha('Colocar na equipe','<p class="muted" style="margin:0">Use quando a pessoa não conseguiu se candidatar. Ela entra direto como <b>aprovada</b> nesta vaga e aparece no relatório da equipe.</p>'+
     '<div><label class="l" for="ae-q">Buscar pelo nome, WhatsApp ou cidade</label><input id="ae-q" type="search" autocomplete="off" placeholder="Ex.: Ana, 11 9…, Osasco"></div>'+
     '<label class="ck"><input type="checkbox" id="ae-av" checked> Avisar a pessoa no app e por e-mail</label>'+
-    '<div id="ae-l" style="display:grid;gap:8px"></div>'),ct=s.ct;
+    '<div id="ae-l" class="ae-l"></div>'),ct=s.ct;
   function lista(){var q=sem(ct.querySelector('#ae-q').value.trim()),qd=q.replace(/\D/g,'');
     var L=todos.filter(function(c){if(!q)return true;return sem(c.nome).indexOf(q)>=0||sem(c.cidade).indexOf(q)>=0||(qd.length>=4&&String(c.whatsapp||'').replace(/\D/g,'').indexOf(qd)>=0)})
       .sort(function(a,b){var fa=(a.funcoes||[]).some(function(f){return v.funcoes.indexOf(f)>=0})?0:1,fb=(b.funcoes||[]).some(function(f){return v.funcoes.indexOf(f)>=0})?0:1;return fa-fb||String(a.nome).localeCompare(String(b.nome),'pt')}).slice(0,40);
-    ct.querySelector('#ae-l').innerHTML=L.length?L.map(function(c){var i=(INT[v.id]||[]).find(function(x){return x.candidato_id===c.id}),ja=i&&i.status==='Selecionado';
-      return'<button type="button" class="btn out" style="justify-content:space-between;text-align:left;gap:12px'+(ja?';opacity:.55':'')+'" data-ae="'+esc(c.id)+'"'+(ja||c.bloqueado?' disabled':'')+'><span><b>'+esc(c.nome)+'</b><br><small class="muted">'+esc([(c.funcoes||[]).join(', '),c.cidade].filter(Boolean).join(' · '))+'</small></span><small>'+(ja?'Já na equipe':c.bloqueado?'Bloqueado':i?esc(ROT[i.status]||i.status):'Colocar')+'</small></button>'}).join(''):'<div class="vazio">Ninguém encontrado. Confira se a pessoa já criou a conta e preencheu o nome no app.</div>'}
+    ct.querySelector('#ae-l').innerHTML=L.length?L.map(function(c){var i=(INT[v.id]||[]).find(function(x){return x.candidato_id===c.id}),ja=i&&i.status==='Selecionado',fs=c.funcoes||[],m=fs.filter(function(f){return v.funcoes.indexOf(f)>=0}),ou=fs.length-m.length;
+      var est=ja?'Já na equipe':c.bloqueado?'Bloqueado':i?(ROT[i.status]||i.status):'';
+      return'<div class="ae-r'+(ja||c.bloqueado?' off':'')+'"><span class="ae-f">'+foto(c)+'</span><span class="ae-t"><b>'+esc(c.nome)+'</b><small>'+esc([c.cidade,m.length?m.join(', ')+(ou?' +'+ou:''):(fs[0]?fs[0]+(fs.length>1?' +'+(fs.length-1):''):'')].filter(Boolean).join(' · '))+'</small>'+(est?'<em>'+esc(est)+'</em>':'')+'</span>'+(ja||c.bloqueado?'':'<button type="button" class="ae-b" data-ae="'+esc(c.id)+'" aria-label="Colocar '+esc(c.nome)+' na equipe">Colocar</button>')+'</div>'}).join(''):'<div class="vazio">Ninguém encontrado. Confira se a pessoa já criou a conta e preencheu o nome no app.</div>'}
   ct.querySelector('#ae-q').addEventListener('input',lista);lista();
   ct.querySelector('#ae-l').addEventListener('click',async function(e){var b=e.target.closest('[data-ae]');if(!b||b.disabled)return;var cid=b.dataset.ae,c=todos.find(function(x){return x.id===cid});
     var q=v.quantidade||0,sl=nAprov(v);if(q&&sl+1>q&&!confirm('A vaga é para '+q+(q===1?' pessoa':' pessoas')+' e ficaria com '+(sl+1)+' aprovados. Colocar mesmo assim?'))return;
