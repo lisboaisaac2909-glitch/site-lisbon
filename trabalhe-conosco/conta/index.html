@@ -568,8 +568,9 @@ function cartao(v){var n=dias(v);
 /* ---------- telas ---------- */
 function nav(a){document.querySelectorAll('[data-nav]').forEach(function(x){if(x.dataset.nav===a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 function minhas(){return VG.filter(function(v){return MIN[v.id]}).sort(function(a,b){return MIN[b.id].created_at<MIN[a.id].created_at?-1:1})}
+function falta(){return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS.numero||!CAD.genero||CAD.veiculo_proprio==null)}
 function telaInicio(){nav('inicio');sec('s-inicio');
-  $('ini-alerta').hidden=!!CAD;$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
+  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Faltam alguns dados no seu perfil';$('ini-alerta').querySelector('.muted').textContent='Agora pedimos também data de nascimento, CPF, número da casa e Pix. Complete para ser chamado.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
   var p=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
   $('ini-perto-l').innerHTML=p.length?p.map(cartao).join(''):'<div class="vazio">Nenhuma vaga aberta agora. Quando a LISBON publicar um trabalho, ele aparece aqui.</div>';}
