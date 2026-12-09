@@ -488,7 +488,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209053322"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209053939"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -562,7 +562,7 @@ var sb=window.supabase.createClient(C.url,C.key);
 var $=function(id){return document.getElementById(id)};
 var AQUI=location.origin+'/trabalhe-conosco/conta/';
 try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
-var RASC=null,INDICADOS=null;
+var RASC=null,INDICADOS=null,TROCAR=false;
 var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-app'];
 var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar'];
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
@@ -629,7 +629,7 @@ function topo(){avatar($('top-av'));$('top-nm').textContent=CAD&&CAD.nome?'Olá,
 
 /* ---------- dados ---------- */
 async function entrou(session){
-  user=session.user;
+  user=session.user;TROCAR=!!(user.user_metadata&&user.user_metadata.trocar_senha);
   var interno=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
   INTERNO=!!interno.data;if(INTERNO){view('v-interno');return}
   var r=await sb.from('candidatos').select('*').eq('id',user.id).maybeSingle();CAD=r.data||null;
@@ -844,7 +844,8 @@ function telaEditar(s){if(!TIT[s])s='completar';if(!CAD&&s!=='senha')s='completa
   if(s==='completar'&&EMCURSO){MODO=s;$('f-senha').hidden=true;$('f-perfil').hidden=false;return mostraPasso()}
   MODO=s;$('ed-passo').hidden=true;$('p-ant').hidden=true;
   var senha=s==='senha';$('f-senha').hidden=!senha;$('f-perfil').hidden=senha;
-  if(senha){$('s-senha').value=$('s-senha2').value='';$('s-err').textContent='';return}
+  if(senha){$('s-senha').value=$('s-senha2').value='';$('s-err').textContent='';var av=$('s-aviso');if(!av){av=document.createElement('p');av.id='s-aviso';av.className='muted';av.style.margin='0';$('f-senha').querySelector('h2').after(av)}
+    av.textContent=TROCAR?'Você entrou com uma senha temporária que a LISBON te passou. Crie agora uma senha só sua para continuar.':'';av.hidden=!TROCAR;$('f-senha').querySelector('h2').textContent=TROCAR?'Crie sua nova senha':'Alterar senha';return}
   preenche();if(s==='completar'){EMCURSO=true;if(!CAD&&RASC)aplica(RASC);var ini=PASSOS.findIndex(function(_,i){return erroPasso(i)});PASSO=ini<0?0:ini;return mostraPasso()}
   $('ed-titulo').textContent=TIT[s];$('ed-intro').hidden=true;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!(s==='completar'||el.dataset.sec.split(' ').indexOf(s)>=0)});
@@ -893,7 +894,7 @@ $('p-apagar').addEventListener('click',async function(){
   catch(e){$('p-err').textContent='Não consegui apagar agora. Tente de novo ou fale com a LISBON.'}});
 $('f-senha').addEventListener('submit',async function(ev){ev.preventDefault();var s1=$('s-senha').value,s2=$('s-senha2').value,err=$('s-err');err.textContent='';
   if(s1.length<8)return err.textContent='A senha precisa ter pelo menos 8 caracteres.';if(s1!==s2)return err.textContent='As duas senhas não são iguais.';
-  var r=await sb.auth.updateUser({password:s1});if(r.error)return err.textContent=traduz(r.error);toast('Senha alterada');ir(CAD?'perfil':'inicio');});
+  var r=await sb.auth.updateUser({password:s1,data:{trocar_senha:false}});if(r.error)return err.textContent=traduz(r.error);var eraT=TROCAR;TROCAR=false;toast(eraT?'Pronto! Sua nova senha está salva.':'Senha alterada');ir(eraT?(CAD?'inicio':'perfil/completar'):(CAD?'perfil':'inicio'));});
 
 /* ---------- rotas ---------- */
 function rota(){if(recuperando){view('v-nova');return}
@@ -902,6 +903,7 @@ function rota(){if(recuperando){view('v-nova');return}
   if(INTERNO){view('v-interno');return}
   if(!carregado)return;view('v-app');$('menu').hidden=true;pontoNotif();
   document.body.classList.toggle('travado',!CAD);
+  if(TROCAR&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/senha');return telaEditar('senha')}
   if(!CAD&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
   if(/^vaga\//.test(h))return telaVaga(h.slice(5));
   if(h==='jobs')return telaJobs();
