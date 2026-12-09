@@ -364,6 +364,16 @@ html,body{overflow-x:hidden;max-width:100%}
 }
 @media(min-width:1400px){.adm .cands{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:980px){.adm #s-inicio .jobs{grid-template-columns:1fr}}
+.lmap{height:320px;border-radius:12px;overflow:hidden;background:#111;display:grid;place-items:center}
+.lmap.leaflet-container{display:block;font:inherit;background:#1a1a19}
+.leaflet-tooltip{background:#000;color:#fff;border:1px solid #ffc400;border-radius:8px;font-size:13px}
+.leaflet-tooltip:before{display:none}
+.leaflet-control-zoom a{background:#161615!important;color:#ffc400!important;border-color:#2c2c29!important}
+.leaflet-control-attribution{background:rgba(0,0,0,.6)!important;color:#888!important;font-size:10px}
+.leaflet-control-attribution a{color:#aaa!important}
+.barra{cursor:pointer;padding:4px 0;border-radius:8px}
+.barra:hover .t{color:var(--ac)}
+.barra.zero{opacity:.45}
 </style>
 </head>
 <body class="adm">
@@ -590,14 +600,6 @@ function pendentes(){return VAGAS.filter(function(v){return v.status==='Aberta'&
 
 /* ---------- início ---------- */
 var ZONAS=[['Interior de SP',12,12,196,292],['Grande SP',220,12,368,292],['Zona Norte',330,58,148,58],['Zona Oeste',244,122,112,84],['Centro',362,122,94,84],['Zona Leste',462,122,112,84],['Zona Sul',330,212,148,80],['Litoral de SP',12,316,576,72]];
-function mapa(m){var max=Math.max.apply(null,ZONAS.map(function(z){return m[z[0]]||0}).concat([1]));
-  return'<svg viewBox="0 0 600 400" role="img" aria-label="Candidatos por região">'+ZONAS.map(function(z){var n=m[z[0]]||0,k=n/max,outer=z[0]==='Grande SP';
-    var fill=outer?(n?'rgba(255,196,0,'+(0.08+0.3*k).toFixed(2)+')':'#121211'):(n?'rgba(255,196,0,'+(0.22+0.78*k).toFixed(2)+')':'#1a1a19');
-    var dark=!outer&&k>0.55,tc=dark?'#0b0b0b':'#f3f3f1',scl=dark?'#0b0b0b':'#b4b4ae',cx=z[1]+z[3]/2,ty=z[2]+z[4]/2-4,big=z[3]>180&&!outer?40:30;
-    return'<g class="zona" data-reg="'+esc(z[0])+'" tabindex="0" role="button" aria-label="'+esc(z[0])+': '+n+'"><rect x="'+z[1]+'" y="'+z[2]+'" width="'+z[3]+'" height="'+z[4]+'" rx="8" fill="'+fill+'" stroke="#2a2a2a" stroke-width="2"/>'+
-      (outer?'<text x="'+(z[1]+16)+'" y="'+(z[2]+30)+'" fill="#f3f3f1" class="zl">GRANDE SP</text><text x="'+(z[1]+z[3]-16)+'" y="'+(z[2]+32)+'" text-anchor="end" fill="#ffc400" class="zn" style="font-size:30px">'+n+'</text>'
-      :'<text x="'+cx+'" y="'+ty+'" text-anchor="middle" fill="'+tc+'" class="zn" style="font-size:'+big+'px">'+n+'</text><text x="'+cx+'" y="'+(ty+22)+'" text-anchor="middle" fill="'+scl+'" class="zl">'+esc(z[0].toUpperCase())+'</text>')+'</g>'}).join('')+
-    '<rect x="238" y="48" width="342" height="250" rx="10" fill="none" stroke="#55554f" stroke-dasharray="6 6" pointer-events="none"/><text x="572" y="68" text-anchor="end" class="zc">CAPITAL</text></svg>';}
 function cardVaga(v){var it=INT[v.id]||[],sl=it.filter(function(c){return c.status==='Selecionado'}).length,ag=it.filter(function(c){return c.status==='Interessado'}).length,d=d0(v.data_inicio),q=v.quantidade||0;
   return'<a class="job'+(v.status!=='Aberta'?' enc':'')+'" href="#vaga/'+esc(v.id)+'" style="text-decoration:none;color:inherit"><div class="dt"><b>'+d.getUTCDate()+'</b><span>'+MS[d.getUTCMonth()]+'</span></div><div class="bd"><div class="t"><h3>'+esc(v.titulo)+'</h3>'+(ag?'<span class="pill match">'+ag+' novo'+(ag>1?'s':'')+'</span>':'')+'</div>'+
     '<div class="cid">'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+'</div><div class="ln sm">'+it.length+' interessado'+(it.length===1?'':'s')+' · '+sl+(q?' de '+q:'')+' selecionado'+(sl===1?'':'s')+'</div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div></a>';}
@@ -612,9 +614,20 @@ function telaInicio(){sec('s-inicio');var sem=Date.now()-7*864e5,ab=VAGAS.filter
   h+='<div class="sec"><div class="cab" style="margin:0 0 14px"><h2 class="h" style="margin:0">Vagas abertas</h2><a class="btn sm" href="#vagas/nova">+ Nova vaga</a></div><div class="jobs">'+(ab.length?ab.slice(0,4).map(cardVaga).join(''):'<div class="vazio">Nenhuma vaga aberta. Publique uma vaga e ela aparece para todos os profissionais cadastrados.</div>')+'</div></div>';
   var ult=todos.slice(0,5);
   h+='<div class="sec"><div class="cab" style="margin:0 0 14px"><h2 class="h" style="margin:0">Últimos cadastros</h2><a class="link" href="#candidatos">Ver todos</a></div><div class="cands" style="grid-template-columns:1fr">'+(ult.length?ult.map(cardCand).join(''):'<div class="vazio">Ainda não há cadastros. Divulgue lisbonservice.com.br/trabalhe-conosco</div>')+'</div></div>';
-  h+='</div><div><div class="sec"><h2 class="h">Onde moram</h2><div class="painel-box mapa" id="ini-mapa">'+mapa(porReg)+'<p class="muted sm" style="margin:8px 0 0">Toque numa região para ver os candidatos dela.</p></div></div>';
+  var regs=ZONAS.map(function(z){return[z[0],porReg[z[0]]||0]}).sort(function(x,y){return y[1]-x[1]}),mr=Math.max(1,regs[0][1]),comLoc=todos.filter(function(c){return c.lat!=null}).length;
+  h+='</div><div><div class="sec"><h2 class="h">Onde moram</h2><div class="painel-box"><div id="ini-map" class="lmap"><span class="muted sm">Carregando mapa…</span></div><p class="muted sm" style="margin:10px 0 14px">'+comLoc+' de '+todos.length+' no mapa (pelo CEP). Toque num ponto para abrir a ficha.</p><div class="bars">'+
+    regs.map(function(x){return'<button type="button" class="barra'+(x[1]?'':' zero')+'" data-reg="'+esc(x[0])+'"><span class="t">'+esc(x[0])+'</span><span class="n">'+x[1]+'</span><span class="tr"><span class="fi" style="width:'+(x[1]?Math.max(4,Math.round(x[1]/mr*100)):0)+'%"></span></span></button>'}).join('')+'</div></div></div>';
   h+='<div class="sec"><h2 class="h">Por função</h2><div class="painel-box bars">'+(fs.length?fs.map(function(x){return'<button type="button" class="barra" data-fun="'+esc(x[0])+'"><span class="t">'+esc(x[0])+'</span><span class="n">'+x[1]+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x[1]/mx*100))+'%"></span></span></button>'}).join(''):'<p class="muted" style="margin:0">Ainda sem dados.</p>')+'</div></div></div></div>';
-  $('s-inicio').innerHTML=h;}
+  $('s-inicio').innerHTML=h;mapaReal();}
+var LF=null;function leaflet(){if(LF)return LF;LF=new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=function(){ok(window.L)};s.onerror=function(){LF=null;no()};document.head.appendChild(s)});return LF}
+function mapaReal(){var el=$('ini-map');if(!el)return;leaflet().then(function(L){if(!document.body.contains(el))return;el.innerHTML='';
+  var m=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false}).setView([-23.55,-46.63],10);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:17,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+  var pts=[];todos.forEach(function(c){if(c.lat==null)return;var j=(c.id.charCodeAt(0)%7-3)*0.0007;pts.push([c.lat+j,c.lng-j]);
+    L.circleMarker([c.lat+j,c.lng-j],{radius:8,color:'#0b0b0b',weight:2,fillColor:'#ffc400',fillOpacity:.95}).addTo(m).bindTooltip(c.nome.split(' ')[0]+' · '+(c.bairro||c.regiao)).on('click',function(){ficha(c.id)});});
+  if(pts.length>1)m.fitBounds(pts,{padding:[30,30],maxZoom:13});else if(pts.length)m.setView(pts[0],12);
+}).catch(function(){el.innerHTML='<span class="muted sm">Não consegui carregar o mapa agora.</span>'})}
 $('s-inicio').addEventListener('click',function(e){var z=e.target.closest('[data-reg]');if(z){limpaF();F.regiao=z.dataset.reg;location.hash='candidatos';return}
   var b=e.target.closest('[data-fun]');if(b){limpaF();F.funcao=b.dataset.fun;location.hash='candidatos';return}
   var c=e.target.closest('.cand');if(c&&!e.target.closest('.wa'))ficha(c.dataset.id);});
