@@ -305,6 +305,8 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .com-coord .nav{grid-template-columns:repeat(5,1fr)}
 @media(max-width:400px){.com-coord .nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+
+#ini-push .pp{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink)}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -651,6 +653,12 @@ button.kpi{font:inherit;cursor:pointer}
 .nt-n{display:flex;flex-direction:column;align-items:center;min-width:64px}.nt-n b{font-family:var(--fd);font-weight:800;font-size:38px;line-height:1}.nt-n span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-top:2px}
 .nt-a .nt-n b{color:var(--green)}.nt-b .nt-n b{color:var(--ac)}.nt-c .nt-n b{color:var(--red)}
 .nt-d{display:flex;flex-direction:column;gap:4px;min-width:0}.nt-d small{color:var(--soft);font-size:13px;line-height:1.4}
+
+/* sem notificação */
+.pm-f{display:flex;flex-wrap:wrap;gap:8px}.pm-f button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.pm-f button b{color:var(--ink);margin-left:4px}.pm-f button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b}.pm-f button[aria-pressed="true"] b{color:#0b0b0b}
+.pm{font-weight:600}.pm-a{color:var(--ac)}.pm-b{color:#8cc4ff}.pm-c{color:var(--red)}
+.ae-b.pm-wa{display:inline-flex;align-items:center;gap:6px;background:#1f3a2a;color:#5fd08a;text-decoration:none}.ae-b.pm-wa svg{width:18px;height:18px;fill:currentColor}
 </style>
 </head>
 <body class="adm">
@@ -727,6 +735,7 @@ button.kpi{font:inherit;cursor:pointer}
         <button type="button" data-ac="push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="ct-push">Avisar neste aparelho quando alguém se candidatar</span><span class="ch">›</span></button>
         <button type="button" data-ac="recado"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Enviar recado para os profissionais<span class="ch">›</span></button>
         <button type="button" data-ac="semcad"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Quem criou conta e não terminou o cadastro<span class="ch">›</span></button>
+        <button type="button" data-ac="semnotif"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M3 3l18 18"/></svg>Sem notificação <span class="muted" id="ct-nnotif"></span><span class="ch">›</span></button>
         <button type="button" data-ac="bloq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Contas bloqueadas <span class="muted" id="ct-nbloq"></span><span class="ch">›</span></button>
         <button type="button" data-ac="atualiza"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Atualizar dados<span class="ch">›</span></button>
         <button type="button" data-ac="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Baixar planilha de todos os candidatos<span class="ch">›</span></button>
@@ -804,7 +813,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209213501"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209235830"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -847,9 +856,21 @@ if(/[?&]v=/.test(location.search)){try{history.replaceState(null,'',location.pat
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(r){reg=r}).catch(function(){})}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;ouvintes.forEach(function(f){f()})});
 window.addEventListener('appinstalled',function(){evt=null;ouvintes.forEach(function(f){f()})});
+var IC_SH='<svg class="ic-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  IC_3P='<svg class="ic-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>',
+  IC_ADD='<svg class="ic-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function passosIOS(){return'<style>.ios-p{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:p}.ios-p>li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.45;color:inherit}.ios-p>li:before{content:counter(p);width:30px;height:30px;border-radius:50%;background:#ffc400;color:#0b0b0b;font-weight:800;display:flex;align-items:center;justify-content:center}.ios-p small{display:block;color:#b4b4ae;font-size:14px;margin-top:3px}.ic-i{width:20px;height:20px;vertical-align:-4px;margin:0 2px;color:#ffc400}.ios-p b{color:#fff}</style>'+
+  '<ol class="ios-p">'+
+  '<li><span>Abra o app no <b>Safari</b> (a bússola azul).<small>Se você abriu pelo WhatsApp, Instagram ou outro app, toque nos três pontinhos '+IC_3P+' e escolha <b>Abrir no Safari</b>.</small></span></li>'+
+  '<li><span>Toque nos <b>três pontinhos</b> '+IC_3P+' ao lado do endereço do site e depois em <b>Compartilhar</b> '+IC_SH+'.<small>No iPhone com sistema mais antigo, o botão <b>Compartilhar</b> '+IC_SH+' (quadrado com seta para cima) fica direto na barra de baixo.</small></span></li>'+
+  '<li><span>Role a lista para baixo e toque em <b>Adicionar à Tela de Início</b> '+IC_ADD+'.<small>Não achou? Role até o fim e toque em <b>Editar Ações</b> para mostrar essa opção.</small></span></li>'+
+  '<li><span>Deixe ligado <b>Abrir como App Web</b> (se aparecer) e toque em <b>Adicionar</b>.</span></li>'+
+  '<li><span>Feche o Safari e abra o app pelo <b>ícone preto da LISBON</b> que apareceu na tela do iPhone.<small>No app instalado, entre de novo com seu e-mail e senha.</small></span></li>'+
+  '<li><span>Toque em <b>Ativar notificações</b> e depois em <b>Permitir</b>.<small>Funciona no iPhone com iOS 16.4 ou mais novo. Para ver: Ajustes › Geral › Sobre.</small></span></li>'+
+  '</ol>'}
 function pode(){return !standalone&&(!!evt||ios||true)}
 function dica(){var w=document.createElement('div');w.className='sheet';
-  var passos=ios?'<ol style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:17px"><li>Toque no botão <b>Compartilhar</b> do Safari (o quadrado com a seta para cima, embaixo da tela).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone da LISBON aparece junto com os seus apps.</li></ol>'
+  var passos=ios?passosIOS()
     :'<ol style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:17px"><li>Toque nos <b>três pontinhos</b> do navegador (em cima, à direita).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone da LISBON aparece junto com os seus apps.</li></ol>';
   w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Instalar o app"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Instalar o app</b></div><div class="ct"><img src="/img/icon-192.png" alt="" width="96" height="96" style="border-radius:22px;display:block"><p style="margin:0">Com o app instalado, a LISBON abre direto da tela do celular, como um aplicativo.</p>'+passos+'</div></div>';
   document.body.appendChild(w);w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))w.remove()});}
@@ -866,8 +887,12 @@ async function ativarPush(sb,uid,app){
   if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
   var j=s.toJSON();var x=await sb.from('push_inscricoes').upsert({endpoint:j.endpoint,user_id:uid,p256dh:j.keys.p256dh,auth:j.keys.auth,app:app});
   return x.error?'erro':'ok';}
+async function diagPush(){var ua=navigator.userAgent,pl=ios?'iphone':/android/i.test(ua)?'android':'outro',r={plataforma:pl,instalado:!!standalone};
+  if(await pushAtivo())r.estado='ativo';else if(ios&&!standalone)r.estado='ios_instalar';else if(!suportaPush())r.estado='sem_suporte';else if(Notification.permission==='denied')r.estado='negado';else r.estado='pendente';return r}
+async function reportaPush(sb,uid){try{var d=await diagPush();var k=JSON.stringify(d);var ant='';try{ant=localStorage.getItem('lisbon_pe_'+uid)||''}catch(e){}
+  if(ant!==k){var x=await sb.from('push_estado').upsert({user_id:uid,estado:d.estado,plataforma:d.plataforma,instalado:d.instalado,atualizado_em:new Date().toISOString()});if(!x.error){try{localStorage.setItem('lisbon_pe_'+uid,k)}catch(e){}}}return d}catch(e){return null}}
 function avisar(sb,body){try{if(sb.functions)sb.functions.invoke('avisar',{body:body}).catch(function(){})}catch(e){}}
-return{suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
+return{passosIOS:passosIOS,diagPush:diagPush,reportaPush:reportaPush,suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
 })();
 </script><script>(function(){
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key), G=window.LisbonGeo;
@@ -934,8 +959,8 @@ async function carrega(){
   var r=await sb.from('candidatos').select('*').order('created_at',{ascending:false}).limit(10000);
   todos=r.data||[];(function(){var nb=todos.filter(function(c){return c.bloqueado}).length,e=$('ct-nbloq');if(e)e.textContent=nb?'('+nb+')':''})();await carregaFotos();
   var x=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('*'),sb.from('avaliacoes_trabalho').select('*'),
-    sb.from('vagas_privado').select('*'),sb.from('presencas').select('*'),sb.from('candidatos_dados').select('id,pix_chave,conta'),sb.from('recados').select('*').order('created_at',{ascending:false}).limit(30),sb.from('coordenadores').select('*'),sb.from('vaga_coord').select('*'),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false})]);
-  COORD={};(x[7].data||[]).forEach(function(c){if(c.ativo)COORD[c.id]=c});VCOORD={};(x[8].data||[]).forEach(function(r){VCOORD[r.vaga_id]=r.coord_id});AVC=x[9].data||[];OCOR=x[10].data||[];
+    sb.from('vagas_privado').select('*'),sb.from('presencas').select('*'),sb.from('candidatos_dados').select('id,pix_chave,conta'),sb.from('recados').select('*').order('created_at',{ascending:false}).limit(30),sb.from('coordenadores').select('*'),sb.from('vaga_coord').select('*'),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('push_estado').select('*'),Promise.resolve(sb.rpc('admin_push_ativos')).catch(function(){return{}})]);
+  COORD={};(x[7].data||[]).forEach(function(c){if(c.ativo)COORD[c.id]=c});VCOORD={};(x[8].data||[]).forEach(function(r){VCOORD[r.vaga_id]=r.coord_id});AVC=x[9].data||[];OCOR=x[10].data||[];PEST={};((x[11]&&Array.isArray(x[11].data))?x[11].data:[]).forEach(function(r){PEST[r.user_id]=r});PATIVO=new Set(((x[12]&&Array.isArray(x[12].data))?x[12].data:[]).map(function(r){return typeof r==='string'?r:(r.admin_push_ativos||r)}));contaSemNotif();
   AV={};(x[2].data||[]).forEach(function(a){AV[a.vaga_id+'|'+a.candidato_id]=a});
   VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
   VPRIV={};(x[3].data||[]).forEach(function(p){VPRIV[p.vaga_id]=p});
@@ -1316,6 +1341,26 @@ function varios(v,depois){var l=listaVaga(v).filter(function(x){return x.i.statu
   ct.querySelector('.pick-bar').addEventListener('click',async function(e){var b=e.target.closest('[data-ac]');if(!b)return;var ids=Array.prototype.map.call(ct.querySelectorAll('.pick input:checked'),function(i){return i.value});
     if(!ids.length)return toast('Marque pelo menos uma pessoa');b.disabled=true;var ok=await mudaStatus(v,ids,b.dataset.ac);b.disabled=false;if(!ok)return;
     s.fecha();toast(b.dataset.ac==='Selecionado'?ids.length+' aprovado(s). Mande a confirmação em "Confirmar equipe no WhatsApp".':b.dataset.ac==='Reserva'?ids.length+' na reserva':ids.length+' não aprovado(s)');if(depois)depois();if(b.dataset.ac==='Selecionado')completa(v)})}
+var PEST={},PATIVO=new Set();
+var PMOT={negado:['Bloqueou as notificações','c'],ios_instalar:['iPhone sem o app instalado','b'],sem_suporte:['Navegador sem suporte','b'],pendente:['Ainda não ativou','a'],nd:['Ainda não abriu o app atualizado','a']};
+function motivoPush(c){if(PATIVO.has(c.id))return null;var e=PEST[c.id];if(e&&e.estado==='ativo')return'pendente';return e?e.estado:'nd'}
+function semNotifLista(){return todos.filter(function(c){return!c.bloqueado&&motivoPush(c)})}
+function contaSemNotif(){var e=$('ct-nnotif');if(e){var n=semNotifLista().length;e.textContent=n?'('+n+')':''}}
+function msgPush(c){var n=c.nome.split(' ')[0],m=motivoPush(c),e=PEST[c.id]||{},ip=e.plataforma==='iphone',u='https://lisbonservice.com.br/trabalhe-conosco/conta/';
+  var base='Oi, '+n+'! Aqui é da LISBON. Vi que as notificações do nosso app estão desligadas no seu celular, e é por elas que avisamos na hora quando sai vaga perto de você e quando você é aprovado(a).\n\n';
+  if(m==='negado')return base+(ip?'Para ligar no iPhone:\n1. Abra os *Ajustes* (engrenagem cinza)\n2. Toque em *Notificações*\n3. Role e toque em *LISBON*\n4. Ligue a chave *Permitir Notificações* (fica verde)':e.instalado?'Para ligar:\n1. Abra as Configurações do celular\n2. Toque em Apps > LISBON\n3. Toque em Notificações e ative':'Para ligar:\n1. Abra o app LISBON\n2. Toque no cadeado ao lado do endereço, lá em cima\n3. Em Notificações, escolha Permitir')+'\n\nDepois abra o app e toque em "Já liberei". Qualquer dúvida me chama!';
+  if(m==='ios_instalar')return base+'No iPhone, a notificação só funciona com o app instalado na tela de início (pelo Safari não funciona). É rapidinho:\n\n1. Abra este link no *Safari* (a bússola azul): '+u+'\n2. Toque nos *três pontinhos (•••)* ao lado do endereço e depois em *Compartilhar*. (Em iPhone mais antigo, o botão Compartilhar — quadrado com seta pra cima — fica direto na barra de baixo.)\n3. Role a lista e toque em *Adicionar à Tela de Início*\n4. Deixe ligado *Abrir como App Web* e toque em *Adicionar*\n5. Feche o Safari e abra o app pelo *ícone preto da LISBON* (escrito LISBON) na tela do iPhone\n6. Entre com seu e-mail e senha\n7. Toque em *Ativar notificações* e depois em *Permitir*\n\nPrecisa ser iPhone com iOS 16.4 ou mais novo. Qualquer dúvida me chama!';
+  if(m==='sem_suporte')return base+'O navegador que você está usando não recebe avisos. Abra este link no '+(ip?'Safari':'Chrome')+':\n'+u+'\n\nEntre com seu e-mail e senha e toque em "Ativar notificações".';
+  return base+'É rapidinho: abra o app ('+u+'), e no Início toque em "Ativar notificações" e depois em "Permitir".\n\nQualquer dúvida me chama!'}
+function semNotif(){var s=folha('Sem notificação',''),ct=s.ct,F='';
+  function render(){var L=semNotifLista(),tot=todos.filter(function(c){return!c.bloqueado}).length,cnt={};L.forEach(function(c){var m=motivoPush(c);cnt[m]=(cnt[m]||0)+1});
+    var V=F?L.filter(function(c){return motivoPush(c)===F}):L;
+    ct.innerHTML='<div class="pn-res"><div class="cont"><div class="cn"><b>'+(tot-L.length)+'</b><span>/'+tot+'</span></div><div><strong>com notificação ativa</strong><small>'+L.length+' sem notificação. Eles ainda recebem vagas por e-mail, mas bem mais devagar.</small></div><div class="prog"><i style="width:'+(tot?Math.round((tot-L.length)/tot*100):0)+'%"></i></div></div></div>'+
+      '<div class="pm-f" role="group" aria-label="Filtrar por motivo"><button type="button" data-pf="" aria-pressed="'+(!F)+'">Todos <b>'+L.length+'</b></button>'+Object.keys(PMOT).filter(function(k){return cnt[k]}).map(function(k){return'<button type="button" data-pf="'+k+'" aria-pressed="'+(F===k)+'">'+PMOT[k][0]+' <b>'+cnt[k]+'</b></button>'}).join('')+'</div>'+
+      (V.length?'<div class="ae-l">'+V.map(function(c){var m=motivoPush(c),e=PEST[c.id]||{};return'<div class="ae-r"><span class="ae-f">'+foto(c)+'</span><span class="ae-t"><b>'+esc(c.nome)+'</b><small style="white-space:normal"><span class="pm pm-'+PMOT[m][1]+'">'+PMOT[m][0]+'</span>'+(e.plataforma?' · '+(e.plataforma==='iphone'?'iPhone':e.plataforma==='android'?'Android':'Outro')+(e.instalado?', app instalado':''):'')+'</small></span>'+
+        (c.whatsapp?'<a class="ae-b pm-wa" href="'+esc(wa(c,msgPush(c)))+'" target="_blank" rel="noopener" aria-label="Mandar instrução no WhatsApp para '+esc(c.nome)+'"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Ensinar</a>':'')+'</div>'}).join('')+'</div>':'<div class="vazio">Todo mundo está com a notificação ativa. 🎉</div>')+
+      '<p class="muted sm" style="margin:4px 0 0">"Ensinar" abre o WhatsApp da pessoa com o passo a passo certo para o celular dela.</p>'}
+  render();ct.addEventListener('click',function(e){var b=e.target.closest('[data-pf]');if(b){F=b.dataset.pf;render()}})}
 function bloqueados(){
   var s=folha('Contas bloqueadas',''),ct=s.ct;
   function render(){var L=todos.filter(function(c){return c.bloqueado}).sort(function(a,b){return String(b.bloqueado_em||'').localeCompare(String(a.bloqueado_em||''))});
@@ -1598,7 +1643,7 @@ $('s-conta').addEventListener('click',async function(e){var b=e.target.closest('
   if(a==='push'){var g=await sb.auth.getSession();var rr=await window.LisbonApp.ativarPush(sb,g.data.session.user.id,'painel');toast(rr==='ok'?'Pronto! Você recebe aviso de novas candidaturas.':rr==='negado'?'Notificações bloqueadas no navegador.':rr==='instalar'?'No iPhone, instale o painel como app primeiro.':'Não consegui ativar agora.');pushTxt();}
   else if(a==='instala')window.LisbonApp.instalar();else if(a==='senha')trocaSenha();else if(a==='atualiza'){await carrega();toast('Dados atualizados')}else if(a==='csv')csv(todos);
   else if(a==='link-cad')copia('Quer trabalhar em feiras e eventos com a LISBON? Faça seu cadastro: https://lisbonservice.com.br/trabalhe-conosco/','Link copiado. Cole no WhatsApp ou no Instagram.');
-  else if(a==='recado')recado();else if(a==='semcad')semCadastro();else if(a==='bloq')bloqueados();
+  else if(a==='recado')recado();else if(a==='semcad')semCadastro();else if(a==='bloq')bloqueados();else if(a==='semnotif')semNotif();
   else if(a==='ver-cad')window.open('/trabalhe-conosco/','_blank');else if(a==='site')window.open('/','_blank');
   else if(a==='sair'){await sb.auth.signOut();location.hash='';view('v-login')}});
 /* ---------- rotas ---------- */
