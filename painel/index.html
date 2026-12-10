@@ -310,6 +310,18 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .vd-v .vd-tt{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--ac);margin-top:2px;font-family:inherit;letter-spacing:0}
 .pg .pg-t{display:block;margin-top:4px}.pg .pg-t b{font-size:inherit;color:var(--ac)}
+
+.ck.ck-mini{font-size:13px;line-height:1.4;color:var(--soft)}.ck.ck-mini input{width:20px;height:20px}
+
+/* caixas de marcar redondas */
+.ck input[type=checkbox],.ck-r{-webkit-appearance:none;appearance:none;flex:none;width:26px!important;height:26px!important;min-height:0!important;margin:0!important;border-radius:50%;border:2px solid #5a5a55;background:transparent;display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ck input[type=checkbox]::after{content:'';width:12px;height:7px;border:solid #0b0b0b;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg) scale(0);transition:transform .15s}
+.ck input[type=checkbox]:checked{background:var(--ac);border-color:var(--ac)}
+.ck input[type=checkbox]:checked::after{transform:translateY(-2px) rotate(-45deg) scale(1)}
+.ck input[type=checkbox]:focus-visible{outline:3px solid rgba(245,196,0,.45);outline-offset:2px}
+.ck input[type=checkbox]:active{transform:scale(.92)}
+.ck{align-items:flex-start}.ck>span,.ck{line-height:1.45}
+.ck.ck-mini input[type=checkbox]{width:22px!important;height:22px!important}.ck.ck-mini input[type=checkbox]::after{width:10px;height:6px}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -681,6 +693,15 @@ button.kpi{font:inherit;cursor:pointer}
 .tot{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.45);border-radius:14px;padding:12px 14px}
 .tot span{font-size:15px}.tot b{font-family:var(--fd);font-weight:800;font-size:30px;color:var(--ac);grid-row:span 2}.tot small{color:var(--soft);font-size:12.5px}
 .va-ra{margin-top:10px}.va-ra span{display:flex;flex-direction:column}.va-ra small{color:var(--soft);font-size:12.5px;font-weight:500}
+
+/* verificações (só admin) */
+.vf{display:grid;gap:14px}.vf h3{display:flex;align-items:center;gap:8px}.vf-so{font-size:11px;letter-spacing:.04em;background:var(--card2);color:var(--soft);border-radius:999px;padding:3px 8px;text-transform:none}
+.vf-s{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.vf-s:first-of-type{border-top:0;padding-top:0}.vf-t{font-size:15px}
+.vf-st{margin:0;font-size:14px}.vf-ok{color:var(--green);font-weight:700}.vf-no{color:var(--red);font-weight:700}
+.vf-cs{display:flex;flex-wrap:wrap;gap:8px}.vf-c{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font:inherit;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);cursor:pointer;min-height:44px}
+.vf-c small{font-size:11px;color:var(--soft)}.vf-c b{font-size:14px}.vf-c em{font-style:normal;font-size:11px;color:var(--ac);font-weight:700}.vf-x{cursor:default;opacity:.6}
+.vf-a{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;text-decoration:none}.vf-bs{display:flex;flex-wrap:wrap;gap:8px}.vf-h{margin:0}
+.vf-m button{font-size:13.5px}
 </style>
 </head>
 <body class="adm">
@@ -839,7 +860,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210114707"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210124017"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1174,7 +1195,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
     '<div id="fx-gal"></div>'+
     (vg.length?'<div class="blk"><h3>Histórico na LISBON</h3>'+(function(){var x=HIST[c.id];return x?'<p class="sm" style="margin:0 0 12px">'+seloHtml(c.id)+' '+x.t+(x.t===1?' trabalho feito':' trabalhos feitos')+' · '+x.f+(x.f===1?' falta':' faltas')+(x.rec?' · recebeu '+brl(x.rec):'')+'</p>':''})()+'<div style="display:grid;gap:12px">'+vg.map(function(v){var it=(INT[v.id]||[]).find(function(i){return i.candidato_id===c.id}),a=AV[v.id+'|'+c.id];
       return'<a href="#vaga/'+esc(v.id)+'" style="display:grid;gap:2px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:10px"><span style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(v.titulo)+'</b><span class="sm">'+esc(ROT[it.status])+'</span></span><span class="muted sm">'+esc(dt(v.data_inicio))+(it.compareceu===false?' · faltou':it.diarias?' · '+String(it.diarias).replace('.',',')+' diária(s)':'')+(it.valor!=null&&it.compareceu!==false?' · '+brl(it.valor)+(it.pago?' pago':' a pagar'):'')+'</span>'+(a?'<span>'+estrelas(a.nota)+(a.comentario?' <span class="muted sm">'+esc(a.comentario)+'</span>':'')+'</span>':'')+'</a>'}).join('')+'</div></div>':'')+
-    fichaCoord(c)+'<button class="btn out" type="button" id="fx-senha">Senha da conta</button><div><label class="l" for="fx-ob" style="font-size:14px;font-weight:600;color:var(--soft)">Observações internas <span class="opt">(só você vê)</span></label><textarea id="fx-ob" rows="3" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea><button class="btn out" type="button" id="fx-salva" style="margin-top:10px">Salvar observação</button></div>'+(c.bloqueado?'':'<div style="border-top:1px solid var(--line);padding-top:16px"><button class="btn out" type="button" id="fx-bloq" style="color:var(--red);border-color:var(--red)">Bloquear conta</button><p class="muted sm" style="margin:8px 0 0">Use quando a pessoa faltar sem avisar ou não cumprir o combinado. Ela não poderá mais se candidatar.</p></div>');
+    fichaCoord(c)+'<div class="blk vf" id="fx-ver"><h3>Verificações <span class="vf-so">só você vê</span></h3><p class="muted sm" style="margin:0">Carregando…</p></div>'+'<button class="btn out" type="button" id="fx-senha">Senha da conta</button><div><label class="l" for="fx-ob" style="font-size:14px;font-weight:600;color:var(--soft)">Observações internas <span class="opt">(só você vê)</span></label><textarea id="fx-ob" rows="3" maxlength="1000">'+esc(c.obs_admin||'')+'</textarea><button class="btn out" type="button" id="fx-salva" style="margin-top:10px">Salvar observação</button></div>'+(c.bloqueado?'':'<div style="border-top:1px solid var(--line);padding-top:16px"><button class="btn out" type="button" id="fx-bloq" style="color:var(--red);border-color:var(--red)">Bloquear conta</button><p class="muted sm" style="margin:8px 0 0">Use quando a pessoa faltar sem avisar ou não cumprir o combinado. Ela não poderá mais se candidatar.</p></div>');
   var w=folha(c.nome,h),ct=w.ct;
   if(c.foto_path)sb.storage.from('candidatos').createSignedUrl(c.foto_path,3600).then(function(r){var g=ct.querySelector('.foto-g img');if(g&&r.data)g.src=r.data.signedUrl});
   ct.querySelector('#fx-st').addEventListener('click',async function(e){var b=e.target.closest('[data-v]');if(!b||b.dataset.v===c.status)return;var r=await sb.from('candidatos').update({status:b.dataset.v}).eq('id',c.id);
@@ -1196,6 +1217,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   var dq=ct.querySelector('#fx-desbloq');if(dq)dq.addEventListener('click',async function(){if(!confirm('Desbloquear a conta de '+c.nome+'?'))return;var r=await sb.from('candidatos').update({bloqueado:false,bloqueio_motivo:null,bloqueado_em:null}).eq('id',c.id);
     if(r.error)return toast('Não consegui desbloquear');c.bloqueado=false;c.bloqueio_motivo=null;c.bloqueado_em=null;toast('Conta desbloqueada');w.fecha();ficha(c.id);rota();});
   ct.querySelector('#fx-salva').addEventListener('click',async function(){var ob=ct.querySelector('#fx-ob').value.trim()||null;var r=await sb.from('candidatos').update({obs_admin:ob}).eq('id',c.id);if(r.error)return toast('Não consegui salvar');c.obs_admin=ob;toast('Observação salva')});
+  (function(){var bx=ct.querySelector('#fx-ver');if(bx)carregaVerif(c,bx).catch(function(){bx.innerHTML='<h3>Verificações</h3><p class="muted sm">Não consegui carregar.</p>'})})();
   sb.from('candidatos_dados').select('*').eq('id',c.id).maybeSingle().then(function(r){var x=r.data,box=ct.querySelector('#fx-priv');if(!box)return;
     if(!x){box.innerHTML='<dt>—</dt><dd>Ainda não preencheu.</dd>';return}
     box.innerHTML=li('Nascimento',x.data_nascimento?dt(x.data_nascimento):'')+li('CPF',x.cpf?x.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'')+li('RG',x.rg)+li('CNPJ',x.cnpj)+
@@ -1522,6 +1544,31 @@ function presenca(v,depois){var ds=diasLista(v),h0=hoje(),dia=ds.indexOf(h0)>=0?
     render()})}
 var VI={sino:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M20 3l1.5-1.5M4 3L2.5 1.5"/>',ok:'<path d="M5 12l5 5L20 7"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 .8-.4 1.8c-3.6.3-7.7-3.8-7.4-7.4L10.2 7l.8 2z"/>',pres:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12l2 2 4-4"/>',rel:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',add:'<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.5-6 7-6s4.5 1 5.5 2M19 14v6M16 17h6"/>',perto:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',div:'<path d="M4 12l15-7-4 15-3-6z"/><path d="M12 14l7-9"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',fim:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',abre:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',din:'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>',coord:'<circle cx="12" cy="7" r="4"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/><path d="M9 3.5L12 2l3 1.5"/>'};
 function vi(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+VI[n]+'</svg>'}
+var URL_RECEITA='https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp',URL_PF='https://servicos.pf.gov.br/epol-sinic-publico/',URL_PF_VAL='https://servicos.pf.gov.br/epol-sinic-publico/validar-cac/';
+function addDias(s,n){var d=d0(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+async function carregaVerif(c,box){var r=await Promise.all([sb.from('verificacoes').select('*').eq('candidato_id',c.id).maybeSingle(),sb.from('candidatos_dados').select('cpf,data_nascimento').eq('id',c.id).maybeSingle()]);
+  var V=(r[0]&&r[0].data)||{},D=(r[1]&&r[1].data)||{},hj=hoje();
+  var cpfF=D.cpf?D.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'',nasc=D.data_nascimento?dt(D.data_nascimento):'';
+  function chip(rot,val){return val?'<button type="button" class="vf-c" data-cp="'+esc(val)+'"><small>'+rot+'</small><b>'+esc(val)+'</b><em>copiar</em></button>':'<span class="vf-c vf-x"><small>'+rot+'</small><b>não informado</b></span>'}
+  var cpfSt=V.cpf_resultado==='regular'?'<span class="vf-ok">✓ CPF regular</span> · conferido em '+esc(dt(String(V.cpf_em).slice(0,10))):V.cpf_resultado==='problema'?'<span class="vf-no">⚠ CPF com problema</span> · '+esc(dt(String(V.cpf_em).slice(0,10))):'<span class="muted">Ainda não conferido</span>';
+  var venc=V.antec_em?addDias(V.antec_em,90):'',vencido=venc&&venc<hj;
+  var anSt=!V.antec_resultado?'<span class="muted">Ainda não conferido</span>':V.antec_resultado==='nada_consta'?(vencido?'<span class="vf-no">Vencida</span> · nada constava em '+esc(dt(V.antec_em)):'<span class="vf-ok">✓ Nada consta</span> · '+esc(dt(V.antec_em))+' · vale até '+esc(dt(venc))):V.antec_resultado==='consta'?'<span class="vf-no">⚠ Consta registro</span> · '+esc(dt(V.antec_em)):'<span class="muted">Não deu para emitir online</span> · '+esc(dt(V.antec_em));
+  box.innerHTML='<h3>Verificações <span class="vf-so">só você vê</span></h3>'+
+    (c.aceite_verificacao_em?'<p class="vf-st" style="margin:0"><span class="vf-ok">✓ Autorizou a verificação</span> em '+esc(dt(String(c.aceite_verificacao_em).slice(0,10)))+'</p>':'<p class="vf-st" style="margin:0"><span class="vf-no">Sem autorização registrada</span> · cadastro anterior ao termo</p>')+
+    '<div class="vf-s"><b class="vf-t">1. CPF na Receita Federal</b><p class="vf-st">'+cpfSt+'</p><div class="vf-cs">'+chip('CPF',cpfF)+chip('Nascimento',nasc)+'</div>'+
+    '<a class="btn out sm vf-a" href="'+URL_RECEITA+'" target="_blank" rel="noopener noreferrer">Abrir consulta da Receita ↗</a><p class="muted sm vf-h">Cole o CPF e a data, faça o "não sou um robô" e veja se o nome bate e se a situação está "Regular".</p>'+
+    '<div class="seg3 c2 vf-m"><button type="button" data-vc="regular" aria-pressed="'+(V.cpf_resultado==='regular')+'">Regular, nome confere</button><button type="button" data-vc="problema" aria-pressed="'+(V.cpf_resultado==='problema')+'">Com problema</button></div></div>'+
+    '<div class="vf-s"><b class="vf-t">2. Antecedentes criminais (Polícia Federal)</b><p class="vf-st">'+anSt+'</p><div class="vf-cs">'+chip('Nome',c.nome)+chip('CPF',cpfF)+chip('Nascimento',nasc)+'</div>'+
+    '<div class="vf-bs"><a class="btn out sm vf-a" href="'+URL_PF+'" target="_blank" rel="noopener noreferrer">Emitir certidão na PF ↗</a><a class="btn out sm vf-a" href="'+URL_PF_VAL+'" target="_blank" rel="noopener noreferrer">Validar uma certidão ↗</a></div>'+
+    '<p class="muted sm vf-h">A certidão é grátis e vale 90 dias. Se a PF não emitir online (nome igual ao de outra pessoa ou CPF com divergência), marque "Não deu para emitir".</p>'+
+    '<div><label class="l" for="vf-num">Número da certidão <span class="opt">(opcional)</span></label><input id="vf-num" type="text" maxlength="40" value="'+esc(V.antec_numero||'')+'" placeholder="Ex.: 352263242025"></div>'+
+    '<div class="seg3 vf-m"><button type="button" data-va="nada_consta" aria-pressed="'+(V.antec_resultado==='nada_consta')+'">Nada consta</button><button type="button" data-va="consta" aria-pressed="'+(V.antec_resultado==='consta')+'">Consta registro</button><button type="button" data-va="nao_emitiu" aria-pressed="'+(V.antec_resultado==='nao_emitiu')+'">Não deu para emitir</button></div></div>';
+  box.onclick=async function(e){var b=e.target.closest('[data-cp]');if(b){var v=b.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Copiado: '+v)}).catch(function(){prompt('Copie:',v)});return}
+    var vc=e.target.closest('[data-vc]'),va=e.target.closest('[data-va]');if(!vc&&!va)return;
+    var row={candidato_id:c.id,atualizado_em:new Date().toISOString()};
+    if(vc){row.cpf_resultado=vc.dataset.vc;row.cpf_em=new Date().toISOString()}
+    if(va){row.antec_resultado=va.dataset.va;row.antec_em=hoje();row.antec_numero=(box.querySelector('#vf-num').value||'').trim()||null}
+    var x=await sb.from('verificacoes').upsert(row,{onConflict:'candidato_id'});if(x.error)return toast('Não consegui salvar');toast('Verificação salva');carregaVerif(c,box)}}
 function fichaCoord(c){var k=COORD[c.id],avs=AVC.filter(function(a){return a.candidato_id===c.id}),h='';
   h+='<div class="blk"><h3>Coordenação</h3>'+(k?'<p style="margin:0 0 10px"><span class="nv">'+(k.todas_vagas?'COORDENADOR FIXO':'COORDENADOR')+'</span> '+(k.todas_vagas?'Vê <b>todas as vagas</b> da LISBON.':'Vê só as vagas em que você colocar ele(a).')+' Entra em <b>lisbonservice.com.br/coordenador</b> com o login do app.</p>':'<p class="muted" style="margin:0 0 10px">Coordenadores marcam presença e avaliam a equipe. Não veem CPF, Pix nem valores.</p>')+
     '<div class="seg3" id="fx-cmodo" role="group" aria-label="Acesso de coordenador"><button type="button" data-cm="" aria-pressed="'+(!k)+'">Não é</button><button type="button" data-cm="vaga" aria-pressed="'+(!!k&&!k.todas_vagas)+'">Por vaga</button><button type="button" data-cm="fixo" aria-pressed="'+(!!k&&!!k.todas_vagas)+'">Fixo (todas)</button></div></div>';
