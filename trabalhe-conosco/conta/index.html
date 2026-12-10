@@ -305,10 +305,85 @@ html,body{overflow-x:hidden;max-width:100%}
 .vlin .nv{color:#0b0b0b!important;font-size:11px;padding:3px 8px;margin-left:4px;font-family:var(--ft)}
 
 .coord-l{border-color:var(--ac)!important;margin-bottom:14px}.coord-l em{font-size:15px!important;font-family:var(--ft)!important}
+
+.com-coord .nav{grid-template-columns:repeat(5,1fr)}
+@media(max-width:400px){.com-coord .nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+/* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
+.cmod{--ground:var(--bg)}
+.cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.cmod .seg button{border:0;background:none;border-radius:999px;padding:9px 18px;color:var(--soft);font-weight:600}
+.cmod .seg button[aria-pressed="true"]{background:var(--ac);color:#0b0b0b}
+.cmod .prog{height:6px;background:#262624;border-radius:99px;overflow:hidden;margin-top:6px}
+.cmod .prog i{display:block;height:100%;background:var(--green)}
+.cmod .nome-g{font-size:28px;font-weight:600;margin:0;line-height:1.15}
+.cmod .blk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cmod .blk h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.cmod .dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+.cmod .dl dt{color:var(--soft);font-size:14px}
+.cmod .dl dd{margin:0;font-size:15px;word-break:break-word}
+.cmod .cont{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cmod .cont .cn b{font-family:var(--fd);font-weight:800;font-size:52px;line-height:1;color:var(--ac)}
+.cmod .cont .cn span{font-family:var(--fd);font-weight:800;font-size:28px;color:var(--soft)}
+.cmod .cont strong{display:block;font-size:17px}
+.cmod .cont small{color:var(--soft);font-size:14px}
+.cmod .cont .prog{grid-column:1/-1;height:8px}
+.cmod .cont.ok{border-color:rgba(95,208,138,.5)}
+.cmod .cont.ok .cn b{color:var(--green)}
+.cmod .stseg.c2{grid-template-columns:1.4fr 1fr}
+.cmod .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cmod .seg3.c2{grid-template-columns:1fr 1fr}
+.cmod .seg3 button{border:1.5px solid var(--line);background:#0f0f0e;border-radius:12px;padding:11px 6px;color:var(--soft);font-weight:600;font-size:14px}
+.cmod .seg3 button[aria-pressed="true"]{border-color:var(--ac);background:rgba(255,196,0,.12);color:var(--ac)}
+.cmod .ae-l{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmod .ae-f{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ac)}
+.cmod .ae-f img{width:100%;height:100%;object-fit:cover}
+.cmod .ae-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cmod .ae-t b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmod .ae-t small{color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmod .ae-t em{font-style:normal;font-size:12px;color:var(--ac);font-weight:600}
+.cmod .va-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmod .va-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;min-height:92px;cursor:pointer;text-align:center}
+.cmod .va-t svg{width:26px;height:26px;color:var(--ac)}
+.cmod .va-t span{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;line-height:1.2}
+.cmod .va-t small{font-weight:500;font-size:11px;color:var(--soft);margin-top:2px}
+.cmod .va-t:hover{border-color:var(--ac)}
+.cmod .va-t.hoje{border-color:var(--ac);background:rgba(255,196,0,.1)}
+.cmod .seg{border-radius:14px}
+.cmod .seg button{border-radius:10px;padding:10px 16px}
+.cmod .wrap-c{max-width:720px;margin:0 auto;padding:18px 20px 60px;display:flex;flex-direction:column;gap:16px}
+.cmod .cvs{display:flex;flex-direction:column;gap:10px}
+.cmod .cv{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.cmod .cv:hover{border-color:var(--ac)}
+.cmod .cv b{font-size:18px}
+.cmod .cv .muted{font-size:14px}
+.cmod .cv .nv{align-self:flex-start;margin-bottom:4px}
+.cmod .cv-n{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cmod .cv-n span{font-size:12.5px;font-weight:600;background:var(--card2);border-radius:999px;padding:5px 10px}
+.cmod .voltar{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;font-weight:600}
+.cmod .voltar svg{width:18px;height:18px}
+.cmod .cq{background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.cmod .cq+.cq{border-top:1px solid var(--line)}
+.cmod .cq-t{display:flex;align-items:center;gap:12px}
+.cmod .cq-wa{flex:none;width:44px;height:44px;border-radius:12px;background:#1f3a2a;color:#5fd08a;display:flex;align-items:center;justify-content:center}
+.cmod .cq-wa svg{width:22px;height:22px}
+.cmod .ae-t em.okc{color:var(--green)}
+.cmod .ae-t em.flt{color:#ff8a7a}
+.cmod .cq-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cmod .cq-b button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--ground);color:var(--ink);cursor:pointer}
+.cmod .cq-b button svg{width:18px;height:18px}
+.cmod .cq-b button[aria-pressed="true"]{background:rgba(95,208,138,.15);border-color:var(--green);color:var(--green)}
+.cmod .cq-b button.f[aria-pressed="true"]{background:rgba(255,107,91,.14);border-color:#ff6b5b;color:#ff8a7a}
+.cmod .estrelas{display:flex;gap:6px}
+.cmod .estrelas button{font-size:34px;line-height:1;background:none;border:0;color:#3a3a36;cursor:pointer;padding:4px;min-width:44px;min-height:44px}
+.cmod .estrelas button.on{color:var(--ac)}
+.cmod .sn{display:flex;flex-direction:column;gap:6px}
+.cmod .sn>span{font-weight:600;font-size:15px}
+.cmod .btn svg{width:18px;height:18px;flex:none}.cmod a.btn.sm{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:44px;padding:10px 16px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coord" viewBox="0 0 24 24"><path d="M9 2h6v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm0 4H7v14h10V6h-2v1H9zm1.6 10.4L8 13.8l1.4-1.4 1.2 1.2 4-4 1.4 1.4z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></symbol>
   <symbol id="i-job" viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9zM2 13.5h8V15h4v-1.5h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a8 8 0 0 1-6.2-3c1-1.8 3.6-3 6.2-3s5.2 1.2 6.2 3A8 8 0 0 1 12 20z"/></symbol>
@@ -417,7 +492,7 @@ html,body{overflow-x:hidden;max-width:100%}
   <main class="app">
     <!-- início -->
     <section id="s-inicio" hidden>
-      <a class="vlin coord-l" id="ini-coord" href="/coordenador/" hidden><div><b>Área do coordenador</b><span>Presença e avaliação da sua equipe</span></div><em>Abrir ›</em></a>
+      <a class="vlin coord-l" id="ini-coord" href="#coord" hidden><div><b>Área do coordenador</b><span>Presença e avaliação da sua equipe</span></div><em>Abrir ›</em></a>
       <div class="itopo" id="ini-topo" hidden><div class="it-l"><span id="ini-oi"></span><span class="st" id="ini-st"></span></div><h1 class="it-h" id="ini-h"></h1><div class="fchips" id="ini-f" role="group" aria-label="Filtrar vagas"></div></div>
       <div class="sec" id="ini-perto" hidden><div class="jobs" id="ini-perto-l"></div></div>
       <div id="ini-alerta" class="alerta" hidden><b>Complete seu perfil</b><span class="muted">Para ver as vagas e se candidatar, preencha seus dados. Leva uns 3 minutos.</span><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>
@@ -446,6 +521,9 @@ html,body{overflow-x:hidden;max-width:100%}
       <div class="alerta" id="push-box" hidden style="margin-bottom:14px"><b>Receba avisos no celular</b><span class="muted">Saiba na hora quando sair uma vaga perto de você ou quando a LISBON responder sua candidatura.</span><button class="btn" type="button" data-push>Ativar notificações</button></div>
       <div id="notif-l" class="notifs"></div>
     </section>
+
+    <!-- coordenação -->
+    <section id="s-coord" class="cmod" hidden><div id="coord-main" class="wrap-c" style="padding:0;max-width:none"></div></section>
 
     <!-- perfil -->
     <section id="s-perfil" hidden>
@@ -553,11 +631,12 @@ html,body{overflow-x:hidden;max-width:100%}
     <a href="#inicio" data-nav="inicio"><svg><use href="#i-home"/></svg>Início</a>
     <a href="#jobs" data-nav="jobs"><svg><use href="#i-job"/></svg>Trabalhos</a>
     <a href="#notif" data-nav="notif"><svg><use href="#i-bell"/></svg>Avisos<span class="dot" id="notif-dot" hidden></span></a>
+    <a href="#coord" data-nav="coord" id="nav-coord" hidden><svg><use href="#i-coord"/></svg>Coordenar</a>
     <a href="#perfil" data-nav="perfil"><svg><use href="#i-user"/></svg>Perfil</a>
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209210810"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209211623"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -623,6 +702,114 @@ function avisar(sb,body){try{if(sb.functions)sb.functions.invoke('avisar',{body:
 return{suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
 })();
 </script><script>(function(){
+window.LisbonCoord=function(o){
+var sb=o.sb, VAGAS=[], EQ={}, PRES={}, AVAL={}, OCOR={}, fotos={}, eu={nome:o.nome||''}, DIA={}, P=o.P, HOME=o.home, MAIN=o.main, toast=o.toast;
+var WA_LISBON='5511961941858';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],DS=['dom','seg','ter','qua','qui','sex','sáb'];
+function d0(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function dCurta(s){var d=d0(s);return DS[d.getUTCDay()]+', '+d.getUTCDate()+' de '+MS[d.getUTCMonth()]}
+function hoje(){var d=new Date(Date.now()-3*36e5);return d.toISOString().slice(0,10)}
+function hora(t){return t?new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}
+function ini(n){return esc((n||'?').trim()[0].toUpperCase())}
+function foto(c){var f=c.foto_path&&fotos[c.foto_path];return f?'<img src="'+esc(f)+'" alt="" loading="lazy">':ini(c.nome)}
+function dias(v){var a=[],d=d0(v.data_inicio),f=v.data_fim&&v.data_fim>v.data_inicio?d0(v.data_fim):d;for(var x=new Date(d);x<=f;x.setUTCDate(x.getUTCDate()+1))a.push(x.toISOString().slice(0,10));return a}
+var VI={ok:'<path d="M5 12l5 5L20 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 .8-.4 1.8c-3.6.3-7.7-3.8-7.4-7.4L10.2 7l.8 2z"/>',est:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',al:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',add:'<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.5-6 7-6s4.5 1 5.5 2M19 14v6M16 17h6"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',vol:'<path d="M15 6l-6 6 6 6"/>'};
+function vi(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+VI[n]+'</svg>'}
+
+function folha(titulo,html){var w=document.createElement('div');w.className='sheet cmod';
+  w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="'+esc(titulo)+'"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>'+esc(titulo)+'</b></div><div class="ct"></div></div>';
+  var ct=w.querySelector('.ct');ct.innerHTML=html;document.body.appendChild(w);document.body.style.overflow='hidden';
+  function fecha(){if(!w.isConnected)return;w.remove();if(!document.querySelector('.sheet'))document.body.style.overflow=''}
+  w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))fecha()});
+  return{el:w,ct:ct,fecha:fecha}}
+
+async function carrega(){var r=await sb.rpc('coord_vagas');VAGAS=r.data||[];
+  await Promise.all(VAGAS.map(async function(v){var a=await Promise.all([sb.rpc('coord_equipe',{v:v.id}),sb.rpc('coord_presencas',{v:v.id}),sb.rpc('coord_avaliacoes',{v:v.id}),sb.rpc('coord_ocorrencias',{v:v.id})]);
+    EQ[v.id]=a[0].data||[];PRES[v.id]=a[1].data||[];AVAL[v.id]=a[2].data||[];OCOR[v.id]=a[3].data||[]}));
+  var ps=[];VAGAS.forEach(function(v){(EQ[v.id]||[]).forEach(function(c){if(c.foto_path&&!fotos[c.foto_path]&&ps.indexOf(c.foto_path)<0)ps.push(c.foto_path)})});
+  if(ps.length){var mini=ps.map(function(p){return p.replace(/\.[a-z0-9]+$/i,'')+'_mini.jpg'});var s=await sb.storage.from('candidatos').createSignedUrls(mini,3600);
+    var falta=[];ps.forEach(function(p,k){var y=s.data&&s.data[k];if(y&&y.signedUrl&&!y.error)fotos[p]=y.signedUrl;else falta.push(p)});
+    if(falta.length){var s2=await sb.storage.from('candidatos').createSignedUrls(falta,3600);falta.forEach(function(p,k){var y=s2.data&&s2.data[k];if(y&&y.signedUrl)fotos[p]=y.signedUrl})}}}
+
+function rota(h){if(/^vaga\//.test(h))return telaVaga(h.slice(5));telaLista()}
+
+/* ---------- lista de vagas ---------- */
+function cartao(v){var eq=EQ[v.id]||[],d=dias(v),hj=hoje(),ds=d.indexOf(hj)>=0?hj:d[0];
+  var ch=(PRES[v.id]||[]).filter(function(p){return p.dia===ds&&p.chegou_em&&!p.faltou}).length,av=(AVAL[v.id]||[]).length;
+  return'<a class="cv" href="#'+P+'vaga/'+esc(v.id)+'">'+(d.indexOf(hj)>=0?'<span class="nv">HOJE</span>':'')+'<b>'+esc(v.titulo)+'</b><span class="muted">'+esc(dCurta(v.data_inicio)+(d.length>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:''))+'</span><span class="muted">'+esc(v.local_nome||'')+'</span>'+
+    '<span class="cv-n"><span>'+eq.length+(v.quantidade?'/'+v.quantidade:'')+' na equipe</span><span>'+ch+' chegaram</span><span>'+av+' avaliados</span></span></a>'}
+function telaLista(){var hj=hoje(),prox=VAGAS.filter(function(v){return(v.data_fim||v.data_inicio)>=hj}).sort(function(a,b){return a.data_inicio.localeCompare(b.data_inicio)}),ant=VAGAS.filter(function(v){return(v.data_fim||v.data_inicio)<hj});
+  MAIN.innerHTML='<h1 class="it-h">Coordenação<span>suas vagas</span></h1>'+
+    (VAGAS.length?'':'<div class="vazio">Nenhuma vaga com você ainda. Quando a LISBON colocar você como coordenador de uma vaga, ela aparece aqui.</div>')+
+    (prox.length?'<h2 class="h">Hoje e próximas</h2><div class="cvs">'+prox.map(cartao).join('')+'</div>':'')+
+    (ant.length?'<h2 class="h">Anteriores</h2><div class="cvs">'+ant.map(cartao).join('')+'</div>':'');window.scrollTo(0,0)}
+
+/* ---------- vaga ---------- */
+function telaVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){location.hash=HOME;return}
+  var d=dias(v),hj=hoje();if(!DIA[id])DIA[id]=d.indexOf(hj)>=0?hj:(hj<d[0]?d[0]:d[d.length-1]);var dia=DIA[id];
+  var eq=EQ[id]||[],pr=(PRES[id]||[]).filter(function(p){return p.dia===dia}),ch=pr.filter(function(p){return p.chegou_em&&!p.faltou}).length,fl=pr.filter(function(p){return p.faltou}).length;
+  var mapa=v.endereco?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.endereco):'';
+  var h='<a class="voltar" href="'+HOME+'">'+vi('vol')+'Coordenação</a><h1 class="nome-g">'+esc(v.titulo)+'</h1><p class="muted" style="margin:4px 0 0">'+esc(dCurta(v.data_inicio)+(d.length>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:''))+'</p>';
+  h+='<div class="blk"><h3>Onde e com quem</h3><dl class="dl">'+li('Local',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Endereço',v.endereco)+li('Encontro / contato',v.contato)+li('Uniforme',v.uniforme)+li('Funções',(v.funcoes||[]).join(', '))+li('O trabalho',v.descricao)+li('Extras',v.info_extra)+'</dl>'+(mapa?'<a class="btn out sm" style="margin-top:12px" href="'+mapa+'" target="_blank" rel="noopener">'+vi('pin')+'Abrir no mapa</a>':'')+'</div>';
+  if(d.length>1)h+='<div class="seg" role="group" aria-label="Dia">'+d.map(function(x){return'<button type="button" data-dia="'+x+'" aria-pressed="'+(x===dia)+'">'+esc(dCurta(x))+'</button>'}).join('')+'</div>';
+  h+='<div class="cont'+(eq.length&&ch===eq.length?' ok':'')+'"><div class="cn"><b>'+ch+'</b><span>/'+eq.length+'</span></div><div><strong>'+(eq.length&&ch===eq.length?'Todos chegaram ✓':'chegaram')+'</strong><small>'+fl+' faltaram · '+(eq.length-ch-fl)+' sem marcação</small></div>'+(eq.length?'<div class="prog"><i style="width:'+Math.round(ch/eq.length*100)+'%"></i></div>':'')+'</div>';
+  h+='<h2 class="h">Equipe</h2>'+(eq.length?'<div class="ae-l">'+eq.map(function(c){var p=pr.find(function(x){return x.candidato_id===c.candidato_id}),a=(AVAL[id]||[]).find(function(x){return x.candidato_id===c.candidato_id});
+    var st=p?(p.faltou?'f':'c'):'';
+    return'<div class="cq"><div class="cq-t"><span class="ae-f">'+foto(c)+'</span><span class="ae-t"><b>'+esc(c.nome)+'</b><small>'+esc((c.funcoes||[]).filter(function(f){return(v.funcoes||[]).indexOf(f)>=0}).join(', ')||(c.funcoes||[])[0]||'')+'</small>'+
+      (st==='c'?'<em class="okc">Chegou '+esc(hora(p.chegou_em))+'</em>':st==='f'?'<em class="flt">Faltou</em>':'')+(a?'<em>'+'★'.repeat(a.nota)+'<span style="opacity:.35">'+'★'.repeat(5-a.nota)+'</span>'+(a.sugere_bloqueio?' · sugeriu bloqueio':'')+'</em>':'')+'</span>'+
+      (c.whatsapp?'<a class="cq-wa" href="https://wa.me/55'+esc(c.whatsapp)+'" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(c.nome)+'">'+vi('wa')+'</a>':'')+'</div>'+
+      '<div class="cq-b"><button type="button" data-pr="c" data-c="'+esc(c.candidato_id)+'" aria-pressed="'+(st==='c')+'">'+vi('ok')+'Chegou</button><button type="button" data-pr="f" data-c="'+esc(c.candidato_id)+'" aria-pressed="'+(st==='f')+'" class="f">'+vi('x')+'Faltou</button><button type="button" data-av="'+esc(c.candidato_id)+'">'+vi('est')+(a?'Avaliado':'Avaliar')+'</button></div></div>'}).join('')+'</div>':'<div class="vazio">A equipe ainda não foi montada pela LISBON.</div>');
+  h+='<div class="va-g" style="grid-template-columns:1fr 1fr;margin-top:16px"><button class="va-t" type="button" data-oc>'+vi('al')+'<span>Registrar ocorrência</span></button><button class="va-t" type="button" data-ref>'+vi('add')+'<span>Pedir reforço</span></button></div>';
+  var oc=OCOR[id]||[];if(oc.length)h+='<div class="blk"><h3>Ocorrências</h3>'+oc.map(function(o){var c=eq.find(function(x){return x.candidato_id===o.candidato_id});return'<p style="margin:0 0 10px"><b>'+esc(c?c.nome.split(' ')[0]:'Geral')+'</b> · <span class="muted">'+esc(new Date(o.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</span><br>'+esc(o.texto)+'</p>'}).join('')+'</div>';
+  MAIN.innerHTML=h;window.scrollTo(0,0)}
+function li(k,v){return v?'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>':''}
+
+MAIN.addEventListener('click',async function(e){var hh=location.hash.slice(1),id=hh.indexOf(P+'vaga/')===0?hh.slice(P.length+5):null;var v=VAGAS.find(function(x){return x.id===id});if(!v)return;
+  var b=e.target.closest('[data-dia]');if(b){DIA[id]=b.dataset.dia;return telaVaga(id)}
+  b=e.target.closest('[data-pr]');if(b){var cid=b.dataset.c,dia=DIA[id],ja=b.getAttribute('aria-pressed')==='true',sit=ja?'limpa':(b.dataset.pr==='c'?'chegou':'faltou');
+    b.disabled=true;var r=await sb.rpc('coord_marca_presenca',{v:id,c:cid,d:dia,situacao:sit});b.disabled=false;if(r.error)return toast('Não consegui salvar a presença');
+    var p=await sb.rpc('coord_presencas',{v:id});PRES[id]=p.data||[];toast(sit==='limpa'?'Marcação desfeita':sit==='chegou'?'Chegada marcada':'Falta marcada');return telaVaga(id)}
+  b=e.target.closest('[data-av]');if(b)return avaliar(v,b.dataset.av);
+  if(e.target.closest('[data-oc]'))return ocorrencia(v);
+  if(e.target.closest('[data-ref]'))return reforco(v)});
+
+function avaliar(v,cid){var c=(EQ[v.id]||[]).find(function(x){return x.candidato_id===cid}),a=(AVAL[v.id]||[]).find(function(x){return x.candidato_id===cid})||{};
+  var nota=a.nota||0,T=[['pontual','Chegou no horário'],['postura','Boa postura'],['uniforme','Uniforme certo'],['de_novo','Chamaria de novo']],val={};T.forEach(function(t){val[t[0]]=a[t[0]]==null?null:a[t[0]]});
+  var s=folha('Avaliar '+c.nome.split(' ')[0],''),ct=s.ct;
+  function render(){ct.innerHTML='<div class="cq-t" style="padding:0"><span class="ae-f">'+foto(c)+'</span><span class="ae-t"><b>'+esc(c.nome)+'</b><small>'+esc(v.titulo)+'</small></span></div>'+
+    '<div><span class="l">Nota geral</span><div class="estrelas" role="radiogroup" aria-label="Nota">'+[1,2,3,4,5].map(function(n){return'<button type="button" role="radio" aria-checked="'+(n===nota)+'" aria-label="'+n+' de 5" data-n="'+n+'" class="'+(n<=nota?'on':'')+'">★</button>'}).join('')+'</div></div>'+
+    T.map(function(t){return'<div class="sn"><span>'+t[1]+'</span><div class="seg3 c2"><button type="button" data-t="'+t[0]+'" data-v="1" aria-pressed="'+(val[t[0]]===true)+'">Sim</button><button type="button" data-t="'+t[0]+'" data-v="0" aria-pressed="'+(val[t[0]]===false)+'">Não</button></div></div>'}).join('')+
+    '<div><label class="l" for="av-com">Comentário (opcional)</label><textarea id="av-com" rows="3" maxlength="500" placeholder="Ex.: muito prestativo, ajudou a equipe toda">'+esc(a.comentario||'')+'</textarea></div>'+
+    '<label class="ck"><input type="checkbox" id="av-bq"'+(a.sugere_bloqueio?' checked':'')+'> Sugerir bloqueio para a LISBON</label>'+
+    '<div id="av-mw"'+(a.sugere_bloqueio?'':' hidden')+'><label class="l" for="av-mot">Motivo</label><input id="av-mot" type="text" maxlength="300" value="'+esc(a.motivo_bloqueio||'')+'" placeholder="Ex.: saiu antes sem avisar"></div>'+
+    '<p class="err" id="av-err" role="alert"></p><button class="btn" type="button" id="av-ok">Salvar avaliação</button>'}
+  render();
+  ct.addEventListener('click',async function(e){var n=e.target.closest('[data-n]');if(n){nota=+n.dataset.n;var com=ct.querySelector('#av-com').value,bq=ct.querySelector('#av-bq').checked,mo=ct.querySelector('#av-mot').value;render();ct.querySelector('#av-com').value=com;ct.querySelector('#av-bq').checked=bq;ct.querySelector('#av-mw').hidden=!bq;ct.querySelector('#av-mot').value=mo;return}
+    var t=e.target.closest('[data-t]');if(t){val[t.dataset.t]=t.dataset.v==='1';t.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===t))});return}
+    if(e.target.closest('#av-ok')){if(!nota)return ct.querySelector('#av-err').textContent='Escolha a nota de 1 a 5 estrelas.';var bq=ct.querySelector('#av-bq').checked,mo=ct.querySelector('#av-mot').value.trim();
+      if(bq&&!mo)return ct.querySelector('#av-err').textContent='Escreva o motivo da sugestão de bloqueio.';
+      var r=await sb.rpc('coord_avaliar',{v:v.id,c:cid,nota:nota,pontual:val.pontual,postura:val.postura,uniforme:val.uniforme,de_novo:val.de_novo,comentario:ct.querySelector('#av-com').value,sugere:bq,motivo:mo});
+      if(r.error)return ct.querySelector('#av-err').textContent='Não consegui salvar. Tente de novo.';
+      var q=await sb.rpc('coord_avaliacoes',{v:v.id});AVAL[v.id]=q.data||[];s.fecha();toast('Avaliação salva');telaVaga(v.id)}});
+  ct.addEventListener('change',function(e){if(e.target.id==='av-bq')ct.querySelector('#av-mw').hidden=!e.target.checked})}
+
+function ocorrencia(v){var eq=EQ[v.id]||[];
+  var s=folha('Registrar ocorrência','<p class="muted" style="margin:0">A LISBON vê na hora, no painel. Ex.: chegou atrasado, saiu mais cedo, problema com o cliente.</p>'+
+    '<div><label class="l" for="oc-p">Sobre quem</label><select id="oc-p"><option value="">A equipe toda / geral</option>'+eq.map(function(c){return'<option value="'+esc(c.candidato_id)+'">'+esc(c.nome)+'</option>'}).join('')+'</select></div>'+
+    '<div><label class="l" for="oc-t">O que aconteceu</label><textarea id="oc-t" rows="4" maxlength="500"></textarea></div><p class="err" id="oc-err" role="alert"></p><button class="btn" type="button" id="oc-ok">Registrar</button>'),ct=s.ct;
+  ct.querySelector('#oc-ok').addEventListener('click',async function(){var t=ct.querySelector('#oc-t').value.trim();if(!t)return ct.querySelector('#oc-err').textContent='Escreva o que aconteceu.';
+    var r=await sb.rpc('coord_ocorrencia',{v:v.id,c:ct.querySelector('#oc-p').value||null,texto:t});if(r.error)return ct.querySelector('#oc-err').textContent='Não consegui registrar.';
+    var q=await sb.rpc('coord_ocorrencias',{v:v.id});OCOR[v.id]=q.data||[];s.fecha();toast('Ocorrência registrada');telaVaga(v.id)})}
+
+function reforco(v){var eq=EQ[v.id]||[],dia=DIA[v.id],pr=(PRES[v.id]||[]).filter(function(p){return p.dia===dia}),fl=pr.filter(function(p){return p.faltou}).map(function(p){var c=eq.find(function(x){return x.candidato_id===p.candidato_id});return c?c.nome.split(' ')[0]:''}).filter(Boolean);
+  var msg='Oi, aqui é '+(eu.nome.split(' ')[0]||'o coordenador')+', coordenador da vaga "'+v.titulo+'" ('+dCurta(dia)+'). Preciso de reforço na equipe'+(fl.length?': faltaram '+fl.join(', ')+'.':'.')+' Quantas pessoas: ';
+  window.open('https://wa.me/'+WA_LISBON+'?text='+encodeURIComponent(msg),'_blank','noopener')}
+
+var carregado=false;
+return{rota:async function(h){if(!carregado){MAIN.innerHTML='<p class="muted">Carregando…</p>';await carrega();carregado=true}rota(h)},atualiza:async function(){await carrega();carregado=true},nome:function(n){eu.nome=n}}};
+})();
+</script><script>(function(){
 var C=window.LISBON_SB, G=window.LisbonGeo;
 /* "Lembrar-me" desmarcado: a sessão acaba quando o navegador fecha */
 var TMP='lisbon_tmp', expirou=false;
@@ -633,7 +820,7 @@ var AQUI=location.origin+'/trabalhe-conosco/conta/';
 try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
 var RASC=null,INDICADOS=null,TROCAR=false;
 var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-app'];
-var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar'];
+var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar','s-coord'];var COORD=null,SOU_COORD=false,COORD_CHK=false;
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
 
 function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id})}
@@ -697,7 +884,7 @@ function avatar(el){el.innerHTML=fotoUrl?'<img src="'+esc(fotoUrl)+'" alt="">':e
 function topo(){avatar($('top-av'));$('top-nm').textContent=CAD&&CAD.nome?'Olá, '+CAD.nome.trim().split(/\s+/)[0]:'Olá!'}
 
 /* ---------- dados ---------- */
-async function entrou(session){sb.rpc('sou_coordenador').then(function(r){var e=$('ini-coord');if(e)e.hidden=!(r&&r.data===true)}).catch(function(){});
+async function entrou(session){sb.rpc('sou_coordenador').then(function(r){SOU_COORD=!!(r&&r.data===true);COORD_CHK=true;var e=$('ini-coord');if(e)e.hidden=!SOU_COORD;$('nav-coord').hidden=!SOU_COORD;document.body.classList.toggle('com-coord',SOU_COORD);if(/^#coord/.test(location.hash))rota()}).catch(function(){});
   user=session.user;TROCAR=!!(user.user_metadata&&user.user_metadata.trocar_senha);
   var interno=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
   INTERNO=!!interno.data;if(INTERNO){view('v-interno');return}
@@ -821,6 +1008,8 @@ function infoV(v){var n=dias(v),it=[];
   return'<dl class="vd-inf">'+it.map(function(x){return'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>'}
 function linhaVaga(v){var r=valorV(v);
   return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+'</b><span>'+esc(dCurta(v.data_inicio)+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
+function telaCoord(sub){if(!SOU_COORD){if(COORD_CHK){history.replaceState(null,'',location.pathname+'#inicio');return telaInicio()}nav('inicio');sec('s-coord');$('coord-main').innerHTML='<p class="muted">Carregando…</p>';return}
+  nav('coord');sec('s-coord');if(!COORD)COORD=window.LisbonCoord({sb:sb,main:$('coord-main'),P:'coord/',home:'#coord',toast:toast,nome:(CAD&&CAD.nome)||''});COORD.rota(sub)}
 function telaJobs(){nav('jobs');sec('s-jobs');var m=minhas();
   $('jobs-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para se candidatar aos trabalhos.<br><br><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>':
     m.length?m.map(cartao).join(''):'<div class="vazio">Você ainda não se candidatou a nenhum trabalho.<br><br><a class="btn" href="#inicio">Ver trabalhos perto de você</a></div>';}
@@ -1040,6 +1229,7 @@ function rota(){if(recuperando){view('v-nova');return}
   if(!CAD&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
   var pv=vagaPend();if(pv){limpaPend();if(h!=='vaga/'+pv.id){location.hash='vaga/'+pv.id;return}}
   if(/^vaga\//.test(h))return telaVaga(h.slice(5));
+  if(h==='coord'||/^coord\//.test(h))return telaCoord(h.slice(6));
   if(h==='jobs')return telaJobs();
   if(h==='notif')return telaNotif();
   if(/^perfil\//.test(h))return telaEditar(h.slice(7));
