@@ -713,6 +713,8 @@ button.kpi{font:inherit;cursor:pointer}
 
 .vs-l{margin:6px 0 0;font-size:14px}.vs{font-size:12px}.vs-ok{color:var(--green)}.vs-m{color:var(--ac)}.vs-v{color:var(--red)}.vs-x{color:#6b6b66}.tg.vs-ok{background:rgba(95,208,138,.13);color:var(--green)}
 .vs-vaga{margin:10px 0 0;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+
+#vg-titulo.auto{border-color:rgba(255,196,0,.5)}
 </style>
 </head>
 <body class="adm">
@@ -841,8 +843,8 @@ button.kpi{font:inherit;cursor:pointer}
 
 <template id="tpl-vaga">
   <form class="f" novalidate>
-    <div><label class="l" for="vg-titulo">Título da vaga</label><input id="vg-titulo" type="text" maxlength="120" placeholder="Ex.: Carregadores para montagem de feira"></div>
     <fieldset><legend>Funções</legend><div class="chips"><label class="chip"><input type="checkbox" name="vf" value="Carregador"><span>Carregador</span></label><label class="chip"><input type="checkbox" name="vf" value="Staff de apoio"><span>Staff de apoio</span></label><label class="chip"><input type="checkbox" name="vf" value="Limpeza"><span>Limpeza</span></label><label class="chip"><input type="checkbox" name="vf" value="Montagem de produtos"><span>Montagem de produtos</span></label><label class="chip"><input type="checkbox" name="vf" value="Manuseio de produtos e brindes"><span>Manuseio de produtos e brindes</span></label><label class="chip"><input type="checkbox" name="vf" value="Repositor"><span>Repositor</span></label><label class="chip"><input type="checkbox" name="vf" value="Auxiliar de estoque"><span>Auxiliar de estoque</span></label><label class="chip"><input type="checkbox" name="vf" value="Recepcionista"><span>Recepcionista</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a)"><span>Promotor(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a) de merchandising"><span>Promotor(a) de merchandising</span></label><label class="chip"><input type="checkbox" name="vf" value="Panfletagem"><span>Panfletagem</span></label><label class="chip"><input type="checkbox" name="vf" value="Mascote"><span>Mascote</span></label><label class="chip"><input type="checkbox" name="vf" value="Recreador(a)"><span>Recreador(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Supervisor de equipe"><span>Supervisor de equipe</span></label><label class="chip"><input type="checkbox" name="vf" value="Segurança"><span>Segurança</span></label><label class="chip"><input type="checkbox" name="vf" value="Bombeiro civil"><span>Bombeiro civil</span></label><label class="chip"><input type="checkbox" name="vf" value="Videomaker ou fotógrafo"><span>Videomaker ou fotógrafo</span></label></div></fieldset>
+    <div><label class="l" for="vg-titulo">Título da vaga</label><input id="vg-titulo" type="text" maxlength="120" placeholder="Preenche sozinho quando você escolhe a função"><p class="muted sm" style="margin:6px 0 0">Preenche sozinho com a função e o local. Se quiser, mude.</p></div>
     <div><label class="l" for="vg-local">Local que aparece no app</label><input id="vg-local" type="text" maxlength="120" placeholder="Ex.: Expo Center Norte – Vila Guilherme"><p class="muted sm" style="margin:6px 0 0">Todo mundo vê. Use só o nome do lugar ou bairro, sem número.</p></div>
     <div><label class="l" for="vg-cep">CEP do local <span class="opt">(para calcular a distância)</span></label><input id="vg-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"><p class="muted sm" id="vg-cep-info"></p></div>
     <div><label class="l" for="vg-end">Endereço completo <span class="opt">(só vai no WhatsApp de quem for aprovado)</span></label><input id="vg-end" type="text" maxlength="300" placeholder="Rua, número, portão de entrada"></div>
@@ -872,7 +874,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210145755"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210150545"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1326,6 +1328,13 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
   q('#vg-dm').addEventListener('click',function(e){var b=e.target.closest('[data-dm]');if(b)setDM(b.dataset.dm)});
   ['#vg-ini','#vg-fim','#vg-vd'].forEach(function(s){q(s).addEventListener('input',totInfo);q(s).addEventListener('change',totInfo)});
   setDM(DM);diasInfo();
+  var PLUR={'Carregador':'Carregadores','Repositor':'Repositores','Auxiliar de estoque':'Auxiliares de estoque','Recepcionista':'Recepcionistas','Promotor(a)':'Promotores(as)','Promotor(a) de merchandising':'Promotores(as) de merchandising','Mascote':'Mascote','Recreador(a)':'Recreadores(as)','Supervisor de equipe':'Supervisor de equipe','Segurança':'Seguranças','Bombeiro civil':'Bombeiros civis','Videomaker ou fotógrafo':'Videomaker ou fotógrafo'};
+  function tituloAuto(){var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return PLUR[i.value]||i.value});if(!f.length)return'';var t=f.length<2?f[0]:f.slice(0,-1).join(', ')+' e '+f[f.length-1],l=q('#vg-local').value.trim();return t+(l?' – '+l:'')}
+  var TA=!v||!q('#vg-titulo').value.trim()||q('#vg-titulo').value===tituloAuto();
+  function poeTitulo(){if(!TA)return;var t=tituloAuto();q('#vg-titulo').value=t;q('#vg-titulo').classList.toggle('auto',!!t)}
+  q('#vg-titulo').addEventListener('input',function(){TA=!this.value.trim();this.classList.remove('auto');if(TA)poeTitulo()});
+  ct.querySelectorAll('input[name=vf]').forEach(function(i){i.addEventListener('change',poeTitulo)});
+  q('#vg-local').addEventListener('input',poeTitulo);
   q('#vg-cep').addEventListener('input',async function(){var x=this.value.replace(/\D/g,'');if(x.length>5)this.value=x.slice(0,5)+'-'+x.slice(5,8);if(x.length<8){LOC=null;q('#vg-cep-info').textContent='';return}
     q('#vg-cep-info').textContent='Buscando o CEP…';try{var e=await G.cep(x);if(!e){LOC=null;q('#vg-cep-info').textContent='CEP não encontrado.';return}
       q('#vg-cep-info').textContent='✓ '+[e.logradouro,e.bairro,e.cidade+' - '+e.uf].filter(Boolean).join(' · ');var c=await G.coords(e);LOC={cep:x,cidade:e.cidade,lat:c?c.lat:null,lng:c?c.lng:null};
