@@ -647,10 +647,10 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <div data-sec="pessoais"><label for="p-cnpj" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CNPJ / MEI <span class="opt">(se tiver)</span></label><input id="p-cnpj" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off"><p class="note" style="margin:6px 0 0">Tem MEI? Coloque o CNPJ aqui. Em breve a LISBON vai pedir nota fiscal pelos trabalhos.</p></div>
         <div data-sec="pessoais" class="row"><div><label for="p-veic" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Possui veículo próprio? <span style="font-weight:400;color:#8a8a84">(opcional)</span></label><select id="p-veic"><option value="">Escolha</option><option value="sim">Sim</option><option value="nao">Não</option></select></div>
           <div><label for="p-alt" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Altura <span class="opt">(opcional)</span></label><input id="p-alt" type="text" inputmode="decimal" maxlength="4" placeholder="Ex.: 1,70"></div></div>
-        <div data-sec="pessoais"><h3 class="sub3">Aparência <span class="opt">(opcional, ajuda em vagas de promoção e recepção)</span></h3></div>
+        <div data-sec="pessoais"><h3 class="sub3">Cor / etnia <span class="opt">(opcional)</span></h3></div>
         <div data-sec="pessoais" class="row"><div><label for="p-etnia" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Cor / etnia</label><select id="p-etnia"><option value="">Não informar</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option></select></div>
-          <div><label for="p-olhos" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Cor dos olhos</label><select id="p-olhos"><option value="">Não informar</option><option>Castanho escuro</option><option>Castanho claro</option><option>Preto</option><option>Verde</option><option>Azul</option><option>Mel</option></select></div></div>
-        <div data-sec="pessoais"><label for="p-cabelo" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Cor do cabelo</label><select id="p-cabelo"><option value="">Não informar</option><option>Preto</option><option>Castanho</option><option>Loiro</option><option>Ruivo</option><option>Grisalho</option><option>Colorido</option><option>Sem cabelo</option></select></div>
+          </div>
+        
         <div data-sec="pessoais"><label class="ck"><input type="checkbox" id="p-aceap"> Se eu informar cor/etnia, autorizo a LISBON a usar essa informação só para indicar meu perfil a vagas que pedem esse tipo de perfil. Posso apagar quando quiser.</label></div>
         <p data-sec="pessoais" class="note" style="margin:-6px 0 0">CPF, RG e data de nascimento ficam guardados com segurança e só a equipe da LISBON vê. Servem para o seu contrato e pagamento.</p>
         <div data-sec="foto"><h3 class="sub3">Fotos de trabalhos <span class="opt">(opcional)</span></h3><p class="note" style="margin:0">Envie fotos que mostrem sua experiência. Até 3 de cada tipo.</p></div>
@@ -706,7 +706,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210154605"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210155430"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1071,7 +1071,7 @@ async function boasVindas(forca){if(!user||!CAD||BV_ABERTA||CAD.bloqueado)return
     if(a==='push'){b.disabled=true;b.textContent='Ativando…';var r2=await A.ativarPush(sb,user.id,'conta');A.reportaPush(sb,user.id).then(function(){pushInicio()});push=r2==='ok';negado=r2==='negado';render();
       if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
   A.ao(function(){inst=A.instalado();if(document.body.contains(w))render()});}
-var TERMOS_V='2.2',TERMOS_HTML=null;
+var TERMOS_V='2.3',TERMOS_HTML=null;
 function lerTermos(){var w=document.createElement('div');w.className='sheet';
   w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Termos de Uso"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Termos de Uso</b></div><div class="ct termos-app" id="tu-ct"><p class="muted">Carregando…</p></div><div style="padding:12px 16px 18px"><button class="btn" type="button" data-fecha style="width:100%">Fechar</button></div></div>';
   document.body.appendChild(w);w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))w.remove()});
@@ -1235,7 +1235,7 @@ function preenche(){var c=CAD;
   marca('funcoes',c&&c.funcoes);marca('disp',c&&c.disponibilidade);marca('cursos',c&&c.cursos);if($('p-curso-outro'))$('p-curso-outro').value=(c&&c.curso_outro)||'';marca('idiomas',c&&c.idiomas);marca('exp',c?[c.experiencia]:[]);marca('uniforme',c?[c.uniforme]:[]);
   var d=DADOS||{};$('p-gen').value=c&&c.genero||'';$('p-nasc').value=d.data_nascimento||'';$('p-cpf').value=fmtCpf(d.cpf||'');$('p-rg').value=d.rg||'';$('p-cnpj').value=fmtCnpj(d.cnpj||'');
   $('p-veic').value=c&&c.veiculo_proprio!=null?(c.veiculo_proprio?'sim':'nao'):'';$('p-alt').value=c&&c.altura?String(c.altura).replace('.',','):'';
-  $('p-etnia').value=d.etnia&&d.etnia!=='Prefiro não informar'?d.etnia:'';$('p-olhos').value=d.cor_olhos||'';$('p-cabelo').value=d.cor_cabelo||'';$('p-aceap').checked=!!d.aceite_aparencia;
+  $('p-etnia').value=d.etnia&&d.etnia!=='Prefiro não informar'?d.etnia:'';$('p-aceap').checked=!!d.aceite_aparencia;
   $('p-num').value=d.numero||'';$('p-comp').value=d.complemento||'';$('p-pixt').value=d.pix_tipo||'';$('p-pix').value=d.pix_chave||'';$('p-banco').value=d.banco||'';$('p-tconta').value=d.tipo_conta||'';$('p-ag').value=d.agencia||'';$('p-conta').value=d.conta||'';
   var niv=c&&c.idiomas_nivel||{};document.querySelectorAll('[data-idioma]').forEach(function(s){var n=s.dataset.idioma;s.value=niv[n]||((c&&c.idiomas||[]).indexOf(n)>=0?'Intermediário':'Não')});
   var hab=c&&c.habilidades||{};document.querySelectorAll('[data-hab]').forEach(function(s){s.value=hab[s.dataset.hab]||'Não'});desenhaGal();
@@ -1295,7 +1295,7 @@ async function grava(novo){
   var r=await sb.from('candidatos').upsert(row);if(r.error)throw r.error;
   var priv={id:user.id,data_nascimento:nasc&&idade(nasc)>=18?nasc:null,cpf:cpfOk(cpf)?cpf:null,rg:$('p-rg').value.trim()||null,cnpj:cnpj.length===14?cnpj:null,numero:$('p-num').value.trim()||null,complemento:$('p-comp').value.trim()||null,
     pix_tipo:$('p-pixt').value||null,pix_chave:$('p-pix').value.trim()||null,banco:$('p-banco').value.trim()||null,tipo_conta:$('p-tconta').value||null,agencia:$('p-ag').value.trim()||null,conta:$('p-conta').value.trim()||null,
-    etnia:etnia&&$('p-aceap').checked?etnia:null,cor_olhos:$('p-olhos').value||null,cor_cabelo:$('p-cabelo').value||null,aceite_aparencia:!!etnia&&$('p-aceap').checked};
+    etnia:etnia&&$('p-aceap').checked?etnia:null,cor_olhos:null,cor_cabelo:null,aceite_aparencia:!!etnia&&$('p-aceap').checked};
   var r2=await sb.from('candidatos_dados').upsert(priv);if(r2.error){if(r2.error.code==='23505')throw{cpfDup:true};throw r2.error}DADOS=priv;CAD=Object.assign({},CAD||{},row);if(novo)delete CAD.indicado_por;}
 async function gravaUI(novo){var b=$('p-btn'),txt=b.textContent,err=$('p-err');b.disabled=true;b.textContent='Salvando…';
   try{await grava(novo);return true}catch(e){if(e&&e.cpfDup){var m='Este CPF já está cadastrado em outra conta da LISBON. Entre com a conta que você já tem ou fale com a LISBON pelo WhatsApp (11) 96194-1858.';err.textContent=m;progresso('CPF repetido');marcaErro('Confira o CPF');return false}err.textContent='Não consegui salvar. Confira a internet e tente de novo.';progresso('Erro ao salvar: '+((e&&(e.message||e.error))||'desconhecido'));ajuda('não consegui salvar');return false}

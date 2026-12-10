@@ -965,7 +965,7 @@ fieldset{min-width:0}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210154605"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210155430"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1335,7 +1335,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
     if(!x){box.innerHTML='<dt>—</dt><dd>Ainda não preencheu.</dd>';return}
     box.innerHTML=li('Nascimento',x.data_nascimento?dt(x.data_nascimento):'')+li('CPF',x.cpf?x.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'')+li('RG',x.rg)+li('CNPJ',x.cnpj)+
       li('Endereço',[c.logradouro,x.numero,x.complemento,c.bairro,c.cidade].filter(Boolean).join(', ')+(c.cep?' · CEP '+c.cep.slice(0,5)+'-'+c.cep.slice(5):''))+li('Pix',x.pix_chave?(x.pix_tipo?x.pix_tipo+': ':'')+x.pix_chave:'')+
-      li('Banco',[x.banco,x.tipo_conta,x.agencia?'Ag. '+x.agencia:'',x.conta?'Conta '+x.conta:''].filter(Boolean).join(' · '))+li('Aparência',[x.etnia,x.cor_olhos?'olhos '+x.cor_olhos.toLowerCase():'',x.cor_cabelo?'cabelo '+x.cor_cabelo.toLowerCase():''].filter(Boolean).join(' · '))||'<dt>—</dt><dd>Sem dados.</dd>';});
+      li('Banco',[x.banco,x.tipo_conta,x.agencia?'Ag. '+x.agencia:'',x.conta?'Conta '+x.conta:''].filter(Boolean).join(' · '))+li('Cor / etnia',[x.etnia].filter(Boolean).join(' · '))||'<dt>—</dt><dd>Sem dados.</dd>';});
   var fe=c.fotos_extra||{},ps=[];['evento','modelo','elenco'].forEach(function(k){(fe[k]||[]).forEach(function(p){ps.push(p)})});
   if(ps.length)sb.storage.from('candidatos').createSignedUrls(ps,3600).then(function(r){var g=ct.querySelector('#fx-gal');if(!g||!r.data)return;
     g.innerHTML='<div class="blk"><h3>Fotos de trabalhos</h3><div class="gal-a">'+r.data.map(function(u){return'<a href="'+esc(u.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(u.signedUrl)+'" alt=""></a>'}).join('')+'</div></div>'});}
