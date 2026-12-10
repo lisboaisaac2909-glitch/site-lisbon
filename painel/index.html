@@ -328,6 +328,48 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .it-l .st{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:1.2}.it-l #ini-oi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vd-tl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.of{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--soft)}
+
+/* funções e opções em grade organizada */
+.gr-t{margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8a84}
+fieldset>.gr-t:first-of-type{margin-top:4px}
+.chips.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips.grade.um{grid-template-columns:1fr}
+.chip.tile{display:block}
+.chip.tile span{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;line-height:1.25;background:#121211;text-align:left}
+.chip.tile span i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #5a5a55;display:grid;place-content:center}
+.chip.tile input:checked+span{background:rgba(255,196,0,.10);color:inherit;border-color:var(--ac);font-weight:600}
+.chip.tile input:checked+span i{background:var(--ac);border-color:var(--ac)}
+.chip.tile input:checked+span i::after{content:'';width:9px;height:5px;border:solid #0b0b0b;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.chip.tile{position:relative}.chip.tile input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;pointer-events:none}
+
+/* cores por grupo */
+.grp{--gc:#ffc400}.grp.g1{--gc:#ffc400}.grp.g2{--gc:#5ec8ff}.grp.g3{--gc:#5fd08a}.grp.g4{--gc:#c79bff}
+.grade.g2c{--gc:#5ec8ff}.grade.g3c{--gc:#5fd08a}.grade.g4c{--gc:#ff8a65}
+.grp .gr-t,.grp .gr-t{color:var(--gc)}
+.grp .gr-t::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gc);margin-right:7px;vertical-align:1px}
+.chip.tile span{gap:10px;padding:10px 12px}
+.chip.tile span em{font-style:normal;flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-content:center;font-size:17px;background:color-mix(in srgb,var(--gc,#ffc400) 14%,transparent)}
+.chip.tile span b{flex:1;font-weight:500}
+.chip.tile span i{margin-left:auto;width:20px;height:20px}
+.chip.tile input:checked+span{background:color-mix(in srgb,var(--gc,#ffc400) 13%,#121211);border-color:var(--gc,#ffc400)}
+.chip.tile input:checked+span b{font-weight:700}
+.chip.tile input:checked+span i{background:var(--gc,#ffc400);border-color:var(--gc,#ffc400)}
+.chip.tile input:checked+span em{background:color-mix(in srgb,var(--gc,#ffc400) 30%,transparent)}
+.chips.grade:not(.um) .chip.tile span{min-height:58px;font-size:14px}
+/* selects de idioma e habilidade: destaca quando a resposta não é "Não" */
+select.sim{border-color:var(--ac)!important;color:var(--ac)!important;background-color:rgba(255,196,0,.08)!important;font-weight:600}
+fieldset{min-width:0}
+.chips.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.chips.grade.um{grid-template-columns:minmax(0,1fr)}
+.chip.tile{min-width:0}.chip.tile span{min-width:0;padding:9px 10px;gap:9px}
+.chip.tile span em{width:30px;height:30px;font-size:16px;border-radius:9px}
+.chip.tile span b{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.chip.tile span i{width:18px;height:18px}
+.chip.tile span{position:relative;padding:10px 12px 10px 10px}
+.chip.tile span b{hyphens:none;overflow-wrap:normal;word-break:normal;font-size:14px;line-height:1.25}
+.chip.tile span i{position:absolute;top:-6px;right:-6px;width:20px;height:20px;margin:0;border:0;background:transparent;opacity:0}
+.chip.tile input:checked+span i{opacity:1;box-shadow:0 0 0 3px #0b0b0b}
+
+.grp.g5{--gc:#ff7eb6}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -715,6 +757,48 @@ button.kpi{font:inherit;cursor:pointer}
 .vs-vaga{margin:10px 0 0;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 
 #vg-titulo.auto{border-color:rgba(255,196,0,.5)}
+
+/* funções e opções em grade organizada */
+.gr-t{margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8a84}
+fieldset>.gr-t:first-of-type{margin-top:4px}
+.chips.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips.grade.um{grid-template-columns:1fr}
+.chip.tile{display:block}
+.chip.tile span{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;line-height:1.25;background:#121211;text-align:left}
+.chip.tile span i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #5a5a55;display:grid;place-content:center}
+.chip.tile input:checked+span{background:rgba(255,196,0,.10);color:inherit;border-color:var(--ac);font-weight:600}
+.chip.tile input:checked+span i{background:var(--ac);border-color:var(--ac)}
+.chip.tile input:checked+span i::after{content:'';width:9px;height:5px;border:solid #0b0b0b;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.chip.tile{position:relative}.chip.tile input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;pointer-events:none}
+
+/* cores por grupo */
+.grp{--gc:#ffc400}.grp.g1{--gc:#ffc400}.grp.g2{--gc:#5ec8ff}.grp.g3{--gc:#5fd08a}.grp.g4{--gc:#c79bff}
+.grade.g2c{--gc:#5ec8ff}.grade.g3c{--gc:#5fd08a}.grade.g4c{--gc:#ff8a65}
+.grp .gr-t,.grp .gr-t{color:var(--gc)}
+.grp .gr-t::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gc);margin-right:7px;vertical-align:1px}
+.chip.tile span{gap:10px;padding:10px 12px}
+.chip.tile span em{font-style:normal;flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-content:center;font-size:17px;background:color-mix(in srgb,var(--gc,#ffc400) 14%,transparent)}
+.chip.tile span b{flex:1;font-weight:500}
+.chip.tile span i{margin-left:auto;width:20px;height:20px}
+.chip.tile input:checked+span{background:color-mix(in srgb,var(--gc,#ffc400) 13%,#121211);border-color:var(--gc,#ffc400)}
+.chip.tile input:checked+span b{font-weight:700}
+.chip.tile input:checked+span i{background:var(--gc,#ffc400);border-color:var(--gc,#ffc400)}
+.chip.tile input:checked+span em{background:color-mix(in srgb,var(--gc,#ffc400) 30%,transparent)}
+.chips.grade:not(.um) .chip.tile span{min-height:58px;font-size:14px}
+/* selects de idioma e habilidade: destaca quando a resposta não é "Não" */
+select.sim{border-color:var(--ac)!important;color:var(--ac)!important;background-color:rgba(255,196,0,.08)!important;font-weight:600}
+fieldset{min-width:0}
+.chips.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.chips.grade.um{grid-template-columns:minmax(0,1fr)}
+.chip.tile{min-width:0}.chip.tile span{min-width:0;padding:9px 10px;gap:9px}
+.chip.tile span em{width:30px;height:30px;font-size:16px;border-radius:9px}
+.chip.tile span b{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.chip.tile span i{width:18px;height:18px}
+.chip.tile span{position:relative;padding:10px 12px 10px 10px}
+.chip.tile span b{hyphens:none;overflow-wrap:normal;word-break:normal;font-size:14px;line-height:1.25}
+.chip.tile span i{position:absolute;top:-6px;right:-6px;width:20px;height:20px;margin:0;border:0;background:transparent;opacity:0}
+.chip.tile input:checked+span i{opacity:1;box-shadow:0 0 0 3px #0b0b0b}
+
+.grp.g5{--gc:#ff7eb6}
 </style>
 </head>
 <body class="adm">
@@ -823,7 +907,7 @@ button.kpi{font:inherit;cursor:pointer}
       <p class="muted sm" id="f-local-info"></p></div>
     <div class="row2">
       <div><label class="l" for="f-ativo">Uso do app</label><select id="f-ativo"><option value="">Todos</option><option value="2">Usou hoje ou ontem</option><option value="7">Usou nos últimos 7 dias</option><option value="30">Usou nos últimos 30 dias</option><option value="parado">Parado há mais de 30 dias</option></select></div>
-      <div><label class="l" for="f-funcao">Função</label><select id="f-funcao"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Segurança</option><option>Bombeiro civil</option><option>Videomaker ou fotógrafo</option></select></div>
+      <div><label class="l" for="f-funcao">Função</label><select id="f-funcao"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Segurança</option><option>Bombeiro civil</option><option>Videomaker ou fotógrafo</option><option>Promotor(a) bilíngue</option><option>Promotor(a) trilíngue</option><option>Tradutor(a) de inglês</option><option>Tradutor(a) de espanhol</option><option>Tradutor(a) de alemão</option><option>Tradutor(a) de francês</option><option>Tradutor(a) de árabe</option><option>Tradutor(a) de chinês</option><option>Tradutor(a) de coreano</option><option>Produtor(a)</option><option>Coordenador(a)</option><option>Líder de carregadores</option></select></div>
       <div><label class="l" for="f-cidade">Cidade</label><select id="f-cidade"><option value="">Todas</option></select></div>
       <div><label class="l" for="f-regiao">Região</label><select id="f-regiao"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Interior de SP</option><option>Litoral de SP</option></select></div>
       <div><label class="l" for="f-curso">Curso / certificado</label><select id="f-curso"><option value="">Qualquer</option><option>Bombeiro civil</option><option>Vigilante (CNV)</option><option>Brigadista</option><option>Primeiros socorros</option><option>NR-35 (trabalho em altura)</option><option>NR-10 (eletricidade)</option><option>Operador de empilhadeira</option><option>Libras</option><option value="__outro">Outro curso (escrito)</option></select></div>
@@ -843,7 +927,7 @@ button.kpi{font:inherit;cursor:pointer}
 
 <template id="tpl-vaga">
   <form class="f" novalidate>
-    <fieldset><legend>Funções</legend><div class="chips"><label class="chip"><input type="checkbox" name="vf" value="Carregador"><span>Carregador</span></label><label class="chip"><input type="checkbox" name="vf" value="Staff de apoio"><span>Staff de apoio</span></label><label class="chip"><input type="checkbox" name="vf" value="Limpeza"><span>Limpeza</span></label><label class="chip"><input type="checkbox" name="vf" value="Montagem de produtos"><span>Montagem de produtos</span></label><label class="chip"><input type="checkbox" name="vf" value="Manuseio de produtos e brindes"><span>Manuseio de produtos e brindes</span></label><label class="chip"><input type="checkbox" name="vf" value="Repositor"><span>Repositor</span></label><label class="chip"><input type="checkbox" name="vf" value="Auxiliar de estoque"><span>Auxiliar de estoque</span></label><label class="chip"><input type="checkbox" name="vf" value="Recepcionista"><span>Recepcionista</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a)"><span>Promotor(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Promotor(a) de merchandising"><span>Promotor(a) de merchandising</span></label><label class="chip"><input type="checkbox" name="vf" value="Panfletagem"><span>Panfletagem</span></label><label class="chip"><input type="checkbox" name="vf" value="Mascote"><span>Mascote</span></label><label class="chip"><input type="checkbox" name="vf" value="Recreador(a)"><span>Recreador(a)</span></label><label class="chip"><input type="checkbox" name="vf" value="Supervisor de equipe"><span>Supervisor de equipe</span></label><label class="chip"><input type="checkbox" name="vf" value="Segurança"><span>Segurança</span></label><label class="chip"><input type="checkbox" name="vf" value="Bombeiro civil"><span>Bombeiro civil</span></label><label class="chip"><input type="checkbox" name="vf" value="Videomaker ou fotógrafo"><span>Videomaker ou fotógrafo</span></label></div></fieldset>
+    <fieldset><legend>Funções</legend><div class="grp g1"><p class="gr-t">Carga, montagem e estoque</p><div class="chips grade"><label class="chip tile"><input type="checkbox" name="vf" value="Carregador"><span><em aria-hidden="true">📦</em><b>Carregador</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Montagem de produtos"><span><em aria-hidden="true">🔧</em><b>Montagem de produtos</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Manuseio de produtos e brindes"><span><em aria-hidden="true">🎁</em><b>Manuseio de produtos e brindes</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Auxiliar de estoque"><span><em aria-hidden="true">🗃️</em><b>Auxiliar de estoque</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Repositor"><span><em aria-hidden="true">🛒</em><b>Repositor</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Limpeza"><span><em aria-hidden="true">🧹</em><b>Limpeza</b><i aria-hidden="true"></i></span></label></div></div><div class="grp g2"><p class="gr-t">Atendimento e promoção</p><div class="chips grade"><label class="chip tile"><input type="checkbox" name="vf" value="Staff de apoio"><span><em aria-hidden="true">🙋</em><b>Staff de apoio</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Recepcionista"><span><em aria-hidden="true">🛎️</em><b>Recepcionista</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Promotor(a)"><span><em aria-hidden="true">📣</em><b>Promotor(a)</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Promotor(a) de merchandising"><span><em aria-hidden="true">🏷️</em><b>Promotor(a) de merchandising</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Panfletagem"><span><em aria-hidden="true">📄</em><b>Panfletagem</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Mascote"><span><em aria-hidden="true">🧸</em><b>Mascote</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Recreador(a)"><span><em aria-hidden="true">🎈</em><b>Recreador(a)</b><i aria-hidden="true"></i></span></label></div></div><div class="grp g5"><p class="gr-t">Idiomas e tradução</p><div class="chips grade"><label class="chip tile"><input type="checkbox" name="vf" value="Promotor(a) bilíngue"><span><em aria-hidden="true">🗣️</em><b>Promotor(a) bilíngue</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Promotor(a) trilíngue"><span><em aria-hidden="true">🌐</em><b>Promotor(a) trilíngue</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de inglês"><span><em aria-hidden="true">🇺🇸</em><b>Tradutor(a) de inglês</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de espanhol"><span><em aria-hidden="true">🇪🇸</em><b>Tradutor(a) de espanhol</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de alemão"><span><em aria-hidden="true">🇩🇪</em><b>Tradutor(a) de alemão</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de francês"><span><em aria-hidden="true">🇫🇷</em><b>Tradutor(a) de francês</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de árabe"><span><em aria-hidden="true">🇸🇦</em><b>Tradutor(a) de árabe</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de chinês"><span><em aria-hidden="true">🇨🇳</em><b>Tradutor(a) de chinês</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Tradutor(a) de coreano"><span><em aria-hidden="true">🇰🇷</em><b>Tradutor(a) de coreano</b><i aria-hidden="true"></i></span></label></div></div><div class="grp g3"><p class="gr-t">Coordenação e segurança</p><div class="chips grade"><label class="chip tile"><input type="checkbox" name="vf" value="Produtor(a)"><span><em aria-hidden="true">🎬</em><b>Produtor(a)</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Coordenador(a)"><span><em aria-hidden="true">🧭</em><b>Coordenador(a)</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Líder de carregadores"><span><em aria-hidden="true">💪</em><b>Líder de carregadores</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Supervisor de equipe"><span><em aria-hidden="true">📋</em><b>Supervisor de equipe</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Segurança"><span><em aria-hidden="true">🛡️</em><b>Segurança</b><i aria-hidden="true"></i></span></label><label class="chip tile"><input type="checkbox" name="vf" value="Bombeiro civil"><span><em aria-hidden="true">🚒</em><b>Bombeiro civil</b><i aria-hidden="true"></i></span></label></div></div><div class="grp g4"><p class="gr-t">Outros</p><div class="chips grade"><label class="chip tile"><input type="checkbox" name="vf" value="Videomaker ou fotógrafo"><span><em aria-hidden="true">🎥</em><b>Videomaker ou fotógrafo</b><i aria-hidden="true"></i></span></label></div></div></fieldset>
     <div><label class="l" for="vg-titulo">Título da vaga</label><input id="vg-titulo" type="text" maxlength="120" placeholder="Preenche sozinho quando você escolhe a função"><p class="muted sm" style="margin:6px 0 0">Preenche sozinho com a função e o local. Se quiser, mude.</p></div>
     <div><label class="l" for="vg-local">Local que aparece no app</label><input id="vg-local" type="text" maxlength="120" placeholder="Ex.: Expo Center Norte – Vila Guilherme"><p class="muted sm" style="margin:6px 0 0">Todo mundo vê. Use só o nome do lugar ou bairro, sem número.</p></div>
     <div><label class="l" for="vg-cep">CEP do local <span class="opt">(para calcular a distância)</span></label><input id="vg-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"><p class="muted sm" id="vg-cep-info"></p></div>
@@ -874,7 +958,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210150545"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210151450"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1328,7 +1412,7 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
   q('#vg-dm').addEventListener('click',function(e){var b=e.target.closest('[data-dm]');if(b)setDM(b.dataset.dm)});
   ['#vg-ini','#vg-fim','#vg-vd'].forEach(function(s){q(s).addEventListener('input',totInfo);q(s).addEventListener('change',totInfo)});
   setDM(DM);diasInfo();
-  var PLUR={'Carregador':'Carregadores','Repositor':'Repositores','Auxiliar de estoque':'Auxiliares de estoque','Recepcionista':'Recepcionistas','Promotor(a)':'Promotores(as)','Promotor(a) de merchandising':'Promotores(as) de merchandising','Mascote':'Mascote','Recreador(a)':'Recreadores(as)','Supervisor de equipe':'Supervisor de equipe','Segurança':'Seguranças','Bombeiro civil':'Bombeiros civis','Videomaker ou fotógrafo':'Videomaker ou fotógrafo'};
+  var PLUR={'Carregador':'Carregadores','Repositor':'Repositores','Auxiliar de estoque':'Auxiliares de estoque','Recepcionista':'Recepcionistas','Promotor(a)':'Promotores(as)','Promotor(a) de merchandising':'Promotores(as) de merchandising','Mascote':'Mascote','Recreador(a)':'Recreadores(as)','Supervisor de equipe':'Supervisor de equipe','Segurança':'Seguranças','Bombeiro civil':'Bombeiros civis','Videomaker ou fotógrafo':'Videomaker ou fotógrafo','Promotor(a) bilíngue':'Promotores(as) bilíngues','Promotor(a) trilíngue':'Promotores(as) trilíngues','Tradutor(a) de inglês':'Tradutores(as) de inglês','Tradutor(a) de espanhol':'Tradutores(as) de espanhol','Tradutor(a) de alemão':'Tradutores(as) de alemão','Tradutor(a) de francês':'Tradutores(as) de francês','Tradutor(a) de árabe':'Tradutores(as) de árabe','Tradutor(a) de chinês':'Tradutores(as) de chinês','Tradutor(a) de coreano':'Tradutores(as) de coreano','Produtor(a)':'Produtores(as)','Coordenador(a)':'Coordenadores(as)','Líder de carregadores':'Líderes de carregadores'};
   function tituloAuto(){var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return PLUR[i.value]||i.value});if(!f.length)return'';var t=f.length<2?f[0]:f.slice(0,-1).join(', ')+' e '+f[f.length-1],l=q('#vg-local').value.trim();return t+(l?' – '+l:'')}
   var TA=!v||!q('#vg-titulo').value.trim()||q('#vg-titulo').value===tituloAuto();
   function poeTitulo(){if(!TA)return;var t=tituloAuto();q('#vg-titulo').value=t;q('#vg-titulo').classList.toggle('auto',!!t)}
