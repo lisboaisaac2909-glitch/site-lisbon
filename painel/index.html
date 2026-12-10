@@ -664,6 +664,7 @@ button.kpi{font:inherit;cursor:pointer}
 .va-re{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;background:var(--ac);color:#0b0b0b;border:0;border-radius:16px;padding:16px 18px;min-height:64px;cursor:pointer}
 .va-re svg{width:28px;height:28px;flex:none}.va-re span{display:flex;flex-direction:column;font-weight:800;font-size:18px}.va-re small{font-weight:600;font-size:13.5px;opacity:.75}
 .re-av{margin:0;background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.4);color:#ffb4a8;border-radius:12px;padding:10px 12px;font-weight:600}
+.re-sec{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.re-sec h3{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}.re-sec h3 .opt{text-transform:none;letter-spacing:0;color:var(--soft);font-weight:500}
 </style>
 </head>
 <body class="adm">
@@ -818,7 +819,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210094905"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210100635"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1474,19 +1475,36 @@ function reabrir(v,depois){var hj=hoje(),fim=v.data_fim||v.data_inicio,passou=fi
   var s=folha('Reabrir vaga','<div class="blk" style="padding:14px 16px"><b style="font-size:18px">'+esc(v.titulo)+'</b><p class="muted sm" style="margin:4px 0 0">'+esc(dt(v.data_inicio)+(dur?' a '+dt(v.data_fim):'')+' · '+v.local_nome)+'</p></div>'+
     (passou?'<p class="re-av">⚠️ A data desta vaga já passou. Escolha a nova data para ela aparecer no app.</p>':'<p class="muted" style="margin:0">É a mesma vaga, com as mesmas informações. Se quiser, troque a data.</p>')+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="l" for="re-ini">Começa em</label><input id="re-ini" type="date" value="'+esc(passou?'':v.data_inicio)+'" min="'+hj+'"></div><div><label class="l" for="re-fim">Termina em <span class="opt">(se for mais de 1 dia)</span></label><input id="re-fim" type="date" value="'+esc(passou?'':(dur?v.data_fim:''))+'" min="'+hj+'"></div></div>'+
+    '<div class="re-sec"><h3>Horário e endereço <span class="opt">(mude se for diferente)</span></h3>'+
+    '<div><label class="l" for="re-hor">Horário</label><input id="re-hor" type="text" maxlength="120" value="'+esc(v.horario||'')+'" placeholder="Ex.: 7h às 17h"></div>'+
+    '<div><label class="l" for="re-local">Local que aparece no app</label><input id="re-local" type="text" maxlength="120" value="'+esc(v.local_nome||'')+'"><p class="muted sm" style="margin:6px 0 0">Todo mundo vê. Só o nome do lugar ou bairro.</p></div>'+
+    '<div><label class="l" for="re-cep">CEP do local <span class="opt">(para calcular a distância)</span></label><input id="re-cep" type="text" inputmode="numeric" maxlength="9" value="'+esc(v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'')+'" placeholder="00000-000"><p class="muted sm" id="re-cep-info" style="margin:6px 0 0">'+esc(v.cidade||'')+'</p></div>'+
+    '<div><label class="l" for="re-end">Endereço completo <span class="opt">(só vai para quem for aprovado)</span></label><input id="re-end" type="text" maxlength="300" value="'+esc((VPRIV[v.id]||{}).endereco||'')+'" placeholder="Rua, número, portão de entrada"></div>'+
+    '<div><label class="l" for="re-cont">Ponto de encontro / contato no local <span class="opt">(opcional)</span></label><input id="re-cont" type="text" maxlength="200" value="'+esc((VPRIV[v.id]||{}).contato||'')+'"></div>'+
+    '<button class="link" type="button" id="re-tudo" style="justify-self:start">Mudar outras coisas (valor, uniforme, quantidade…)</button></div>'+
     '<label class="ck"><input type="checkbox" id="re-push" checked> Avisar todo mundo de novo pelo app (notificação)</label>'+
     '<label class="ck"><input type="checkbox" id="re-mail"'+(em?' checked':'')+'> Mandar também por e-mail</label>'+
     '<p class="muted sm" style="margin:0">O aviso vai para as mesmas pessoas que receberam quando a vaga foi publicada. Quem já está na equipe, aguardando aprovação ou na reserva não recebe de novo.</p>'+
     '<p class="err" id="re-err" role="alert"></p><button class="btn" type="button" id="re-ok">'+vi('abre')+'Reabrir e avisar</button>'),ct=s.ct;
+  var LOC=v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null,cepMudou=false;
+  ct.querySelector('#re-cep').addEventListener('input',async function(){var x=this.value.replace(/\D/g,''),inf=ct.querySelector('#re-cep-info');if(x.length>5)this.value=x.slice(0,5)+'-'+x.slice(5,8);cepMudou=true;if(x.length<8){LOC=null;inf.textContent='';return}
+    inf.textContent='Buscando o CEP…';try{var e=await G.cep(x);if(!e){LOC=null;inf.textContent='CEP não encontrado.';return}inf.textContent='✓ '+[e.logradouro,e.bairro,e.cidade+' - '+e.uf].filter(Boolean).join(' · ');var c=await G.coords(e);LOC={cep:x,cidade:e.cidade,lat:c?c.lat:null,lng:c?c.lng:null};if(!c)inf.textContent+=' (sem localização: a distância não será calculada)'}catch(er){LOC=null;inf.textContent='Não consegui buscar o CEP agora.'}});
+  ct.querySelector('#re-tudo').addEventListener('click',function(){s.fecha();formVaga(v)});
   function bt(){ct.querySelector('#re-ok').lastChild.textContent=ct.querySelector('#re-push').checked?'Reabrir e avisar':'Só reabrir, sem avisar'}
   ct.addEventListener('change',function(e){if(e.target.id==='re-push'){ct.querySelector('#re-mail').disabled=!e.target.checked;bt()}
     if(e.target.id==='re-ini'&&dur&&!ct.querySelector('#re-fim').value&&e.target.value){var f=d0(e.target.value);f.setUTCDate(f.getUTCDate()+dur);ct.querySelector('#re-fim').value=f.toISOString().slice(0,10)}});
   ct.querySelector('#re-ok').addEventListener('click',async function(){var b=this,ini=ct.querySelector('#re-ini').value,fi=ct.querySelector('#re-fim').value||null,err=ct.querySelector('#re-err');err.textContent='';
     if(!ini)return err.textContent='Escolha a data em que a vaga começa.';if(ini<hj)return err.textContent='A data não pode ser no passado.';if(fi&&fi<ini)return err.textContent='A data de término está antes do começo.';
     var avisa=ct.querySelector('#re-push').checked,mail=avisa&&ct.querySelector('#re-mail').checked;
-    b.disabled=true;var r=await sb.from('vagas').update({status:'Aberta',data_inicio:ini,data_fim:fi&&fi>ini?fi:null}).eq('id',v.id);
+    var loc=ct.querySelector('#re-local').value.trim();if(loc.length<2)return err.textContent='Escreva o local.';
+    var cv=ct.querySelector('#re-cep').value.replace(/\D/g,'');if(cepMudou&&cv.length&&cv.length<8)return err.textContent='O CEP está incompleto.';
+    var row={status:'Aberta',data_inicio:ini,data_fim:fi&&fi>ini?fi:null,horario:ct.querySelector('#re-hor').value.trim()||null,local_nome:loc};
+    if(cepMudou){row.cep=LOC?LOC.cep:null;row.cidade=LOC?LOC.cidade:null;row.lat=LOC?LOC.lat:null;row.lng=LOC?LOC.lng:null}
+    var pv={endereco:ct.querySelector('#re-end').value.trim()||null,contato:ct.querySelector('#re-cont').value.trim()||null},pa=VPRIV[v.id]||{};
+    b.disabled=true;var r=await sb.from('vagas').update(row).eq('id',v.id);
     if(r.error){b.disabled=false;return err.textContent='Não consegui reabrir. Tente de novo.'}
-    v.status='Aberta';v.data_inicio=ini;v.data_fim=fi&&fi>ini?fi:null;
+    if((pv.endereco||null)!==(pa.endereco||null)||(pv.contato||null)!==(pa.contato||null)){var r4=await sb.from('vagas_privado').upsert(Object.assign({vaga_id:v.id,updated_at:new Date().toISOString()},pv));if(r4.error)toast('A vaga reabriu, mas não consegui salvar o endereço completo')}
+    Object.assign(v,row);
     if(avisa)window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:v.id,email:mail,reaberta:true});
     s.fecha();toast(avisa?'Vaga reaberta. Avisando todo mundo…':'Vaga reaberta');await carrega();if(depois)depois()})}
 function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toast('Vaga não encontrada');location.hash='vagas';return}
