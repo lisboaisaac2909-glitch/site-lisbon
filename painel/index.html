@@ -949,7 +949,7 @@ fieldset{min-width:0}
     <div><label class="l" for="vg-rem">Observação do pagamento <span class="opt">(opcional)</span></label><input id="vg-rem" type="text" maxlength="120" placeholder="Ex.: + R$ 20 de transporte por dia"></div>
     <div><label class="l" for="vg-desc">Descrição do trabalho</label><textarea id="vg-desc" rows="3" maxlength="2000" placeholder="O que a pessoa vai fazer"></textarea></div>
     <div><label class="l" for="vg-uni">Uniforme necessário</label><input id="vg-uni" type="text" maxlength="200" placeholder="Toque nas peças abaixo ou escreva"><div id="vg-uni-p" class="uni-p"></div></div>
-    <div><label class="l" for="vg-extra">Informações extras</label><textarea id="vg-extra" rows="2" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos"></textarea></div>
+    <div><label class="l" for="vg-extra">Informações extras</label><textarea id="vg-extra" rows="2" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos"></textarea><div id="vg-extra-p" class="uni-p"></div></div>
     <div class="avisos" id="vg-avisos"><b>Como avisar os profissionais desta vaga</b>
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
       <label class="ck"><input type="checkbox" id="vg-mail"> Também por e-mail <span class="muted" id="vg-n-mail"></span></label>
@@ -965,7 +965,7 @@ fieldset{min-width:0}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210154416"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210154605"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1439,6 +1439,15 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
     box.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b)return;var x=b.dataset.up,i=SELU.indexOf(x);if(i>=0)SELU.splice(i,1);else SELU.push(x);
       var cur=inp.value.trim(),novo=txt();if(!cur||cur===AUTO)inp.value=novo;else if(i<0)inp.value=cur+(cur?', ':'')+x.charAt(0).toLowerCase()+x.slice(1);else inp.value=cur;AUTO=(!cur||cur===AUTO)?novo:AUTO;pinta()});
     inp.addEventListener('input',function(){if(this.value.trim()!==AUTO)AUTO=''})})();
+  var EXTRAP=[['Alimentação e transporte',['Alimentação e transporte inclusos no valor da diária.','Alimentação inclusa (a empresa fornece).','Transporte incluso no valor da diária.','Transporte por conta do profissional.','R$ 30 adiantados da diária para alimentação.']],
+    ['Avisos',['Chegar 15 minutos antes do horário.','Levar documento com foto (RG ou CNH).','Trabalho em pé e com carregamento de peso.','Não é permitido usar o celular durante o trabalho.','Pagamento por Pix após o trabalho.']]];
+  (function(){var box=q('#vg-extra-p'),inp=q('#vg-extra');if(!box)return;
+    function tem(x){return inp.value.indexOf(x)>=0}
+    function pinta(){box.innerHTML=EXTRAP.map(function(g){return'<div class="uni-g"><span>'+g[0]+'</span><div>'+g[1].map(function(x){return'<button type="button" data-ex="'+esc(x)+'" aria-pressed="'+tem(x)+'">'+esc(x.replace(/\.$/,''))+'</button>'}).join('')+'</div></div>'}).join('')}
+    pinta();
+    box.addEventListener('click',function(e){var b=e.target.closest('[data-ex]');if(!b)return;var x=b.dataset.ex,v=inp.value;
+      if(tem(x))inp.value=v.replace(x,'').replace(/\n{2,}/g,'\n').replace(/^\s+|\s+$/g,'');else inp.value=(v.trim()?v.replace(/\s+$/,'')+'\n':'')+x;pinta()});
+    inp.addEventListener('input',pinta)})();
   var PLUR={'Carregador':'Carregadores','Repositor':'Repositores','Auxiliar de estoque':'Auxiliares de estoque','Recepcionista':'Recepcionistas','Promotor(a)':'Promotores(as)','Promotor(a) de merchandising':'Promotores(as) de merchandising','Mascote':'Mascote','Recreador(a)':'Recreadores(as)','Supervisor de equipe':'Supervisor de equipe','Segurança':'Seguranças','Bombeiro civil':'Bombeiros civis','Videomaker ou fotógrafo':'Videomaker ou fotógrafo','Promotor(a) bilíngue':'Promotores(as) bilíngues','Promotor(a) trilíngue':'Promotores(as) trilíngues','Tradutor(a) de inglês':'Tradutores(as) de inglês','Tradutor(a) de espanhol':'Tradutores(as) de espanhol','Tradutor(a) de alemão':'Tradutores(as) de alemão','Tradutor(a) de francês':'Tradutores(as) de francês','Tradutor(a) de árabe':'Tradutores(as) de árabe','Tradutor(a) de chinês':'Tradutores(as) de chinês','Tradutor(a) de coreano':'Tradutores(as) de coreano','Produtor(a)':'Produtores(as)','Coordenador(a)':'Coordenadores(as)','Líder de carregadores':'Líderes de carregadores'};
   function tituloAuto(){var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return PLUR[i.value]||i.value});if(!f.length)return'';var t=f.length<2?f[0]:f.slice(0,-1).join(', ')+' e '+f[f.length-1],l=q('#vg-local').value.trim();return t+(l?' – '+l:'')}
   var TA=!v||!q('#vg-titulo').value.trim()||q('#vg-titulo').value===tituloAuto();
