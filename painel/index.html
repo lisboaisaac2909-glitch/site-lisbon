@@ -838,7 +838,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210112219"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210113320"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1006,6 +1006,21 @@ async function carrega(){
   RECADOS=x[6].data||[];calcHist();
   $('nav-dot').hidden=!pendentes().length;rota();}
 function mini(p){return p.replace(/\.[a-z0-9]+$/i,'')+'_mini.jpg'}
+var SYNC_EM=Date.now(),SYNC_P=null;
+async function sincroniza(forca){if(SYNC_P)return SYNC_P;if(!forca&&Date.now()-SYNC_EM<8000)return;
+  SYNC_P=(async function(){try{var ult=todos.reduce(function(m,c){var u=c.updated_at||c.created_at||'';return u>m?u:m},'');
+    var x=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('*'),sb.from('presencas').select('*'),ult?sb.from('candidatos').select('*').gt('updated_at',ult):Promise.resolve({data:[]}),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('vaga_coord').select('*')]);
+    if(x[0].error||x[1].error)return;
+    VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
+    PRES={};(x[2].data||[]).forEach(function(r){var k=r.vaga_id+'|'+r.candidato_id;(PRES[k]=PRES[k]||{})[r.dia]=r});
+    var novos=(x[3].data||[]);if(novos.length){var falta=[];novos.forEach(function(c){var i=todos.findIndex(function(t){return t.id===c.id});if(i>=0)todos[i]=c;else todos.unshift(c);if(c.foto_path&&!fotos[c.foto_path])falta.push(c.foto_path)});
+      if(falta.length){var sg=await sb.storage.from('candidatos').createSignedUrls(falta.map(mini),3600);falta.forEach(function(f,k){var y=sg.data&&sg.data[k];if(y&&y.signedUrl&&!y.error)fotos[f]=y.signedUrl})}}
+    if(!x[4].error)AVC=x[4].data||[];if(!x[5].error)OCOR=x[5].data||[];if(!x[6].error){VCOORD={};(x[6].data||[]).forEach(function(r){VCOORD[r.vaga_id]=r.coord_id})}
+    calcHist();$('nav-dot').hidden=!pendentes().length;SYNC_EM=Date.now()}catch(e){}finally{SYNC_P=null}})();return SYNC_P}
+function redesenha(){if(document.querySelector('.sheet')||$('v-app').hidden)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;var y=window.scrollY;rota();window.scrollTo(0,y)}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!$('v-app').hidden)sincroniza().then(redesenha)});
+setInterval(function(){if(document.visibilityState==='visible'&&!$('v-app').hidden)sincroniza().then(redesenha)},45000);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.tipo!=='abrir'||$('v-app').hidden)return;sincroniza(true).then(function(){var h=String(d.url||'').split('#')[1]||'';if(h&&location.hash!=='#'+h)location.hash=h;else rota()})});
 async function carregaFotos(){fotos={};FAZMINI=[];var cs=todos.filter(function(c){return c.foto_path});
   for(var i=0;i<cs.length;i+=200){var ch=cs.slice(i,i+200),falta=[];
     var s=await sb.storage.from('candidatos').createSignedUrls(ch.map(function(c){return mini(c.foto_path)}),3600);
@@ -1768,7 +1783,7 @@ function rota(){if($('v-app').hidden)return;var h=location.hash.replace(/^#/,'')
   if(h==='vagas/nova'){history.replaceState(null,'','#vagas');telaVagas();return formVaga(null)}
   if(/^vaga\//.test(h)){var id=h.slice(5);history.replaceState(null,'','#vagas');document.querySelectorAll('.sheet').forEach(function(s){s.remove()});telaVagas();return verVaga(id)}
   if(h==='conta'){pushTxt();$('ct-inst').hidden=window.LisbonApp.instalado();return sec('s-conta')}if(h==='candidatos')return telaCand();if(h==='vagas/pag'){segV='pag';history.replaceState(null,'','#vagas');return telaVagas()}if(h==='vagas')return telaVagas();telaInicio();}
-window.addEventListener('hashchange',function(){document.querySelectorAll('.sheet').forEach(function(s){s.remove()});document.body.style.overflow='';selModo=false;sel.clear();$('bulk').hidden=true;rota();window.scrollTo(0,0)});
+window.addEventListener('hashchange',async function(){document.querySelectorAll('.sheet').forEach(function(s){s.remove()});document.body.style.overflow='';selModo=false;sel.clear();$('bulk').hidden=true;if(/^#vaga\//.test(location.hash)&&!$('v-app').hidden)await sincroniza();rota();window.scrollTo(0,0)});
 sb.auth.getSession().then(function(g){if(g.data.session)entrar();else view('v-login')}).catch(function(){view('v-login')});
 })();
 </script>
