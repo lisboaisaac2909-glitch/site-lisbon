@@ -802,6 +802,10 @@ fieldset{min-width:0}
 .chip.tile input:checked+span i{opacity:1;box-shadow:0 0 0 3px #0b0b0b}
 
 .grp.g5{--gc:#ff7eb6}
+
+.vg-co{margin-top:10px;display:grid;gap:8px}.vg-co-l{display:flex;flex-wrap:wrap;gap:8px}.vg-cb{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1.5px solid var(--line);border-radius:999px;background:#121211;font-size:15px;color:inherit}.vg-cb[aria-pressed="true"]{border-color:var(--ac);background:rgba(255,196,0,.12);font-weight:700}.vg-cf{width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-content:center;background:#222;font-size:13px}.vg-cf img{width:100%;height:100%;object-fit:cover}
+
+.uni-p{display:grid;gap:10px;margin-top:10px}.uni-g>span{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a8a84;margin-bottom:6px}.uni-g>div{display:flex;flex-wrap:wrap;gap:6px}.uni-g button{border:1.5px solid var(--line);background:#121211;border-radius:999px;padding:7px 12px;font-size:14px;color:inherit}.uni-g button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b;font-weight:700}
 </style>
 </head>
 <body class="adm">
@@ -935,7 +939,7 @@ fieldset{min-width:0}
     <div><label class="l" for="vg-local">Local que aparece no app</label><input id="vg-local" type="text" maxlength="120" placeholder="Ex.: Expo Center Norte – Vila Guilherme"><p class="muted sm" style="margin:6px 0 0">Todo mundo vê. Use só o nome do lugar ou bairro, sem número.</p></div>
     <div><label class="l" for="vg-cep">CEP do local <span class="opt">(para calcular a distância)</span></label><input id="vg-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"><p class="muted sm" id="vg-cep-info"></p></div>
     <div><label class="l" for="vg-end">Endereço completo <span class="opt">(só vai no WhatsApp de quem for aprovado)</span></label><input id="vg-end" type="text" maxlength="300" placeholder="Rua, número, portão de entrada"></div>
-    <div><label class="l" for="vg-cont">Ponto de encontro / contato no local <span class="opt">(opcional)</span></label><input id="vg-cont" type="text" maxlength="200" placeholder="Ex.: Portão 3, falar com Marcos (11) 90000-0000"></div>
+    <div><label class="l" for="vg-cont">Ponto de encontro / contato no local <span class="opt">(opcional)</span></label><textarea id="vg-cont" rows="2" maxlength="300" placeholder="Ex.: Portão 3, falar com Marcos (11) 90000-0000"></textarea><div id="vg-coords" class="vg-co" hidden><span class="muted sm">Coordenador da vaga (toque para preencher o contato):</span><div class="vg-co-l"></div></div></div>
     <div><span class="l">Dias de trabalho</span><div class="seg3 c2" id="vg-dm" role="group" aria-label="Como são os dias"><button type="button" data-dm="seg" aria-pressed="true">Dias seguidos</button><button type="button" data-dm="esc" aria-pressed="false">Escolher os dias</button></div></div>
     <div class="row2" id="vg-seg"><div><label class="l" for="vg-ini">Primeiro dia</label><input id="vg-ini" type="date"></div><div><label class="l" for="vg-fim">Último dia</label><input id="vg-fim" type="date"></div></div>
     <div id="vg-esc" hidden><p class="muted sm" style="margin:0 0 8px">Toque nos dias em que vai ter trabalho. Toque de novo para tirar.</p><div class="cal" id="vg-cal"></div><p class="cal-r" id="vg-dtxt"></p></div>
@@ -944,7 +948,7 @@ fieldset{min-width:0}
     <div class="tot" id="vg-tot" hidden></div>
     <div><label class="l" for="vg-rem">Observação do pagamento <span class="opt">(opcional)</span></label><input id="vg-rem" type="text" maxlength="120" placeholder="Ex.: + R$ 20 de transporte por dia"></div>
     <div><label class="l" for="vg-desc">Descrição do trabalho</label><textarea id="vg-desc" rows="3" maxlength="2000" placeholder="O que a pessoa vai fazer"></textarea></div>
-    <div><label class="l" for="vg-uni">Uniforme necessário</label><input id="vg-uni" type="text" maxlength="200" placeholder="Ex.: Calça e camiseta pretas, tênis preto"></div>
+    <div><label class="l" for="vg-uni">Uniforme necessário</label><input id="vg-uni" type="text" maxlength="200" placeholder="Toque nas peças abaixo ou escreva"><div id="vg-uni-p" class="uni-p"></div></div>
     <div><label class="l" for="vg-extra">Informações extras</label><textarea id="vg-extra" rows="2" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos"></textarea></div>
     <div class="avisos" id="vg-avisos"><b>Como avisar os profissionais desta vaga</b>
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
@@ -961,7 +965,7 @@ fieldset{min-width:0}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210152314"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210154416"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1415,6 +1419,26 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
   q('#vg-dm').addEventListener('click',function(e){var b=e.target.closest('[data-dm]');if(b)setDM(b.dataset.dm)});
   ['#vg-ini','#vg-fim','#vg-vd'].forEach(function(s){q(s).addEventListener('input',totInfo);q(s).addEventListener('change',totInfo)});
   setDM(DM);diasInfo();
+  var CSEL=v&&!dup?(VCOORD[v.id]||null):null,CTXT='';
+  function waFmt(w){w=String(w||'').replace(/\D/g,'');if(w.length>=12&&w.indexOf('55')===0)w=w.slice(2);return w.length===11?'('+w.slice(0,2)+') '+w.slice(2,7)+'-'+w.slice(7):w.length===10?'('+w.slice(0,2)+') '+w.slice(2,6)+'-'+w.slice(6):w}
+  function txtCoord(c){return'Falar com '+c.nome.trim().split(/\s+/).slice(0,2).join(' ')+' (coordenador LISBON)'+(c.whatsapp?' · WhatsApp '+waFmt(c.whatsapp):'')}
+  (function(){var L=Object.keys(COORD).map(function(id){return todos.find(function(c){return c.id===id})}).filter(Boolean).sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')});if(!L.length)return;
+    var box=q('#vg-coords');box.hidden=false;var lb=box.querySelector('.vg-co-l');
+    function pinta(){lb.innerHTML=L.map(function(c){return'<button type="button" class="vg-cb" data-co="'+esc(c.id)+'" aria-pressed="'+(c.id===CSEL)+'"><span class="vg-cf">'+foto(c)+'</span>'+esc(c.nome.trim().split(/\s+/)[0])+'</button>'}).join('')}
+    pinta();if(CSEL){var c0=todos.find(function(x){return x.id===CSEL});if(c0)CTXT=txtCoord(c0)}
+    lb.addEventListener('click',function(e){var b=e.target.closest('[data-co]');if(!b)return;var id=b.dataset.co,c=todos.find(function(x){return x.id===id}),inp=q('#vg-cont'),atual=inp.value.trim();
+      if(CSEL===id){CSEL=null;if(CTXT&&atual.indexOf(CTXT)>=0)inp.value=atual.replace(' · '+CTXT,'').replace(CTXT,'').trim();CTXT='';return pinta()}
+      var novo=txtCoord(c);if(CTXT&&atual.indexOf(CTXT)>=0)inp.value=atual.replace(CTXT,novo);else inp.value=atual?atual+' · '+novo:novo;CSEL=id;CTXT=novo;pinta()})})();
+  var UNIP=[['Calça',['Calça preta','Calça jeans','Calça social preta']],['Parte de cima',['Camiseta preta','Camisa preta','Camisa social branca','Camiseta branca','Uniforme da LISBON (a empresa fornece)']],['Calçado',['Bota','Bota com biqueira de aço','Tênis preto','Tênis ou bota fechada','Sapato social preto']],['EPI',['Capacete','Luvas','Colete refletivo','Óculos de proteção','Protetor auricular']]];
+  (function(){var box=q('#vg-uni-p'),inp=q('#vg-uni');if(!box)return;var SELU=[],AUTO='';
+    function junta(L){return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' e '+L[L.length-1]}
+    function txt(){return junta(SELU.map(function(x,i){return i?x.charAt(0).toLowerCase()+x.slice(1):x}).map(function(x){return x.replace(/^capacete$/i,'capacete (EPI)').replace(/^Capacete$/,'Capacete (EPI)')}))}
+    var atual=inp.value.toLowerCase();UNIP.forEach(function(g){g[1].forEach(function(x){if(atual&&atual.indexOf(x.toLowerCase())>=0)SELU.push(x)})});AUTO=SELU.length&&inp.value===txt()?inp.value:'';
+    function pinta(){box.innerHTML=UNIP.map(function(g){return'<div class="uni-g"><span>'+g[0]+'</span><div>'+g[1].map(function(x){return'<button type="button" data-up="'+esc(x)+'" aria-pressed="'+(SELU.indexOf(x)>=0)+'">'+esc(x)+'</button>'}).join('')+'</div></div>'}).join('')}
+    pinta();
+    box.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b)return;var x=b.dataset.up,i=SELU.indexOf(x);if(i>=0)SELU.splice(i,1);else SELU.push(x);
+      var cur=inp.value.trim(),novo=txt();if(!cur||cur===AUTO)inp.value=novo;else if(i<0)inp.value=cur+(cur?', ':'')+x.charAt(0).toLowerCase()+x.slice(1);else inp.value=cur;AUTO=(!cur||cur===AUTO)?novo:AUTO;pinta()});
+    inp.addEventListener('input',function(){if(this.value.trim()!==AUTO)AUTO=''})})();
   var PLUR={'Carregador':'Carregadores','Repositor':'Repositores','Auxiliar de estoque':'Auxiliares de estoque','Recepcionista':'Recepcionistas','Promotor(a)':'Promotores(as)','Promotor(a) de merchandising':'Promotores(as) de merchandising','Mascote':'Mascote','Recreador(a)':'Recreadores(as)','Supervisor de equipe':'Supervisor de equipe','Segurança':'Seguranças','Bombeiro civil':'Bombeiros civis','Videomaker ou fotógrafo':'Videomaker ou fotógrafo','Promotor(a) bilíngue':'Promotores(as) bilíngues','Promotor(a) trilíngue':'Promotores(as) trilíngues','Tradutor(a) de inglês':'Tradutores(as) de inglês','Tradutor(a) de espanhol':'Tradutores(as) de espanhol','Tradutor(a) de alemão':'Tradutores(as) de alemão','Tradutor(a) de francês':'Tradutores(as) de francês','Tradutor(a) de árabe':'Tradutores(as) de árabe','Tradutor(a) de chinês':'Tradutores(as) de chinês','Tradutor(a) de coreano':'Tradutores(as) de coreano','Produtor(a)':'Produtores(as)','Coordenador(a)':'Coordenadores(as)','Líder de carregadores':'Líderes de carregadores'};
   function tituloAuto(){var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return PLUR[i.value]||i.value});if(!f.length)return'';var t=f.length<2?f[0]:f.slice(0,-1).join(', ')+' e '+f[f.length-1],l=q('#vg-local').value.trim();return t+(l?' – '+l:'')}
   var TA=!v||!q('#vg-titulo').value.trim()||q('#vg-titulo').value===tituloAuto();
@@ -1442,7 +1466,7 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
     var pv={endereco:q('#vg-end').value.trim()||null,contato:q('#vg-cont').value.trim()||null};
     var b=q('#vg-salva');b.disabled=true;var nova=!(v&&!dup);var r=!nova?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(Object.assign({status:'Aberta'},row)).select('id').single();
     if(r.error){b.disabled=false;return e.textContent='Não consegui salvar a vaga. Confira os campos.'}
-    var vid=nova?r.data.id:v.id;if(pv.endereco||pv.contato||VPRIV[vid]){var r4=await sb.from('vagas_privado').upsert(Object.assign({vaga_id:vid,updated_at:new Date().toISOString()},pv));if(r4.error)toast('A vaga foi salva, mas não consegui salvar o endereço completo')}
+    var vid=nova?r.data.id:v.id;if(CSEL!==(VCOORD[vid]||null)){var rc=CSEL?await sb.from('vaga_coord').upsert({vaga_id:vid,coord_id:CSEL}):(VCOORD[vid]?await sb.from('vaga_coord').delete().eq('vaga_id',vid):{error:null});if(rc.error)toast('A vaga foi salva, mas não consegui definir o coordenador');else if(CSEL)VCOORD[vid]=CSEL;else delete VCOORD[vid]}if(pv.endereco||pv.contato||VPRIV[vid]){var r4=await sb.from('vagas_privado').upsert(Object.assign({vaga_id:vid,updated_at:new Date().toISOString()},pv));if(r4.error)toast('A vaga foi salva, mas não consegui salvar o endereço completo')}
     b.disabled=false;if(nova){var em=q('#vg-mail').checked;try{localStorage.setItem('lisbon_vg_mail',em?'1':'0')}catch(x){}window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:vid,email:em})}
     w.fecha();toast(v&&!dup?'Vaga atualizada':'Vaga publicada');await carrega();});
   var novaV=!(v&&!dup);q('#vg-avisos').hidden=!novaV;var mp='1';try{mp=localStorage.getItem('lisbon_vg_mail')||'1'}catch(x){}q('#vg-mail').checked=mp==='1';
