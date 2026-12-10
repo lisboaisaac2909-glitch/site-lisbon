@@ -644,6 +644,13 @@ button.kpi{font:inherit;cursor:pointer}
 .va-co{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;color:var(--ink);cursor:pointer}
 .va-co svg{width:22px;height:22px;color:var(--ac);flex:none}.va-co span{flex:1;font-size:15px}.va-co em{font-style:normal;color:var(--ac);font-weight:700;font-size:14px}
 .va-co:hover{border-color:var(--ac)}
+
+/* nota LISBON */
+.tg.nt{font-weight:700}.tg.nt-a{background:rgba(95,208,138,.16);color:var(--green)}.tg.nt-b{background:rgba(245,196,0,.16);color:var(--ac)}.tg.nt-c{background:rgba(255,107,91,.16);color:var(--red)}.tg.nt-0{color:var(--soft);font-weight:500}
+.nt-box{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:-4px}
+.nt-n{display:flex;flex-direction:column;align-items:center;min-width:64px}.nt-n b{font-family:var(--fd);font-weight:800;font-size:38px;line-height:1}.nt-n span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-top:2px}
+.nt-a .nt-n b{color:var(--green)}.nt-b .nt-n b{color:var(--ac)}.nt-c .nt-n b{color:var(--red)}
+.nt-d{display:flex;flex-direction:column;gap:4px;min-width:0}.nt-d small{color:var(--soft);font-size:13px;line-height:1.4}
 </style>
 </head>
 <body class="adm">
@@ -762,7 +769,7 @@ button.kpi{font:inherit;cursor:pointer}
       <div><label class="l" for="f-foto">Foto</label><select id="f-foto"><option value="">Todos</option><option value="1">Com foto</option><option value="0">Sem foto</option></select></div>
       <div><label class="l" for="f-wa">Avisos de vaga</label><select id="f-wa"><option value="">Todos</option><option value="1">Só quem aceitou</option></select></div>
       <div><label class="l" for="f-exp">Trabalhos com a LISBON</label><select id="f-exp"><option value="">Todos</option><option value="ja">Já trabalhou com a gente</option><option value="conf">Só confiáveis ✔</option><option value="nunca">Nunca trabalhou</option></select></div>
-      <div><label class="l" for="f-ordem">Ordenar por</label><select id="f-ordem"><option value="recentes">Mais recentes</option><option value="conf">Mais confiáveis primeiro</option><option value="nota">Melhor avaliados</option><option value="nome">Nome (A-Z)</option><option value="km">Mais perto do local</option></select></div>
+      <div><label class="l" for="f-ordem">Ordenar por</label><select id="f-ordem"><option value="recentes">Mais recentes</option><option value="conf">Mais confiáveis primeiro</option><option value="nota">Melhor nota primeiro</option><option value="nome">Nome (A-Z)</option><option value="km">Mais perto do local</option></select></div>
     </div>
     <div class="row2"><button class="btn out" type="button" data-limpa>Limpar filtros</button><button class="btn" type="button" data-aplica>Ver resultados</button></div>
   </div>
@@ -797,7 +804,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209211623"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209213501"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -950,9 +957,9 @@ async function geraMinis(){var l=FAZMINI.splice(0,40);
 function pad(n){return(n<10?'0':'')+n}
 function hoje(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function calcHist(){HIST={};var h=hoje();VAGAS.forEach(function(v){var fim=v.data_fim||v.data_inicio;(INT[v.id]||[]).forEach(function(i){if(i.status!=='Selecionado')return;
-  var x=HIST[i.candidato_id]=HIST[i.candidato_id]||{t:0,f:0,rec:0};if(i.compareceu===false)x.f++;else if(fim<h||i.compareceu===true)x.t++;if(i.pago&&i.valor!=null)x.rec+= +i.valor})})}
-function selo(cid){var x=HIST[cid];if(!x||!x.t)return'';var md=mediaNota(cid);return(x.t>=2&&!x.f&&(!md||md.m>=4))?'conf':'exp'}
-function seloHtml(cid){var s=selo(cid),x=HIST[cid]||{};return(s==='conf'?'<span class="selo">✔ Confiável</span>':s==='exp'?'<span class="tg exp">'+x.t+(x.t===1?' trabalho':' trabalhos')+'</span>':'')+(x.f?'<span class="tg falta">'+x.f+(x.f===1?' falta':' faltas')+'</span>':'')}
+  var x=HIST[i.candidato_id]=HIST[i.candidato_id]||{t:0,f:0,rec:0};if(i.compareceu===false)x.f++;else if(fim<h||i.compareceu===true)x.t++;if(i.pago&&i.valor!=null)x.rec+= +i.valor})});calcNota()}
+function selo(cid){var x=HIST[cid];if(!x||!x.t)return'';var md=mediaNota(cid);return(x.t>=2&&!(md?md.f:x.f)&&(!md||md.m>=4))?'conf':'exp'}
+function seloHtml(cid){var s=selo(cid),x=Object.assign({},HIST[cid]||{});if(NOTA[cid])x.f=NOTA[cid].f;return(s==='conf'?'<span class="selo">✔ Confiável</span>':s==='exp'?'<span class="tg exp">'+x.t+(x.t===1?' trabalho':' trabalhos')+'</span>':'')+(x.f?'<span class="tg falta">'+x.f+(x.f===1?' falta':' faltas')+'</span>':'')}
 function rankSelo(cid){var s=selo(cid);return s==='conf'?0:s==='exp'?1:2}
 function pendentes(){return VAGAS.filter(function(v){return v.status==='Aberta'&&(INT[v.id]||[]).some(function(c){return c.status==='Interessado'})})}
 
@@ -1028,14 +1035,14 @@ function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
   l.forEach(function(c){c._km=(LOCAL&&c.lat!=null)?G.km(LOCAL,c):null});
   if(LOCAL&&F.raio)l=l.filter(function(c){return c._km!=null&&c._km<=+F.raio});
   if(F.ordem==='km'&&LOCAL)l.sort(function(a,b){return(a._km==null?1e9:a._km)-(b._km==null?1e9:b._km)});
-  else if(F.ordem==='nota')l.sort(function(a,b){var x=mediaNota(a.id),y=mediaNota(b.id);return(y?y.m:0)-(x?x.m:0)});
+  else if(F.ordem==='nota')l.sort(function(a,b){return notaRank(b.id)-notaRank(a.id)});
   else if(F.ordem==='conf')l.sort(function(a,b){var x=HIST[a.id]||{t:0},y=HIST[b.id]||{t:0},ma=mediaNota(a.id),mb=mediaNota(b.id);return(rankSelo(a.id)-rankSelo(b.id))||(y.t-x.t)||((mb?mb.m:0)-(ma?ma.m:0))});
   else if(F.ordem==='nome')l.sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')});
   return l;}
 function cardCand(c){var on=sel.has(c.id);
   return'<div class="cand'+(on?' on':'')+'" data-id="'+esc(c.id)+'" role="button" tabindex="0">'+(selModo?'<span class="ckb">'+(on?'✓':'')+'</span>':'')+'<div class="ft">'+foto(c)+'</div><div class="bd"><div class="nm">'+esc(c.nome)+'</div>'+
     '<div class="lc">'+(c._km!=null?'<span class="tg km">'+fmtKm(c._km)+'</span> ':'')+esc([c.bairro,c.regiao].filter(Boolean).join(' · '))+'</div>'+
-    '<div class="fn">'+(c.bloqueado?'<span class="st st-bloq">🚫 Bloqueado</span>':'')+'<span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span>'+seloHtml(c.id)+((c.cursos||[]).length?'<span class="tg" title="'+esc(c.cursos.join(', '))+'">🎓 '+esc(c.cursos[0])+(c.cursos.length>1?' +'+(c.cursos.length-1):'')+'</span>':'')+(function(){var md=mediaNota(c.id);return md?'<span class="tg" style="color:var(--ac)">★ '+md.m.toFixed(1).replace('.',',')+'</span>':''})()+(c.funcoes||[]).slice(0,2).map(function(f){return'<span class="tg">'+esc(f)+'</span>'}).join('')+((c.funcoes||[]).length>2?'<span class="tg">+'+(c.funcoes.length-2)+'</span>':'')+'</div></div>'+
+    '<div class="fn">'+(c.bloqueado?'<span class="st st-bloq">🚫 Bloqueado</span>':'')+'<span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span>'+seloHtml(c.id)+((c.cursos||[]).length?'<span class="tg" title="'+esc(c.cursos.join(', '))+'">🎓 '+esc(c.cursos[0])+(c.cursos.length>1?' +'+(c.cursos.length-1):'')+'</span>':'')+notaHtml(c.id)+(c.funcoes||[]).slice(0,2).map(function(f){return'<span class="tg">'+esc(f)+'</span>'}).join('')+((c.funcoes||[]).length>2?'<span class="tg">+'+(c.funcoes.length-2)+'</span>':'')+'</div></div>'+
     (selModo?'':'<a class="wa" href="'+esc(wa(c))+'" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(c.nome)+'"><svg><use href="#i-wa"/></svg></a>')+'</div>';}
 function telaCand(){sec('s-candidatos');
   var sem=Date.now()-7*864e5,cnt=function(s){return todos.filter(function(c){return s==='__novos'?new Date(c.created_at)>sem:s==='__bloq'?c.bloqueado:c.status===s}).length};
@@ -1081,7 +1088,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   var f=c.foto_path&&fotos[c.foto_path],idi=obj(c.idiomas_nivel)||(c.idiomas||[]).join(', ');if(c.idioma_outro)idi=(idi?idi+', ':'')+c.idioma_outro;
   function li(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''}
   var h='<div class="foto-g">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><div><h2 class="nome-g">'+esc(c.nome)+'</h2><p class="muted" style="margin:4px 0 0">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+(c._km!=null?' · <b style="color:var(--ac)">'+fmtKm(c._km)+'</b>':'')+'</p></div>'+
-    (function(){var md=mediaNota(c.id);return md?'<p style="margin:-8px 0 0">'+estrelas(md.m)+' <span class="muted sm">'+md.m.toFixed(1).replace('.',',')+' em '+md.n+(md.n===1?' trabalho':' trabalhos')+'</span></p>':''})()+'<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a><button class="btn out" type="button" id="fx-conv">Convidar para vaga</button></div>'+
+    (function(){var n=NOTA[c.id];return n?'<div class="nt-box '+notaCls(n.m)+'"><div class="nt-n"><b>'+nFmt(n.m)+'</b><span>Nota LISBON</span></div><div class="nt-d">'+estrelas(n.m)+'<small>'+(n.n?n.n+(n.n===1?' avaliação':' avaliações')+(n.nc?' ('+n.nc+' do coordenador)':''):'Ainda sem avaliação')+' · '+n.t+(n.t===1?' trabalho':' trabalhos')+' · <span'+(n.f?' style="color:var(--red)"':'')+'>'+n.f+(n.f===1?' falta':' faltas')+'</span>'+(n.bq?' · <span style="color:var(--red)">coordenador pediu bloqueio'+(n.bq>1?' '+n.bq+'x':'')+'</span>':'')+'</small></div></div>':'<p class="muted sm" style="margin:-8px 0 0">Ainda sem nota: não trabalhou nem foi avaliado.</p>'})()+'<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a><button class="btn out" type="button" id="fx-conv">Convidar para vaga</button></div>'+
     (c.bloqueado?'<div class="bloq-box"><b>🚫 Conta bloqueada</b><span>'+esc(c.bloqueio_motivo||'Sem motivo informado')+(c.bloqueado_em?' · desde '+esc(data(c.bloqueado_em)):'')+'</span><span class="muted sm">Não vê vagas, não se candidata e não recebe avisos.</span><button class="btn out sm" type="button" id="fx-desbloq">Desbloquear conta</button></div>':'')+'<div><p class="l" style="font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px">Situação</p><div class="stseg" id="fx-st">'+STATUS.map(function(s){return'<button type="button" data-v="'+s+'" aria-pressed="'+(c.status===s)+'">'+s+'</button>'}).join('')+'</div></div>'+
     '<div class="blk"><h3>Perfil</h3><dl class="dl">'+li('Funções',(c.funcoes||[]).join(', '))+li('Disponível',(c.disponibilidade||[]).join(', '))+li('Experiência',c.experiencia)+li('Sobre',c.sobre)+li('Idiomas',idi)+li('Habilidades',obj(c.habilidades))+
       li('Gênero',c.genero)+li('Altura',c.altura?String(c.altura).replace('.',',')+' m':'')+li('Veículo',c.veiculo_proprio==null?'':c.veiculo_proprio?'Tem veículo próprio':'Não tem')+li('Camiseta',c.uniforme)+li('Avisos',c.aceite_whatsapp?'Aceita avisos de vaga no WhatsApp':'Não quer avisos')+li('Cursos',((c.cursos||[]).concat(c.curso_outro?[c.curso_outro]:[])).join(', '))+li('Indicado por',c.indicado_por?((todos.find(function(x){return x.id===c.indicado_por})||{}).nome||''):'')+li('Indicou',(function(){var n=todos.filter(function(x){return x.indicado_por===c.id}).length;return n?n+(n===1?' pessoa':' pessoas'):''})())+li('Cadastro',data(c.created_at))+'</dl></div>'+
@@ -1249,14 +1256,27 @@ function textoDivulga(v){
   return L.join('\n');}
 function brl(n){return n==null?'':'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function estrelas(n){n=Math.round(n||0);return n?'<span class="stars">'+'★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i></span>':''}
-function mediaNota(cid){var l=Object.values(AV).filter(function(a){return a.candidato_id===cid});if(!l.length)return null;return{m:l.reduce(function(s,a){return s+a.nota},0)/l.length,n:l.length}}
+var NOTA={};
+function calcNota(){NOTA={};var acc={};function g(id){return acc[id]=acc[id]||{s:0,n:0,nc:0,fc:0,bq:0}}
+  Object.keys(AV).forEach(function(k){var a=AV[k];if(!a||!a.nota)return;var x=g(a.candidato_id);x.s+=a.nota;x.n++});
+  (AVC||[]).forEach(function(a){if(!a.nota)return;var x=g(a.candidato_id);x.s+=a.nota;x.n++;x.nc++;if(a.sugere_bloqueio)x.bq++});
+  Object.keys(PRES||{}).forEach(function(k){var d=PRES[k];if(!Object.keys(d).some(function(z){return d[z].faltou}))return;var p=k.split('|'),i=(INT[p[0]]||[]).find(function(x){return x.candidato_id===p[1]});if(i&&i.status==='Selecionado'&&i.compareceu!==false)g(p[1]).fc++});
+  var ids={};Object.keys(acc).forEach(function(k){ids[k]=1});Object.keys(HIST).forEach(function(k){ids[k]=1});
+  Object.keys(ids).forEach(function(id){var x=acc[id]||{s:0,n:0,nc:0,fc:0,bq:0},h=HIST[id]||{t:0,f:0},f=h.f+x.fc;if(!x.n&&!h.t&&!f)return;
+    var base=x.n?x.s/x.n:4;NOTA[id]={m:Math.max(1,Math.min(5,base-0.75*f-0.5*x.bq)),n:x.n,nc:x.nc,f:f,t:h.t,bq:x.bq,media:x.n?x.s/x.n:null}})}
+function mediaNota(cid){return NOTA[cid]||null}
+function nFmt(m){return m.toFixed(1).replace('.',',')}
+function notaCls(m){return m>=4.5?'nt-a':m>=3.5?'nt-b':'nt-c'}
+function notaTit(n){return'Nota LISBON '+nFmt(n.m)+' · '+(n.n?n.n+(n.n===1?' avaliação':' avaliações')+(n.nc?' ('+n.nc+' do coordenador)':''):'sem avaliações ainda')+' · '+n.t+(n.t===1?' trabalho':' trabalhos')+' · '+n.f+(n.f===1?' falta':' faltas')+(n.bq?' · '+n.bq+' pedido(s) de bloqueio':'')}
+function notaHtml(cid,semNota){var n=NOTA[cid];if(!n)return semNota?'<span class="tg nt nt-0" title="Ainda não trabalhou nem foi avaliado">Sem nota</span>':'';return'<span class="tg nt '+notaCls(n.m)+'" title="'+esc(notaTit(n))+'">★ '+nFmt(n.m)+'</span>'}
+function notaRank(cid){var n=NOTA[cid];return n?n.m:3.75}
 var ROT={Interessado:'Aguardando aprovação',Convidado:'Convite enviado',Selecionado:'Aprovado','Não selecionado':'Não aprovado',Recusou:'Recusou o convite',Reserva:'Lista de reserva'};
 var GRUPOS=[['sel','Aprovados'],['int','Aguardando aprovação'],['res','Lista de reserva'],['conv','Convites'],['nao','Não aprovados']];
 function grupoDe(s){return s==='Selecionado'?'sel':s==='Interessado'?'int':s==='Reserva'?'res':(s==='Convidado'||s==='Recusou')?'conv':'nao'}
 function diasV(v){return v.data_fim&&v.data_fim>v.data_inicio?Math.round((d0(v.data_fim)-d0(v.data_inicio))/864e5)+1:1}
 function listaVaga(v){var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null;
   return(INT[v.id]||[]).map(function(i){var c=todos.find(function(x){return x.id===i.candidato_id});return{i:i,c:c,km:(c&&loc&&c.lat!=null)?G.km(loc,c):null}}).filter(function(x){return x.c})
-    .sort(function(a,b){return(rankSelo(a.c.id)-rankSelo(b.c.id))||((a.km==null?1e9:a.km)-(b.km==null?1e9:b.km))})}
+    .sort(function(a,b){return(notaRank(b.c.id)-notaRank(a.c.id))||((a.km==null?1e9:a.km)-(b.km==null?1e9:b.km))})}
 function nAprov(v){return(INT[v.id]||[]).filter(function(i){return i.status==='Selecionado'}).length}
 function msgAprovado(v,c){var p=VPRIV[v.id]||{},n=diasV(v);
   return'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos 👋\n\nVocê foi *aprovado(a)* para o trabalho:\n*'+v.titulo+'*\n\n📅 '+dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):'')+(v.horario?' · '+v.horario:'')+'\n📍 '+(p.endereco||(v.local_nome+(v.cidade?' – '+v.cidade:'')))+'\n'+
@@ -1285,9 +1305,9 @@ function completa(v){if(v.status!=='Aberta')return;var q=v.quantidade||0;if(!q||
     v.status='Encerrada';if(b.dataset.c==='res'&&ag.length)await mudaStatus(v,ag,'Reserva');
     s.fecha();document.querySelectorAll('.sheet').forEach(function(x){x.remove()});document.body.style.overflow='';toast(b.dataset.c==='res'?'Vaga encerrada. '+ag.length+' na reserva.':'Vaga encerrada');await carrega();verVaga(v.id)})}
 function varios(v,depois){var l=listaVaga(v).filter(function(x){return x.i.status==='Interessado'}),q=v.quantidade||0,falta=Math.max(0,q-nAprov(v));
-  var h='<p class="muted" style="margin:0">'+(q?(falta?'Faltam <b style="color:var(--ac)">'+falta+'</b> para completar a equipe de '+q+'. ':'A equipe já está completa. '):'')+'Os confiáveis e os que moram mais perto aparecem primeiro.</p>'+
+  var h='<p class="muted" style="margin:0">'+(q?(falta?'Faltam <b style="color:var(--ac)">'+falta+'</b> para completar a equipe de '+q+'. ':'A equipe já está completa. '):'')+'Os de melhor nota aparecem primeiro. Empatou, vem quem mora mais perto.</p>'+
     (falta&&l.length?'<button class="link" type="button" data-top style="justify-self:start">Marcar os '+Math.min(falta,l.length)+' primeiros da lista</button>':'')+
-    '<div class="picks">'+l.map(function(x){var c=x.c,md=mediaNota(c.id);return'<label class="pick"><input type="checkbox" value="'+esc(c.id)+'"><span class="ft">'+foto(c)+'</span><span class="bd"><b>'+esc(c.nome)+'</b><small>'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</small><span class="fn">'+seloHtml(c.id)+(md?'<span class="tg" style="color:var(--ac)">★ '+md.m.toFixed(1).replace('.',',')+'</span>':'')+'</span></span></label>'}).join('')+'</div>'+
+    '<div class="picks">'+l.map(function(x){var c=x.c,md=mediaNota(c.id);return'<label class="pick"><input type="checkbox" value="'+esc(c.id)+'"><span class="ft">'+foto(c)+'</span><span class="bd"><b>'+esc(c.nome)+'</b><small>'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</small><span class="fn">'+notaHtml(c.id,true)+seloHtml(c.id)+'</span></span></label>'}).join('')+'</div>'+
     '<div class="pick-bar"><span id="pk-n">0 marcados</span><div class="pk-b"><button class="btn" type="button" data-ac="Selecionado">✓ Aprovar</button><button class="btn out" type="button" data-ac="Reserva">Reserva</button><button class="btn out" type="button" data-ac="Não selecionado" style="color:var(--red);border-color:var(--red)">Não aprovar</button></div></div>';
   var s=folha('Aprovar vários',h),ct=s.ct;
   function conta(){var n=ct.querySelectorAll('.pick input:checked').length;ct.querySelector('#pk-n').textContent=n+(n===1?' marcado':' marcados');ct.querySelectorAll('.pick').forEach(function(p){p.classList.toggle('on',p.querySelector('input').checked)})}
@@ -1421,7 +1441,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
       else{var ok=env.indexOf(c.id)>=0;ctrl='<div class="acts-i"><a class="link" data-wconf="'+esc(c.id)+'" href="'+esc(wa(c,msgAprovado(v,c)))+'" target="_blank" rel="noopener" style="'+(ok?'color:var(--green)':'')+'">'+(ok?'✓ Confirmação enviada':'Mandar confirmação no WhatsApp')+'</a><button class="link" type="button" data-mv="Reserva">Mover p/ reserva</button><button class="link red" type="button" data-mv="Não selecionado">Tirar da equipe</button></div>';
         trab=(x.i.compareceu!==false&&!x.i.pago?'<button type="button" class="btn sm pg-b" data-pagar>'+vi('din')+'Pagar'+(x.i.valor!=null?' '+brl(x.i.valor):'')+'</button>':'')+'<button type="button" class="trab" data-trab>'+(x.i.compareceu===false?'<span class="st st-Inativo">Faltou</span>':x.i.valor!=null?(x.i.pago?'<span class="st st-Na equipe">Pago '+brl(x.i.valor)+'</span>':'<span class="st st-Novo">A pagar '+brl(x.i.valor)+'</span>'):'<span class="muted sm">Falta, avaliação e detalhes</span>')+(a?' '+estrelas(a.nota):'')+'<span class="go">›</span></button>'}
       return'<div class="int" data-cid="'+esc(c.id)+'"><div class="ft">'+foto(c)+'</div><div class="bd"><div class="top-i"><b class="lk" data-ficha="'+esc(c.id)+'" style="cursor:pointer">'+esc(c.nome)+'</b><a class="wa" style="width:38px;height:38px" target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Sobre a vaga "'+v.titulo+'" ('+dt(v.data_inicio)+'): '))+'" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>'+
-        '<span class="muted sm">'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</span>'+(seloHtml(c.id)?'<span class="fn">'+seloHtml(c.id)+'</span>':'')+ctrl+trab+'</div></div>'}).join('')});
+        '<span class="muted sm">'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</span>'+'<span class="fn">'+notaHtml(c.id,true)+seloHtml(c.id)+'</span>'+ctrl+trab+'</div></div>'}).join('')});
   var w=folha(v.titulo,h),ct=w.ct;function de(){w.fecha();verVaga(v.id)}
   ct.addEventListener('click',async function(e){
     var m=e.target.closest('[data-mv]');if(m){var cid=m.closest('[data-cid]').dataset.cid,st=m.dataset.mv,c=todos.find(function(x){return x.id===cid});
@@ -1492,7 +1512,7 @@ function trabalho(v,cid,depois){var i=(INT[v.id]||[]).find(function(x){return x.
     var row={compareceu:comp,diarias:comp&&d!==''?+d:(comp?null:0),valor:comp&&vv?+vv:(comp?null:0),pago:comp&&q('#tb-p').checked,pago_em:comp&&q('#tb-p').checked?q('#tb-pe').value||null:null};
     if(row.pago&&row.valor==null)return er.textContent='Coloque o valor pago.';
     this.disabled=true;var r=await sb.from('candidaturas').update(row).eq('vaga_id',v.id).eq('candidato_id',cid);
-    if(!r.error&&nota){var r2=await sb.from('avaliacoes_trabalho').upsert({vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null});if(r2.error)r=r2;else AV[v.id+'|'+cid]={vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null}}
+    if(!r.error&&nota){var r2=await sb.from('avaliacoes_trabalho').upsert({vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null});if(r2.error)r=r2;else{AV[v.id+'|'+cid]={vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null};calcHist()}}
     this.disabled=false;if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';if(!comp&&!c.bloqueado&&confirm(c.nome.split(' ')[0]+' faltou. Quer bloquear a conta para não se candidatar mais?')){Object.assign(i,row);calcHist();w.fecha();return bloquear(c,depois,'Faltou ao trabalho sem avisar')}if(row.pago&&!i.pago)window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid,evento:'pago'});Object.assign(i,row);calcHist();w.fecha();toast('Salvo');if(depois)depois();});}
 function cpfF(x){x=(x||'').replace(/\D/g,'');return x.length===11?x.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):x}
 async function pdfEquipe(v,cs){var pv={};var r=await sb.from('candidatos_dados').select('id,cpf,rg').in('id',cs.map(function(c){return c.id}));(r.data||[]).forEach(function(x){pv[x.id]=x});
