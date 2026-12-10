@@ -710,6 +710,9 @@ button.kpi{font:inherit;cursor:pointer}
 .vf-m button{font-size:13.5px}
 
 .dup-box{border-color:rgba(255,196,0,.45)!important;background:rgba(255,196,0,.07)!important}.dup-box b{color:var(--ac)!important}.dup-box a{color:var(--ac);text-decoration:underline}
+
+.vs-l{margin:6px 0 0;font-size:14px}.vs{font-size:12px}.vs-ok{color:var(--green)}.vs-m{color:var(--ac)}.vs-v{color:var(--red)}.vs-x{color:#6b6b66}.tg.vs-ok{background:rgba(95,208,138,.13);color:var(--green)}
+.vs-vaga{margin:10px 0 0;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 </style>
 </head>
 <body class="adm">
@@ -817,6 +820,7 @@ button.kpi{font:inherit;cursor:pointer}
       <div class="row2"><input id="f-local" type="text" placeholder="CEP ou endereço"><select id="f-raio" aria-label="Distância"><option value="">Qualquer distância</option><option value="5">Até 5 km</option><option value="10">Até 10 km</option><option value="20">Até 20 km</option><option value="50">Até 50 km</option></select></div>
       <p class="muted sm" id="f-local-info"></p></div>
     <div class="row2">
+      <div><label class="l" for="f-ativo">Uso do app</label><select id="f-ativo"><option value="">Todos</option><option value="2">Usou hoje ou ontem</option><option value="7">Usou nos últimos 7 dias</option><option value="30">Usou nos últimos 30 dias</option><option value="parado">Parado há mais de 30 dias</option></select></div>
       <div><label class="l" for="f-funcao">Função</label><select id="f-funcao"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Segurança</option><option>Bombeiro civil</option><option>Videomaker ou fotógrafo</option></select></div>
       <div><label class="l" for="f-cidade">Cidade</label><select id="f-cidade"><option value="">Todas</option></select></div>
       <div><label class="l" for="f-regiao">Região</label><select id="f-regiao"><option value="">Todas</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Leste</option><option>Zona Oeste</option><option>Grande SP</option><option>Interior de SP</option><option>Litoral de SP</option></select></div>
@@ -829,7 +833,7 @@ button.kpi{font:inherit;cursor:pointer}
       <div><label class="l" for="f-foto">Foto</label><select id="f-foto"><option value="">Todos</option><option value="1">Com foto</option><option value="0">Sem foto</option></select></div>
       <div><label class="l" for="f-wa">Avisos de vaga</label><select id="f-wa"><option value="">Todos</option><option value="1">Só quem aceitou</option></select></div>
       <div><label class="l" for="f-exp">Trabalhos com a LISBON</label><select id="f-exp"><option value="">Todos</option><option value="ja">Já trabalhou com a gente</option><option value="conf">Só confiáveis ✔</option><option value="nunca">Nunca trabalhou</option></select></div>
-      <div><label class="l" for="f-ordem">Ordenar por</label><select id="f-ordem"><option value="recentes">Mais recentes</option><option value="conf">Mais confiáveis primeiro</option><option value="nota">Melhor nota primeiro</option><option value="nome">Nome (A-Z)</option><option value="km">Mais perto do local</option></select></div>
+      <div><label class="l" for="f-ordem">Ordenar por</label><select id="f-ordem"><option value="recentes">Mais recentes</option><option value="conf">Mais confiáveis primeiro</option><option value="nota">Melhor nota primeiro</option><option value="acesso">Usou o app mais recente</option><option value="nome">Nome (A-Z)</option><option value="km">Mais perto do local</option></select></div>
     </div>
     <div class="row2"><button class="btn out" type="button" data-limpa>Limpar filtros</button><button class="btn" type="button" data-aplica>Ver resultados</button></div>
   </div>
@@ -868,7 +872,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210144453"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210145755"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -955,9 +959,9 @@ var $=function(id){return document.getElementById(id)};
 var STATUS=['Novo','Avaliado','Na equipe','Inativo'], SC=['Interessado','Selecionado','Não selecionado'];
 var AV={}, todos=[], fotos={}, VAGAS=[], INT={}, sel=new Set(), selModo=false, LOCAL=null, segV='Aberta', usuario='';
 var COORD={}, VCOORD={}, AVC=[], OCOR=[];
-var VPRIV={}, PRES={}, HIST={}, OKPAG=new Set(), PIXK={}, RECADOS=[], FAZMINI=[], mesFin='';
-var F={q:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',exp:'',cidade:'',curso:'',raio:'',ordem:'recentes'};
-var NOMEF={funcao:'Função',regiao:'Região',disp:'Disponibilidade',idioma:'Idioma',genero:'Gênero',uni:'Camiseta',veic:'Veículo',foto:'Foto',wa:'Avisos',exp:'Experiência',cidade:'Cidade',curso:'Curso',raio:'Distância'};
+var VPRIV={}, PRES={}, HIST={}, OKPAG=new Set(), PIXK={}, VVIST={}, RECADOS=[], FAZMINI=[], mesFin='';
+var F={q:'',ativo:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',exp:'',cidade:'',curso:'',raio:'',ordem:'recentes'};
+var NOMEF={ativo:'Uso do app',funcao:'Função',regiao:'Região',disp:'Disponibilidade',idioma:'Idioma',genero:'Gênero',uni:'Camiseta',veic:'Veículo',foto:'Foto',wa:'Avisos',exp:'Experiência',cidade:'Cidade',curso:'Curso',raio:'Distância'};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function view(id){['v-carregando','v-login','v-app'].forEach(function(v){$(v).hidden=v!==id})}
@@ -1032,11 +1036,14 @@ async function carrega(){
   VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
   VPRIV={};(x[3].data||[]).forEach(function(p){VPRIV[p.vaga_id]=p});
   PRES={};(x[4].data||[]).forEach(function(p){var k=p.vaga_id+'|'+p.candidato_id;(PRES[k]=PRES[k]||{})[p.dia]=p});
-  OKPAG=new Set((x[5].data||[]).filter(function(d){return d.pix_chave}).map(function(d){return d.id}));PIXK={};(x[5].data||[]).forEach(function(d){if(d.pix_chave)PIXK[d.id]=String(d.pix_chave).trim().toLowerCase().replace(/[\s().\-\/]/g,'')});
+  await carregaVistas();OKPAG=new Set((x[5].data||[]).filter(function(d){return d.pix_chave}).map(function(d){return d.id}));PIXK={};(x[5].data||[]).forEach(function(d){if(d.pix_chave)PIXK[d.id]=String(d.pix_chave).trim().toLowerCase().replace(/[\s().\-\/]/g,'')});
   RECADOS=x[6].data||[];calcHist();
   $('nav-dot').hidden=!pendentes().length;rota();}
 function mini(p){return p.replace(/\.[a-z0-9]+$/i,'')+'_mini.jpg'}
 var SYNC_EM=Date.now(),SYNC_P=null;
+async function carregaVistas(){try{var r=await Promise.all([sb.from('vaga_vistas').select('vaga_id,candidato_id'),sb.from('candidatos').select('id,ultimo_acesso')]);
+  if(!r[0].error){VVIST={};(r[0].data||[]).forEach(function(x){(VVIST[x.vaga_id]=VVIST[x.vaga_id]||{})[x.candidato_id]=1})}
+  if(!r[1].error){var m={};(r[1].data||[]).forEach(function(x){m[x.id]=x.ultimo_acesso});todos.forEach(function(c){if(c.id in m)c.ultimo_acesso=m[c.id]})}}catch(e){}}
 async function sincroniza(forca){if(SYNC_P)return SYNC_P;if(!forca&&Date.now()-SYNC_EM<8000)return;
   SYNC_P=(async function(){try{var ult=todos.reduce(function(m,c){var u=c.updated_at||c.created_at||'';return u>m?u:m},'');
     var x=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('*'),sb.from('presencas').select('*'),ult?sb.from('candidatos').select('*').gt('updated_at',ult):Promise.resolve({data:[]}),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('vaga_coord').select('*')]);
@@ -1046,7 +1053,7 @@ async function sincroniza(forca){if(SYNC_P)return SYNC_P;if(!forca&&Date.now()-S
     var novos=(x[3].data||[]);if(novos.length){var falta=[];novos.forEach(function(c){var i=todos.findIndex(function(t){return t.id===c.id});if(i>=0)todos[i]=c;else todos.unshift(c);if(c.foto_path&&!fotos[c.foto_path])falta.push(c.foto_path)});
       if(falta.length){var sg=await sb.storage.from('candidatos').createSignedUrls(falta.map(mini),3600);falta.forEach(function(f,k){var y=sg.data&&sg.data[k];if(y&&y.signedUrl&&!y.error)fotos[f]=y.signedUrl})}}
     if(!x[4].error)AVC=x[4].data||[];if(!x[5].error)OCOR=x[5].data||[];if(!x[6].error){VCOORD={};(x[6].data||[]).forEach(function(r){VCOORD[r.vaga_id]=r.coord_id})}
-    calcHist();$('nav-dot').hidden=!pendentes().length;SYNC_EM=Date.now()}catch(e){}finally{SYNC_P=null}})();return SYNC_P}
+    await carregaVistas();calcHist();$('nav-dot').hidden=!pendentes().length;SYNC_EM=Date.now()}catch(e){}finally{SYNC_P=null}})();return SYNC_P}
 function redesenha(){if(document.querySelector('.sheet')||$('v-app').hidden)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;var y=window.scrollY;rota();window.scrollTo(0,y)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!$('v-app').hidden)sincroniza().then(redesenha)});
 setInterval(function(){if(document.visibilityState==='visible'&&!$('v-app').hidden)sincroniza().then(redesenha)},45000);
@@ -1138,6 +1145,7 @@ function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
     if(F.idioma&&!((c.idiomas_nivel||{})[F.idioma]||(c.idiomas||[]).indexOf(F.idioma)>=0))return false;
     if(F.genero&&c.genero!==F.genero)return false;if(F.veic&&!c.veiculo_proprio)return false;if(F.wa&&!c.aceite_whatsapp)return false;
     if(F.exp==='ja'&&!selo(c.id))return false;if(F.exp==='conf'&&selo(c.id)!=='conf')return false;if(F.exp==='nunca'&&selo(c.id))return false;
+    if(F.ativo){var dA=diasAcesso(c);if(F.ativo==='parado'?(dA!=null&&dA<30):(dA==null||dA>=+F.ativo))return false}
     if(F.foto==='1'&&!c.foto_path)return false;if(F.foto==='0'&&c.foto_path)return false;return true;});
   l.forEach(function(c){c._km=(LOCAL&&c.lat!=null)?G.km(LOCAL,c):null});
   if(LOCAL&&F.raio)l=l.filter(function(c){return c._km!=null&&c._km<=+F.raio});
@@ -1145,10 +1153,11 @@ function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
   else if(F.ordem==='nota')l.sort(function(a,b){return notaRank(b.id)-notaRank(a.id)});
   else if(F.ordem==='conf')l.sort(function(a,b){var x=HIST[a.id]||{t:0},y=HIST[b.id]||{t:0},ma=mediaNota(a.id),mb=mediaNota(b.id);return(rankSelo(a.id)-rankSelo(b.id))||(y.t-x.t)||((mb?mb.m:0)-(ma?ma.m:0))});
   else if(F.ordem==='nome')l.sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')});
+  else if(F.ordem==='acesso')l.sort(function(a,b){return String(b.ultimo_acesso||'').localeCompare(String(a.ultimo_acesso||''))});
   return l;}
 function cardCand(c){var on=sel.has(c.id);
   return'<div class="cand'+(on?' on':'')+'" data-id="'+esc(c.id)+'" role="button" tabindex="0">'+(selModo?'<span class="ckb">'+(on?'✓':'')+'</span>':'')+'<div class="ft">'+foto(c)+'</div><div class="bd"><div class="nm">'+esc(c.nome)+'</div>'+
-    '<div class="lc">'+(c._km!=null?'<span class="tg km">'+fmtKm(c._km)+'</span> ':'')+esc([c.bairro,c.regiao].filter(Boolean).join(' · '))+'</div>'+
+    '<div class="lc">'+(diasAcesso(c)!=null&&diasAcesso(c)<2?'<span class="tg vs-ok">● no app '+(vistoTxt(c)==='Ontem'?'ontem':'hoje')+'</span> ':'')+(c._km!=null?'<span class="tg km">'+fmtKm(c._km)+'</span> ':'')+esc([c.bairro,c.regiao].filter(Boolean).join(' · '))+'</div>'+
     '<div class="fn">'+(c.bloqueado?'<span class="st st-bloq">🚫 Bloqueado</span>':'')+'<span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span>'+seloHtml(c.id)+((c.cursos||[]).length?'<span class="tg" title="'+esc(c.cursos.join(', '))+'">🎓 '+esc(c.cursos[0])+(c.cursos.length>1?' +'+(c.cursos.length-1):'')+'</span>':'')+notaHtml(c.id)+(c.funcoes||[]).slice(0,2).map(function(f){return'<span class="tg">'+esc(f)+'</span>'}).join('')+((c.funcoes||[]).length>2?'<span class="tg">+'+(c.funcoes.length-2)+'</span>':'')+'</div></div>'+
     (selModo?'':'<a class="wa" href="'+esc(wa(c))+'" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(c.nome)+'"><svg><use href="#i-wa"/></svg></a>')+'</div>';}
 function telaCand(){sec('s-candidatos');
@@ -1182,7 +1191,7 @@ $('bulk-x').addEventListener('click',function(){selModo=false;sel.clear();telaCa
 
 $('b-filtros').addEventListener('click',function(){var h=folha('Filtros',$('tpl-filtros').content.cloneNode(true)),ct=h.ct,q=function(s){return ct.querySelector(s)};
   var sc=q('#f-cidade');porCidade().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).forEach(function(x){var o=document.createElement('option');o.value=x.nome;o.textContent=x.nome+' ('+x.n+')';sc.appendChild(o)});
-  var map={curso:'#f-curso',cidade:'#f-cidade',funcao:'#f-funcao',regiao:'#f-regiao',disp:'#f-disp',idioma:'#f-idioma',genero:'#f-genero',uni:'#f-uni',veic:'#f-veic',foto:'#f-foto',wa:'#f-wa',exp:'#f-exp',raio:'#f-raio',ordem:'#f-ordem'};
+  var map={ativo:'#f-ativo',curso:'#f-curso',cidade:'#f-cidade',funcao:'#f-funcao',regiao:'#f-regiao',disp:'#f-disp',idioma:'#f-idioma',genero:'#f-genero',uni:'#f-uni',veic:'#f-veic',foto:'#f-foto',wa:'#f-wa',exp:'#f-exp',raio:'#f-raio',ordem:'#f-ordem'};
   Object.keys(map).forEach(function(k){q(map[k]).value=F[k]});var novoLocal=LOCAL;if(LOCAL){q('#f-local').value=LOCAL.nome;q('#f-local-info').textContent='✓ '+LOCAL.nome}
   q('[data-limpa]').addEventListener('click',function(){Object.keys(map).forEach(function(k){q(map[k]).value=k==='ordem'?'recentes':''});q('#f-local').value='';q('#f-local-info').textContent='';novoLocal=null});
   q('[data-aplica]').addEventListener('click',async function(){var t=q('#f-local').value.trim();
@@ -1196,6 +1205,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   function li(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''}
   var h='<div class="foto-g">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><div><h2 class="nome-g">'+esc(c.nome)+'</h2><p class="muted" style="margin:4px 0 0">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+(c._km!=null?' · <b style="color:var(--ac)">'+fmtKm(c._km)+'</b>':'')+'</p></div>'+
     (function(){var n=NOTA[c.id];return n?'<div class="nt-box '+notaCls(n.m)+'"><div class="nt-n"><b>'+nFmt(n.m)+'</b><span>Nota LISBON</span></div><div class="nt-d">'+estrelas(n.m)+'<small>'+(n.n?n.n+(n.n===1?' avaliação':' avaliações')+(n.nc?' ('+n.nc+' do coordenador)':''):'Ainda sem avaliação')+' · '+n.t+(n.t===1?' trabalho':' trabalhos')+' · <span'+(n.f?' style="color:var(--red)"':'')+'>'+n.f+(n.f===1?' falta':' faltas')+'</span>'+(n.bq?' · <span style="color:var(--red)">coordenador pediu bloqueio'+(n.bq>1?' '+n.bq+'x':'')+'</span>':'')+'</small></div></div>':'<p class="muted sm" style="margin:-8px 0 0">Ainda sem nota: não trabalhou nem foi avaliado.</p>'})()+'<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a><button class="btn out" type="button" id="fx-conv">Convidar para vaga</button></div>'+
+    '<p class="vs-l"><span class="vs '+vistoCls(c)+'">●</span> Usou o app: <b>'+esc(vistoTxt(c))+'</b>'+(c.ultimo_acesso?' <span class="muted sm">· '+esc(new Date(c.ultimo_acesso).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</span>':'')+'</p>'+
     duplicados(c)+
     (c.bloqueado?'<div class="bloq-box"><b>🚫 Conta bloqueada</b><span>'+esc(c.bloqueio_motivo||'Sem motivo informado')+(c.bloqueado_em?' · desde '+esc(data(c.bloqueado_em)):'')+'</span><span class="muted sm">Não vê vagas, não se candidata e não recebe avisos.</span><button class="btn out sm" type="button" id="fx-desbloq">Desbloquear conta</button></div>':'')+'<div><p class="l" style="font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px">Situação</p><div class="stseg" id="fx-st">'+STATUS.map(function(s){return'<button type="button" data-v="'+s+'" aria-pressed="'+(c.status===s)+'">'+s+'</button>'}).join('')+'</div></div>'+
     '<div class="blk"><h3>Perfil</h3><dl class="dl">'+li('Funções',(c.funcoes||[]).join(', '))+li('Disponível',(c.disponibilidade||[]).join(', '))+li('Experiência',c.experiencia)+li('Sobre',c.sobre)+li('Idiomas',idi)+li('Habilidades',obj(c.habilidades))+
@@ -1430,6 +1440,9 @@ function msgAprovado(v,c){var p=VPRIV[v.id]||{},L=[];
   return L.join('\n')}
 function waEnviados(vid){try{return JSON.parse(localStorage.getItem('lisbon_wa_'+vid)||'[]')}catch(e){return[]}}
 function marcaWa(vid,cid){var l=waEnviados(vid);if(l.indexOf(cid)<0){l.push(cid);try{localStorage.setItem('lisbon_wa_'+vid,JSON.stringify(l))}catch(e){}}}
+function diasAcesso(c){return c.ultimo_acesso?Math.floor((Date.now()-new Date(c.ultimo_acesso).getTime())/864e5):null}
+function vistoTxt(c){var d=diasAcesso(c);if(d==null)return'Sem registro ainda';var h=(Date.now()-new Date(c.ultimo_acesso).getTime())/36e5;if(h<1)return'Agora há pouco';if(d<1&&new Date(c.ultimo_acesso).toDateString()===new Date().toDateString())return'Hoje';if(d<2)return'Ontem';if(d<30)return'Há '+d+' dias';var m=Math.floor(d/30);return m<12?'Há '+m+(m===1?' mês':' meses'):'Há mais de 1 ano'}
+function vistoCls(c){var d=diasAcesso(c);return d==null?'vs-x':d<2?'vs-ok':d<8?'vs-m':'vs-v'}
 function semPixOk(cids,verbo){var sem=cids.filter(function(cid){return!OKPAG.has(cid)}).map(function(cid){var c=todos.find(function(x){return x.id===cid});return c?c.nome.split(' ')[0]:'?'});
   if(!sem.length)return true;return confirm((sem.length===1?sem[0]+' ainda não tem chave Pix cadastrada':sem.length+' pessoas ainda não têm chave Pix ('+sem.slice(0,5).join(', ')+')')+'. Sem Pix você não consegue pagar pelo app.\n\n'+verbo+' mesmo assim?')}
 function duplicados(c){var w=String(c.whatsapp||'').replace(/\D/g,''),pk=PIXK[c.id],h=[];
@@ -1678,6 +1691,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
   function li(k,val){return val?'<dt>'+k+'</dt><dd>'+esc(val)+'</dd>':''}
   var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(periodo(v))+'</p>'+(dataPassou(v)?'<p class="re-av" style="margin:10px 0 0">⚠️ A data desta vaga já passou e ela não aparece mais para os trabalhadores. Toque em <b>Encerrar</b> lá embaixo, ou em Editar para mudar a data.</p>':'')+'</div>'+
     '<div class="cont'+(cheia?' ok':'')+'"><div class="cn"><b>'+sl+'</b>'+(q?'<span>/'+q+'</span>':'')+'</div><div><strong>'+(cheia?'Equipe completa ✓':q?'Faltam '+(q-sl)+' para completar':sl===1?'aprovado':'aprovados')+'</strong><small>'+nInt+' aguardando · '+nRes+' na reserva'+(nFt?' · <span style="color:var(--red)">'+nFt+(nFt===1?' faltou (não conta)':' faltaram (não contam)')+'</span>':'')+'</small></div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div>'+
+    (function(){var pub=todos.filter(function(c){return!c.bloqueado&&(c.funcoes||[]).some(function(f){return(v.funcoes||[]).indexOf(f)>=0})}),vs=VVIST[v.id]||{},nv=pub.filter(function(c){return vs[c.id]}).length;if(!pub.length)return'';return'<p class="vs-vaga">👁 <b>'+nv+' de '+pub.length+'</b> '+(pub.length===1?'pessoa da função viu':'pessoas da função viram')+' esta vaga no app'+(nv<pub.length&&v.status==='Aberta'?' · <span class="muted">quem não viu pode receber o "Avisar todos de novo"</span>':'')+'</p>'})()+
     vaAcoes(v,nInt,sl,sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length,nesteDia)+
     (sls.length?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="va-f" style="border:0;padding-top:6px;justify-content:flex-start"><button type="button" data-pix style="flex:0 1 auto">'+vi('rel')+'Copiar lista de Pix</button></div></div>':'')+
     blocoCoord(v)+
