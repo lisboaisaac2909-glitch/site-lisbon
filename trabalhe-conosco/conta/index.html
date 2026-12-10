@@ -373,6 +373,9 @@ fieldset{min-width:0}
 .chip.tile input:checked+span i{opacity:1;box-shadow:0 0 0 3px #0b0b0b}
 
 .grp.g5{--gc:#ff7eb6}
+
+input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;display:block;box-sizing:border-box;min-height:52px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
 /* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
 .cmod{--ground:var(--bg)}
 .cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -627,7 +630,7 @@ fieldset{min-width:0}
         <div id="ed-passo" class="passo" hidden><div class="passo-t"><span id="ed-passo-n"></span><span id="ed-passo-nome"></span></div><div class="passo-barra"><i id="ed-passo-i"></i></div></div>
         <h2 id="ed-titulo">Meu perfil</h2>
         <p class="muted" id="ed-intro" hidden style="margin:-8px 0 0">São só 2 passos rápidos para você já ver as vagas. Documentos, foto e Pix você completa depois, antes de se candidatar.</p>
-        <div id="ed-aviso" class="alerta" hidden style="margin:0"><b>Você já pode ver as vagas</b><span class="muted">Para se candidatar, complete estes últimos passos. Pode sair e voltar depois: o que você já preencheu fica salvo.</span><a class="link" href="#inicio">Ver as vagas agora</a></div>
+        <div id="ed-aviso" class="alerta" hidden style="margin:0"><b>Falta pouco para liberar as vagas</b><span class="muted">Complete os documentos, a foto e o Pix para ver as vagas e se candidatar. O que você já preencheu fica salvo.</span></div>
 
         <div data-sec="foto">
           <div class="foto-row">
@@ -703,7 +706,7 @@ fieldset{min-width:0}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210151450"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210152314"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1039,6 +1042,7 @@ function cartao(v){var n=dias(v);
 function nav(a){document.querySelectorAll('[data-nav]').forEach(function(x){if(x.dataset.nav===a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 function juntaFun(L){L=(L||[]).slice();return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' ou '+L[L.length-1]}
 function minhas(){return VG.filter(function(v){return MIN[v.id]}).sort(function(a,b){return MIN[b.id].created_at<MIN[a.id].created_at?-1:1})}
+function preso(){return !CAD||(falta()&&!SOU_COORD)}
 function falta(){return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS.numero||!CAD.foto_path||!DADOS.pix_chave)}
 function incompleto(){return !CAD||falta()}
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
@@ -1241,8 +1245,8 @@ var PASSOS=[{n:'Seus dados',s:['basico','contato','endereco']},{n:'Trabalho e ex
 function mostraPasso(){var p=PASSOS[PASSO];$('ed-passo').hidden=false;$('ed-passo-n').textContent='Passo '+(PASSO+1)+' de '+PASSOS.length;$('ed-passo-nome').textContent=p.n;$('ed-passo-i').style.width=Math.round((PASSO+1)/PASSOS.length*100)+'%';
   $('ed-titulo').textContent=PASSO===0?(CAD?'Complete seu perfil':'Crie seu perfil'):p.n;$('ed-intro').hidden=PASSO!==0||!!CAD;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!el.dataset.sec.split(' ').some(function(x){return p.s.indexOf(x)>=0})});
-  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':(!CAD&&PASSO===1)?'Salvar e ver as vagas →':'Próximo →';$('p-err').textContent='';ajuda();document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});window.scrollTo(0,0);progresso();
-  $('ed-aviso').hidden=!(CAD&&PASSO>=2&&falta());}
+  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':'Próximo →';$('p-err').textContent='';ajuda();document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});window.scrollTo(0,0);progresso();
+  $('ed-aviso').hidden=!(PASSO>=2&&preso());}
 function ajuda(erro){var a=$('p-ajuda');if(!a)return;a.hidden=MODO!=='completar';if(a.hidden)return;
   a.href='https://api.whatsapp.com/send?phone=5511961941858&text='+encodeURIComponent('Olá! Estou fazendo meu cadastro no app da LISBON e travei no passo "'+PASSOS[PASSO].n+'"'+(erro?': '+erro:'.')+(user&&user.email?' Meu e-mail: '+user.email:''))}
 var PROG_ULT='';function progresso(erro){if(!user||MODO!=='completar'||CAD&&!falta())return;var k=PASSO+'|'+(erro||'');if(k===PROG_ULT)return;PROG_ULT=k;
@@ -1340,9 +1344,10 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
     if(fim)for(var k=0;k<PASSOS.length;k++){var ek=erroPasso(k);if(ek){PASSO=k;mostraPasso();progresso(ek);ajuda(ek);marcaErro(ek);return $('p-err').textContent=ek}}
     if(!CAD&&PASSO===0){salvaRascunho();PASSO++;return mostraPasso()}
     var novo=!CAD;if(!await gravaUI(novo))return;
+    if(novo&&!fim){limpaRascunho();try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:2,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}PASSO++;return mostraPasso()}
     if(novo){limpaRascunho();EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',false);toast('Pronto! Você já pode ver as vagas.');setTimeout(function(){boasVindas(true)},1200);try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:2,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}return ir('inicio')}
     if(!fim){PASSO++;return mostraPasso()}
-    EMCURSO=false;await carregaVagas();topo();toast('Cadastro completo! Agora você pode se candidatar.');return ir('inicio')}
+    EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',preso());toast('Cadastro completo! Agora você já pode ver as vagas e se candidatar.');setTimeout(function(){boasVindas(true)},1200);return ir('inicio')}
   var lim=falta()?2:PASSOS.length;for(var k2=0;k2<lim;k2++){var e2=erroPasso(k2);if(e2)return err.textContent=e2+' (em "'+PASSOS[k2].n+'")'}
   if(!await gravaUI(false))return;await carregaVagas();topo();toast('Salvo');ir('perfil');});
 $('p-apagar').addEventListener('click',async function(){
@@ -1363,9 +1368,9 @@ function rota(){if(recuperando){view('v-nova');return}
   if(!user){var pv=!!vagaPend();document.querySelectorAll('.aviso-vaga').forEach(function(el){el.hidden=!pv});view(h==='criar'?'v-criar':h==='esqueci'?'v-esqueci':'v-entrar');window.scrollTo(0,0);return}
   if(INTERNO){view('v-interno');return}
   if(!carregado)return;view('v-app');$('menu').hidden=true;pontoNotif();
-  document.body.classList.toggle('travado',!CAD);
+  document.body.classList.toggle('travado',preso());
   if(TROCAR&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/senha');return telaEditar('senha')}
-  if(!CAD&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
+  if(preso()&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
   var pv=vagaPend();if(pv){limpaPend();if(h!=='vaga/'+pv.id){location.hash='vaga/'+pv.id;return}}
   if(/^vaga\//.test(h))return telaVaga(h.slice(5));
   if(h==='coord'||/^coord\//.test(h))return telaCoord(h.slice(6));
