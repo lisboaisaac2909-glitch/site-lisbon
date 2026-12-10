@@ -641,7 +641,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210110157"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210112219"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -957,6 +957,9 @@ function brlS(n){return'R$ '+(Math.round(n*100)/100).toFixed(2).replace('.',',')
 function vDia(v){if(v.valor_diaria!=null&&v.valor_diaria!=='')return+v.valor_diaria;var m=String(v.remuneracao||'').replace(/\./g,'').match(/(\d+(?:,\d{1,2})?)/);if(!m||!/dia|di[aá]ria/i.test(v.remuneracao))return null;return+m[1].replace(',','.')||null}
 function totalV(v){var vd=vDia(v),n=diasDe(v).length;return vd==null?null:{vd:vd,n:n,t:vd*n}}
 function dias(v){return diasDe(v).length}
+function hojeSP(){return new Date(Date.now()-3*36e5).toISOString().slice(0,10)}
+function passou(v){var L=diasDe(v);return L[L.length-1]<hojeSP()}
+function aberta(v){return v.status==='Aberta'&&!passou(v)}
 function kmTxt(k){return k<1?'<1':(k<10?k.toFixed(1).replace('.',','):String(Math.round(k)))}
 function kmBloco(v){return v._km==null?'<div class="km nd"><b>—</b><span>km</span></div>':'<div class="km"><b>'+kmTxt(v._km)+'</b><span>km</span></div>'}
 var ST={Convidado:['Convite!','match'],Recusou:['Recusado','enc'],Interessado:['Aguardando aprovação','int'],Selecionado:['Aprovado(a)','sel'],'Não selecionado':['Não aprovado(a)','nao'],Reserva:['Lista de reserva','int']};
@@ -978,7 +981,7 @@ document.addEventListener('click',async function(e){if(!e.target.closest('[data-
 
 /* boas-vindas: instalar o app e ativar as notificações logo na entrada */
 var BV_ABERTA=false;
-async function boasVindas(forca){if(!user||BV_ABERTA||(CAD&&CAD.bloqueado))return;var A=window.LisbonApp;if(!A)return;
+async function boasVindas(forca){if(!user||!CAD||BV_ABERTA||CAD.bloqueado)return;var A=window.LisbonApp;if(!A)return;
   var inst=A.instalado(),push=await A.pushAtivo();if(inst&&push)return;
   if(!forca){var ult=0;try{ult=+localStorage.getItem('lisbon_bv')||0}catch(x){}if(Date.now()-ult<20*3600e3)return}
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),negado=('Notification' in window)&&Notification.permission==='denied';
@@ -1016,7 +1019,7 @@ $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisb
 function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto','ini-topo'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
   $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;$('ini-topo').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
-  var todas=VG.filter(function(v){return v.status==='Aberta'&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||String(y.created_at||'').localeCompare(String(x.created_at||''))||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
+  var todas=VG.filter(function(v){return aberta(v)&&!MIN[v.id]}).sort(function(x,y){return(y._match-x._match)||String(y.created_at||'').localeCompare(String(x.created_at||''))||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
   var temKm=CAD.lat!=null,FL=[['todas','Todas']];if(todas.some(function(v){return v._match})&&todas.some(function(v){return!v._match}))FL.push(['funcao',(CAD.funcoes&&CAD.funcoes.length===1)?CAD.funcoes[0]:'Minhas funções']);if(temKm)FL.push(['15','Até 15 km']);FL.push(['fds','Fim de semana']);
   if(!FL.some(function(f){return f[0]===FINI}))FINI='todas';
   function fds(v){return diasDe(v).some(function(s){var w=d0(s).getUTCDay();return w===0||w===6})}
@@ -1068,7 +1071,7 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   h+='<div class="cta">';
   if(CAD&&CAD.bloqueado)h+='<div class="estado muted">Sua conta está bloqueada. Fale com a LISBON pelo WhatsApp.</div>';
   else if(incompleto())h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
-  else if(!m)h+=v.status==='Aberta'?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">Esta vaga foi encerrada.</div>';
+  else if(!m)h+=aberta(v)?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">'+(v.status==='Aberta'?'Este trabalho já aconteceu.':'Esta vaga foi encerrada.')+'</div>';
   else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada. Aguardando aprovação.</b><br><span class="muted">Você recebe um aviso quando a LISBON aprovar. Acompanhe em Meus jobs.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
   else if(m.status==='Convidado')h+='<div class="estado" style="border-color:var(--ac)"><b style="color:var(--ac)">A LISBON convidou você para este trabalho!</b><br><span class="muted">Se aceitar, você já entra na equipe.</span></div><button class="btn" type="button" data-resp="1">Aceitar convite</button><button class="link red" type="button" data-resp="0">Recusar</button>';
   else if(m.status==='Reserva')h+='<div class="estado"><b>Você está na lista de reserva.</b><br><span class="muted">A equipe está completa por enquanto. Se abrir uma vaga, a LISBON chama você primeiro e você recebe um aviso.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Sair da reserva</button>';
@@ -1096,7 +1099,7 @@ function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
     if(m&&m.status==='Selecionado'&&!m.pago)ev.push({t:m.updated_at||m.created_at,ico:'✅',tit:'Você foi aprovado(a)!',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. A LISBON vai chamar você no WhatsApp.',v:v.id});
     else if(m&&m.status==='Reserva')ev.push({t:m.updated_at||m.created_at,ico:'⏳',tit:'Você está na lista de reserva',txt:v.titulo+' · '+dCurta(v.data_inicio)+'. Se abrir uma vaga, você é chamado(a) primeiro.',v:v.id});
     else if(m&&m.status==='Não selecionado')ev.push({t:m.updated_at||m.created_at,ico:'•',tit:'Candidatura não aprovada',txt:'Desta vez você não foi aprovado(a) para '+v.titulo+'.',v:v.id});
-    else if(!m&&v.status==='Aberta'&&v._match)ev.push({t:v.created_at,ico:'📣',tit:'Nova vaga para você',txt:v.titulo+' · '+dCurta(v.data_inicio)+(v._km!=null?' · '+kmTxt(v._km)+' km':''),v:v.id});});
+    else if(!m&&aberta(v)&&v._match)ev.push({t:v.created_at,ico:'📣',tit:'Nova vaga para você',txt:v.titulo+' · '+dCurta(v.data_inicio)+(v._km!=null?' · '+kmTxt(v._km)+' km':''),v:v.id});});
   REC.forEach(function(r){ev.push({t:r.created_at,ico:'📢',tit:r.titulo,txt:r.texto,v:''})});
   return ev.filter(function(e){return e.t}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,30)}
 function visto(){try{return localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){return''}}

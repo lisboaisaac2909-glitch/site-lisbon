@@ -838,7 +838,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210110157"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210112219"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -949,6 +949,7 @@ function totalV(v){var vd=vDia(v),n=diasDe(v).length;return vd==null?null:{vd:vd
 function brlS(n){return'R$ '+(Math.round(n*100)/100).toFixed(2).replace('.',',').replace(/,00$/,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function totalTxt(v){var t=totalV(v);return t?brlS(t.vd)+' por dia'+(t.n>1?' · total '+brlS(t.t)+' ('+t.n+' dias)':''):''}
 function trabalhaHoje(v,h){return diasDe(v).indexOf(h)>=0}
+function dataPassou(v){var L=diasDe(v);return v.status==='Aberta'&&L[L.length-1]<hoje()}
 function tel(d){d=d||'';if(d.length===11)return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return d}
 function fmtKm(k){return k<1?'<1 km':(k<10?k.toFixed(1).replace('.',','):Math.round(k))+' km'}
 function wa(c,txt){return'https://api.whatsapp.com/send?phone=55'+String(c.whatsapp||'').replace(/\D/g,'')+'&text='+encodeURIComponent(txt||('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos. Vi seu cadastro e tenho um trabalho que combina com o seu perfil.'))}
@@ -1027,7 +1028,7 @@ function pendentes(){return VAGAS.filter(function(v){return v.status==='Aberta'&
 /* ---------- início ---------- */
 var ZONAS=[['Interior de SP',12,12,196,292],['Grande SP',220,12,368,292],['Zona Norte',330,58,148,58],['Zona Oeste',244,122,112,84],['Centro',362,122,94,84],['Zona Leste',462,122,112,84],['Zona Sul',330,212,148,80],['Litoral de SP',12,316,576,72]];
 function cardVaga(v){var it=INT[v.id]||[],sl=nAprov(v),ag=it.filter(function(c){return c.status==='Interessado'}).length,d=d0(v.data_inicio),q=v.quantidade||0;
-  return'<a class="job'+(v.status!=='Aberta'?' enc':'')+'" href="#vaga/'+esc(v.id)+'" style="text-decoration:none;color:inherit"><div class="dt"><b>'+d.getUTCDate()+'</b><span>'+MS[d.getUTCMonth()]+'</span></div><div class="bd"><div class="t"><h3>'+esc(v.titulo)+'</h3>'+(ag?'<span class="pill match">'+ag+' novo'+(ag>1?'s':'')+'</span>':'')+'</div>'+
+  return'<a class="job'+(v.status!=='Aberta'?' enc':'')+'" href="#vaga/'+esc(v.id)+'" style="text-decoration:none;color:inherit"><div class="dt"><b>'+d.getUTCDate()+'</b><span>'+MS[d.getUTCMonth()]+'</span></div><div class="bd"><div class="t"><h3>'+esc(v.titulo)+'</h3>'+(dataPassou(v)?'<span class="pill" style="background:rgba(255,107,91,.15);color:var(--red)">Data já passou</span>':'')+(ag?'<span class="pill match">'+ag+' novo'+(ag>1?'s':'')+'</span>':'')+'</div>'+
     '<div class="cid">'+esc(v.local_nome)+(v.cidade?' · '+esc(v.cidade):'')+'</div>'+(salteados(v)?'<div class="ln sm" style="color:var(--ac)">Dias '+esc(listaDiasTxt(diasDe(v)))+'</div>':'')+'<div class="ln sm">'+it.length+' interessado'+(it.length===1?'':'s')+' · '+sl+(q?' de '+q:'')+' aprovado'+(sl===1?'':'s')+'</div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div></a>';}
 function telaInicio(){sec('s-inicio');var sem=Date.now()-7*864e5,ab=VAGAS.filter(function(v){return v.status==='Aberta'}),pd=pendentes();
   var porReg=todos.reduce(function(m,c){m[c.regiao]=(m[c.regiao]||0)+1;return m},{}),porF=todos.reduce(function(m,c){(c.funcoes||[]).forEach(function(f){m[f]=(m[f]||0)+1});return m},{});
@@ -1582,7 +1583,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
   var aPagar=sls.filter(function(x){return x.i.valor&&!x.i.pago&&x.i.compareceu!==false}).reduce(function(s,x){return s+ +x.i.valor},0),pago=sls.filter(function(x){return x.i.pago}).reduce(function(s,x){return s+ +(x.i.valor||0)},0);
   var env=waEnviados(v.id),h0=hoje(),nesteDia=trabalhaHoje(v,h0);
   function li(k,val){return val?'<dt>'+k+'</dt><dd>'+esc(val)+'</dd>':''}
-  var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(periodo(v))+'</p></div>'+
+  var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(periodo(v))+'</p>'+(dataPassou(v)?'<p class="re-av" style="margin:10px 0 0">⚠️ A data desta vaga já passou e ela não aparece mais para os trabalhadores. Toque em <b>Encerrar</b> lá embaixo, ou em Editar para mudar a data.</p>':'')+'</div>'+
     '<div class="cont'+(cheia?' ok':'')+'"><div class="cn"><b>'+sl+'</b>'+(q?'<span>/'+q+'</span>':'')+'</div><div><strong>'+(cheia?'Equipe completa ✓':q?'Faltam '+(q-sl)+' para completar':sl===1?'aprovado':'aprovados')+'</strong><small>'+nInt+' aguardando · '+nRes+' na reserva'+(nFt?' · <span style="color:var(--red)">'+nFt+(nFt===1?' faltou (não conta)':' faltaram (não contam)')+'</span>':'')+'</small></div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div>'+
     vaAcoes(v,nInt,sl,sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length,nesteDia)+
     (sls.length?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="va-f" style="border:0;padding-top:6px;justify-content:flex-start"><button type="button" data-pix style="flex:0 1 auto">'+vi('rel')+'Copiar lista de Pix</button></div></div>':'')+
