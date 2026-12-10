@@ -659,6 +659,11 @@ button.kpi{font:inherit;cursor:pointer}
 .pm-f button b{color:var(--ink);margin-left:4px}.pm-f button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b}.pm-f button[aria-pressed="true"] b{color:#0b0b0b}
 .pm{font-weight:600}.pm-a{color:var(--ac)}.pm-b{color:#8cc4ff}.pm-c{color:var(--red)}
 .ae-b.pm-wa{display:inline-flex;align-items:center;gap:6px;background:#1f3a2a;color:#5fd08a;text-decoration:none}.ae-b.pm-wa svg{width:18px;height:18px;fill:currentColor}
+
+/* reabrir vaga */
+.va-re{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;background:var(--ac);color:#0b0b0b;border:0;border-radius:16px;padding:16px 18px;min-height:64px;cursor:pointer}
+.va-re svg{width:28px;height:28px;flex:none}.va-re span{display:flex;flex-direction:column;font-weight:800;font-size:18px}.va-re small{font-weight:600;font-size:13.5px;opacity:.75}
+.re-av{margin:0;background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.4);color:#ffb4a8;border-radius:12px;padding:10px 12px;font-weight:600}
 </style>
 </head>
 <body class="adm">
@@ -813,7 +818,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209235830"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210094905"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1451,6 +1456,7 @@ function blocoCoord(v){var avs=AVC.filter(function(a){return a.vaga_id===v.id}),
   return'<div class="blk"><h3>Do coordenador</h3>'+avs.map(function(a){return'<p style="margin:0 0 10px"><b>'+esc(nm(a.candidato_id))+'</b> <span style="color:var(--ac)">'+'★'.repeat(a.nota)+'</span>'+(a.comentario?'<br><span class="muted sm">'+esc(a.comentario)+'</span>':'')+(a.sugere_bloqueio?'<br><b style="color:#ff8a7a">Sugere bloqueio:</b> '+esc(a.motivo_bloqueio||'')+' <button type="button" class="btn out sm" style="margin-top:6px" data-bqs="'+esc(a.candidato_id)+'">Ver ficha</button>':'')+'</p>'}).join('')+
     (oc.length?'<p class="l" style="margin:12px 0 6px;font-weight:700">Ocorrências</p>'+oc.map(function(o){return'<p style="margin:0 0 8px"><b>'+esc(o.candidato_id?nm(o.candidato_id).split(' ')[0]:'Geral')+'</b> · <span class="muted sm">'+esc(new Date(o.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</span><br>'+esc(o.texto)+'</p>'}).join(''):'')+'</div>'}
 function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
+  if(v.status!=='Aberta')h+='<button class="va-re" type="button" data-reabre>'+vi('abre')+'<span>Reabrir esta vaga<small>Volta para o app e avisa todo mundo de novo</small></span></button>';
   if(nInt||sl)h+='<div class="va-top">'+(nInt?'<button class="va-p va-am" type="button" data-varios>'+vi('ok')+'<span>Aprovar<small>'+nInt+' aguardando</small></span></button>':'')+
     (sl?'<button class="va-p va-wa" type="button" data-confwa>'+vi('wa')+'<span>WhatsApp da equipe<small>'+nEnv+' de '+sl+' avisados</small></span></button>':'')+'</div>';
   var T=[];
@@ -1463,6 +1469,26 @@ function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
   h+='<button type="button" class="va-co" data-coord>'+vi('coord')+'<span>'+(cn?'Coordenador: <b>'+esc(cn)+'</b>':'Definir coordenador da vaga')+'</span><em>'+(cn?'Trocar':'Escolher')+'</em></button>';
   h+='<div class="va-f"><button type="button" data-edita>'+vi('edit')+'Editar</button><button type="button" data-dup>'+vi('dup')+'Duplicar</button><button type="button" data-encerra class="'+(v.status==='Aberta'?'x':'')+'">'+vi(v.status==='Aberta'?'fim':'abre')+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>';
   return h}
+function reabrir(v,depois){var hj=hoje(),fim=v.data_fim||v.data_inicio,passou=fim<hj,dur=v.data_fim&&v.data_fim>v.data_inicio?Math.round((d0(v.data_fim)-d0(v.data_inicio))/864e5):0;
+  var em=true;try{em=localStorage.getItem('lisbon_vg_mail')!=='0'}catch(x){}
+  var s=folha('Reabrir vaga','<div class="blk" style="padding:14px 16px"><b style="font-size:18px">'+esc(v.titulo)+'</b><p class="muted sm" style="margin:4px 0 0">'+esc(dt(v.data_inicio)+(dur?' a '+dt(v.data_fim):'')+' · '+v.local_nome)+'</p></div>'+
+    (passou?'<p class="re-av">⚠️ A data desta vaga já passou. Escolha a nova data para ela aparecer no app.</p>':'<p class="muted" style="margin:0">É a mesma vaga, com as mesmas informações. Se quiser, troque a data.</p>')+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="l" for="re-ini">Começa em</label><input id="re-ini" type="date" value="'+esc(passou?'':v.data_inicio)+'" min="'+hj+'"></div><div><label class="l" for="re-fim">Termina em <span class="opt">(se for mais de 1 dia)</span></label><input id="re-fim" type="date" value="'+esc(passou?'':(dur?v.data_fim:''))+'" min="'+hj+'"></div></div>'+
+    '<label class="ck"><input type="checkbox" id="re-push" checked> Avisar todo mundo de novo pelo app (notificação)</label>'+
+    '<label class="ck"><input type="checkbox" id="re-mail"'+(em?' checked':'')+'> Mandar também por e-mail</label>'+
+    '<p class="muted sm" style="margin:0">O aviso vai para as mesmas pessoas que receberam quando a vaga foi publicada. Quem já está na equipe, aguardando aprovação ou na reserva não recebe de novo.</p>'+
+    '<p class="err" id="re-err" role="alert"></p><button class="btn" type="button" id="re-ok">'+vi('abre')+'Reabrir e avisar</button>'),ct=s.ct;
+  function bt(){ct.querySelector('#re-ok').lastChild.textContent=ct.querySelector('#re-push').checked?'Reabrir e avisar':'Só reabrir, sem avisar'}
+  ct.addEventListener('change',function(e){if(e.target.id==='re-push'){ct.querySelector('#re-mail').disabled=!e.target.checked;bt()}
+    if(e.target.id==='re-ini'&&dur&&!ct.querySelector('#re-fim').value&&e.target.value){var f=d0(e.target.value);f.setUTCDate(f.getUTCDate()+dur);ct.querySelector('#re-fim').value=f.toISOString().slice(0,10)}});
+  ct.querySelector('#re-ok').addEventListener('click',async function(){var b=this,ini=ct.querySelector('#re-ini').value,fi=ct.querySelector('#re-fim').value||null,err=ct.querySelector('#re-err');err.textContent='';
+    if(!ini)return err.textContent='Escolha a data em que a vaga começa.';if(ini<hj)return err.textContent='A data não pode ser no passado.';if(fi&&fi<ini)return err.textContent='A data de término está antes do começo.';
+    var avisa=ct.querySelector('#re-push').checked,mail=avisa&&ct.querySelector('#re-mail').checked;
+    b.disabled=true;var r=await sb.from('vagas').update({status:'Aberta',data_inicio:ini,data_fim:fi&&fi>ini?fi:null}).eq('id',v.id);
+    if(r.error){b.disabled=false;return err.textContent='Não consegui reabrir. Tente de novo.'}
+    v.status='Aberta';v.data_inicio=ini;v.data_fim=fi&&fi>ini?fi:null;
+    if(avisa)window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:v.id,email:mail,reaberta:true});
+    s.fecha();toast(avisa?'Vaga reaberta. Avisando todo mundo…':'Vaga reaberta');await carrega();if(depois)depois()})}
 function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toast('Vaga não encontrada');location.hash='vagas';return}
   var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null,lista=listaVaga(v),vp=VPRIV[v.id]||{};
   var sls=lista.filter(function(x){return x.i.status==='Selecionado'}),sl=sls.length,q=v.quantidade||0,cheia=q&&sl>=q;
@@ -1510,6 +1536,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     if(e.target.closest('[data-dup]')){w.fecha();formVaga(v,true);return}
     if(e.target.closest('[data-pdf]'))return pdfEquipe(v,sls.map(function(x){return x.c}));
     if(e.target.closest('[data-pix]'))return listaPix(v,sls);
+    if(e.target.closest('[data-reabre]')||(e.target.closest('[data-encerra]')&&v.status!=='Aberta')){return reabrir(v,function(){w.fecha();verVaga(v.id)})}
     if(e.target.closest('[data-encerra]')){var st2=v.status==='Aberta'?'Encerrada':'Aberta';if(st2==='Encerrada'&&!confirm('Encerrar esta vaga? Ela some do app para quem não se candidatou.'))return;var r2=await sb.from('vagas').update({status:st2}).eq('id',v.id);if(r2.error)return toast('Não consegui');w.fecha();toast(st2==='Aberta'?'Vaga reaberta':'Vaga encerrada');await carrega();return}
     if(e.target.closest('[data-divulga]')){var t=textoDivulga(v);try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(_){}var a=document.createElement('a');a.href='https://api.whatsapp.com/send?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast('Abrindo o WhatsApp: escolha o grupo e envie. O texto também foi copiado.');return}
     if(e.target.closest('[data-perto]')){w.fecha();limpaF();F.funcao=v.funcoes.length===1?v.funcoes[0]:'';if(loc){LOCAL={lat:loc.lat,lng:loc.lng,nome:v.local_nome};F.ordem='km'}else toast('Essa vaga não tem CEP. Edite e coloque o CEP do local.');
