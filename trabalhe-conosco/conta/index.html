@@ -303,6 +303,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .vd-inf div{min-width:0}.vd-inf dt{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.vd-inf dd{margin:2px 0 0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
 .vlin .pgd{color:var(--green)!important;font-weight:600}
 .vlin .nv{color:#0b0b0b!important;font-size:11px;padding:3px 8px;margin-left:4px;font-family:var(--ft)}
+
+.coord-l{border-color:var(--ac)!important;margin-bottom:14px}.coord-l em{font-size:15px!important;font-family:var(--ft)!important}
 </style>
 </head>
 <body>
@@ -415,6 +417,7 @@ html,body{overflow-x:hidden;max-width:100%}
   <main class="app">
     <!-- início -->
     <section id="s-inicio" hidden>
+      <a class="vlin coord-l" id="ini-coord" href="/coordenador/" hidden><div><b>Área do coordenador</b><span>Presença e avaliação da sua equipe</span></div><em>Abrir ›</em></a>
       <div class="itopo" id="ini-topo" hidden><div class="it-l"><span id="ini-oi"></span><span class="st" id="ini-st"></span></div><h1 class="it-h" id="ini-h"></h1><div class="fchips" id="ini-f" role="group" aria-label="Filtrar vagas"></div></div>
       <div class="sec" id="ini-perto" hidden><div class="jobs" id="ini-perto-l"></div></div>
       <div id="ini-alerta" class="alerta" hidden><b>Complete seu perfil</b><span class="muted">Para ver as vagas e se candidatar, preencha seus dados. Leva uns 3 minutos.</span><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>
@@ -554,7 +557,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209204658"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261209210206"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -694,7 +697,7 @@ function avatar(el){el.innerHTML=fotoUrl?'<img src="'+esc(fotoUrl)+'" alt="">':e
 function topo(){avatar($('top-av'));$('top-nm').textContent=CAD&&CAD.nome?'Olá, '+CAD.nome.trim().split(/\s+/)[0]:'Olá!'}
 
 /* ---------- dados ---------- */
-async function entrou(session){
+async function entrou(session){sb.rpc('sou_coordenador').then(function(r){var e=$('ini-coord');if(e)e.hidden=!(r&&r.data===true)}).catch(function(){});
   user=session.user;TROCAR=!!(user.user_metadata&&user.user_metadata.trocar_senha);
   var interno=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
   INTERNO=!!interno.data;if(INTERNO){view('v-interno');return}
