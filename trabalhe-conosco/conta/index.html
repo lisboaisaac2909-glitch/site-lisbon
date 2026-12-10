@@ -276,7 +276,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .itopo{margin:2px 0 16px}
 .it-l{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:16px}
 .it-l .st{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap}
-.it-l .st.ok{background:rgba(95,208,138,.13);color:var(--green)}.it-l .st.av{background:rgba(255,196,0,.13);color:var(--ac)}
+.it-l .st.ok{background:rgba(95,208,138,.13);color:var(--green)}.it-l .st.pend{background:rgba(255,196,0,.13);color:var(--ac)}
 .it-h{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:46px;line-height:.95;margin:8px 0 14px}
 .it-h span{display:block;color:var(--ac)}
 .fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.fchips::-webkit-scrollbar{display:none}
@@ -328,6 +328,9 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .termos-app{font-size:15px;line-height:1.55;max-height:calc(100vh - 170px);overflow:auto;display:block!important}.termos-app h2{font-size:16px;margin:22px 0 6px}.termos-app ul{padding-left:20px;margin:6px 0}.termos-app li{margin:4px 0}.termos-app p{margin:6px 0}
 .ck a{color:var(--ac);text-decoration:underline}
+
+.it-l .st{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:1.2}.it-l #ini-oi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vd-tl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.of{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--soft)}
 /* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
 .cmod{--ground:var(--bg)}
 .cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -658,7 +661,7 @@ html,body{overflow-x:hidden;max-width:100%}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210131736"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210132208"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1068,8 +1071,8 @@ function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini
   var p=todas.filter(function(v){return FINI==='funcao'?v._match:FINI==='15'?(v._km!=null&&v._km<=15):FINI==='fds'?fds(v):true});
   var hr=new Date().getHours(),nome=(CAD.nome||'').trim().split(/\s+/)[0]||'';
   $('ini-topo').hidden=false;$('ini-oi').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(nome?', '+nome:'');
-  var st=$('ini-st');if(falta()){st.textContent='● Falta pouco';st.className='st av'}else{st.textContent='● Perfil completo';st.className='st ok'}
-  var n=p.length,l2=FINI==='todas'?(temKm?'perto de você':'abertas agora'):FINI==='15'?'até 15 km':FINI==='fds'?'no fim de semana':'na sua função';
+  var st=$('ini-st');if(falta()){st.textContent='● Complete seu perfil';st.className='st pend';st.setAttribute('role','link');st.onclick=function(){location.hash='#perfil/completar'}}else{st.textContent='● Perfil completo';st.className='st ok';st.onclick=null;st.removeAttribute('role')}
+  var n=p.length,l2=FINI==='todas'?(p.some(function(v){return v._match})&&p.some(function(v){return v._km!=null&&v._km<=25})?'perto de você':n===1?'aberta agora':'abertas agora'):FINI==='15'?'até 15 km':FINI==='fds'?'no fim de semana':'na sua função';
   $('ini-h').innerHTML=n?esc(n+(n===1?' vaga':' vagas'))+'<span>'+esc(l2)+'</span>':'Nenhuma vaga<span>'+esc(FINI==='todas'?'aberta agora':l2)+'</span>';
   $('ini-f').innerHTML=todas.length?FL.map(function(f){return'<button type="button" data-fini="'+f[0]+'" aria-pressed="'+(f[0]===FINI)+'">'+esc(f[1])+'</button>'}).join(''):'';
   $('ini-perto-l').innerHTML=n?p.map(function(v,i){return i===0?destaque(v):linhaVaga(v)}).join(''):'<div class="vazio">'+(todas.length?'Nenhuma vaga com esse filtro. Toque em <b>Todas</b> para ver as outras.':'Nenhuma vaga aberta agora. Quando a LISBON publicar um trabalho, ele aparece aqui.')+'</div>';}
@@ -1079,7 +1082,7 @@ function valorV(v){if(v.valor_diaria!=null&&v.valor_diaria!=='')return{v:brlS(+v
 function nova(v){return v.created_at&&(Date.now()-new Date(v.created_at).getTime())<48*36e5}
 function quando(v){var n=dias(v);return(salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):''))+(v.horario?' · '+v.horario:'')}
 function destaque(v){var r=valorV(v);
-  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+(nova(v)?'<span class="nv">NOVA</span>':'<span></span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
+  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+('<span class="vd-tl">'+(nova(v)?'<span class="nv">NOVA</span>':'')+(v._match===false?'<span class="of">Outra função</span>':'')+'</span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
     '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+infoV(v)+
     '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+(totalV(v)&&totalV(v).n>1?'<em class="vd-tt">Total '+esc(brlS(totalV(v).t))+' · '+totalV(v).n+' dias</em>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">Candidatar</span></div></a>'}
 function pagoEm(v){if(!v.data_pagamento)return'';var d=d0(v.data_pagamento);return['dom','seg','ter','qua','qui','sex','sáb'][d.getUTCDay()]+', '+dBr(v.data_pagamento).slice(0,5)}
