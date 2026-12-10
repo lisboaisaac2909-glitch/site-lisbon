@@ -322,6 +322,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .ck input[type=checkbox]:active{transform:scale(.92)}
 .ck{align-items:flex-start}.ck>span,.ck{line-height:1.45}
 .ck.ck-mini input[type=checkbox]{width:22px!important;height:22px!important}.ck.ck-mini input[type=checkbox]::after{width:10px;height:6px}
+
+.termos-app{font-size:15px;line-height:1.55;max-height:calc(100vh - 170px);overflow:auto;display:block!important}.termos-app h2{font-size:16px;margin:22px 0 6px}.termos-app ul{padding-left:20px;margin:6px 0}.termos-app li{margin:4px 0}.termos-app p{margin:6px 0}
+.ck a{color:var(--ac);text-decoration:underline}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -860,7 +863,7 @@ button.kpi{font:inherit;cursor:pointer}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210124017"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210125711"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1555,6 +1558,7 @@ async function carregaVerif(c,box){var r=await Promise.all([sb.from('verificacoe
   var anSt=!V.antec_resultado?'<span class="muted">Ainda não conferido</span>':V.antec_resultado==='nada_consta'?(vencido?'<span class="vf-no">Vencida</span> · nada constava em '+esc(dt(V.antec_em)):'<span class="vf-ok">✓ Nada consta</span> · '+esc(dt(V.antec_em))+' · vale até '+esc(dt(venc))):V.antec_resultado==='consta'?'<span class="vf-no">⚠ Consta registro</span> · '+esc(dt(V.antec_em)):'<span class="muted">Não deu para emitir online</span> · '+esc(dt(V.antec_em));
   box.innerHTML='<h3>Verificações <span class="vf-so">só você vê</span></h3>'+
     (c.aceite_verificacao_em?'<p class="vf-st" style="margin:0"><span class="vf-ok">✓ Autorizou a verificação</span> em '+esc(dt(String(c.aceite_verificacao_em).slice(0,10)))+'</p>':'<p class="vf-st" style="margin:0"><span class="vf-no">Sem autorização registrada</span> · cadastro anterior ao termo</p>')+
+    (c.aceite_termos_em?'<p class="vf-st" style="margin:0"><span class="vf-ok">✓ Aceitou os Termos de Uso</span> v'+esc(c.termos_versao||'')+' em '+esc(dt(String(c.aceite_termos_em).slice(0,10)))+'</p>':'<p class="vf-st" style="margin:0"><span class="muted">Termos de Uso: cadastro anterior aos termos</span></p>')+
     '<div class="vf-s"><b class="vf-t">1. CPF na Receita Federal</b><p class="vf-st">'+cpfSt+'</p><div class="vf-cs">'+chip('CPF',cpfF)+chip('Nascimento',nasc)+'</div>'+
     '<a class="btn out sm vf-a" href="'+URL_RECEITA+'" target="_blank" rel="noopener noreferrer">Abrir consulta da Receita ↗</a><p class="muted sm vf-h">Cole o CPF e a data, faça o "não sou um robô" e veja se o nome bate e se a situação está "Regular".</p>'+
     '<div class="seg3 c2 vf-m"><button type="button" data-vc="regular" aria-pressed="'+(V.cpf_resultado==='regular')+'">Regular, nome confere</button><button type="button" data-vc="problema" aria-pressed="'+(V.cpf_resultado==='problema')+'">Com problema</button></div></div>'+
