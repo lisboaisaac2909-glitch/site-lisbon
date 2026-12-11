@@ -844,6 +844,11 @@ html.embed .nav .dot{top:6px!important;left:auto!important;right:8px!important}
 html.embed main.app{margin-left:0!important;padding:16px 14px 40px!important;max-width:none!important}
 html.embed [data-ac="sair"],html.embed [data-ac="senha"],html.embed #m-sair{display:none!important}
 @media(max-width:400px){html.embed .nav a svg{display:none}}
+#dr-q,#dr-e,#dr-n{width:100%;box-sizing:border-box;min-width:0}
+details.blk{overflow:hidden;min-width:0;max-width:100%}
+details.blk summary{white-space:normal}
+#dr-r .ae-t,#dr-l .ae-t{min-width:0}
+.ct:has(#dr-q){grid-template-columns:minmax(0,1fr)}.ct:has(#dr-q)>*{min-width:0;max-width:100%}
 </style>
 </head>
 <body class="adm">
@@ -1006,7 +1011,7 @@ html.embed [data-ac="sair"],html.embed [data-ac="senha"],html.embed #m-sair{disp
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210222914"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210225535"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1092,7 +1097,7 @@ var EMBED=/[?&]embed=1/.test(location.search)&&window.self!==window.top;if(EMBED
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key), G=window.LisbonGeo;
 var $=function(id){return document.getElementById(id)};
 var STATUS=['Novo','Avaliado','Na equipe','Inativo'], SC=['Interessado','Selecionado','Não selecionado'];
-var DIRETOR=false, AV={}, todos=[], fotos={}, VAGAS=[], INT={}, sel=new Set(), selModo=false, LOCAL=null, segV='Aberta', usuario='';
+var DIRETOR=false, DIRS=new Set(), AV={}, todos=[], fotos={}, VAGAS=[], INT={}, sel=new Set(), selModo=false, LOCAL=null, segV='Aberta', usuario='';
 var COORD={}, VCOORD={}, AVC=[], OCOR=[];
 var VPRIV={}, PRES={}, HIST={}, OKPAG=new Set(), PIXK={}, VVIST={}, RECADOS=[], FAZMINI=[], mesFin='';
 var F={q:'',pro:'',ativo:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',exp:'',cidade:'',curso:'',raio:'',ordem:'recentes'};
@@ -1168,8 +1173,9 @@ async function carrega(){
   var r=await sb.from('candidatos').select('*').order('created_at',{ascending:false}).limit(10000);
   todos=r.data||[];(function(){var nb=todos.filter(function(c){return c.bloqueado}).length,e=$('ct-nbloq');if(e)e.textContent=nb?'('+nb+')':''})();await carregaFotos();
   var x=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('*'),sb.from('avaliacoes_trabalho').select('*'),
-    sb.from('vagas_privado').select('*'),sb.from('presencas').select('*'),sb.from('candidatos_dados').select('id,pix_chave,conta'),sb.from('recados').select('*').order('created_at',{ascending:false}).limit(30),sb.from('coordenadores').select('*'),sb.from('vaga_coord').select('*'),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('push_estado').select('*'),Promise.resolve(sb.rpc('admin_push_ativos')).catch(function(){return{}})]);
+    sb.from('vagas_privado').select('*'),sb.from('presencas').select('*'),sb.from('candidatos_dados').select('id,pix_chave,conta'),sb.from('recados').select('*').order('created_at',{ascending:false}).limit(30),sb.from('coordenadores').select('*'),sb.from('vaga_coord').select('*'),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('push_estado').select('*'),Promise.resolve(sb.rpc('admin_push_ativos')).catch(function(){return{}}),Promise.resolve(sb.rpc('diretoria_ids')).catch(function(){return{}})]);
   COORD={};(x[7].data||[]).forEach(function(c){if(c.ativo)COORD[c.id]=c});VCOORD={};(x[8].data||[]).forEach(function(r){VCOORD[r.vaga_id]=r.coord_id});AVC=x[9].data||[];OCOR=x[10].data||[];PEST={};((x[11]&&Array.isArray(x[11].data))?x[11].data:[]).forEach(function(r){PEST[r.user_id]=r});PATIVO=new Set(((x[12]&&Array.isArray(x[12].data))?x[12].data:[]).map(function(r){return typeof r==='string'?r:(r.admin_push_ativos||r)}));contaSemNotif();
+  DIRS=new Set(((x[13]&&Array.isArray(x[13].data))?x[13].data:[]).map(function(r){return typeof r==='string'?r:(r.diretoria_ids||r)}));
   AV={};(x[2].data||[]).forEach(function(a){AV[a.vaga_id+'|'+a.candidato_id]=a});
   VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
   VPRIV={};(x[3].data||[]).forEach(function(p){VPRIV[p.vaga_id]=p});
@@ -1393,6 +1399,17 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
     s.ct.addEventListener('click',async function(e){var b=e.target.closest('[data-conv]');if(!b)return;e.preventDefault();var r=await sb.from('candidaturas').insert({vaga_id:b.dataset.conv,candidato_id:c.id,status:'Convidado'});
       if(r.error)return toast('Não consegui enviar o convite');window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:b.dataset.conv,candidato_id:c.id});(INT[b.dataset.conv]=INT[b.dataset.conv]||[]).push({vaga_id:b.dataset.conv,candidato_id:c.id,status:'Convidado',created_at:new Date().toISOString()});s.fecha();toast('Convite enviado. Avise também pelo WhatsApp.');});});
   ct.querySelector('#fx-senha').addEventListener('click',function(){senhaConta(c.id,c.nome)});
+  var fxd=ct.querySelector('#fx-dmodo');if(fxd)fxd.addEventListener('click',async function(e){var b=e.target.closest('[data-dm]');if(!b||b.getAttribute('aria-pressed')==='true')return;var sim=b.dataset.dm==='sim',nm=c.nome.split(' ')[0];
+    if(!confirmaDir(sim,nm))return;b.disabled=true;
+    var r=sim?await sb.rpc('diretoria_add_id',{p:c.id}):await sb.rpc('diretoria_remove',{d:c.id});b.disabled=false;
+    if(r.error){toast('Não deu certo. Tente de novo.');return}
+    if(sim&&r.data==='limite'){toast('A diretoria já tem 5 pessoas. Tire alguém antes.');return}
+    if(sim&&r.data==='interno'){toast('Esta é uma conta da administração.');return}
+    if(sim&&r.data!=='ok'){toast('Essa pessoa ainda não tem conta no app.');return}
+    if(sim)DIRS.add(c.id);else DIRS.delete(c.id);
+    fxd.querySelectorAll('[data-dm]').forEach(function(x){x.setAttribute('aria-pressed',String((x.dataset.dm==='sim')===sim))});
+    var pp=fxd.previousElementSibling;if(pp)pp.outerHTML=sim?'<p style="margin:0 0 10px"><span class="nv">DIRETORIA</span> Tem a aba <b>Diretoria</b> no app: vê e gerencia vagas, equipes, perfis, documentos, Pix e pagamentos.</p>':'<p class="muted" style="margin:0 0 10px">Quem é da diretoria ganha a aba Diretoria no app, com acesso a vagas, equipes, perfis, documentos, Pix e pagamentos. Máximo de 5 pessoas.</p>';
+    toast(sim?nm+' agora é da Diretoria. A aba aparece quando abrir o app.':nm+' saiu da Diretoria.')});
   var fxm=ct.querySelector('#fx-cmodo');if(fxm)fxm.addEventListener('click',async function(e){var b=e.target.closest('[data-cm]');if(!b||b.getAttribute('aria-pressed')==='true')return;var m=b.dataset.cm,nm=c.nome.split(' ')[0];
     var msg=m==='fixo'?'Tornar '+c.nome+' coordenador(a) FIXO? Vai ver todas as vagas, marcar presença e avaliar as equipes. Não vê CPF, Pix nem valores.':m==='vaga'?'Deixar '+c.nome+' como coordenador(a) só das vagas que você escolher?':'Tirar o acesso de coordenador de '+c.nome+'? As vagas com ele(a) ficam sem coordenador.';
     if(!confirm(msg))return;
@@ -1798,18 +1815,31 @@ async function carregaVerif(c,box){var r=await Promise.all([sb.from('verificacoe
     if(vc){row.cpf_resultado=vc.dataset.vc;row.cpf_em=new Date().toISOString()}
     if(va){row.antec_resultado=va.dataset.va;row.antec_em=hoje();row.antec_numero=(box.querySelector('#vf-num').value||'').trim()||null}
     var x=await sb.from('verificacoes').upsert(row,{onConflict:'candidato_id'});if(x.error)return toast('Não consegui salvar');toast('Verificação salva');carregaVerif(c,box)}}
-async function diretoria(){var w=folha('Diretoria','<p class="muted" style="margin:0 0 14px">Quem é da diretoria entra neste mesmo painel com o próprio e-mail e senha e pode: ver todas as vagas, equipes e perfis (com documentos e Pix), criar e editar vagas, aprovar e montar equipes, marcar pagamento e bloquear. Não pode mexer em coordenadores, senhas nem na diretoria. Máximo de 5 pessoas.</p>'+
-  '<div id="dr-l"><p class="muted">Carregando…</p></div><div class="blk" style="margin-top:16px"><h3>Adicionar pessoa</h3><p class="muted sm" style="margin:0 0 10px">A pessoa precisa ter uma conta criada no app da LISBON com esse e-mail.</p><div style="display:grid;gap:10px"><input id="dr-e" type="email" placeholder="E-mail da conta"><input id="dr-n" type="text" placeholder="Nome (ex.: Ana – Financeiro)" maxlength="60"><button class="btn" type="button" id="dr-add">Dar acesso de diretoria</button><p class="err" id="dr-err" role="alert"></p></div></div>'),ct=w.ct;
-  async function lista(){var r=await sb.rpc('diretoria_lista'),L=r.data||[];ct.querySelector('#dr-l').innerHTML=L.length?L.map(function(d){return'<div class="ae-r"><span class="ae-t"><b>'+esc(d.nome||d.email)+'</b><small>'+esc(d.email)+(d.ultimo_login?' · entrou '+esc(new Date(d.ultimo_login).toLocaleDateString('pt-BR')):' · ainda não entrou')+'</small></span><button class="btn out sm" type="button" data-drx="'+esc(d.id)+'" style="color:var(--red);border-color:var(--red)">Tirar acesso</button></div>'}).join(''):'<p class="muted">Ninguém na diretoria ainda.</p>'}
+function confirmaDir(sim,nm){return window.confirm(sim?'Colocar '+nm+' na Diretoria? Ela(e) vai poder ver documentos e Pix de todos e gerenciar vagas, equipes e pagamentos.':'Tirar '+nm+' da Diretoria?')}
+async function diretoria(){var w=folha('Diretoria','<p class="muted" style="margin:0 0 14px">Quem é da diretoria ganha a aba <b>Diretoria</b> no app da LISBON e pode: ver todas as vagas, equipes e perfis (com documentos e Pix), criar e editar vagas, aprovar e montar equipes, marcar pagamento e bloquear. Não pode mexer em coordenadores, senhas nem na diretoria. Máximo de 5 pessoas.</p>'+
+  '<div id="dr-l"><p class="muted">Carregando…</p></div>'+
+  '<div class="blk" style="margin-top:16px"><h3>Adicionar da base</h3><p class="muted sm" style="margin:0 0 10px">Digite o nome de quem já está cadastrado e toque em <b>Tornar diretor(a)</b>.</p><input id="dr-q" type="search" placeholder="Buscar pelo nome…" autocomplete="off"><div id="dr-r" style="margin-top:8px"></div></div>'+
+  '<details class="blk" style="margin-top:16px"><summary style="cursor:pointer"><b>A pessoa não está na base?</b> <span class="muted sm">Adicionar pelo e-mail da conta</span></summary><div style="display:grid;gap:10px;margin-top:12px"><p class="muted sm" style="margin:0">A pessoa precisa ter criado uma conta no app da LISBON com esse e-mail.</p><input id="dr-e" type="email" placeholder="E-mail da conta"><input id="dr-n" type="text" placeholder="Nome (ex.: Ana – Financeiro)" maxlength="60"><button class="btn" type="button" id="dr-add">Dar acesso de diretoria</button><p class="err" id="dr-err" role="alert"></p></div></details>'),ct=w.ct;
+  async function lista(){var r=await sb.rpc('diretoria_lista'),L=Array.isArray(r.data)?r.data:[];DIRS=new Set(L.filter(function(d){return d.ativo!==false}).map(function(d){return d.id}));ct.querySelector('#dr-l').innerHTML=L.length?L.map(function(d){return'<div class="ae-r"><span class="ae-t"><b>'+esc(d.nome||d.email)+'</b><small>'+esc(d.email)+(d.ultimo_login?' · entrou '+esc(new Date(d.ultimo_login).toLocaleDateString('pt-BR')):' · ainda não entrou')+'</small></span><button class="btn out sm" type="button" data-drx="'+esc(d.id)+'" style="color:var(--red);border-color:var(--red)">Tirar acesso</button></div>'}).join(''):'<p class="muted">Ninguém na diretoria ainda.</p>';busca()}
+  function busca(){var q=ct.querySelector('#dr-q').value.trim(),box=ct.querySelector('#dr-r');if(q.length<2){box.innerHTML='';return}
+    var qn=semAc(q).toLowerCase(),L=todos.filter(function(c){return semAc(c.nome||'').toLowerCase().indexOf(qn)>=0}).slice(0,8);
+    box.innerHTML=L.length?L.map(function(c){var ja=DIRS.has(c.id);return'<div class="ae-r"><span class="ae-t"><b>'+esc(c.nome)+'</b><small>'+esc([c.cidade,(c.funcoes||[]).slice(0,2).join(', ')].filter(Boolean).join(' · '))+'</small></span>'+(ja?'<span class="nv">DIRETORIA</span>':'<button class="btn sm" type="button" data-dra="'+esc(c.id)+'">Tornar diretor(a)</button>')+'</div>'}).join(''):'<p class="muted sm">Ninguém com esse nome na base.</p>'}
+  ct.querySelector('#dr-q').addEventListener('input',busca);
   await lista();
   ct.addEventListener('click',async function(e){var x=e.target.closest('[data-drx]');if(x){if(!confirm('Tirar o acesso de diretoria desta pessoa?'))return;await sb.rpc('diretoria_remove',{d:x.dataset.drx});toast('Acesso retirado');return lista()}
-    if(e.target.id==='dr-add'){var em=ct.querySelector('#dr-e').value.trim(),nm=ct.querySelector('#dr-n').value.trim(),er=ct.querySelector('#dr-err');er.textContent='';if(!/@/.test(em))return er.textContent='Digite o e-mail da conta.';
-      e.target.disabled=true;var r=await sb.rpc('diretoria_add',{e:em,n:nm});e.target.disabled=false;
+    var a=e.target.closest('[data-dra]');if(a){var c=todos.find(function(t){return t.id===a.dataset.dra}),nm=c?c.nome.split(' ')[0]:'esta pessoa';if(!confirmaDir(true,nm))return;a.disabled=true;
+      var ra=await sb.rpc('diretoria_add_id',{p:a.dataset.dra});a.disabled=false;
+      if(ra.error)return toast('Não deu certo. Tente de novo.');if(ra.data==='limite')return toast('A diretoria já tem 5 pessoas. Tire alguém antes.');if(ra.data==='interno')return toast('Esta é uma conta da administração.');if(ra.data!=='ok')return toast('Essa pessoa ainda não tem conta no app.');
+      toast(nm+' agora é da Diretoria. A aba aparece quando abrir o app.');return lista()}
+    if(e.target.id==='dr-add'){var em=ct.querySelector('#dr-e').value.trim(),nm2=ct.querySelector('#dr-n').value.trim(),er=ct.querySelector('#dr-err');er.textContent='';if(!/@/.test(em))return er.textContent='Digite o e-mail da conta.';
+      e.target.disabled=true;var r=await sb.rpc('diretoria_add',{e:em,n:nm2});e.target.disabled=false;
       if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';if(r.data==='sem_conta')return er.textContent='Não achei conta com esse e-mail. Peça para a pessoa criar a conta no app primeiro.';if(r.data==='limite')return er.textContent='A diretoria já tem 5 pessoas.';
       ct.querySelector('#dr-e').value='';ct.querySelector('#dr-n').value='';toast('Acesso de diretoria liberado');lista()}})}
 function fichaCoord(c){var k=COORD[c.id],avs=AVC.filter(function(a){return a.candidato_id===c.id}),h='';
   h+='<div class="blk"><h3>Coordenação</h3>'+(k?'<p style="margin:0 0 10px"><span class="nv">'+(k.todas_vagas?'COORDENADOR FIXO':'COORDENADOR')+'</span> '+(k.todas_vagas?'Vê <b>todas as vagas</b> da LISBON.':'Vê só as vagas em que você colocar ele(a).')+' Entra em <b>lisbonservice.com.br/coordenador</b> com o login do app.</p>':'<p class="muted" style="margin:0 0 10px">Coordenadores marcam presença e avaliam a equipe. Não veem CPF, Pix nem valores.</p>')+
     '<div class="seg3" id="fx-cmodo" role="group" aria-label="Acesso de coordenador"><button type="button" data-cm="" aria-pressed="'+(!k)+'">Não é</button><button type="button" data-cm="vaga" aria-pressed="'+(!!k&&!k.todas_vagas)+'">Por vaga</button><button type="button" data-cm="fixo" aria-pressed="'+(!!k&&!!k.todas_vagas)+'">Fixo (todas)</button></div></div>';
+  if(!DIRETOR){var ed=DIRS.has(c.id);h+='<div class="blk"><h3>Diretoria</h3>'+(ed?'<p style="margin:0 0 10px"><span class="nv">DIRETORIA</span> Tem a aba <b>Diretoria</b> no app: vê e gerencia vagas, equipes, perfis, documentos, Pix e pagamentos.</p>':'<p class="muted" style="margin:0 0 10px">Quem é da diretoria ganha a aba Diretoria no app, com acesso a vagas, equipes, perfis, documentos, Pix e pagamentos. Máximo de 5 pessoas.</p>')+
+    '<div class="seg3" id="fx-dmodo" role="group" aria-label="Acesso de diretoria" style="grid-template-columns:1fr 1fr"><button type="button" data-dm="" aria-pressed="'+(!ed)+'">Não é</button><button type="button" data-dm="sim" aria-pressed="'+ed+'">Diretoria</button></div></div>'}
   if(avs.length){var m=avs.reduce(function(t,a){return t+a.nota},0)/avs.length;
     h+='<div class="blk"><h3>Avaliações dos coordenadores · '+m.toFixed(1).replace('.',',')+' ★ em '+avs.length+'</h3>'+avs.map(function(a){var v=VAGAS.find(function(x){return x.id===a.vaga_id}),co=todos.find(function(x){return x.id===a.coord_id});
       return'<p style="margin:0 0 12px"><b style="color:var(--ac)">'+'★'.repeat(a.nota)+'</b><span style="opacity:.3">'+'★'.repeat(5-a.nota)+'</span> · '+esc(v?v.titulo:'Vaga')+'<br><span class="muted sm">'+esc([a.pontual===false?'chegou atrasado':'',a.postura===false?'postura a melhorar':'',a.uniforme===false?'uniforme errado':'',a.de_novo===false?'não chamaria de novo':a.de_novo?'chamaria de novo':''].filter(Boolean).join(' · '))+(co?' — por '+esc(co.nome.split(' ')[0]):'')+'</span>'+(a.comentario?'<br>'+esc(a.comentario):'')+(a.sugere_bloqueio?'<br><b style="color:#ff8a7a">Sugeriu bloqueio:</b> '+esc(a.motivo_bloqueio||''):'')+'</p>'}).join('')+'</div>'}
