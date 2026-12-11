@@ -376,6 +376,16 @@ fieldset{min-width:0}
 
 input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;display:block;box-sizing:border-box;min-height:52px;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
+
+.it-l .st.pro{background:linear-gradient(90deg,#ffc400,#ffdf6e);color:#0b0b0b;border-color:transparent;font-weight:800}
+.pm{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#ffc400,#ffdf6e);color:#0b0b0b}
+.sl-box{margin-top:16px;padding:16px;border:1.5px solid rgba(255,196,0,.35);border-radius:16px;background:rgba(255,196,0,.06);display:grid;gap:6px}
+.sl-box.on{background:linear-gradient(135deg,rgba(255,196,0,.22),rgba(255,196,0,.06));border-color:var(--ac)}
+.sl-box b{font-size:17px}.sl-box>span{color:var(--soft);font-size:14px;line-height:1.45}
+.sl-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.sl-box li{display:flex;align-items:center;gap:10px;font-size:15px}
+.sl-box li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #5a5a55;display:grid;place-content:center;font-style:normal;font-size:13px;font-weight:900}
+.sl-box li.ok i{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
 /* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
 .cmod{--ground:var(--bg)}
 .cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -599,6 +609,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       <div class="pf"><span class="av" id="pf-av"></span><div><h1 id="pf-nome"></h1><div class="cid" id="pf-cid"></div></div><div class="tr"><b id="pf-tr">0</b><span>Trabalhos</span></div></div>
       <div class="ok" id="pf-ok" role="status" hidden style="margin-top:16px"></div>
       <div id="pf-falta"></div>
+      <div id="pf-selo"></div>
       <h2 class="ttl">Meus ganhos</h2>
       <div class="ganhos" id="pf-ganhos"></div>
       <h2 class="ttl">Indique um amigo</h2>
@@ -706,7 +717,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210155430"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210211218"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1042,6 +1053,8 @@ function cartao(v){var n=dias(v);
 function nav(a){document.querySelectorAll('[data-nav]').forEach(function(x){if(x.dataset.nav===a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 function juntaFun(L){L=(L||[]).slice();return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' ou '+L[L.length-1]}
 function minhas(){return VG.filter(function(v){return MIN[v.id]}).sort(function(a,b){return MIN[b.id].created_at<MIN[a.id].created_at?-1:1})}
+function emPrio(v){return v&&v.prioridade_ate&&new Date(v.prioridade_ate).getTime()>Date.now()}
+function soPro(v){return emPrio(v)&&!(CAD&&CAD.selo_pro)}
 function preso(){return !CAD||(falta()&&!SOU_COORD)}
 function falta(){return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS.numero||!CAD.foto_path||!DADOS.pix_chave)}
 function incompleto(){return !CAD||falta()}
@@ -1071,7 +1084,7 @@ async function boasVindas(forca){if(!user||!CAD||BV_ABERTA||CAD.bloqueado)return
     if(a==='push'){b.disabled=true;b.textContent='Ativando…';var r2=await A.ativarPush(sb,user.id,'conta');A.reportaPush(sb,user.id).then(function(){pushInicio()});push=r2==='ok';negado=r2==='negado';render();
       if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
   A.ao(function(){inst=A.instalado();if(document.body.contains(w))render()});}
-var TERMOS_V='2.3',TERMOS_HTML=null;
+var TERMOS_V='2.4',TERMOS_HTML=null;
 function lerTermos(){var w=document.createElement('div');w.className='sheet';
   w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Termos de Uso"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Termos de Uso</b></div><div class="ct termos-app" id="tu-ct"><p class="muted">Carregando…</p></div><div style="padding:12px 16px 18px"><button class="btn" type="button" data-fecha style="width:100%">Fechar</button></div></div>';
   document.body.appendChild(w);w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))w.remove()});
@@ -1114,14 +1127,14 @@ $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisb
 function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto','ini-topo'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;if(CAD.bloqueio_auto&&CAD.bloqueado_ate){var dd=new Date(CAD.bloqueado_ate).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});$('ini-bloq-m').textContent='Você teve 3 faltas em 30 dias e, pelos Termos de Uso, ficou sem poder se candidatar por 6 meses. A conta volta a funcionar sozinha em '+dd+'. Se alguma falta foi registrada errado, fale com a gente.'}return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
   $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;$('ini-topo').hidden=!CAD;if(!CAD)return;
   var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
-  var todas=VG.filter(function(v){return aberta(v)&&!MIN[v.id]&&v._match}).sort(function(x,y){return(y._match-x._match)||String(y.created_at||'').localeCompare(String(x.created_at||''))||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
+  var todas=VG.filter(function(v){return aberta(v)&&!MIN[v.id]&&v._match&&!soPro(v)}).sort(function(x,y){return(y._match-x._match)||String(y.created_at||'').localeCompare(String(x.created_at||''))||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
   var temKm=CAD.lat!=null,FL=[['todas','Todas']];if(temKm)FL.push(['15','Até 15 km']);FL.push(['fds','Fim de semana']);
   if(!FL.some(function(f){return f[0]===FINI}))FINI='todas';
   function fds(v){return diasDe(v).some(function(s){var w=d0(s).getUTCDay();return w===0||w===6})}
   var p=todas.filter(function(v){return FINI==='funcao'?v._match:FINI==='15'?(v._km!=null&&v._km<=15):FINI==='fds'?fds(v):true});
   var hr=new Date().getHours(),nome=(CAD.nome||'').trim().split(/\s+/)[0]||'';
   $('ini-topo').hidden=false;$('ini-oi').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(nome?', '+nome:'');
-  var st=$('ini-st');if(falta()){st.textContent='● Complete seu perfil';st.className='st pend';st.setAttribute('role','link');st.onclick=function(){location.hash='#perfil/completar'}}else{st.textContent='● Perfil completo';st.className='st ok';st.onclick=null;st.removeAttribute('role')}
+  var st=$('ini-st');if(!falta()&&CAD.selo_pro){st.textContent='⭐ Profissional LISBON';st.className='st pro';st.onclick=function(){location.hash='#perfil'};st.setAttribute('role','link')}else if(falta()){st.textContent='● Complete seu perfil';st.className='st pend';st.setAttribute('role','link');st.onclick=function(){location.hash='#perfil/completar'}}else{st.textContent='● Perfil completo';st.className='st ok';st.onclick=null;st.removeAttribute('role')}
   var n=p.length,l2=FINI==='todas'?(p.some(function(v){return v._km!=null&&v._km<=25})?'perto de você':'na sua função'):FINI==='15'?'até 15 km':FINI==='fds'?'no fim de semana':'na sua função';
   $('ini-h').innerHTML=n?esc(n+(n===1?' vaga':' vagas'))+'<span>'+esc(l2)+'</span>':'Nenhuma vaga<span>'+esc(FINI==='todas'?'na sua função':l2)+'</span>';
   $('ini-f').innerHTML=todas.length?FL.map(function(f){return'<button type="button" data-fini="'+f[0]+'" aria-pressed="'+(f[0]===FINI)+'">'+esc(f[1])+'</button>'}).join(''):'';
@@ -1133,7 +1146,7 @@ function valorV(v){if(v.valor_diaria!=null&&v.valor_diaria!=='')return{v:brlS(+v
 function nova(v){return v.created_at&&(Date.now()-new Date(v.created_at).getTime())<48*36e5}
 function quando(v){var n=dias(v);return(salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):''))+(v.horario?' · '+v.horario:'')}
 function destaque(v){var r=valorV(v);
-  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+('<span class="vd-tl">'+(nova(v)?'<span class="nv">NOVA</span>':'')+(v._match===false?'<span class="of">Outra função</span>':'')+'</span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
+  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+('<span class="vd-tl">'+(nova(v)?'<span class="nv">NOVA</span>':'')+(v._match===false?'<span class="of">Outra função</span>':'')+(emPrio(v)?'<span class="pm">⭐ Primeira mão</span>':'')+'</span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
     '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+infoV(v)+
     '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+(totalV(v)&&totalV(v).n>1?'<em class="vd-tt">Total '+esc(brlS(totalV(v).t))+' · '+totalV(v).n+' dias</em>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">Candidatar</span></div></a>'}
 function pagoEm(v){if(!v.data_pagamento)return'';var d=d0(v.data_pagamento);return['dom','seg','ter','qua','qui','sex','sáb'][d.getUTCDay()]+', '+dBr(v.data_pagamento).slice(0,5)}
@@ -1145,7 +1158,7 @@ function infoV(v){var n=dias(v),it=[];
   if(v.uniforme)it.push(['Uniforme',v.uniforme]);
   return'<dl class="vd-inf">'+it.map(function(x){return'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>'}
 function linhaVaga(v){var r=valorV(v);
-  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+'</b><span>'+esc((salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio))+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
+  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+(emPrio(v)?' <span class="pm">⭐ Primeira mão</span>':'')+'</b><span>'+esc((salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio))+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
 function telaCoord(sub){if(!SOU_COORD){if(COORD_CHK){history.replaceState(null,'',location.pathname+'#inicio');return telaInicio()}nav('inicio');sec('s-coord');$('coord-main').innerHTML='<p class="muted">Carregando…</p>';return}
   nav('coord');sec('s-coord');if(!COORD)COORD=window.LisbonCoord({sb:sb,main:$('coord-main'),P:'coord/',home:'#coord',toast:toast,nome:(CAD&&CAD.nome)||''});COORD.rota(sub)}
 function telaJobs(){nav('jobs');sec('s-jobs');var m=minhas();
@@ -1166,6 +1179,7 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   if(v.data_pagamento){var dp=d0(v.data_pagamento);h+='<div class="sec"><h2 class="h">Data de pagamento</h2><p class="txt">'+dBr(v.data_pagamento)+' ('+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][dp.getUTCDay()]+')</p></div>'}
   h+='<div class="cta">';
   if(CAD&&CAD.bloqueado)h+='<div class="estado muted">Sua conta está bloqueada. Fale com a LISBON pelo WhatsApp.</div>';
+  else if(!m&&aberta(v)&&soPro(v))h+='<div class="estado"><b>⭐ Vaga em primeira mão para Profissionais LISBON</b><br><span class="muted">Libera para todos às '+new Date(v.prioridade_ate).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})+'. Quer receber as vagas antes? Veja como ganhar o selo no seu Perfil.</span></div>';
   else if(!m&&aberta(v)&&!v._match)h+='<div class="estado"><b>Esta vaga é só para quem faz '+esc(juntaFun(v.funcoes))+'.</b><br><span class="muted">Se você também faz essa função, marque no seu perfil para poder se candidatar.</span></div><a class="btn out" href="#perfil/interesses">Marcar funções no perfil</a>';
   else if(incompleto())h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
   else if(!m)h+=aberta(v)?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">'+(v.status==='Aberta'?'Este trabalho já aconteceu.':'Esta vaga foi encerrada.')+'</div>';
@@ -1204,7 +1218,14 @@ function pontoNotif(){var s=visto();$('notif-dot').hidden=!CAD||!eventos().some(
 function telaNotif(){nav('notif');sec('s-notif');estadoPush();var s=visto(),ev=eventos();
   $('notif-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para receber avisos de vagas.</div>':ev.length?ev.map(function(e){return'<a class="nt'+(e.t>s?' novo':'')+'" href="'+(e.v?'#vaga/'+esc(e.v):'#notif')+'"><span class="ico">'+e.ico+'</span><span class="nt-c"><b>'+esc(e.tit)+'</b><span class="nt-t">'+esc(e.txt)+'</span><small>'+esc(new Date(e.t).toLocaleDateString('pt-BR'))+'</small></span></a>'}).join(''):'<div class="vazio">Nenhuma notificação ainda. Quando sair uma vaga para o seu perfil ou a LISBON responder sua candidatura, aparece aqui.</div>';
   try{localStorage.setItem('lisbon_nt_'+user.id,new Date().toISOString())}catch(e){}$('notif-dot').hidden=true;}
-function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
+function seloBox(){var b=$('pf-selo');if(!b)return;if(!CAD){b.innerHTML='';return}
+  if(CAD.selo_pro){b.innerHTML='<div class="sl-box on"><b>⭐ Você é Profissional LISBON</b><span>Você recebe as vagas 30 minutos antes de todo mundo. Continue sem faltas e com nota alta para manter o selo.</span></div>';return}
+  b.innerHTML='<div class="sl-box"><b>⭐ Ganhe o selo Profissional LISBON</b><span>Quem tem o selo recebe as vagas em primeira mão, 30 minutos antes de todo mundo.</span><ul id="sl-l"><li class="muted">Carregando…</li></ul></div>';
+  try{sb.rpc('meu_selo').then(function(r){var d=r&&r.data&&r.data[0];var l=$('sl-l');if(!l)return;if(!d){l.innerHTML='';return}
+    function it(ok,t){return'<li class="'+(ok?'ok':'')+'"><i>'+(ok?'✓':'')+'</i>'+t+'</li>'}
+    var nt=d.avaliacoes?String(d.nota).replace('.',','):null;
+    l.innerHTML=it(d.trabalhos>=3,'Fazer 3 trabalhos <span class="muted">('+Math.min(d.trabalhos,3)+' de 3)</span>')+it(d.faltas_6m===0,'Nenhuma falta nos últimos 6 meses'+(d.faltas_6m?' <span class="muted">('+d.faltas_6m+(d.faltas_6m===1?' falta)':' faltas)')+'</span>':''))+it(d.avaliacoes>0&&d.nota>=4.5,'Nota 4,5 ou mais <span class="muted">('+(nt?'sua nota: '+nt:'ainda sem avaliação')+')</span>')},function(){})}catch(x){}}
+function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');seloBox();avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
   $('pf-cid').innerHTML='<svg class="ic"><use href="#i-pin"/></svg>'+esc(CAD.cidade||'');
   $('pf-tr').textContent=Object.keys(MIN).filter(function(k){return MIN[k].status==='Selecionado'&&MIN[k].compareceu!==false}).length;$('pf-email').textContent='Conta: '+user.email;
   $('pf-falta').innerHTML=falta()?'<div class="alerta" style="margin-top:16px"><b>Falta pouco para se candidatar</b><span class="muted">Complete documentos, foto e Pix. O que você já preencheu fica salvo.</span><a class="btn" href="#perfil/completar">Completar agora</a></div>':'';

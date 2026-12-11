@@ -373,6 +373,16 @@ fieldset{min-width:0}
 
 input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;display:block;box-sizing:border-box;min-height:52px;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
+
+.it-l .st.pro{background:linear-gradient(90deg,#ffc400,#ffdf6e);color:#0b0b0b;border-color:transparent;font-weight:800}
+.pm{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#ffc400,#ffdf6e);color:#0b0b0b}
+.sl-box{margin-top:16px;padding:16px;border:1.5px solid rgba(255,196,0,.35);border-radius:16px;background:rgba(255,196,0,.06);display:grid;gap:6px}
+.sl-box.on{background:linear-gradient(135deg,rgba(255,196,0,.22),rgba(255,196,0,.06));border-color:var(--ac)}
+.sl-box b{font-size:17px}.sl-box>span{color:var(--soft);font-size:14px;line-height:1.45}
+.sl-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.sl-box li{display:flex;align-items:center;gap:10px;font-size:15px}
+.sl-box li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #5a5a55;display:grid;place-content:center;font-style:normal;font-size:13px;font-weight:900}
+.sl-box li.ok i{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -806,6 +816,8 @@ fieldset{min-width:0}
 .vg-co{margin-top:10px;display:grid;gap:8px}.vg-co-l{display:flex;flex-wrap:wrap;gap:8px}.vg-cb{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1.5px solid var(--line);border-radius:999px;background:#121211;font-size:15px;color:inherit}.vg-cb[aria-pressed="true"]{border-color:var(--ac);background:rgba(255,196,0,.12);font-weight:700}.vg-cf{width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-content:center;background:#222;font-size:13px}.vg-cf img{width:100%;height:100%;object-fit:cover}
 
 .uni-p{display:grid;gap:10px;margin-top:10px}.uni-g>span{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a8a84;margin-bottom:6px}.uni-g>div{display:flex;flex-wrap:wrap;gap:6px}.uni-g button{border:1.5px solid var(--line);background:#121211;border-radius:999px;padding:7px 12px;font-size:14px;color:inherit}.uni-g button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b;font-weight:700}
+
+.selo.pro{background:linear-gradient(90deg,#ffc400,#ffdf6e);color:#0b0b0b;border-color:transparent;font-weight:800}.tg.pro{background:rgba(255,196,0,.16);color:var(--ac);font-weight:700}
 </style>
 </head>
 <body class="adm">
@@ -913,6 +925,7 @@ fieldset{min-width:0}
       <div class="row2"><input id="f-local" type="text" placeholder="CEP ou endereço"><select id="f-raio" aria-label="Distância"><option value="">Qualquer distância</option><option value="5">Até 5 km</option><option value="10">Até 10 km</option><option value="20">Até 20 km</option><option value="50">Até 50 km</option></select></div>
       <p class="muted sm" id="f-local-info"></p></div>
     <div class="row2">
+      <div><label class="l" for="f-pro">Selo</label><select id="f-pro"><option value="">Todos</option><option value="1">⭐ Só Profissionais LISBON</option></select></div>
       <div><label class="l" for="f-ativo">Uso do app</label><select id="f-ativo"><option value="">Todos</option><option value="2">Usou hoje ou ontem</option><option value="7">Usou nos últimos 7 dias</option><option value="30">Usou nos últimos 30 dias</option><option value="parado">Parado há mais de 30 dias</option></select></div>
       <div><label class="l" for="f-funcao">Função</label><select id="f-funcao"><option value="">Todas</option><option>Carregador</option><option>Staff de apoio</option><option>Limpeza</option><option>Montagem de produtos</option><option>Manuseio de produtos e brindes</option><option>Repositor</option><option>Auxiliar de estoque</option><option>Recepcionista</option><option>Promotor(a)</option><option>Promotor(a) de merchandising</option><option>Panfletagem</option><option>Mascote</option><option>Recreador(a)</option><option>Supervisor de equipe</option><option>Segurança</option><option>Bombeiro civil</option><option>Videomaker ou fotógrafo</option><option>Promotor(a) bilíngue</option><option>Promotor(a) trilíngue</option><option>Tradutor(a) de inglês</option><option>Tradutor(a) de espanhol</option><option>Tradutor(a) de alemão</option><option>Tradutor(a) de francês</option><option>Tradutor(a) de árabe</option><option>Tradutor(a) de chinês</option><option>Tradutor(a) de coreano</option><option>Produtor(a)</option><option>Coordenador(a)</option><option>Líder de carregadores</option></select></div>
       <div><label class="l" for="f-cidade">Cidade</label><select id="f-cidade"><option value="">Todas</option></select></div>
@@ -953,6 +966,7 @@ fieldset{min-width:0}
     <div class="avisos" id="vg-avisos"><b>Como avisar os profissionais desta vaga</b>
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
       <label class="ck"><input type="checkbox" id="vg-mail"> Também por e-mail <span class="muted" id="vg-n-mail"></span></label>
+      <label class="ck"><input type="checkbox" id="vg-prio" checked> ⭐ Profissionais LISBON recebem 30 minutos antes <span class="muted" id="vg-n-pro"></span></label>
       <p class="muted sm" id="vg-cota" style="margin:0"></p></div>
     <div class="alvo" id="vg-alvo"><b>Quem recebe o aviso</b>
       <div><span class="l">Gênero</span><div class="seg3" id="vg-gen"><button type="button" data-g="" aria-pressed="true">Todos</button><button type="button" data-g="Masculino" aria-pressed="false">Só homens</button><button type="button" data-g="Feminino" aria-pressed="false">Só mulheres</button></div></div>
@@ -965,7 +979,7 @@ fieldset{min-width:0}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210155430"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210211218"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1053,8 +1067,8 @@ var STATUS=['Novo','Avaliado','Na equipe','Inativo'], SC=['Interessado','Selecio
 var AV={}, todos=[], fotos={}, VAGAS=[], INT={}, sel=new Set(), selModo=false, LOCAL=null, segV='Aberta', usuario='';
 var COORD={}, VCOORD={}, AVC=[], OCOR=[];
 var VPRIV={}, PRES={}, HIST={}, OKPAG=new Set(), PIXK={}, VVIST={}, RECADOS=[], FAZMINI=[], mesFin='';
-var F={q:'',ativo:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',exp:'',cidade:'',curso:'',raio:'',ordem:'recentes'};
-var NOMEF={ativo:'Uso do app',funcao:'Função',regiao:'Região',disp:'Disponibilidade',idioma:'Idioma',genero:'Gênero',uni:'Camiseta',veic:'Veículo',foto:'Foto',wa:'Avisos',exp:'Experiência',cidade:'Cidade',curso:'Curso',raio:'Distância'};
+var F={q:'',pro:'',ativo:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',exp:'',cidade:'',curso:'',raio:'',ordem:'recentes'};
+var NOMEF={pro:'Selo',ativo:'Uso do app',funcao:'Função',regiao:'Região',disp:'Disponibilidade',idioma:'Idioma',genero:'Gênero',uni:'Camiseta',veic:'Veículo',foto:'Foto',wa:'Avisos',exp:'Experiência',cidade:'Cidade',curso:'Curso',raio:'Distância'};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function view(id){['v-carregando','v-login','v-app'].forEach(function(v){$(v).hidden=v!==id})}
@@ -1166,7 +1180,7 @@ function hoje(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+
 function calcHist(){HIST={};var h=hoje();VAGAS.forEach(function(v){var fim=v.data_fim||v.data_inicio;(INT[v.id]||[]).forEach(function(i){if(i.status!=='Selecionado')return;
   var x=HIST[i.candidato_id]=HIST[i.candidato_id]||{t:0,f:0,rec:0};if(i.compareceu===false)x.f++;else if(fim<h||i.compareceu===true)x.t++;if(i.pago&&i.valor!=null)x.rec+= +i.valor})});calcNota()}
 function selo(cid){var x=HIST[cid];if(!x||!x.t)return'';var md=mediaNota(cid);return(x.t>=2&&!(md?md.f:x.f)&&(!md||md.m>=4))?'conf':'exp'}
-function seloHtml(cid){var s=selo(cid),x=Object.assign({},HIST[cid]||{});if(NOTA[cid])x.f=NOTA[cid].f;return(s==='conf'?'<span class="selo">✔ Confiável</span>':s==='exp'?'<span class="tg exp">'+x.t+(x.t===1?' trabalho':' trabalhos')+'</span>':'')+(x.f?'<span class="tg falta">'+x.f+(x.f===1?' falta':' faltas')+'</span>':'')}
+function seloHtml(cid){var s=selo(cid),x=Object.assign({},HIST[cid]||{}),cc=todos.find(function(o){return o.id===cid});if(NOTA[cid])x.f=NOTA[cid].f;return(cc&&cc.selo_pro?'<span class="selo pro">⭐ Profissional LISBON</span> ':'')+(s==='conf'?'<span class="selo">✔ Confiável</span>':s==='exp'?'<span class="tg exp">'+x.t+(x.t===1?' trabalho':' trabalhos')+'</span>':'')+(x.f?'<span class="tg falta">'+x.f+(x.f===1?' falta':' faltas')+'</span>':'')}
 function rankSelo(cid){var s=selo(cid);return s==='conf'?0:s==='exp'?1:2}
 function pendentes(){return VAGAS.filter(function(v){return v.status==='Aberta'&&(INT[v.id]||[]).some(function(c){return c.status==='Interessado'})})}
 
@@ -1238,6 +1252,7 @@ function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
     if(F.idioma&&!((c.idiomas_nivel||{})[F.idioma]||(c.idiomas||[]).indexOf(F.idioma)>=0))return false;
     if(F.genero&&c.genero!==F.genero)return false;if(F.veic&&!c.veiculo_proprio)return false;if(F.wa&&!c.aceite_whatsapp)return false;
     if(F.exp==='ja'&&!selo(c.id))return false;if(F.exp==='conf'&&selo(c.id)!=='conf')return false;if(F.exp==='nunca'&&selo(c.id))return false;
+    if(F.pro&&!c.selo_pro)return false;
     if(F.ativo){var dA=diasAcesso(c);if(F.ativo==='parado'?(dA!=null&&dA<30):(dA==null||dA>=+F.ativo))return false}
     if(F.foto==='1'&&!c.foto_path)return false;if(F.foto==='0'&&c.foto_path)return false;return true;});
   l.forEach(function(c){c._km=(LOCAL&&c.lat!=null)?G.km(LOCAL,c):null});
@@ -1250,7 +1265,7 @@ function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
   return l;}
 function cardCand(c){var on=sel.has(c.id);
   return'<div class="cand'+(on?' on':'')+'" data-id="'+esc(c.id)+'" role="button" tabindex="0">'+(selModo?'<span class="ckb">'+(on?'✓':'')+'</span>':'')+'<div class="ft">'+foto(c)+'</div><div class="bd"><div class="nm">'+esc(c.nome)+'</div>'+
-    '<div class="lc">'+(diasAcesso(c)!=null&&diasAcesso(c)<2?'<span class="tg vs-ok">● no app '+(vistoTxt(c)==='Ontem'?'ontem':'hoje')+'</span> ':'')+(c._km!=null?'<span class="tg km">'+fmtKm(c._km)+'</span> ':'')+esc([c.bairro,c.regiao].filter(Boolean).join(' · '))+'</div>'+
+    '<div class="lc">'+(c.selo_pro?'<span class="tg pro">⭐ Profissional</span> ':'')+(diasAcesso(c)!=null&&diasAcesso(c)<2?'<span class="tg vs-ok">● no app '+(vistoTxt(c)==='Ontem'?'ontem':'hoje')+'</span> ':'')+(c._km!=null?'<span class="tg km">'+fmtKm(c._km)+'</span> ':'')+esc([c.bairro,c.regiao].filter(Boolean).join(' · '))+'</div>'+
     '<div class="fn">'+(c.bloqueado?'<span class="st st-bloq">🚫 Bloqueado</span>':'')+'<span class="st st-'+esc(c.status)+'">'+esc(c.status)+'</span>'+seloHtml(c.id)+((c.cursos||[]).length?'<span class="tg" title="'+esc(c.cursos.join(', '))+'">🎓 '+esc(c.cursos[0])+(c.cursos.length>1?' +'+(c.cursos.length-1):'')+'</span>':'')+notaHtml(c.id)+(c.funcoes||[]).slice(0,2).map(function(f){return'<span class="tg">'+esc(f)+'</span>'}).join('')+((c.funcoes||[]).length>2?'<span class="tg">+'+(c.funcoes.length-2)+'</span>':'')+'</div></div>'+
     (selModo?'':'<a class="wa" href="'+esc(wa(c))+'" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(c.nome)+'"><svg><use href="#i-wa"/></svg></a>')+'</div>';}
 function telaCand(){sec('s-candidatos');
@@ -1284,7 +1299,7 @@ $('bulk-x').addEventListener('click',function(){selModo=false;sel.clear();telaCa
 
 $('b-filtros').addEventListener('click',function(){var h=folha('Filtros',$('tpl-filtros').content.cloneNode(true)),ct=h.ct,q=function(s){return ct.querySelector(s)};
   var sc=q('#f-cidade');porCidade().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).forEach(function(x){var o=document.createElement('option');o.value=x.nome;o.textContent=x.nome+' ('+x.n+')';sc.appendChild(o)});
-  var map={ativo:'#f-ativo',curso:'#f-curso',cidade:'#f-cidade',funcao:'#f-funcao',regiao:'#f-regiao',disp:'#f-disp',idioma:'#f-idioma',genero:'#f-genero',uni:'#f-uni',veic:'#f-veic',foto:'#f-foto',wa:'#f-wa',exp:'#f-exp',raio:'#f-raio',ordem:'#f-ordem'};
+  var map={pro:'#f-pro',ativo:'#f-ativo',curso:'#f-curso',cidade:'#f-cidade',funcao:'#f-funcao',regiao:'#f-regiao',disp:'#f-disp',idioma:'#f-idioma',genero:'#f-genero',uni:'#f-uni',veic:'#f-veic',foto:'#f-foto',wa:'#f-wa',exp:'#f-exp',raio:'#f-raio',ordem:'#f-ordem'};
   Object.keys(map).forEach(function(k){q(map[k]).value=F[k]});var novoLocal=LOCAL;if(LOCAL){q('#f-local').value=LOCAL.nome;q('#f-local-info').textContent='✓ '+LOCAL.nome}
   q('[data-limpa]').addEventListener('click',function(){Object.keys(map).forEach(function(k){q(map[k]).value=k==='ordem'?'recentes':''});q('#f-local').value='';q('#f-local-info').textContent='';novoLocal=null});
   q('[data-aplica]').addEventListener('click',async function(){var t=q('#f-local').value.trim();
@@ -1464,6 +1479,7 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
     var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,dias:null,valor_diaria:numBR(q('#vg-vd').value),horario:q('#vg-hor').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,
       remuneracao:q('#vg-rem').value.trim()||null,data_pagamento:q('#vg-pag').value||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,
       cep:LOC?LOC.cep:null,cidade:LOC?LOC.cidade:null,lat:LOC?LOC.lat:null,lng:LOC?LOC.lng:null};
+    if(!(v&&!dup))row.prioridade_ate=q('#vg-prio').checked&&todos.some(function(c){return c.selo_pro})?new Date(Date.now()+30*60000).toISOString():null;
     if(DM==='esc'){var LD=CAL.get();if(!LD.length)return e.textContent='Escolha os dias de trabalho no calendário.';row.data_inicio=LD[0];row.data_fim=LD.length>1?LD[LD.length-1]:null;row.dias=LD.length>1&&!consecutivos(LD)?LD:null}
     if(q('#vg-vd').value.trim()&&row.valor_diaria==null)return e.textContent='O valor por dia não está certo. Use só números, ex.: 170 ou 170,50.';
     if(!row.remuneracao&&row.valor_diaria!=null)row.remuneracao=brlS(row.valor_diaria)+' por dia';else if(row.remuneracao&&row.valor_diaria!=null&&!/R\$|\d/.test(row.remuneracao))row.remuneracao=brlS(row.valor_diaria)+' por dia · '+row.remuneracao;
@@ -1478,7 +1494,7 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
     var vid=nova?r.data.id:v.id;if(CSEL!==(VCOORD[vid]||null)){var rc=CSEL?await sb.from('vaga_coord').upsert({vaga_id:vid,coord_id:CSEL}):(VCOORD[vid]?await sb.from('vaga_coord').delete().eq('vaga_id',vid):{error:null});if(rc.error)toast('A vaga foi salva, mas não consegui definir o coordenador');else if(CSEL)VCOORD[vid]=CSEL;else delete VCOORD[vid]}if(pv.endereco||pv.contato||VPRIV[vid]){var r4=await sb.from('vagas_privado').upsert(Object.assign({vaga_id:vid,updated_at:new Date().toISOString()},pv));if(r4.error)toast('A vaga foi salva, mas não consegui salvar o endereço completo')}
     b.disabled=false;if(nova){var em=q('#vg-mail').checked;try{localStorage.setItem('lisbon_vg_mail',em?'1':'0')}catch(x){}window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:vid,email:em})}
     w.fecha();toast(v&&!dup?'Vaga atualizada':'Vaga publicada');await carrega();});
-  var novaV=!(v&&!dup);q('#vg-avisos').hidden=!novaV;var mp='1';try{mp=localStorage.getItem('lisbon_vg_mail')||'1'}catch(x){}q('#vg-mail').checked=mp==='1';
+  var novaV=!(v&&!dup);q('#vg-avisos').hidden=!novaV;var nPro=todos.filter(function(c){return c.selo_pro&&!c.bloqueado}).length;q('#vg-n-pro').textContent=nPro?'('+nPro+(nPro===1?' pessoa tem o selo)':' pessoas têm o selo)'):'(ninguém tem o selo ainda: todos recebem juntos)';var mp='1';try{mp=localStorage.getItem('lisbon_vg_mail')||'1'}catch(x){}q('#vg-mail').checked=mp==='1';
   if(novaV)sb.rpc('contagem_avisos').then(function(r){var d=r.data;if(!d)return;q('#vg-n-push').textContent='· '+d.push+(d.push===1?' pessoa ativou':' pessoas ativaram');q('#vg-n-mail').textContent='· '+d.email+(d.email===1?' pessoa aceita':' pessoas aceitam');
     q('#vg-cota').textContent='E-mails usados hoje: '+d.emails_hoje+' de 250. Vão só para quem tem a função da vaga e mora até 60 km. Desmarque o e-mail para economizar o limite.'});
   var cidsBox=q('#vg-cids');porCidade().sort(function(a,b){return b.n-a.n||a.nome.localeCompare(b.nome,'pt')}).forEach(function(x){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" name="vc"><span></span>';l.querySelector('input').value=x.nome;l.querySelector('span').textContent=x.nome+' ('+x.n+')';cidsBox.appendChild(l)});
@@ -1548,7 +1564,7 @@ function grupoDe(s){return s==='Selecionado'?'sel':s==='Interessado'?'int':s==='
 function diasV(v){return diasDe(v).length}
 function listaVaga(v){var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null;
   return(INT[v.id]||[]).map(function(i){var c=todos.find(function(x){return x.id===i.candidato_id});return{i:i,c:c,km:(c&&loc&&c.lat!=null)?G.km(loc,c):null}}).filter(function(x){return x.c})
-    .sort(function(a,b){return(notaRank(b.c.id)-notaRank(a.c.id))||((a.km==null?1e9:a.km)-(b.km==null?1e9:b.km))})}
+    .sort(function(a,b){return((b.c.selo_pro?1:0)-(a.c.selo_pro?1:0))||(notaRank(b.c.id)-notaRank(a.c.id))||((a.km==null?1e9:a.km)-(b.km==null?1e9:b.km))})}
 function faltouVaga(v,i){if(i.compareceu===false)return true;var d=PRES[v.id+'|'+i.candidato_id];if(!d)return false;var k=Object.keys(d);return k.length>0&&k.every(function(z){return d[z].faltou&&!d[z].chegou_em})&&k.length>=diasVaga(v).length}
 function diasVaga(v){return diasDe(v)}
 function nAprov(v){return(INT[v.id]||[]).filter(function(i){return i.status==='Selecionado'&&!faltouVaga(v,i)}).length}
