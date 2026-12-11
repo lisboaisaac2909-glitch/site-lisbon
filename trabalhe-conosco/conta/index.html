@@ -306,8 +306,15 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .coord-l{border-color:var(--ac)!important;margin-bottom:14px}.coord-l em{font-size:15px!important;font-family:var(--ft)!important}
 
-.com-coord .nav{grid-template-columns:repeat(5,1fr)}
-@media(max-width:400px){.com-coord .nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+.com-coord .nav,.com-dir .nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+@media(max-width:400px){.com-coord .nav a,.com-dir .nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+.com-coord.com-dir .nav a{font-size:11px;padding-left:1px;padding-right:1px}
+.com-coord.com-dir .nav a svg{width:22px;height:22px}
+@media(min-width:980px){.com-coord .nav,.com-dir .nav{grid-auto-flow:row;grid-auto-columns:auto}.com-coord.com-dir .nav a{font-size:16px}}
+#dir-frame{display:block;width:100%;border:0;background:#0b0b0b}
+.em-dir main.app{padding:0!important;max-width:none!important}
+.em-dir main.app>#s-dir{max-width:none!important}
+.em-dir{overflow:hidden}
 
 #ini-push .pp{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink)}
 
@@ -463,6 +470,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7zm2-2h2v-7h10v7h2v-9.1l-7-4.6-7 4.6z"/></symbol>
   <symbol id="i-coord" viewBox="0 0 24 24"><path d="M9 2h6v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm0 4H7v14h10V6h-2v1H9zm1.6 10.4L8 13.8l1.4-1.4 1.2 1.2 4-4 1.4 1.4z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></symbol>
   <symbol id="i-job" viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9zM2 13.5h8V15h4v-1.5h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
@@ -578,7 +586,6 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       <div id="ini-termo" class="alerta" hidden><b>📄 Atualizamos os termos do app</b><span class="muted">Para continuar se candidatando às vagas, leia e aceite a autorização de verificação de documentos.</span><button class="btn" type="button" data-termo>Ler e aceitar</button></div>
       <div id="ini-alerta" class="alerta" hidden><b>Complete seu perfil</b><span class="muted">Para ver as vagas e se candidatar, preencha seus dados. Leva uns 3 minutos.</span><a class="btn" href="#perfil/completar">Completar meu perfil</a></div>
       <div class="alerta" id="ini-bloq" hidden style="border-color:rgba(255,107,91,.5);background:rgba(255,107,91,.08)"><b style="color:var(--red)">Sua conta está bloqueada</b><span class="muted" id="ini-bloq-m">No momento você não pode se candidatar às vagas da LISBON. Se acha que houve um engano, fale com a gente.</span><a class="btn" href="https://api.whatsapp.com/send?phone=5511961941858" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
-<a class="dir-box" id="ini-dir" href="/painel/" hidden><b>🗂️ Você é da Diretoria da LISBON</b><span>Toque para abrir o painel de gestão: vagas, equipes, candidatos e pagamentos.</span></a>
       <div class="alerta" id="ini-push" hidden></div>
       <div class="alerta inst" id="ini-inst" hidden><b>Instale o app da LISBON</b><span class="muted">Abra as vagas direto da tela do seu celular, como um aplicativo.</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-instala>Instalar</button><button class="btn dark" type="button" id="inst-nao" style="max-width:130px">Agora não</button></div></div>
       <div class="sec" id="ini-cand" hidden><h2 class="h">Minhas candidaturas</h2><div class="jobs" id="ini-cand-l"></div><a class="btn dark mais" href="#jobs">Ver todas as candidaturas</a></div>
@@ -605,6 +612,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     </section>
 
     <!-- coordenação -->
+    <section id="s-dir" hidden><div id="dir-main"></div></section>
     <section id="s-coord" class="cmod" hidden><div id="coord-main" class="wrap-c" style="padding:0;max-width:none"></div></section>
 
     <!-- perfil -->
@@ -613,7 +621,6 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       <div class="ok" id="pf-ok" role="status" hidden style="margin-top:16px"></div>
       <div id="pf-falta"></div>
       <div id="pf-selo"></div>
-      <a class="dir-box" id="pf-dir" href="/painel/" hidden><b>🗂️ Você é da Diretoria da LISBON</b><span>Toque para abrir o painel de gestão: vagas, equipes, candidatos e pagamentos.</span></a>
       <h2 class="ttl">Meus ganhos</h2>
       <div class="ganhos" id="pf-ganhos"></div>
       <h2 class="ttl">Indique um amigo</h2>
@@ -645,6 +652,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <div id="ed-passo" class="passo" hidden><div class="passo-t"><span id="ed-passo-n"></span><span id="ed-passo-nome"></span></div><div class="passo-barra"><i id="ed-passo-i"></i></div></div>
         <h2 id="ed-titulo">Meu perfil</h2>
         <p class="muted" id="ed-intro" hidden style="margin:-8px 0 0">São só 2 passos rápidos para você já ver as vagas. Documentos, foto e Pix você completa depois, antes de se candidatar.</p>
+        <a class="dir-box" id="ed-dir" href="#dir" hidden><b>🗂️ Você é da Diretoria da LISBON</b><span>Não precisa terminar este cadastro para gerenciar. Toque para abrir a aba Diretoria.</span></a>
         <div id="ed-aviso" class="alerta" hidden style="margin:0"><b>Falta pouco para liberar as vagas</b><span class="muted">Complete os documentos, a foto e o Pix para ver as vagas e se candidatar. O que você já preencheu fica salvo.</span></div>
 
         <div data-sec="foto">
@@ -717,11 +725,12 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     <a href="#jobs" data-nav="jobs"><svg><use href="#i-job"/></svg>Trabalhos</a>
     <a href="#notif" data-nav="notif"><svg><use href="#i-bell"/></svg>Avisos<span class="dot" id="notif-dot" hidden></span></a>
     <a href="#coord" data-nav="coord" id="nav-coord" hidden><svg><use href="#i-coord"/></svg>Coordenar</a>
+    <a href="#dir" data-nav="dir" id="nav-dir" hidden><svg><use href="#i-dir"/></svg>Diretoria</a>
     <a href="#perfil" data-nav="perfil"><svg><use href="#i-user"/></svg>Perfil</a>
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210220820"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210222914"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -751,7 +760,7 @@ var reg=null;
 var verVista='';
 function checaVersao(){if(!window.LISBON_VER||!window.fetch)return;fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.v||j.v===window.LISBON_VER||j.v<window.LISBON_VER||j.v===verVista)return;verVista=j.v;
-  var ir=function(){location.replace(location.pathname+'?v='+j.v+location.hash)};
+  var ir=function(){var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash)};
   var ocupado=document.querySelector('.sheet')||document.body.classList.contains('travado')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   var tentou='';try{tentou=sessionStorage.getItem('lisbon_ver_tentou')||''}catch(e){}
   if(!ocupado&&tentou!==j.v){try{sessionStorage.setItem('lisbon_ver_tentou',j.v)}catch(e){}return ir()}
@@ -921,11 +930,11 @@ var AQUI=location.origin+'/trabalhe-conosco/conta/';
 try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
 var RASC=null,INDICADOS=null,TROCAR=false;
 var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-app'];
-var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar','s-coord'];var COORD=null,SOU_COORD=false,COORD_CHK=false;
+var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar','s-coord','s-dir'];var COORD=null,SOU_COORD=false,COORD_CHK=false,SOU_DIR=false,DIR_CHK=false;
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
 
 function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id})}
-function sec(id){SECS.forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function sec(id){SECS.forEach(function(s){$(s).hidden=s!==id});document.body.classList.toggle('em-dir',id==='s-dir');window.scrollTo(0,0)}
 function msg(t){$('msg-txt').textContent=t;view('v-msg')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){x.hidden=true},2600)}
@@ -985,7 +994,7 @@ function avatar(el){el.innerHTML=fotoUrl?'<img src="'+esc(fotoUrl)+'" alt="">':e
 function topo(){avatar($('top-av'));$('top-nm').textContent=CAD&&CAD.nome?'Olá, '+CAD.nome.trim().split(/\s+/)[0]:'Olá!'}
 
 /* ---------- dados ---------- */
-async function entrou(session){try{sb.rpc('sou_gestor').then(function(r){var d=!!(r&&r.data===true);['ini-dir','pf-dir'].forEach(function(x){var e=$(x);if(e)e.hidden=!d})},function(){})}catch(x){}sb.rpc('sou_coordenador').then(function(r){SOU_COORD=!!(r&&r.data===true);COORD_CHK=true;var e=$('ini-coord');if(e)e.hidden=!SOU_COORD;$('nav-coord').hidden=!SOU_COORD;document.body.classList.toggle('com-coord',SOU_COORD);if(/^#coord/.test(location.hash))rota()}).catch(function(){});
+async function entrou(session){try{sb.rpc('sou_gestor').then(function(r){SOU_DIR=!!(r&&r.data===true);DIR_CHK=true;var e=$('ed-dir');if(e)e.hidden=!SOU_DIR;$('nav-dir').hidden=!SOU_DIR;document.body.classList.toggle('com-dir',SOU_DIR);if(/^#dir/.test(location.hash))rota()},function(){DIR_CHK=true})}catch(x){}sb.rpc('sou_coordenador').then(function(r){SOU_COORD=!!(r&&r.data===true);COORD_CHK=true;var e=$('ini-coord');if(e)e.hidden=!SOU_COORD;$('nav-coord').hidden=!SOU_COORD;document.body.classList.toggle('com-coord',SOU_COORD);if(/^#coord/.test(location.hash))rota()}).catch(function(){});
   user=session.user;TROCAR=!!(user.user_metadata&&user.user_metadata.trocar_senha);
   var interno=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
   INTERNO=!!interno.data;if(INTERNO){view('v-interno');return}
@@ -1163,6 +1172,10 @@ function infoV(v){var n=dias(v),it=[];
   return'<dl class="vd-inf">'+it.map(function(x){return'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>'}
 function linhaVaga(v){var r=valorV(v);
   return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+(emPrio(v)?' <span class="pmao">⭐ Primeira mão</span>':'')+'</b><span>'+esc((salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio))+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
+function dirAltura(){var f=$('dir-frame');if(!f)return;var tp=document.querySelector('.top'),nv=document.querySelector('.nav'),y=tp?tp.getBoundingClientRect().bottom:0,nb=0;if(nv&&!document.body.classList.contains('travado')){var r=nv.getBoundingClientRect();if(r.top>innerHeight/2)nb=r.height}f.style.height=Math.max(320,innerHeight-y-nb)+'px'}
+window.addEventListener('resize',dirAltura);
+function telaDir(){if(!SOU_DIR){if(DIR_CHK){history.replaceState(null,'',location.pathname+'#inicio');return telaInicio()}nav('inicio');sec('s-dir');$('dir-main').innerHTML='<p class="muted" style="padding:24px 16px">Carregando…</p>';return}
+  nav('dir');sec('s-dir');document.body.classList.add('em-dir');if(!$('dir-frame')){$('dir-main').innerHTML='<iframe id="dir-frame" title="Diretoria" src="/painel/?embed=1#inicio"></iframe>'}dirAltura();setTimeout(dirAltura,300)}
 function telaCoord(sub){if(!SOU_COORD){if(COORD_CHK){history.replaceState(null,'',location.pathname+'#inicio');return telaInicio()}nav('inicio');sec('s-coord');$('coord-main').innerHTML='<p class="muted">Carregando…</p>';return}
   nav('coord');sec('s-coord');if(!COORD)COORD=window.LisbonCoord({sb:sb,main:$('coord-main'),P:'coord/',home:'#coord',toast:toast,nome:(CAD&&CAD.nome)||''});COORD.rota(sub)}
 function telaJobs(){nav('jobs');sec('s-jobs');var m=minhas();
@@ -1394,12 +1407,13 @@ function rota(){if(recuperando){view('v-nova');return}
   if(!user){var pv=!!vagaPend();document.querySelectorAll('.aviso-vaga').forEach(function(el){el.hidden=!pv});view(h==='criar'?'v-criar':h==='esqueci'?'v-esqueci':'v-entrar');window.scrollTo(0,0);return}
   if(INTERNO){view('v-interno');return}
   if(!carregado)return;view('v-app');$('menu').hidden=true;pontoNotif();
-  document.body.classList.toggle('travado',preso());
+  var ndir=SOU_DIR&&h==='dir';document.body.classList.toggle('travado',preso()&&!ndir);
   if(TROCAR&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/senha');return telaEditar('senha')}
-  if(preso()&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
+  if(preso()&&!ndir&&h!=='dir'&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
   var pv=vagaPend();if(pv){limpaPend();if(h!=='vaga/'+pv.id){location.hash='vaga/'+pv.id;return}}
   if(/^vaga\//.test(h))return telaVaga(h.slice(5));
   if(h==='coord'||/^coord\//.test(h))return telaCoord(h.slice(6));
+  if(h==='dir')return telaDir();
   if(h==='jobs')return telaJobs();
   if(h==='notif')return telaNotif();
   if(/^perfil\//.test(h))return telaEditar(h.slice(7));

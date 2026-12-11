@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"><script>if(top!==self){document.documentElement.style.display="none";try{top.location.replace(location.href)}catch(e){}}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"><script>if(top!==self){var _ok=false;try{_ok=top.location.origin===location.origin&&/^\/trabalhe-conosco\/conta\//.test(top.location.pathname)&&/[?&]embed=1/.test(location.search)}catch(e){}if(!_ok){document.documentElement.style.display="none";try{top.location.replace(location.href)}catch(e){}}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Painel | LISBON</title>
 <meta name="robots" content="noindex,nofollow">
@@ -303,8 +303,15 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .coord-l{border-color:var(--ac)!important;margin-bottom:14px}.coord-l em{font-size:15px!important;font-family:var(--ft)!important}
 
-.com-coord .nav{grid-template-columns:repeat(5,1fr)}
-@media(max-width:400px){.com-coord .nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+.com-coord .nav,.com-dir .nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+@media(max-width:400px){.com-coord .nav a,.com-dir .nav a{font-size:11.5px;padding-left:2px;padding-right:2px}}
+.com-coord.com-dir .nav a{font-size:11px;padding-left:1px;padding-right:1px}
+.com-coord.com-dir .nav a svg{width:22px;height:22px}
+@media(min-width:980px){.com-coord .nav,.com-dir .nav{grid-auto-flow:row;grid-auto-columns:auto}.com-coord.com-dir .nav a{font-size:16px}}
+#dir-frame{display:block;width:100%;border:0;background:#0b0b0b}
+.em-dir main.app{padding:0!important;max-width:none!important}
+.em-dir main.app>#s-dir{max-width:none!important}
+.em-dir{overflow:hidden}
 
 #ini-push .pp{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink)}
 
@@ -827,6 +834,16 @@ fieldset{min-width:0}
 .fchips.fun{max-height:none}
 
 body.diretor [data-ac="senha"],body.diretor [data-ac="diretoria"],body.diretor #fx-cmodo{display:none!important}
+
+/* painel dentro da aba Diretoria do app */
+html.embed .top{display:none!important}
+html.embed .nav{position:sticky!important;top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:auto!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;grid-auto-flow:row!important;gap:0!important;padding:0!important;border-right:0!important;border-top:0!important;border-bottom:1px solid var(--line)!important;background:#111!important;z-index:25}
+html.embed .nav a{flex-direction:row!important;justify-content:center!important;gap:6px!important;margin:0!important;border-radius:0!important;padding:12px 4px!important;font-size:13.5px!important}
+html.embed .nav a svg{width:18px!important;height:18px!important}
+html.embed .nav .dot{top:6px!important;left:auto!important;right:8px!important}
+html.embed main.app{margin-left:0!important;padding:16px 14px 40px!important;max-width:none!important}
+html.embed [data-ac="sair"],html.embed [data-ac="senha"],html.embed #m-sair{display:none!important}
+@media(max-width:400px){html.embed .nav a svg{display:none}}
 </style>
 </head>
 <body class="adm">
@@ -989,7 +1006,7 @@ body.diretor [data-ac="senha"],body.diretor [data-ac="diretoria"],body.diretor #
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210220820"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210222914"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1019,7 +1036,7 @@ var reg=null;
 var verVista='';
 function checaVersao(){if(!window.LISBON_VER||!window.fetch)return;fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.v||j.v===window.LISBON_VER||j.v<window.LISBON_VER||j.v===verVista)return;verVista=j.v;
-  var ir=function(){location.replace(location.pathname+'?v='+j.v+location.hash)};
+  var ir=function(){var q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q.toString()+location.hash)};
   var ocupado=document.querySelector('.sheet')||document.body.classList.contains('travado')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   var tentou='';try{tentou=sessionStorage.getItem('lisbon_ver_tentou')||''}catch(e){}
   if(!ocupado&&tentou!==j.v){try{sessionStorage.setItem('lisbon_ver_tentou',j.v)}catch(e){}return ir()}
@@ -1071,6 +1088,7 @@ function avisar(sb,body){try{if(sb.functions)sb.functions.invoke('avisar',{body:
 return{passosIOS:passosIOS,diagPush:diagPush,reportaPush:reportaPush,suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
 })();
 </script><script>(function(){
+var EMBED=/[?&]embed=1/.test(location.search)&&window.self!==window.top;if(EMBED)document.documentElement.classList.add('embed');
 var C=window.LISBON_SB, sb=window.supabase.createClient(C.url,C.key), G=window.LisbonGeo;
 var $=function(id){return document.getElementById(id)};
 var STATUS=['Novo','Avaliado','Na equipe','Inativo'], SC=['Interessado','Selecionado','Não selecionado'];
