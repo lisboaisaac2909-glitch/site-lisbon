@@ -818,6 +818,11 @@ fieldset{min-width:0}
 .uni-p{display:grid;gap:10px;margin-top:10px}.uni-g>span{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a8a84;margin-bottom:6px}.uni-g>div{display:flex;flex-wrap:wrap;gap:6px}.uni-g button{border:1.5px solid var(--line);background:#121211;border-radius:999px;padding:7px 12px;font-size:14px;color:inherit}.uni-g button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b;font-weight:700}
 
 .selo.pro{background:linear-gradient(90deg,#ffc400,#ffdf6e);color:#0b0b0b;border-color:transparent;font-weight:800}.tg.pro{background:rgba(255,196,0,.16);color:var(--ac);font-weight:700}
+
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips button{border:1.5px solid var(--line);background:#121211;color:inherit;border-radius:999px;padding:9px 14px;font-size:14px;line-height:1.2}
+.fchips button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#0b0b0b;font-weight:700}
+.fchips.fun{max-height:none}
 </style>
 </head>
 <body class="adm">
@@ -872,7 +877,7 @@ fieldset{min-width:0}
     <section id="s-inicio" hidden></section>
     <section id="s-candidatos" hidden>
       <div class="bar-busca">
-        <label class="busca"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar nome, bairro, telefone…" autocomplete="off"></label>
+        <label class="busca"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Busque: promotora, carregador, inglês, zona sul…" autocomplete="off"></label>
         <button class="btn-f" type="button" id="b-filtros"><svg><use href="#i-filter"/></svg>Filtros<span class="n" id="f-n" hidden></span></button>
       </div>
       <div class="chips-st" id="chips-st"></div>
@@ -979,7 +984,7 @@ fieldset{min-width:0}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210211218"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210213506"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1243,9 +1248,30 @@ $('s-inicio').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key=
 function normCid(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()}
 function porCidade(){var m={};todos.forEach(function(c){if(!c.cidade)return;var k=normCid(c.cidade);(m[k]=m[k]||{n:0,nome:c.cidade}).n++});return Object.keys(m).map(function(k){return m[k]})}
 function limpaF(){Object.keys(F).forEach(function(k){F[k]=k==='ordem'?'recentes':''});LOCAL=null;$('q').value=''}
-function filtrados(){var q=F.q.toLowerCase(),sem=Date.now()-7*864e5;
+/* busca inteligente: sem acento, plural, feminino (promotora = promotor), por função, lugar, idioma, curso e habilidade */
+function semAc(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+var BFEM={promotora:1,promotoras:1,recepcionistas:0,recreadora:1,coordenadora:1,produtora:1,tradutora:1,supervisora:1,repositora:1,carregadora:1,lider:0,mulher:1,mulheres:1,feminino:1,moca:1,mocas:1};
+var BMAS={promotor:0,homem:1,homens:1,masculino:1,rapaz:1,rapazes:1};
+var BSIN={ingles:'ingles',english:'ingles',espanhol:'espanhol',spanish:'espanhol',bilingue:'bilingue',trilingue:'trilingue',seguranca:'seguranca',vigilante:'vigilante',brigadista:'brigadista',empilhadeira:'empilhadeira',carro:'veiculo',moto:'veiculo',veiculo:'veiculo',noite:'madrugada',madrugada:'madrugada',fds:'fins de semana'};
+function raiz(w){w=semAc(w);if(w.length>4&&/(ores|eres)$/.test(w))w=w.slice(0,-2);else if(w.length>4&&/oras$/.test(w))w=w.slice(0,-2);else if(w.length>4&&/ora$/.test(w))w=w.slice(0,-1);else if(w.length>3&&/s$/.test(w)&&!/(ss|us)$/.test(w))w=w.slice(0,-1);return w}
+function textoBusca(c){var h=[c.nome,c.bairro,c.cidade,c.regiao,c.logradouro,c.cep,c.sobre,c.obs_admin,c.whatsapp,c.experiencia,c.idioma_outro,c.curso_outro,c.uniforme,
+  (c.funcoes||[]).join(' '),(c.disponibilidade||[]).join(' '),(c.idiomas||[]).join(' '),(c.cursos||[]).join(' '),c.veiculo_proprio?'veiculo carro proprio':'',c.selo_pro?'profissional lisbon selo':'',c.genero||''];
+  try{Object.keys(c.idiomas_nivel||{}).forEach(function(k){var n=(c.idiomas_nivel||{})[k];if(n&&n!=='Não')h.push(k+' '+n)})}catch(x){}
+  try{Object.keys(c.habilidades||{}).forEach(function(k){var n=(c.habilidades||{})[k];if(n&&n!=='Não')h.push(k)})}catch(x){}
+  var t=semAc(h.join(' ')).replace(/\(a\)|\(as\)/g,'').replace(/[^a-z0-9@.\s]/g,' ');
+  return{t:t,w:t.split(/\s+/).filter(Boolean).map(raiz)}}
+function casaBusca(c,q){var tb=textoBusca(c),toks=semAc(q).split(/\s+/).filter(Boolean);
+  for(var i=0;i<toks.length;i++){var tk=toks[i],dig=tk.replace(/\D/g,'');
+    if(BFEM[tk]===1){if(c.genero==='Masculino')return false;if(/^(mulher|mulheres|feminino|moca|mocas)$/.test(tk))continue}
+    if(BMAS[tk]===1){if(c.genero==='Feminino')return false;continue}
+    var r=raiz(BSIN[tk]||tk);
+    if(dig.length>=4&&dig.length===tk.length){if(String(c.whatsapp||'').replace(/\D/g,'').indexOf(dig)<0&&String(c.cep||'').replace(/\D/g,'').indexOf(dig)<0)return false;continue}
+    if(tb.t.indexOf(semAc(BSIN[tk]||tk))>=0)continue;
+    if(!tb.w.some(function(w){return w.indexOf(r)===0}))return false}
+  return true}
+function filtrados(){var q=F.q,sem=Date.now()-7*864e5;
   var l=todos.filter(function(c){
-    if(q&&[c.nome,c.bairro,c.cidade,c.logradouro,c.cep,c.sobre,c.obs_admin,c.whatsapp].join(' ').toLowerCase().indexOf(q)<0)return false;
+    if(q&&!casaBusca(c,q))return false;
     if(F.status==='__novos'){if(new Date(c.created_at)<=sem)return false}else if(F.status==='__bloq'){if(!c.bloqueado)return false}else if(F.status&&c.status!==F.status)return false;
     if(F.funcao&&(c.funcoes||[]).indexOf(F.funcao)<0)return false;if(F.cidade&&normCid(c.cidade)!==normCid(F.cidade))return false;if(F.curso==='__outro'&&!c.curso_outro)return false;if(F.curso&&F.curso!=='__outro'&&(c.cursos||[]).indexOf(F.curso)<0)return false;if(F.regiao&&c.regiao!==F.regiao)return false;
     if(F.disp&&(c.disponibilidade||[]).indexOf(F.disp)<0)return false;if(F.uni&&c.uniforme!==F.uni)return false;
@@ -1301,7 +1327,15 @@ $('b-filtros').addEventListener('click',function(){var h=folha('Filtros',$('tpl-
   var sc=q('#f-cidade');porCidade().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).forEach(function(x){var o=document.createElement('option');o.value=x.nome;o.textContent=x.nome+' ('+x.n+')';sc.appendChild(o)});
   var map={pro:'#f-pro',ativo:'#f-ativo',curso:'#f-curso',cidade:'#f-cidade',funcao:'#f-funcao',regiao:'#f-regiao',disp:'#f-disp',idioma:'#f-idioma',genero:'#f-genero',uni:'#f-uni',veic:'#f-veic',foto:'#f-foto',wa:'#f-wa',exp:'#f-exp',raio:'#f-raio',ordem:'#f-ordem'};
   Object.keys(map).forEach(function(k){q(map[k]).value=F[k]});var novoLocal=LOCAL;if(LOCAL){q('#f-local').value=LOCAL.nome;q('#f-local-info').textContent='✓ '+LOCAL.nome}
-  q('[data-limpa]').addEventListener('click',function(){Object.keys(map).forEach(function(k){q(map[k]).value=k==='ordem'?'recentes':''});q('#f-local').value='';q('#f-local-info').textContent='';novoLocal=null});
+  // filtros em botões (em vez de listas) e contagem ao vivo
+  var BT=['pro','ativo','genero','funcao','regiao','idioma','curso','disp','exp','veic','foto','wa','uni','ordem'];
+  function conta(){var bk={};Object.keys(map).forEach(function(k){bk[k]=F[k];F[k]=q(map[k]).value});var n=0;try{n=filtrados().length}catch(x){}Object.keys(bk).forEach(function(k){F[k]=bk[k]});var a=q('[data-aplica]');a.textContent=n?'Ver '+n+(n===1?' pessoa':' pessoas'):'Ninguém com esses filtros'}
+  BT.forEach(function(k){var s=q(map[k]);if(!s)return;var box=document.createElement('div');box.className='fchips'+(k==='funcao'?' fun':'');s.hidden=true;s.parentNode.appendChild(box);
+    function pinta(){box.innerHTML=Array.prototype.map.call(s.options,function(o){return'<button type="button" data-fv="'+esc(o.value)+'" aria-pressed="'+(s.value===o.value)+'">'+esc(o.textContent)+'</button>'}).join('')}
+    pinta();s._pinta=pinta;box.addEventListener('click',function(e){var b=e.target.closest('[data-fv]');if(!b)return;s.value=b.dataset.fv;pinta();conta()})});
+  ['#f-cidade','#f-raio'].forEach(function(id){var s=q(id);if(s)s.addEventListener('change',conta)});
+  conta();
+  q('[data-limpa]').addEventListener('click',function(){Object.keys(map).forEach(function(k){q(map[k]).value=k==='ordem'?'recentes':'';if(q(map[k])._pinta)q(map[k])._pinta()});q('#f-local').value='';q('#f-local-info').textContent='';novoLocal=null;conta()});
   q('[data-aplica]').addEventListener('click',async function(){var t=q('#f-local').value.trim();
     if(t&&(!novoLocal||t!==novoLocal.nome)){q('#f-local-info').textContent='Procurando o endereço…';try{var v=await G.lugar(t);if(!v){q('#f-local-info').textContent='Não encontrei. Tente o CEP do local.';return}novoLocal=v}catch(x){q('#f-local-info').textContent='Não consegui buscar agora. Tente de novo.';return}}
     if(!t)novoLocal=null;Object.keys(map).forEach(function(k){F[k]=q(map[k]).value});LOCAL=novoLocal;if(LOCAL&&F.ordem==='recentes')F.ordem='km';if(!LOCAL&&F.ordem==='km')F.ordem='recentes';h.fecha();telaCand();});});

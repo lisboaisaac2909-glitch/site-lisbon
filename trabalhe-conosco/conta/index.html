@@ -717,7 +717,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210211218"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210213506"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1021,7 +1021,7 @@ async function carregaVagas(){
   VG=a.data||[];MIN={};(b.data||[]).forEach(function(x){MIN[x.vaga_id]=x});
   var rc=await sb.from('recados').select('id,titulo,texto,created_at').order('created_at',{ascending:false}).limit(20);REC=rc.data||[];
   var eu=CAD.lat!=null?{lat:CAD.lat,lng:CAD.lng}:null;
-  VG.forEach(function(v){v._km=(eu&&v.lat!=null)?G.km(eu,v):null;v._match=(v.funcoes||[]).some(function(f){return(CAD.funcoes||[]).indexOf(f)>=0})});}
+  VG.forEach(function(v){v._km=(eu&&v.lat!=null)?G.km(eu,v):null;v._gen=!v.alvo_genero||v.alvo_genero===CAD.genero;v._match=v._gen&&(v.funcoes||[]).some(function(f){return(CAD.funcoes||[]).indexOf(f)>=0})});}
 
 /* ---------- formatação ---------- */
 var DS=['dom','seg','ter','qua','qui','sex','sáb'],MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1180,6 +1180,7 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   h+='<div class="cta">';
   if(CAD&&CAD.bloqueado)h+='<div class="estado muted">Sua conta está bloqueada. Fale com a LISBON pelo WhatsApp.</div>';
   else if(!m&&aberta(v)&&soPro(v))h+='<div class="estado"><b>⭐ Vaga em primeira mão para Profissionais LISBON</b><br><span class="muted">Libera para todos às '+new Date(v.prioridade_ate).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})+'. Quer receber as vagas antes? Veja como ganhar o selo no seu Perfil.</span></div>';
+  else if(!m&&aberta(v)&&v._gen===false)h+='<div class="estado"><b>Esta vaga é só para '+(v.alvo_genero==='Feminino'?'mulheres':'homens')+'.</b><br><span class="muted">Fique de olho: logo sai outra vaga para você.</span></div>';
   else if(!m&&aberta(v)&&!v._match)h+='<div class="estado"><b>Esta vaga é só para quem faz '+esc(juntaFun(v.funcoes))+'.</b><br><span class="muted">Se você também faz essa função, marque no seu perfil para poder se candidatar.</span></div><a class="btn out" href="#perfil/interesses">Marcar funções no perfil</a>';
   else if(incompleto())h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
   else if(!m)h+=aberta(v)?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">'+(v.status==='Aberta'?'Este trabalho já aconteceu.':'Esta vaga foi encerrada.')+'</div>';
