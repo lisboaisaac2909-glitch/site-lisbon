@@ -849,6 +849,16 @@ details.blk{overflow:hidden;min-width:0;max-width:100%}
 details.blk summary{white-space:normal}
 #dr-r .ae-t,#dr-l .ae-t{min-width:0}
 .ct:has(#dr-q){grid-template-columns:minmax(0,1fr)}.ct:has(#dr-q)>*{min-width:0;max-width:100%}
+#rc-esc{display:grid;gap:10px}
+#rc-esc[hidden]{display:none}
+#rc-q{width:100%;box-sizing:border-box}
+.rc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rc-chip{border:1px solid var(--ac);background:rgba(255,196,0,.12);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+#rc-r{display:grid;gap:6px}
+.rc-op{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.rc-op span{display:grid;min-width:0}.rc-op small{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-op i{font-style:normal;font-weight:700;color:var(--ac);font-size:20px}
+.rc-op.on{border-color:var(--ac)}
 </style>
 </head>
 <body class="adm">
@@ -1011,7 +1021,7 @@ details.blk summary{white-space:normal}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210225535"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261210231530"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1378,7 +1388,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   var f=c.foto_path&&fotos[c.foto_path],idi=obj(c.idiomas_nivel)||(c.idiomas||[]).join(', ');if(c.idioma_outro)idi=(idi?idi+', ':'')+c.idioma_outro;
   function li(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''}
   var h='<div class="foto-g">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><div><h2 class="nome-g">'+esc(c.nome)+'</h2><p class="muted" style="margin:4px 0 0">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+(c._km!=null?' · <b style="color:var(--ac)">'+fmtKm(c._km)+'</b>':'')+'</p></div>'+
-    (function(){var n=NOTA[c.id];return n?'<div class="nt-box '+notaCls(n.m)+'"><div class="nt-n"><b>'+nFmt(n.m)+'</b><span>Nota LISBON</span></div><div class="nt-d">'+estrelas(n.m)+'<small>'+(n.n?n.n+(n.n===1?' avaliação':' avaliações')+(n.nc?' ('+n.nc+' do coordenador)':''):'Ainda sem avaliação')+' · '+n.t+(n.t===1?' trabalho':' trabalhos')+' · <span'+(n.f?' style="color:var(--red)"':'')+'>'+n.f+(n.f===1?' falta':' faltas')+'</span>'+(n.bq?' · <span style="color:var(--red)">coordenador pediu bloqueio'+(n.bq>1?' '+n.bq+'x':'')+'</span>':'')+'</small></div></div>':'<p class="muted sm" style="margin:-8px 0 0">Ainda sem nota: não trabalhou nem foi avaliado.</p>'})()+'<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a><button class="btn out" type="button" id="fx-conv">Convidar para vaga</button></div>'+
+    (function(){var n=NOTA[c.id];return n?'<div class="nt-box '+notaCls(n.m)+'"><div class="nt-n"><b>'+nFmt(n.m)+'</b><span>Nota LISBON</span></div><div class="nt-d">'+estrelas(n.m)+'<small>'+(n.n?n.n+(n.n===1?' avaliação':' avaliações')+(n.nc?' ('+n.nc+' do coordenador)':''):'Ainda sem avaliação')+' · '+n.t+(n.t===1?' trabalho':' trabalhos')+' · <span'+(n.f?' style="color:var(--red)"':'')+'>'+n.f+(n.f===1?' falta':' faltas')+'</span>'+(n.bq?' · <span style="color:var(--red)">coordenador pediu bloqueio'+(n.bq>1?' '+n.bq+'x':'')+'</span>':'')+'</small></div></div>':'<p class="muted sm" style="margin:-8px 0 0">Ainda sem nota: não trabalhou nem foi avaliado.</p>'})()+'<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a><button class="btn out" type="button" id="fx-conv">Convidar para vaga</button><button class="btn out" type="button" id="fx-rec">🔔 Mandar notificação</button></div>'+
     '<p class="vs-l"><span class="vs '+vistoCls(c)+'">●</span> Usou o app: <b>'+esc(vistoTxt(c))+'</b>'+(c.ultimo_acesso?' <span class="muted sm">· '+esc(new Date(c.ultimo_acesso).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</span>':'')+'</p>'+
     duplicados(c)+
     (c.bloqueado?'<div class="bloq-box"><b>🚫 Conta bloqueada</b><span>'+esc(c.bloqueio_motivo||'Sem motivo informado')+(c.bloqueado_em?' · desde '+esc(data(c.bloqueado_em)):'')+'</span><span class="muted sm">Não vê vagas, não se candidata e não recebe avisos.</span><button class="btn out sm" type="button" id="fx-desbloq">Desbloquear conta</button></div>':'')+'<div><p class="l" style="font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px">Situação</p><div class="stseg" id="fx-st">'+STATUS.map(function(s){return'<button type="button" data-v="'+s+'" aria-pressed="'+(c.status===s)+'">'+s+'</button>'}).join('')+'</div></div>'+
@@ -1393,6 +1403,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   if(c.foto_path)sb.storage.from('candidatos').createSignedUrl(c.foto_path,3600).then(function(r){var g=ct.querySelector('.foto-g img');if(g&&r.data)g.src=r.data.signedUrl});
   ct.querySelector('#fx-st').addEventListener('click',async function(e){var b=e.target.closest('[data-v]');if(!b||b.dataset.v===c.status)return;var r=await sb.from('candidatos').update({status:b.dataset.v}).eq('id',c.id);
     if(r.error)return toast('Não consegui salvar');c.status=b.dataset.v;ct.querySelectorAll('#fx-st button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});toast('Situação: '+c.status);rota();});
+  ct.querySelector('#fx-rec').addEventListener('click',function(){recado([c.id])});
   ct.querySelector('#fx-conv').addEventListener('click',function(){var ja=VAGAS.filter(function(v){return(INT[v.id]||[]).some(function(i){return i.candidato_id===c.id})}).map(function(v){return v.id});
     var ab=VAGAS.filter(function(v){return v.status==='Aberta'&&ja.indexOf(v.id)<0});
     var s=folha('Convidar '+c.nome.split(' ')[0],ab.length?'<p class="muted" style="margin:0">Escolha a vaga. '+esc(c.nome.split(' ')[0])+' recebe o convite no app e pode aceitar ou recusar.</p><div class="jobs">'+ab.map(function(v){return cardVaga(v).replace('<a class="job','<a data-conv="'+esc(v.id)+'" class="job').replace(/href="[^"]*"/,'href="#" ')}).join('')+'</div>':'<div class="vazio-s">Não há vagas abertas para convidar (ou essa pessoa já está em todas).</div>');
@@ -2063,15 +2074,26 @@ async function csv(l){var pv={};try{var r=await sb.from('candidatos_dados').sele
 /* ---------- recado ---------- */
 function recado(ids){var semBloq=function(l){return l.filter(function(c){return!c.bloqueado})},tds=semBloq(todos),fl=semBloq(filtrados()),sl=ids?semBloq(todos.filter(function(c){return ids.indexOf(c.id)>=0})):[];
   var filtroAtivo=fl.length!==tds.length;
-  var h='<div><label class="l" for="rc-para">Para quem</label><select id="rc-para">'+(sl.length?'<option value="sel">Selecionados ('+sl.length+')</option>':'')+'<option value="todos">Todos os cadastrados ('+tds.length+')</option>'+(filtroAtivo?'<option value="filtro">Quem está no filtro de Candidatos ('+fl.length+')</option>':'')+'</select></div>'+
+  var h='<div><label class="l" for="rc-para">Para quem</label><select id="rc-para">'+(sl.length?'<option value="sel">'+(sl.length===1?'Só para '+esc(sl[0].nome):'Selecionados ('+sl.length+')')+'</option>':'')+'<option value="esc">Escolher pessoas…</option><option value="todos">Todos os cadastrados ('+tds.length+')</option>'+(filtroAtivo?'<option value="filtro">Quem está no filtro de Candidatos ('+fl.length+')</option>':'')+'</select></div>'+
+    '<div id="rc-esc" hidden><div id="rc-chips" class="rc-chips"></div><input id="rc-q" type="search" placeholder="Digite o nome da pessoa…" autocomplete="off"><div id="rc-r"></div></div>'+
     '<div><label class="l" for="rc-t">Título</label><input id="rc-t" type="text" maxlength="80" placeholder="Ex.: Feira grande em janeiro"></div>'+
     '<div><label class="l" for="rc-x">Mensagem</label><textarea id="rc-x" rows="4" maxlength="600" placeholder="Ex.: Vamos precisar de 40 carregadores na Expo Center Norte. Deixe seu perfil completo para ser chamado!"></textarea></div>'+
     '<p class="muted sm" style="margin:0">Chega como notificação no celular de quem ativou os avisos e fica na aba Notificações do app. Contas bloqueadas não recebem.</p><p class="err" id="rc-e"></p><button class="btn" type="button" id="rc-ok">Enviar recado</button>'+
     (RECADOS.length?'<div class="blk"><h3>Últimos recados</h3><div style="display:grid;gap:12px">'+RECADOS.slice(0,10).map(function(r){return'<div style="border-bottom:1px solid var(--line);padding-bottom:10px"><b>'+esc(r.titulo)+'</b><br><span class="sm" style="white-space:pre-line">'+esc(r.texto)+'</span><br><small class="muted">'+esc(data(r.created_at))+' · '+(r.para?r.para.length+(r.para.length===1?' pessoa':' pessoas'):'todos')+'</small></div>'}).join('')+'</div></div>':'');
   var s=folha('Enviar recado',h),q=function(x){return s.ct.querySelector(x)};
+  var ESC=[];function rcChips(){q('#rc-chips').innerHTML=ESC.length?ESC.map(function(id){var c=todos.find(function(t){return t.id===id});return'<button type="button" class="rc-chip" data-rcx="'+esc(id)+'">'+esc(c?c.nome:'?')+' ✕</button>'}).join(''):'<p class="muted sm" style="margin:0">Ninguém escolhido ainda.</p>'}
+  function rcBusca(){var v=q('#rc-q').value.trim(),box=q('#rc-r');if(v.length<2){box.innerHTML='';return}var vn=semAc(v).toLowerCase();
+    var L=tds.filter(function(c){return semAc(c.nome||'').toLowerCase().indexOf(vn)>=0}).slice(0,8);
+    box.innerHTML=L.length?L.map(function(c){var ja=ESC.indexOf(c.id)>=0;return'<button type="button" class="rc-op'+(ja?' on':'')+'" data-rca="'+esc(c.id)+'"><span><b>'+esc(c.nome)+'</b><small>'+esc([c.cidade,(c.funcoes||[]).slice(0,2).join(', ')].filter(Boolean).join(' · '))+'</small></span><i>'+(ja?'✓':'+')+'</i></button>'}).join(''):'<p class="muted sm">Ninguém com esse nome (contas bloqueadas não aparecem).</p>'}
+  function rcModo(){var e=q('#rc-para').value==='esc';q('#rc-esc').hidden=!e;if(e){rcChips();if(!ESC.length)setTimeout(function(){q('#rc-q').focus()},50)}}
+  q('#rc-para').addEventListener('change',rcModo);q('#rc-q').addEventListener('input',rcBusca);
+  s.ct.addEventListener('click',function(e){var a=e.target.closest('[data-rca]'),x=e.target.closest('[data-rcx]');
+    if(a){var id=a.dataset.rca,i=ESC.indexOf(id);if(i>=0)ESC.splice(i,1);else ESC.push(id);rcChips();rcBusca();q('#rc-q').value='';q('#rc-r').innerHTML='';q('#rc-q').focus()}
+    if(x){ESC.splice(ESC.indexOf(x.dataset.rcx),1);rcChips();rcBusca()}});
+  rcModo();
   q('#rc-ok').addEventListener('click',async function(){var t=q('#rc-t').value.trim(),x=q('#rc-x').value.trim(),pa=q('#rc-para').value,er=q('#rc-e');er.textContent='';
     if(t.length<2)return er.textContent='Escreva o título.';if(x.length<2)return er.textContent='Escreva a mensagem.';
-    var para=pa==='todos'?null:(pa==='sel'?sl:fl).map(function(c){return c.id});if(para&&!para.length)return er.textContent='Ninguém nesse grupo.';
+    var para=pa==='todos'?null:pa==='esc'?ESC.slice():(pa==='sel'?sl:fl).map(function(c){return c.id});if(pa==='esc'&&!para.length)return er.textContent='Escolha pelo menos uma pessoa.';if(para&&!para.length)return er.textContent='Ninguém nesse grupo.';
     var n=para?para.length:tds.length;if(!confirm('Enviar este recado para '+n+(n===1?' pessoa':' pessoas')+'?'))return;
     this.disabled=true;var r=await sb.from('recados').insert({titulo:t,texto:x,para:para}).select().single();
     if(r.error){this.disabled=false;return er.textContent='Não consegui enviar. Tente de novo.'}RECADOS.unshift(r.data);
