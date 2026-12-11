@@ -1021,7 +1021,7 @@ details.blk summary{white-space:normal}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261211001138"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261211003506"</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1179,11 +1179,16 @@ async function entrar(){
   var nome=/^isaac/i.test(usuario)?'Isaac':usuario;
   if(DIRETOR){try{var dn=await sb.from('diretoria').select('nome').eq('id',g.data.session.user.id).maybeSingle();nome=(dn.data&&dn.data.nome)||usuario.split('@')[0]}catch(x){nome=usuario.split('@')[0]}}$('top-nm').textContent='Olá, '+nome;$('top-av').textContent=$('ct-av').textContent=(nome[0]||'A').toUpperCase();$('ct-nome').textContent=nome;
   view('v-app');sec('s-inicio');$('s-inicio').innerHTML='<p class="muted">Carregando…</p>';await carrega();}
+/* busca todas as linhas (o servidor entrega no máximo 1000 por vez) */
+function T(f){return(async function(){var q0=f();if(!q0||typeof q0.range!=='function')return q0;var out=[],de=0;
+  for(var g=0;g<500;g++){var r=await f().range(de,de+999);if(r.error)return r;var d=r.data||[];out=out.concat(d);if(d.length<1000)break;de+=1000}return{data:out,error:null}})()}
+/* consulta com lista de ids em partes (evita endereço gigante) */
+function TIN(f,ids){return(async function(){var out=[];for(var i=0;i<ids.length;i+=150){var r=await f(ids.slice(i,i+150));if(r.error)return r;out=out.concat(r.data||[])}return{data:out,error:null}})()}
 async function carrega(){
-  var r=await sb.from('candidatos').select('*').order('created_at',{ascending:false}).limit(10000);
-  todos=r.data||[];(function(){var nb=todos.filter(function(c){return c.bloqueado}).length,e=$('ct-nbloq');if(e)e.textContent=nb?'('+nb+')':''})();await carregaFotos();
-  var x=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('*'),sb.from('avaliacoes_trabalho').select('*'),
-    sb.from('vagas_privado').select('*'),sb.from('presencas').select('*'),sb.from('candidatos_dados').select('id,pix_chave,conta'),sb.from('recados').select('*').order('created_at',{ascending:false}).limit(30),sb.from('coordenadores').select('*'),sb.from('vaga_coord').select('*'),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('push_estado').select('*'),Promise.resolve(sb.rpc('admin_push_ativos')).catch(function(){return{}}),Promise.resolve(sb.rpc('diretoria_ids')).catch(function(){return{}})]);
+  var r=await T(function(){return sb.from('candidatos').select('*').order('created_at',{ascending:false}).order('id')});
+  todos=r.data||[];(function(){var nb=todos.filter(function(c){return c.bloqueado}).length,e=$('ct-nbloq');if(e)e.textContent=nb?'('+nb+')':''})();var pFotos=carregaFotos();
+  var x=await Promise.all([T(function(){return sb.from('vagas').select('*').order('data_inicio',{ascending:true}).order('id')}),T(function(){return sb.from('candidaturas').select('*').order('vaga_id').order('candidato_id')}),T(function(){return sb.from('avaliacoes_trabalho').select('*').order('vaga_id').order('candidato_id')}),
+    T(function(){return sb.from('vagas_privado').select('*').order('vaga_id')}),T(function(){return sb.from('presencas').select('*').order('vaga_id').order('candidato_id').order('dia')}),T(function(){return sb.from('candidatos_dados').select('id,pix_chave,conta').order('id')}),sb.from('recados').select('*').order('created_at',{ascending:false}).limit(30),T(function(){return sb.from('coordenadores').select('*').order('id')}),T(function(){return sb.from('vaga_coord').select('*').order('vaga_id')}),T(function(){return sb.from('avaliacoes_coord').select('*').order('id')}),T(function(){return sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}).order('id')}),T(function(){return sb.from('push_estado').select('*').order('user_id')}),Promise.resolve(T(function(){return sb.rpc('admin_push_ativos')})).catch(function(){return{}}),Promise.resolve(sb.rpc('diretoria_ids')).catch(function(){return{}})]);
   COORD={};(x[7].data||[]).forEach(function(c){if(c.ativo)COORD[c.id]=c});VCOORD={};(x[8].data||[]).forEach(function(r){VCOORD[r.vaga_id]=r.coord_id});AVC=x[9].data||[];OCOR=x[10].data||[];PEST={};((x[11]&&Array.isArray(x[11].data))?x[11].data:[]).forEach(function(r){PEST[r.user_id]=r});PATIVO=new Set(((x[12]&&Array.isArray(x[12].data))?x[12].data:[]).map(function(r){return typeof r==='string'?r:(r.admin_push_ativos||r)}));contaSemNotif();
   DIRS=new Set(((x[13]&&Array.isArray(x[13].data))?x[13].data:[]).map(function(r){return typeof r==='string'?r:(r.diretoria_ids||r)}));
   AV={};(x[2].data||[]).forEach(function(a){AV[a.vaga_id+'|'+a.candidato_id]=a});
@@ -1192,15 +1197,15 @@ async function carrega(){
   PRES={};(x[4].data||[]).forEach(function(p){var k=p.vaga_id+'|'+p.candidato_id;(PRES[k]=PRES[k]||{})[p.dia]=p});
   await carregaVistas();OKPAG=new Set((x[5].data||[]).filter(function(d){return d.pix_chave}).map(function(d){return d.id}));PIXK={};(x[5].data||[]).forEach(function(d){if(d.pix_chave)PIXK[d.id]=String(d.pix_chave).trim().toLowerCase().replace(/[\s().\-\/]/g,'')});
   RECADOS=x[6].data||[];calcHist();
-  $('nav-dot').hidden=!pendentes().length;rota();}
+  await pFotos;$('nav-dot').hidden=!pendentes().length;rota();}
 function mini(p){return p.replace(/\.[a-z0-9]+$/i,'')+'_mini.jpg'}
 var SYNC_EM=Date.now(),SYNC_P=null;
-async function carregaVistas(){try{var r=await Promise.all([sb.from('vaga_vistas').select('vaga_id,candidato_id'),sb.from('candidatos').select('id,ultimo_acesso')]);
+async function carregaVistas(){try{var r=await Promise.all([T(function(){return sb.from('vaga_vistas').select('vaga_id,candidato_id').order('vaga_id').order('candidato_id')}),T(function(){return sb.from('candidatos').select('id,ultimo_acesso').order('id')})]);
   if(!r[0].error){VVIST={};(r[0].data||[]).forEach(function(x){(VVIST[x.vaga_id]=VVIST[x.vaga_id]||{})[x.candidato_id]=1})}
   if(!r[1].error){var m={};(r[1].data||[]).forEach(function(x){m[x.id]=x.ultimo_acesso});todos.forEach(function(c){if(c.id in m)c.ultimo_acesso=m[c.id]})}}catch(e){}}
 async function sincroniza(forca){if(SYNC_P)return SYNC_P;if(!forca&&Date.now()-SYNC_EM<8000)return;
   SYNC_P=(async function(){try{var ult=todos.reduce(function(m,c){var u=c.updated_at||c.created_at||'';return u>m?u:m},'');
-    var x=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('*'),sb.from('presencas').select('*'),ult?sb.from('candidatos').select('*').gt('updated_at',ult):Promise.resolve({data:[]}),sb.from('avaliacoes_coord').select('*'),sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}),sb.from('vaga_coord').select('*')]);
+    var x=await Promise.all([T(function(){return sb.from('vagas').select('*').order('data_inicio',{ascending:true}).order('id')}),T(function(){return sb.from('candidaturas').select('*').order('vaga_id').order('candidato_id')}),T(function(){return sb.from('presencas').select('*').order('vaga_id').order('candidato_id').order('dia')}),ult?T(function(){return sb.from('candidatos').select('*').gt('updated_at',ult).order('id')}):Promise.resolve({data:[]}),T(function(){return sb.from('avaliacoes_coord').select('*').order('id')}),T(function(){return sb.from('ocorrencias').select('*').order('criado_em',{ascending:false}).order('id')}),T(function(){return sb.from('vaga_coord').select('*').order('vaga_id')})]);
     if(x[0].error||x[1].error)return;
     VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
     PRES={};(x[2].data||[]).forEach(function(r){var k=r.vaga_id+'|'+r.candidato_id;(PRES[k]=PRES[k]||{})[r.dia]=r});
@@ -1213,10 +1218,12 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 setInterval(function(){if(document.visibilityState==='visible'&&!$('v-app').hidden)sincroniza().then(redesenha)},45000);
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.tipo!=='abrir'||$('v-app').hidden)return;sincroniza(true).then(function(){var h=String(d.url||'').split('#')[1]||'';if(h&&location.hash!=='#'+h)location.hash=h;else rota()})});
 async function carregaFotos(){fotos={};FAZMINI=[];var cs=todos.filter(function(c){return c.foto_path});
-  for(var i=0;i<cs.length;i+=200){var ch=cs.slice(i,i+200),falta=[];
+  var partes=[];for(var i=0;i<cs.length;i+=200)partes.push(cs.slice(i,i+200));
+  async function uma(ch){var falta=[];
     var s=await sb.storage.from('candidatos').createSignedUrls(ch.map(function(c){return mini(c.foto_path)}),3600);
     ch.forEach(function(c,k){var y=s.data&&s.data[k];if(y&&y.signedUrl&&!y.error)fotos[c.foto_path]=y.signedUrl;else falta.push(c.foto_path)});
     if(falta.length){var f=await sb.storage.from('candidatos').createSignedUrls(falta,3600);(f.data||[]).forEach(function(y,k){if(y&&y.signedUrl){fotos[falta[k]]=y.signedUrl;FAZMINI.push([falta[k],y.signedUrl])}})}}
+  for(var j=0;j<partes.length;j+=6)await Promise.all(partes.slice(j,j+6).map(uma));
   if(FAZMINI.length)setTimeout(geraMinis,2000);}
 async function geraMinis(){var l=FAZMINI.splice(0,40);
   for(var i=0;i<l.length;i++){try{var bl=await(await fetch(l[i][1])).blob();var im=await createImageBitmap(bl);var e=Math.min(1,240/Math.max(im.width,im.height));
@@ -2042,7 +2049,7 @@ function trabalho(v,cid,depois){var i=(INT[v.id]||[]).find(function(x){return x.
     if(!r.error&&nota){var r2=await sb.from('avaliacoes_trabalho').upsert({vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null});if(r2.error)r=r2;else{AV[v.id+'|'+cid]={vaga_id:v.id,candidato_id:cid,nota:nota,comentario:q('#tb-c').value.trim()||null};calcHist()}}
     this.disabled=false;if(r.error)return er.textContent='Não consegui salvar. Tente de novo.';if(!comp){try{var kb=await sb.from('candidatos').select('bloqueado,bloqueio_motivo,bloqueado_em,bloqueado_ate,bloqueio_auto,status').eq('id',cid).maybeSingle();if(kb&&kb.data)Object.assign(c,kb.data)}catch(x){}if(c.bloqueio_auto&&c.bloqueado){Object.assign(i,row);calcHist();w.fecha();toast(c.nome.split(' ')[0]+' chegou a 3 faltas em 30 dias e foi bloqueado(a) por 6 meses');if(depois)depois();return rota()}}if(!comp&&!c.bloqueado&&confirm(c.nome.split(' ')[0]+' faltou. Quer bloquear a conta para não se candidatar mais?')){Object.assign(i,row);calcHist();w.fecha();return bloquear(c,depois,'Faltou ao trabalho sem avisar')}if(row.pago&&!i.pago)window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid,evento:'pago'});Object.assign(i,row);calcHist();w.fecha();toast('Salvo');if(depois)depois();});}
 function cpfF(x){x=(x||'').replace(/\D/g,'');return x.length===11?x.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):x}
-async function pdfEquipe(v,cs){var pv={};var r=await sb.from('candidatos_dados').select('id,cpf,rg').in('id',cs.map(function(c){return c.id}));(r.data||[]).forEach(function(x){pv[x.id]=x});
+async function pdfEquipe(v,cs){var pv={};var r=await TIN(function(ch){return sb.from('candidatos_dados').select('id,cpf,rg').in('id',ch)},cs.map(function(c){return c.id}));(r.data||[]).forEach(function(x){pv[x.id]=x});
   var L=cs.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')}).map(function(c){var x=pv[c.id]||{};return{nome:c.nome,cpf:cpfF(x.cpf),rg:x.rg||'',funcao:(c.funcoes||[]).filter(function(f){return v.funcoes.indexOf(f)>=0}).join(', ')||v.funcoes[0]||'',wa:tel(c.whatsapp)}});
   var quando=periodoDt(v)+(v.horario?' · '+v.horario:'');
   var s=folha('Relatório da equipe','');s.el.classList.add('rel');
@@ -2060,12 +2067,12 @@ async function pdfEquipe(v,cs){var pv={};var r=await sb.from('candidatos_dados')
     if(k==='csv'){function cel(t){t=String(t==null?'':t);if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'}
       var csvT='\ufeff'+['#','Nome completo','CPF','RG','Função','WhatsApp'].map(cel).join(';')+'\n'+L.map(function(x,i){return[i+1,x.nome,x.cpf,x.rg,x.funcao,x.wa].map(cel).join(';')}).join('\n');
       var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvT],{type:'text/csv;charset=utf-8'}));a.download='equipe-'+(v.titulo||'vaga').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Planilha baixada');}});}
-async function listaPix(v,sls){var ids=sls.map(function(x){return x.c.id}),pv={};var r=await sb.from('candidatos_dados').select('id,pix_tipo,pix_chave,banco,agencia,conta,tipo_conta').in('id',ids);(r.data||[]).forEach(function(x){pv[x.id]=x});
+async function listaPix(v,sls){var ids=sls.map(function(x){return x.c.id}),pv={};var r=await TIN(function(ch){return sb.from('candidatos_dados').select('id,pix_tipo,pix_chave,banco,agencia,conta,tipo_conta').in('id',ch)},ids);(r.data||[]).forEach(function(x){pv[x.id]=x});
   var l=sls.filter(function(x){return x.i.compareceu!==false&&!x.i.pago});if(!l.length)return toast('Ninguém a pagar nesta vaga');
   var t='Pagamentos — '+v.titulo+' ('+dt(v.data_inicio)+')\n\n'+l.map(function(x){var d=pv[x.c.id]||{};return x.c.nome+' — '+(x.i.valor!=null?brl(x.i.valor):'valor a definir')+'\n'+(d.pix_chave?'Pix ('+(d.pix_tipo||'chave')+'): '+d.pix_chave:d.conta?'Conta: '+[d.banco,d.tipo_conta,'ag '+d.agencia,'cc '+d.conta].filter(Boolean).join(' · '):'Sem Pix cadastrado')}).join('\n\n');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Lista de Pix copiada')},function(){prompt('Copie:',t)});}
 /* ---------- planilha ---------- */
-async function csv(l){var pv={};try{var r=await sb.from('candidatos_dados').select('*');(r.data||[]).forEach(function(x){pv[x.id]=x})}catch(e){}
+async function csv(l){var pv={};try{var r=await T(function(){return sb.from('candidatos_dados').select('*').order('id')});(r.data||[]).forEach(function(x){pv[x.id]=x})}catch(e){}
   var cols=[['Nome',function(c){return c.nome}],['WhatsApp',function(c){return tel(c.whatsapp)}],['Status',function(c){return c.status}],['Funções',function(c){return(c.funcoes||[]).join(', ')}],['Região',function(c){return c.regiao}],['Cidade',function(c){return c.cidade}],['Bairro',function(c){return c.bairro}],
     ['Rua',function(c){return c.logradouro}],['Número',function(c,x){return x.numero}],['Complemento',function(c,x){return x.complemento}],['CEP',function(c){return c.cep}],['Gênero',function(c){return c.genero}],['Nascimento',function(c,x){return x.data_nascimento?dt(x.data_nascimento):''}],
     ['CPF',function(c,x){return x.cpf}],['RG',function(c,x){return x.rg}],['CNPJ',function(c,x){return x.cnpj}],['Pix',function(c,x){return x.pix_chave?(x.pix_tipo||'')+' '+x.pix_chave:''}],['Banco',function(c,x){return[x.banco,x.tipo_conta,x.agencia,x.conta].filter(Boolean).join(' / ')}],
@@ -2109,7 +2116,7 @@ function recado(ids){var semBloq=function(l){return l.filter(function(c){return!
     folha('Recado enviado','<p style="margin:0;font-size:18px">✅ Recado enviado para <b>'+(d.pessoas||0)+(d.pessoas===1?' pessoa':' pessoas')+'</b></p><p style="margin:0">📱 <b>'+(d.ok||0)+'</b> '+((d.ok||0)===1?'celular recebeu':'celulares receberam')+' a notificação agora'+(d.falhou?' · '+d.falhou+' não '+(d.falhou===1?'entregue (celular desativado ou desinstalado)':'entregues (celulares desativados ou desinstalados)'):'')+'.</p><p class="muted" style="margin:0">Quem não ativou as notificações vê o recado na aba Notificações quando abrir o app.</p><button class="btn" type="button" data-fecha>Ok</button>');});}
 var PASSOS_N=['Seus dados','Contato e endereço','Trabalho e experiência','Sua foto','Pagamento e privacidade'];
 function faltaCad(c){var f=[];if(!c.foto_path)f.push('foto');if(!OKPAG.has(c.id))f.push('Pix');return f}
-async function semCadastro(){var r=await sb.rpc('contas_sem_cadastro');if(r.error)return toast('Não consegui buscar agora');var l=r.data||[];
+async function semCadastro(){var r=await T(function(){return sb.rpc('contas_sem_cadastro')});if(r.error)return toast('Não consegui buscar agora');var l=r.data||[];
   var inc=todos.filter(function(c){return!c.bloqueado&&faltaCad(c).length});
   var porPasso={};l.forEach(function(x){var k=x.passo==null?'?':x.passo;porPasso[k]=(porPasso[k]||0)+1});
   var erros={};l.forEach(function(x){if(x.ultimo_erro)erros[x.ultimo_erro]=(erros[x.ultimo_erro]||0)+1});var errL=Object.keys(erros).sort(function(a,b){return erros[b]-erros[a]});
