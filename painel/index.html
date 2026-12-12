@@ -859,6 +859,7 @@ details.blk summary{white-space:normal}
 .rc-op span{display:grid;min-width:0}.rc-op small{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc-op i{font-style:normal;font-weight:700;color:var(--ac);font-size:20px}
 .rc-op.on{border-color:var(--ac)}
+.avs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 </style>
 </head>
 <body class="adm">
@@ -1021,7 +1022,7 @@ details.blk summary{white-space:normal}
 </template>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261211213347"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261211225001"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1274,7 +1275,7 @@ function telaInicio(){sec('s-inicio');var sem=Date.now()-7*864e5,ab=VAGAS.filter
     (fora.length?fora.map(function(x){return'<button type="button" class="barra" data-cid="'+esc(x.nome)+'"><span class="t">'+esc(x.nome)+'</span><span class="n">'+x.n+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x.n/mc*100))+'%"></span></span></button>'}).join(''):'<p class="muted" style="margin:0">Ainda ninguém de fora da capital.</p>')+
     (cap?'<button type="button" class="barra" data-cid="'+esc(cap.nome)+'" style="margin-top:6px"><span class="t">São Paulo (capital)</span><span class="n">'+cap.n+'</span></button>':'')+'</div></div></div>';
   h+='<div class="sec"><h2 class="h">Por função</h2><div class="painel-box bars">'+(fs.length?fs.map(function(x){return'<button type="button" class="barra" data-fun="'+esc(x[0])+'"><span class="t">'+esc(x[0])+'</span><span class="n">'+x[1]+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(x[1]/mx*100))+'%"></span></span></button>'}).join(''):'<p class="muted" style="margin:0">Ainda sem dados.</p>')+'</div></div></div></div>';
-  $('s-inicio').innerHTML=h;sb.rpc('contagem_avisos').then(function(r){var d=r.data,b=$('ini-avs');if(!d||!b)return;b.innerHTML='<div><span>📱</span><b>'+d.push+' de '+d.profissionais+'</b><small>com notificação ativada</small></div><div><span>✉️</span><b>'+d.email+' de '+d.profissionais+'</b><small>aceitam e-mail de vagas</small></div><div><span>📤</span><b>'+d.emails_hoje+' de 250</b><small>e-mails usados hoje</small></div>'});sb.rpc('contas_sem_cadastro').then(function(r){var b=$('ini-semcad');if(b)b.textContent=r.error?'—':(r.data||[]).length});}
+  $('s-inicio').innerHTML=h;sb.rpc('contagem_avisos').then(function(r){var d=r.data,b=$('ini-avs');if(!d||!b)return;b.innerHTML='<div><span>📱</span><b>'+d.push+' de '+d.profissionais+'</b><small>com notificação ativada</small></div><div><span>✉️</span><b>'+d.email+' de '+d.profissionais+'</b><small>aceitam e-mail de vagas</small></div><div><span>📤</span><b>'+d.emails_hoje+' de '+(d.emails_limite||250)+'</b><small>e-mails usados hoje · restam '+Math.max(0,(d.emails_limite||250)-d.emails_hoje)+' · zera às 21h</small></div>'+(d.emails_fila?'<div><span>⏳</span><b>'+d.emails_fila+' na fila</b><small>e-mails que passaram do limite · saem às 9h</small></div>':'')});sb.rpc('contas_sem_cadastro').then(function(r){var b=$('ini-semcad');if(b)b.textContent=r.error?'—':(r.data||[]).length});}
 var LF=null;function leaflet(){if(LF)return LF;LF=new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);
   var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=function(){ok(window.L)};s.onerror=function(){LF=null;no()};document.head.appendChild(s)});return LF}
 function mapaReal(){var el=$('ini-map');if(!el)return;leaflet().then(function(L){if(!document.body.contains(el))return;el.innerHTML='';
