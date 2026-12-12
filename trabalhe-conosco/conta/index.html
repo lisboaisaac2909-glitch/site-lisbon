@@ -730,7 +730,35 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>window.LISBON_VER="20261211225001"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>/* Proteção: registra erros e mostra aviso se o app demorar para abrir */
+(function(){
+  var APP=/\/painel\//.test(location.pathname)?'painel':(/\/coordenador\//.test(location.pathname)?'coord':'conta'),envios=0,vistos={};
+  function token(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var s=JSON.parse(localStorage.getItem(k));return s&&s.access_token}}}catch(e){}return null}
+  function manda(tipo,msg,extra){msg=String(msg==null?'':msg).slice(0,500);if(!msg||/^Script error\.?$/.test(msg))return;var ch=tipo+'|'+msg;if(vistos[ch]||envios>=8)return;vistos[ch]=1;envios++;
+    try{var C=window.LISBON_SB,t=token();if(!C||!window.fetch)return;
+      fetch(C.url+'/rest/v1/rpc/registra_erro',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:C.key,Authorization:'Bearer '+(t||C.key)},
+        body:JSON.stringify({p_app:APP,p_tipo:tipo,p_msg:msg,p_tela:(location.hash||'').slice(0,60),p_extra:extra||null,p_versao:window.LISBON_VER||null,p_online:navigator.onLine!==false})}).catch(function(){})}catch(e){}}
+  window.LisbonErro=manda;
+  /* consultas ao servidor com tempo máximo (não fica esperando para sempre) e 1 nova tentativa quando é só leitura */
+  function umaVez(url,opt,lim){if(!window.AbortController||opt.signal)return fetch(url,opt);var ac=new AbortController(),t=setTimeout(function(){ac.abort()},lim);
+    return fetch(url,Object.assign({},opt,{signal:ac.signal})).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);if(e&&e.name==='AbortError'){var x=new TypeError('Failed to fetch (tempo esgotado)');x.tempo=true;throw x}throw e})}
+  window.LisbonFetch=function(url,opt){opt=opt||{};var u=String(url&&url.url||url),m=String(opt.method||'GET').toUpperCase(),
+      lim=/\/storage\/v1\/object\/(?!sign)|\/functions\/v1\//.test(u)?90000:20000;
+    return umaVez(url,opt,lim).catch(function(e){var ler=m==='GET'||m==='HEAD'||/\/rest\/v1\/rpc\/(meu_papel|sou_gestor|sou_coordenador|meu_selo|contagem_avisos|diretoria_ids|admin_push_ativos|contas_sem_cadastro|meus_indicados)/.test(u);
+      if(!ler)throw e;return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return umaVez(url,opt,lim)}).catch(function(e2){
+        manda(e2&&e2.tempo?'lento':'rede',e2&&e2.tempo?'Servidor não respondeu a tempo':'Falha de internet ao consultar o servidor',{url:u.split('?')[0].replace(/^https:\/\/[^/]+/,''),online:navigator.onLine!==false});throw e2})})};
+  window.addEventListener('error',function(e){if(e&&e.message)manda('erro',e.message,{arq:String(e.filename||'').split('/').pop().split('?')[0],linha:e.lineno||null})});
+  window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;manda('erro',(r&&(r.message||r.error_description||r.msg))||String(r))});
+  window.LisbonPronto=function(){if(window.__LISBON_OK)return;window.__LISBON_OK=true;var d=document.getElementById('lb-demora');if(d)d.remove()};
+  setTimeout(function(){if(window.__LISBON_OK)return;
+    manda('demora','O app não abriu em 10 segundos',{lib:!!window.supabase,online:navigator.onLine!==false});
+    var d=document.createElement('div');d.id='lb-demora';
+    d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#0b0b0b;color:#f3f3f1;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Arial,sans-serif;text-align:center');
+    d.innerHTML='<div style="max-width:340px"><div style="font-size:40px;margin-bottom:10px">📶</div><p style="font-size:20px;font-weight:700;margin:0 0 8px">Está demorando para abrir</p><p style="color:#bdbdb6;margin:0 0 20px;line-height:1.45">'+(navigator.onLine===false?'Parece que você está sem internet. Confira o Wi-Fi ou os dados móveis.':'Pode ser a internet lenta. Toque no botão para tentar de novo.')+'</p><button type="button" style="background:#ffc400;color:#0b0b0b;border:0;border-radius:999px;padding:15px 28px;font-size:17px;font-weight:700;cursor:pointer">Tentar de novo</button></div>';
+    d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
+    (document.body||document.documentElement).appendChild(d)},10000);
+})();
+</script><script>window.LISBON_VER="20261211234218"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -924,7 +952,7 @@ var C=window.LISBON_SB, G=window.LisbonGeo;
 /* "Lembrar-me" desmarcado: a sessão acaba quando o navegador fecha */
 var TMP='lisbon_tmp', expirou=false;
 try{if(localStorage.getItem(TMP)&&!sessionStorage.getItem(TMP)){expirou=true}}catch(e){}
-var sb=window.supabase.createClient(C.url,C.key);
+var sb=window.supabase.createClient(C.url,C.key,window.LisbonFetch?{global:{fetch:window.LisbonFetch}}:undefined);
 var $=function(id){return document.getElementById(id)};
 var AQUI=location.origin+'/trabalhe-conosco/conta/';
 try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
@@ -933,7 +961,7 @@ var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-i
 var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar','s-coord','s-dir'];var COORD=null,SOU_COORD=false,COORD_CHK=false,SOU_DIR=false,DIR_CHK=false;
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
 
-function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id})}
+function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id});if(id!=='v-carregando'&&window.LisbonPronto)LisbonPronto()}
 function sec(id){SECS.forEach(function(s){$(s).hidden=s!==id});document.body.classList.toggle('em-dir',id==='s-dir');window.scrollTo(0,0)}
 function msg(t){$('msg-txt').textContent=t;view('v-msg')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -985,7 +1013,7 @@ $('f-nova').addEventListener('submit',async function(ev){ev.preventDefault();
   if(s1!==s2)return err.textContent='As duas senhas não são iguais.';
   var r=await sb.auth.updateUser({password:s1});if(r.error)return err.textContent=traduz(r.error);
   recuperando=false;history.replaceState(null,'',location.pathname+'#inicio');var g=await sb.auth.getSession();await entrou(g.data.session);toast('Senha salva');});
-document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',async function(){await sb.auth.signOut();user=null;CAD=null;carregado=false;lembra(true);$('menu').hidden=true;history.replaceState(null,'',location.pathname+'#entrar');rota()})});
+document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',async function(){apagaCopias();await sb.auth.signOut();user=null;CAD=null;carregado=false;lembra(true);$('menu').hidden=true;history.replaceState(null,'',location.pathname+'#entrar');rota()})});
 
 /* ---------- topo ---------- */
 $('ola').addEventListener('click',function(e){e.stopPropagation();var m=$('menu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))});
@@ -996,15 +1024,20 @@ function topo(){avatar($('top-av'));$('top-nm').textContent=CAD&&CAD.nome?'Olá,
 /* ---------- dados ---------- */
 async function entrou(session){try{sb.rpc('sou_gestor').then(function(r){SOU_DIR=!!(r&&r.data===true);DIR_CHK=true;var e=$('ed-dir');if(e)e.hidden=!SOU_DIR;$('nav-dir').hidden=!SOU_DIR;document.body.classList.toggle('com-dir',SOU_DIR);if(/^#dir/.test(location.hash))rota()},function(){DIR_CHK=true})}catch(x){}sb.rpc('sou_coordenador').then(function(r){SOU_COORD=!!(r&&r.data===true);COORD_CHK=true;var e=$('ini-coord');if(e)e.hidden=!SOU_COORD;$('nav-coord').hidden=!SOU_COORD;document.body.classList.toggle('com-coord',SOU_COORD);if(/^#coord/.test(location.hash))rota()}).catch(function(){});
   user=session.user;TROCAR=!!(user.user_metadata&&user.user_metadata.trocar_senha);
-  var interno=await sb.from('perfis').select('id').eq('id',user.id).maybeSingle();
-  INTERNO=!!interno.data;if(INTERNO){view('v-interno');return}
-  var r=await sb.from('candidatos').select('*').eq('id',user.id).maybeSingle();CAD=r.data||null;
-  var dd=await sb.from('candidatos_dados').select('*').eq('id',user.id).maybeSingle();DADOS=dd.data||null;
+  var cp=carregado?null:leCopia();
+  if(cp){CAD=cp.CAD;VG=cp.VG||[];MIN=cp.MIN||{};REC=cp.REC||[];FALTA_C=false;FRESCO=false;fotoPath=CAD.foto_path||null;fotoUrl=null;derivaVagas();carregado=true;topo();view('v-app');
+    if(!location.hash||/^#(entrar|criar|esqueci)?$/.test(location.hash))history.replaceState(null,'',location.pathname+'#inicio');rota();}
+  var x0=await Promise.all([sb.from('perfis').select('id').eq('id',user.id).maybeSingle(),sb.from('candidatos').select('*').eq('id',user.id).maybeSingle(),sb.from('candidatos_dados').select('*').eq('id',user.id).maybeSingle()]);
+  var interno=x0[0];INTERNO=!!interno.data;if(INTERNO){apagaCopias();view('v-interno');return}
+  if(cp&&(x0[1].error||x0[2].error)){setTimeout(function(){if(!FRESCO&&user&&user.id===session.user.id)entrou(session)},15000);return}
+  var r=x0[1];CAD=r.data||null;var dd=x0[2];DADOS=dd.data||null;
   RASC=null;if(!CAD){try{var rr=await sb.from('cadastro_progresso').select('rascunho').eq('user_id',user.id).maybeSingle();RASC=rr.data&&rr.data.rascunho||null}catch(x){}}
   await carregaGal();
   fotoPath=CAD&&CAD.foto_path||null;fotoUrl=null;
-  if(fotoPath){var u=await sb.storage.from('candidatos').createSignedUrl(fotoPath,3600);if(!u.error)fotoUrl=u.data.signedUrl}
-  await carregaVagas();carregado=true;topo();view('v-app');
+  var pf=fotoPath?sb.storage.from('candidatos').createSignedUrl(fotoPath,3600).then(function(u){if(!u.error)fotoUrl=u.data.signedUrl},function(){}):Promise.resolve();
+  try{await Promise.all([pf,carregaVagas()])}catch(e){if(!cp)throw e}
+  FRESCO=true;FALTA_C=null;guardaCopia();carregado=true;topo();view('v-app');
+  if(ESPERA_PERFIL){var ep=ESPERA_PERFIL;ESPERA_PERFIL=null;if(location.hash==='#perfil')location.hash=ep}
   if(!location.hash||/^#(entrar|criar|esqueci)?$/.test(location.hash))history.replaceState(null,'',location.pathname+(CAD?'#inicio':'#perfil/completar'));
   rota();setTimeout(function(){boasVindas(false)},900);window.LisbonApp.reportaPush(sb,user.id).then(function(){pushInicio()});}
 async function carregaGal(){GAL={evento:[],modelo:[],elenco:[]};var fe=(CAD&&CAD.fotos_extra)||{},todos=[];
@@ -1029,12 +1062,22 @@ function acesso(){if(!user||!CAD||Date.now()-ACESSO_EM<300000)return;ACESSO_EM=D
 function vista(id){if(!user||!CAD||VISTAS[id])return;VISTAS[id]=1;try{sb.rpc('registra_vista',{v:id}).then(function(){},function(){})}catch(x){}}
 async function carregaVagas(){
   if(!CAD){VG=[];MIN={};return}
-  var a=await sb.from('vagas').select('*').order('data_inicio',{ascending:true});
-  var b=await sb.from('candidaturas').select('vaga_id,status,created_at,updated_at,compareceu,diarias,valor,pago,pago_em').eq('candidato_id',user.id);
+  var x3=await Promise.all([sb.from('vagas').select('*').order('data_inicio',{ascending:true}),sb.from('candidaturas').select('vaga_id,status,created_at,updated_at,compareceu,diarias,valor,pago,pago_em').eq('candidato_id',user.id),sb.from('recados').select('id,titulo,texto,created_at,para').order('created_at',{ascending:false}).limit(60)]);
+  var a=x3[0],b=x3[1],rc=x3[2];
+  if((a.error||b.error)&&VG.length)throw(a.error||b.error);
   VG=a.data||[];MIN={};(b.data||[]).forEach(function(x){MIN[x.vaga_id]=x});
-  var rc=await sb.from('recados').select('id,titulo,texto,created_at,para').order('created_at',{ascending:false}).limit(60);REC=(rc.data||[]).filter(function(r){return!r.para||r.para.indexOf(user.id)>=0}).slice(0,20);
-  var eu=CAD.lat!=null?{lat:CAD.lat,lng:CAD.lng}:null;
+  if(!rc.error)REC=(rc.data||[]).filter(function(r){return!r.para||r.para.indexOf(user.id)>=0}).slice(0,20);
+  if(!a.error&&!b.error)guardaCopia();
+  derivaVagas();}
+function derivaVagas(){var eu=CAD&&CAD.lat!=null?{lat:CAD.lat,lng:CAD.lng}:null;
   VG.forEach(function(v){v._km=(eu&&v.lat!=null)?G.km(eu,v):null;v._gen=!v.alvo_genero||v.alvo_genero===CAD.genero;v._match=v._gen&&(v.funcoes||[]).some(function(f){return(CAD.funcoes||[]).indexOf(f)>=0})});}
+/* cópia guardada no celular para abrir na hora (sem CPF, Pix ou documentos) */
+var FRESCO=true,FALTA_C=null,ESPERA_PERFIL=null;
+function chaveCopia(){return'lb_copia_'+(user&&user.id)}
+function guardaCopia(){try{if(!user||!CAD)return;var vg=VG.map(function(v){var o={};for(var k in v)if(k[0]!=='_')o[k]=v[k];return o});
+  localStorage.setItem(chaveCopia(),JSON.stringify({t:Date.now(),v:window.LISBON_VER||'',CAD:CAD,VG:vg,MIN:MIN,REC:REC,falta:!!falta(),foto:fotoUrl||null,coord:SOU_COORD,dir:SOU_DIR}))}catch(e){}}
+function leCopia(){try{var o=JSON.parse(localStorage.getItem(chaveCopia())||'null');if(!o||!o.CAD||o.CAD.id!==user.id||o.falta||Date.now()-o.t>7*864e5)return null;return o}catch(e){return null}}
+function apagaCopias(){try{Object.keys(localStorage).forEach(function(k){if(/^lb_copia_/.test(k))localStorage.removeItem(k)})}catch(e){}}
 
 /* ---------- formatação ---------- */
 var DS=['dom','seg','ter','qua','qui','sex','sáb'],MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1069,7 +1112,7 @@ function minhas(){return VG.filter(function(v){return MIN[v.id]}).sort(function(
 function emPrio(v){return v&&v.prioridade_ate&&new Date(v.prioridade_ate).getTime()>Date.now()}
 function soPro(v){return emPrio(v)&&!(CAD&&CAD.selo_pro)}
 function preso(){return !CAD||(falta()&&!SOU_COORD)}
-function falta(){return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS.numero||!CAD.foto_path||!DADOS.pix_chave)}
+function falta(){if(!FRESCO&&FALTA_C===false)return false;return CAD&&(!DADOS||!DADOS.cpf||!DADOS.data_nascimento||!DADOS.numero||!CAD.foto_path||!DADOS.pix_chave)}
 function incompleto(){return !CAD||falta()}
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
 document.addEventListener('click',async function(e){if(!e.target.closest('[data-push]')||!user)return;var r=await window.LisbonApp.ativarPush(sb,user.id,'conta');
@@ -1131,10 +1174,10 @@ $('ini-push').addEventListener('click',function(e){if(e.target.closest('[data-pd
   if(e.target.closest('[data-cplink]')){var u=location.origin+'/trabalhe-conosco/conta/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Link copiado. Cole no '+((PUSHD&&PUSHD.plataforma==='iphone')?'Safari':'Chrome')+'.')}).catch(function(){prompt('Copie o link:',u)})}});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&user&&CAD)window.LisbonApp.reportaPush(sb,user.id).then(function(){if(!$('s-inicio').hidden)pushInicio()})});
 var VG_EM=Date.now();
-async function atualizaApp(forca){if(!user||!CAD||!carregado||EMCURSO)return;acesso();if(!forca&&Date.now()-VG_EM<20000)return;VG_EM=Date.now();try{await carregaVagas()}catch(e){return}
+async function atualizaApp(forca){if(!user||!CAD||!carregado||EMCURSO)return;acesso();if(!forca&&Date.now()-VG_EM<30000)return;VG_EM=Date.now();try{await carregaVagas()}catch(e){return}
   if(document.querySelector('.sheet'))return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;var y=window.scrollY;rota();window.scrollTo(0,y)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')atualizaApp()});
-setInterval(function(){if(document.visibilityState==='visible')atualizaApp()},60000);
+setInterval(function(){if(document.visibilityState==='visible')atualizaApp()},180000);
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.tipo!=='abrir')return;atualizaApp(true).then(function(){var h=String(d.url||'').split('#')[1]||'';if(h&&location.hash!=='#'+h)location.hash=h})});
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
 function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto','ini-topo'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;if(CAD.bloqueio_auto&&CAD.bloqueado_ate){var dd=new Date(CAD.bloqueado_ate).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});$('ini-bloq-m').textContent='Você teve 3 faltas em 30 dias e, pelos Termos de Uso, ficou sem poder se candidatar por 6 meses. A conta volta a funcionar sozinha em '+dd+'. Se alguma falta foi registrada errado, fale com a gente.'}return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
@@ -1394,7 +1437,7 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
 $('p-apagar').addEventListener('click',async function(){
   if(!confirm('Apagar seu cadastro e sua conta na LISBON? Isso não pode ser desfeito.'))return;
   try{var tudo=[fotoPath,fotoPath?user.id+'/foto_mini.jpg':null].concat(Object.values(galJson()).reduce(function(a,b){return a.concat(b)},[])).filter(Boolean);if(tudo.length)await sb.storage.from('candidatos').remove(tudo);
-    var r=await sb.rpc('excluir_minha_conta');if(r.error)throw r.error;await sb.auth.signOut();user=null;CAD=null;carregado=false;history.replaceState(null,'',location.pathname);msg('Seu cadastro e sua conta foram apagados.');}
+    var r=await sb.rpc('excluir_minha_conta');if(r.error)throw r.error;apagaCopias();await sb.auth.signOut();user=null;CAD=null;carregado=false;history.replaceState(null,'',location.pathname);msg('Seu cadastro e sua conta foram apagados.');}
   catch(e){$('p-err').textContent='Não consegui apagar agora. Tente de novo ou fale com a LISBON.'}});
 $('f-senha').addEventListener('submit',async function(ev){ev.preventDefault();var s1=$('s-senha').value,s2=$('s-senha2').value,err=$('s-err');err.textContent='';
   if(s1.length<8)return err.textContent='A senha precisa ter pelo menos 8 caracteres.';if(s1!==s2)return err.textContent='As duas senhas não são iguais.';
@@ -1418,13 +1461,14 @@ function rota(){if(recuperando){view('v-nova');return}
   if(h==='dir')return telaDir();
   if(h==='jobs')return telaJobs();
   if(h==='notif')return telaNotif();
+  if(/^perfil\//.test(h)&&!FRESCO){ESPERA_PERFIL='#'+h;history.replaceState(null,'',location.pathname+'#perfil');toast('Carregando seus dados… um instante.');return CAD?telaPerfil():null}
   if(/^perfil\//.test(h))return telaEditar(h.slice(7));
   if(h==='perfil')return CAD?telaPerfil():telaEditar('completar');
   telaInicio();}
 window.addEventListener('hashchange',function(){if(/access_token|type=recovery/.test(location.hash))return;rota()});
 sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recuperando=true;view('v-nova')}});
 (async function(){
-  try{if(expirou){await sb.auth.signOut({scope:'local'});lembra(true)}
+  try{if(expirou){apagaCopias();await sb.auth.signOut({scope:'local'});lembra(true)}
     var g=await sb.auth.getSession();
     if(g.data.session&&!recuperando)await entrou(g.data.session);else rota();}
   catch(e){rota()}})();
