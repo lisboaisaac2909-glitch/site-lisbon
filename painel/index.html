@@ -865,6 +865,20 @@ details.blk summary{white-space:normal}
 .saude.alerta{border-color:#e5484d;background:rgba(229,72,77,.08)}
 .bom{color:#3ccf7a}.ruim{color:#ff6b6b}
 .err-l{border-bottom:1px solid var(--line);padding:9px 0}.err-l p{margin:4px 0 0;font-size:14px;word-break:break-word}
+/* ordem de serviço */
+.os-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;opacity:.65}.os-it.on{opacity:1;border-color:var(--ac)}
+.os-ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.os-ck input{margin-top:3px;width:20px;height:20px;flex:none}.os-ck span{display:grid;gap:2px;min-width:0}.os-ck small{color:var(--soft)}
+.os-ed{display:flex;gap:8px;align-items:center;margin-top:8px}.os-ed>input{flex:1;min-width:0}.os-ed label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);white-space:nowrap}.os-ed label input{width:64px}
+.os-doc{font-family:"Liberation Sans",Arial,Helvetica,sans-serif;color:#111}
+.os-doc h1{font-size:24px;margin:0 0 6px;letter-spacing:.5px;color:#111}.os-num{font-size:13px;margin:0 0 18px}
+.os-sec{background:#FFD400;font-weight:700;font-size:11px;padding:6px 9px;margin:0 0 9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.os-box{border:1px solid #222;padding:10px 12px 4px;margin-bottom:16px}
+.os-r{display:flex;gap:8px;margin-bottom:6px;font-size:13px}.os-r b{width:110px;flex:none}.os-l{flex:1;border-bottom:1px solid #222;height:14px}
+.os-doc table{width:100%;border-collapse:collapse;font-size:12.5px}.os-doc th,.os-doc td{border:1px solid #222;padding:7px 6px;text-align:left;vertical-align:middle}.os-doc th{background:#f2f2f2}
+.os-tot{text-align:right;font-weight:700;font-size:14px;margin:9px 0 16px}
+.os-ass{display:flex;gap:30px;margin-top:40px}.os-ass div{flex:1;border-top:1px solid #222;padding-top:4px;font-size:11px}
+@media print{body.imp-rel .os-doc .os-sec,body.imp-rel .os-doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.imp-rel .os-doc{font-size:12px}}
+@media print{html:has(body.imp-rel){background:#fff!important}body.imp-rel .sheet.rel,body.imp-rel .sheet.rel .ct,body.imp-rel .sheet.rel .pn{background:#fff!important;min-height:0!important;height:auto!important;box-shadow:none!important;border:0!important;outline:0!important}body.imp-rel .sheet.rel .ct{padding:0!important;overflow:visible!important}body.imp-rel .sheet.rel::before,body.imp-rel .sheet.rel::after,body.imp-rel .sheet.rel .pn::before,body.imp-rel .sheet.rel .pn::after{display:none!important}}
 </style>
 </head>
 <body class="adm">
@@ -928,7 +942,7 @@ details.blk summary{white-space:normal}
       <div class="cands" id="cands"></div>
     </section>
     <section id="s-vagas" hidden>
-      <div class="cab"><h1 class="h1">Vagas</h1><button class="btn sm" type="button" id="b-nova">+ Nova vaga</button></div>
+      <div class="cab"><h1 class="h1">Vagas</h1><span style="display:flex;gap:8px"><button class="btn out sm" type="button" id="b-os">📄 Ordem de serviço</button><button class="btn sm" type="button" id="b-nova">+ Nova vaga</button></span></div>
       <div class="seg" id="seg-vagas"><button type="button" data-sv="Aberta" aria-pressed="true">Abertas</button><button type="button" data-sv="Encerrada" aria-pressed="false">Encerradas</button><button type="button" data-sv="pag" aria-pressed="false">Pagamentos</button></div>
       <div class="jobs" id="vg-lista"></div>
     </section>
@@ -941,6 +955,7 @@ details.blk summary{white-space:normal}
         <button type="button" data-ac="push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="ct-push">Avisar neste aparelho quando alguém se candidatar</span><span class="ch">›</span></button>
         <button type="button" data-ac="recado"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Enviar recado para os profissionais<span class="ch">›</span></button>
         <button type="button" data-ac="semcad"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Quem criou conta e não terminou o cadastro<span class="ch">›</span></button>
+        <button type="button" data-ac="os"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8M9 9h3"/></svg>Ordem de serviço<span class="ch">›</span></button>
         <button type="button" data-ac="diretoria"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.8c1.7.8 2.8 2.6 3 5.2"/></svg>Diretoria <span class="muted">(acessos)</span><span class="ch">›</span></button>
         <button type="button" data-ac="semnotif"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M3 3l18 18"/></svg>Sem notificação <span class="muted" id="ct-nnotif"></span><span class="ch">›</span></button>
         <button type="button" data-ac="bloq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Contas bloqueadas <span class="muted" id="ct-nbloq"></span><span class="ch">›</span></button>
@@ -1011,6 +1026,7 @@ details.blk summary{white-space:normal}
     <div><label class="l" for="vg-desc">Descrição do trabalho</label><textarea id="vg-desc" rows="3" maxlength="2000" placeholder="O que a pessoa vai fazer"></textarea></div>
     <div><label class="l" for="vg-uni">Uniforme necessário</label><input id="vg-uni" type="text" maxlength="200" placeholder="Toque nas peças abaixo ou escreva"><div id="vg-uni-p" class="uni-p"></div></div>
     <div><label class="l" for="vg-extra">Informações extras</label><textarea id="vg-extra" rows="2" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos"></textarea><div id="vg-extra-p" class="uni-p"></div></div>
+    <div><label class="l" for="vg-cli">Cliente <span class="opt">(para a ordem de serviço)</span></label><select id="vg-cli"><option value="">Sem cliente</option></select></div>
     <div class="avisos" id="vg-avisos"><b>Como avisar os profissionais desta vaga</b>
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
       <label class="ck"><input type="checkbox" id="vg-mail"> Também por e-mail <span class="muted" id="vg-n-mail"></span></label>
@@ -1057,7 +1073,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261212202603"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261212203057"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1573,7 +1589,7 @@ document.querySelectorAll('[data-sv]').forEach(function(b){b.setAttribute('aria-
   $('vg-lista').innerHTML=l.length?l.map(cardVaga).join(''):'<div class="vazio">'+(segV==='Aberta'?'Nenhuma vaga aberta. Toque em "+ Nova vaga".':'Nenhuma vaga encerrada.')+'</div>';}
 document.querySelectorAll('[data-sv]').forEach(function(b){b.addEventListener('click',function(){segV=b.dataset.sv;telaVagas()})});
 $('vg-lista').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b)return;var x=b.dataset.pg.split('|'),v=VAGAS.find(function(z){return z.id===x[0]});if(v)pagar(v,x[1],telaVagas)});
-$('b-nova').addEventListener('click',function(){formVaga(null)});
+$('b-os').addEventListener('click',function(){telaOS()});$('b-nova').addEventListener('click',function(){formVaga(null)});
 function calDias(el,sel,onChange){var hj=hoje(),base=sel.length?d0(sel[0]):d0(hj);var ano=base.getUTCFullYear(),mes=base.getUTCMonth();
   function draw(){var pri=new Date(Date.UTC(ano,mes,1)),dw=pri.getUTCDay(),nd=new Date(Date.UTC(ano,mes+1,0)).getUTCDate(),h='<div class="cal-h"><button type="button" data-cm="-1" aria-label="Mês anterior">‹</button><b>'+['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][mes]+' '+ano+'</b><button type="button" data-cm="1" aria-label="Próximo mês">›</button></div><div class="cal-g">'+['D','S','T','Q','Q','S','S'].map(function(x){return'<span class="cal-w">'+x+'</span>'}).join('');
     for(var k=0;k<dw;k++)h+='<span></span>';
@@ -1584,9 +1600,9 @@ function calDias(el,sel,onChange){var hj=hoje(),base=sel.length?d0(sel[0]):d0(hj
   draw();return{get:function(){return sel.slice()},set:function(l){sel=l.slice().sort();draw()}}}
 function consecutivos(L){for(var i=1;i<L.length;i++){var a=d0(L[i-1]);a.setUTCDate(a.getUTCDate()+1);if(a.toISOString().slice(0,10)!==L[i])return false}return true}
 function numBR(s){s=String(s||'').replace(/[^\d.,]/g,'');if(!s)return null;if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');var n=+s;return isNaN(n)?null:n}
-function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova vaga',$('tpl-vaga').content.cloneNode(true)),ct=w.ct,q=function(s){return ct.querySelector(s)},LOC=v&&v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null;
+function formVaga(v,dup){setTimeout(function(){var s=document.querySelector('#vg-cli');if(s&&s.options.length<=1)enchCli(s,v&&v.cliente_id)},0);var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova vaga',$('tpl-vaga').content.cloneNode(true)),ct=w.ct,q=function(s){return ct.querySelector(s)},LOC=v&&v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null;
   if(v){q('#vg-titulo').value=v.titulo;q('#vg-local').value=v.local_nome;q('#vg-cep').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'';q('#vg-ini').value=v.data_inicio||'';q('#vg-fim').value=v.data_fim||'';q('#vg-hor').value=v.horario||'';q('#vg-qtd').value=v.quantidade||'';
-    q('#vg-rem').value=v.remuneracao||'';q('#vg-pag').value=v.data_pagamento||'';q('#vg-desc').value=v.descricao||'';q('#vg-uni').value=v.uniforme||'';q('#vg-extra').value=v.info_extra||'';q('#vg-cep-info').textContent=v.cidade||'';var vp=VPRIV[v.id]||{};q('#vg-end').value=vp.endereco||'';q('#vg-cont').value=vp.contato||'';q('#vg-salva').textContent=dup?'Publicar vaga':'Salvar alterações';if(dup){q('#vg-ini').value='';q('#vg-fim').value='';q('#vg-pag').value=''}
+    q('#vg-rem').value=v.remuneracao||'';q('#vg-pag').value=v.data_pagamento||'';q('#vg-desc').value=v.descricao||'';q('#vg-uni').value=v.uniforme||'';q('#vg-extra').value=v.info_extra||'';enchCli(q('#vg-cli'),v.cliente_id);q('#vg-cep-info').textContent=v.cidade||'';var vp=VPRIV[v.id]||{};q('#vg-end').value=vp.endereco||'';q('#vg-cont').value=vp.contato||'';q('#vg-salva').textContent=dup?'Publicar vaga':'Salvar alterações';if(dup){q('#vg-ini').value='';q('#vg-fim').value='';q('#vg-pag').value=''}
     ct.querySelectorAll('input[name=vf]').forEach(function(i){i.checked=v.funcoes.indexOf(i.value)>=0});
     q('#vg-vd').value=v.valor_diaria!=null?String(v.valor_diaria).replace('.',',').replace(/,00$/,''):'';if(v.valor_diaria==null&&vDia(v)!=null&&/^\s*R?\$?\s*[\d.,]+\s*(reais\s*)?(por dia|\/dia|a di[aá]ria|di[aá]ria)?\s*$/i.test(v.remuneracao||'')){q('#vg-vd').value=String(vDia(v)).replace('.',',');q('#vg-rem').value=''}}
   var DM=v&&salteados(v)?'esc':'seg',CAL=calDias(q('#vg-cal'),v&&salteados(v)&&!dup?diasDe(v):[],function(){diasInfo();totInfo()});
@@ -1640,7 +1656,7 @@ function formVaga(v,dup){var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova v
   ct.querySelector('form').addEventListener('submit',async function(ev){ev.preventDefault();var e=q('#vg-err');e.textContent='';
     var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return i.value});
     var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,dias:null,valor_diaria:numBR(q('#vg-vd').value),horario:q('#vg-hor').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,
-      remuneracao:q('#vg-rem').value.trim()||null,data_pagamento:q('#vg-pag').value||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,
+      remuneracao:q('#vg-rem').value.trim()||null,data_pagamento:q('#vg-pag').value||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,cliente_id:q('#vg-cli').value||null,
       cep:LOC?LOC.cep:null,cidade:LOC?LOC.cidade:null,lat:LOC?LOC.lat:null,lng:LOC?LOC.lng:null};
     if(!(v&&!dup))row.prioridade_ate=q('#vg-prio').checked&&todos.some(function(c){return c.selo_pro})?new Date(Date.now()+30*60000).toISOString():null;
     if(DM==='esc'){var LD=CAL.get();if(!LD.length)return e.textContent='Escolha os dias de trabalho no calendário.';row.data_inicio=LD[0];row.data_fim=LD.length>1?LD[LD.length-1]:null;row.dias=LD.length>1&&!consecutivos(LD)?LD:null}
@@ -2180,6 +2196,59 @@ function recado(ids){var semBloq=function(l){return l.filter(function(c){return!
     folha('Recado enviado','<p style="margin:0;font-size:18px">✅ Recado enviado para <b>'+(d.pessoas||0)+(d.pessoas===1?' pessoa':' pessoas')+'</b></p><p style="margin:0">📱 <b>'+(d.ok||0)+'</b> '+((d.ok||0)===1?'celular recebeu':'celulares receberam')+' a notificação agora'+(d.falhou?' · '+d.falhou+' não '+(d.falhou===1?'entregue (celular desativado ou desinstalado)':'entregues (celulares desativados ou desinstalados)'):'')+'.</p><p class="muted" style="margin:0">Quem não ativou as notificações vê o recado na aba Notificações quando abrir o app.</p><button class="btn" type="button" data-fecha>Ok</button>');});}
 var PASSOS_N=['Seus dados','Contato e endereço','Trabalho e experiência','Sua foto','Pagamento e privacidade'];
 function faltaCad(c){var f=[];if(!c.foto_path)f.push('foto');if(!OKPAG.has(c.id))f.push('Pix');return f}
+/* ===== Ordem de serviço ===== */
+var CLIENTES=null;
+async function carregaClientes(){var r=await sb.from('os_clientes').select('*').order('nome');CLIENTES=Array.isArray(r.data)?r.data:[];return CLIENTES}
+async function enchCli(sel,val){if(!sel)return;if(!CLIENTES)await carregaClientes();sel.innerHTML='<option value="">Sem cliente</option>'+CLIENTES.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>'}).join('');sel.value=val||''}
+function brl2(n){return(Math.round(n*100)/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function isoHoje(d){var x=d||new Date();return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function staffsVaga(v){var l=(INT[v.id]||[]).filter(function(i){return i.status==='Selecionado'&&i.compareceu!==false});
+  var n=l.reduce(function(s,i){var d=Number(i.diarias);return s+(d>0?d:(i.diarias===0?0:1))},0);return{n:Math.round(n*10)/10,pessoas:l.length}}
+async function telaOS(){await carregaClientes();var hoje=new Date(),ini=isoHoje(new Date(hoje.getFullYear(),hoje.getMonth(),1)),fim=isoHoje(new Date(hoje.getTime()+7*864e5));
+  var w=folha('Ordem de serviço','<div style="display:grid;gap:12px">'+
+    '<div><label class="l" for="os-cli">Cliente</label><select id="os-cli"></select></div>'+
+    '<div id="os-novo" class="blk" hidden><h3>Cadastrar cliente</h3><div style="display:grid;gap:8px"><input id="oc-nome" placeholder="Nome curto (ex.: Allparty)" maxlength="80"><input id="oc-razao" placeholder="Razão social" maxlength="160"><input id="oc-cnpj" placeholder="CNPJ ou CPF" maxlength="20"><input id="oc-end" placeholder="Endereço" maxlength="200"><input id="oc-cont" placeholder="Contato (telefone · e-mail)" maxlength="160"><input id="oc-vd" placeholder="Valor da diária cobrada (R$)" inputmode="decimal" maxlength="10"><button class="btn" type="button" id="oc-salva">Salvar cliente</button></div></div>'+
+    '<div class="row2"><div><label class="l" for="os-ini">De</label><input id="os-ini" type="date" value="'+ini+'"></div><div><label class="l" for="os-fim">Até</label><input id="os-fim" type="date" value="'+fim+'"></div></div>'+
+    '<div><label class="l" for="os-vd">Valor da diária por profissional (R$)</label><input id="os-vd" type="text" inputmode="decimal" maxlength="10"></div>'+
+    '<div id="os-l"></div><div id="os-tot" class="tot"></div><p class="err" id="os-err" role="alert"></p>'+
+    '<button class="btn" type="button" id="os-gera">Gerar ordem de serviço</button></div>'),ct=w.ct,q=function(s){return ct.querySelector(s)};
+  function enche(){q('#os-cli').innerHTML='<option value="">Escolha o cliente…</option>'+CLIENTES.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>'}).join('')+'<option value="+">+ Cadastrar cliente novo</option>'}
+  enche();if(CLIENTES.length===1)q('#os-cli').value=CLIENTES[0].id;
+  var LIN=[];
+  function cli(){return CLIENTES.find(function(c){return c.id===q('#os-cli').value})}
+  function lista(){var c=cli(),a=q('#os-ini').value,b=q('#os-fim').value;if(c&&!q('#os-vd').value&&c.valor_diaria)q('#os-vd').value=brl2(Number(c.valor_diaria));
+    var vs=VAGAS.filter(function(v){return(!a||(v.data_fim||v.data_inicio)>=a)&&(!b||v.data_inicio<=b)}).sort(function(x,y){return x.data_inicio<y.data_inicio?-1:x.data_inicio>y.data_inicio?1:String(x.horario||'').localeCompare(String(y.horario||''))});
+    LIN=vs.map(function(v){var s=staffsVaga(v);return{v:v,ok:!!c&&v.cliente_id===c.id,n:s.n,p:s.pessoas,local:v.local_nome+(v.cidade&&v.local_nome.indexOf(v.cidade)<0?', '+v.cidade:'')}});
+    q('#os-l').innerHTML=LIN.length?'<p class="muted sm" style="margin:0 0 6px">Marque os trabalhos que entram. O número de pessoas vem de quem compareceu (faltas não contam). Pode corrigir antes de gerar.</p>'+LIN.map(function(x,i){var v=x.v;return'<div class="os-it'+(x.ok?' on':'')+'" data-i="'+i+'"><label class="os-ck"><input type="checkbox" data-ok="'+i+'"'+(x.ok?' checked':'')+'><span><b>'+esc(periodoDt(v))+(v.horario?' · '+esc(v.horario):'')+'</b><small>'+esc(v.titulo)+(v.cliente_id&&(!c||v.cliente_id!==c.id)?' · <i>outro cliente</i>':'')+'</small></span></label>'+
+      '<div class="os-ed"><input data-loc="'+i+'" value="'+esc(x.local)+'" maxlength="200" aria-label="Local na OS"><label>Staffs <input data-n="'+i+'" type="number" min="0" step="1" value="'+x.n+'"></label></div></div>'}).join(''):'<p class="muted">Nenhuma vaga nesse período.</p>';total()}
+  function total(){var vd=numBR(q('#os-vd').value)||0,s=0,n=0;LIN.forEach(function(x){if(x.ok){n+=Number(x.n)||0}});s=n*vd;q('#os-tot').hidden=!n;q('#os-tot').textContent=n?'Total: '+n+' diária'+(n===1?'':'s')+' · R$ '+brl2(s):''}
+  q('#os-cli').addEventListener('change',function(){if(this.value==='+'){q('#os-novo').hidden=false;this.value='';return}q('#os-novo').hidden=true;q('#os-vd').value='';lista()});
+  ['#os-ini','#os-fim'].forEach(function(s){q(s).addEventListener('change',lista)});q('#os-vd').addEventListener('input',total);
+  q('#os-l').addEventListener('input',function(e){var t=e.target;if(t.dataset.n!=null){LIN[t.dataset.n].n=Number(t.value)||0;total()}if(t.dataset.loc!=null)LIN[t.dataset.loc].local=t.value});
+  q('#os-l').addEventListener('change',function(e){var t=e.target;if(t.dataset.ok!=null){LIN[t.dataset.ok].ok=t.checked;t.closest('.os-it').classList.toggle('on',t.checked);total()}});
+  q('#oc-salva').addEventListener('click',async function(){var row={nome:q('#oc-nome').value.trim(),razao:q('#oc-razao').value.trim()||null,cnpj:q('#oc-cnpj').value.trim()||null,endereco:q('#oc-end').value.trim()||null,contato:q('#oc-cont').value.trim()||null,valor_diaria:numBR(q('#oc-vd').value)};
+    if(!row.nome)return toast('Digite o nome do cliente');this.disabled=true;var r=await sb.from('os_clientes').insert(row).select('*').single();this.disabled=false;if(r.error)return toast('Não consegui salvar o cliente');
+    CLIENTES.push(r.data);CLIENTES.sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')});enche();q('#os-cli').value=r.data.id;q('#os-novo').hidden=true;q('#os-vd').value='';lista();toast('Cliente salvo')});
+  q('#os-gera').addEventListener('click',async function(){var c=cli(),er=q('#os-err');er.textContent='';if(!c)return er.textContent='Escolha o cliente.';var vd=numBR(q('#os-vd').value);if(!vd)return er.textContent='Digite o valor da diária.';
+    var L=LIN.filter(function(x){return x.ok&&Number(x.n)>0});if(!L.length)return er.textContent='Marque pelo menos um trabalho com pessoas.';
+    // guarda o cliente nas vagas marcadas que ainda não tinham cliente
+    var semCli=L.filter(function(x){return!x.v.cliente_id}).map(function(x){return x.v.id});
+    if(semCli.length){var u=await sb.from('vagas').update({cliente_id:c.id}).in('id',semCli);if(!u.error)L.forEach(function(x){if(!x.v.cliente_id)x.v.cliente_id=c.id})}
+    docOS(c,L,vd)});
+  lista()}
+function docOS(c,L,vd){var n=L.reduce(function(s,x){return s+(Number(x.n)||0)},0),locais={};L.forEach(function(x){locais[x.local]=1});var nl=Object.keys(locais).length;
+  var s=folha('Ordem de serviço','');s.el.classList.add('rel');
+  var lin=function(r,v){return'<div class="os-r"><b>'+r+'</b><span>'+esc(v||'')+'</span></div>'};
+  s.ct.innerHTML='<div class="rel-acts acts"><button class="btn" type="button" data-os="imp">Imprimir / salvar PDF</button></div>'+
+   '<div class="rel-doc os-doc"><h1>ORDEM DE SERVIÇO</h1><p class="os-num">Nº ______________ &nbsp;&nbsp; Data de emissão: '+esc(dt(isoHoje()))+'</p>'+
+   '<div class="os-sec">PRESTADOR</div><div class="os-box">'+lin('Nome:','Isaac Mota Lisboa — LISBON Agência de Eventos (Lisbon Service)')+lin('CNPJ:','58.132.438/0001-03')+lin('Contato:','11 96194-1858 · contato@lisbonservice.com.br')+'</div>'+
+   '<div class="os-sec">CONTRATANTE</div><div class="os-box">'+lin('Empresa:',c.razao||c.nome)+lin('CNPJ/CPF:',c.cnpj)+lin('Endereço:',c.endereco)+lin('Contato:',c.contato)+lin('Evento / local:',nl===1?Object.keys(locais)[0]:(nl===2?'Dois':nl===3?'Três':'Vários')+' locais, ver itens da tabela')+'</div>'+
+   '<div class="os-sec">PROFISSIONAIS E SERVIÇOS</div><table><thead><tr><th>Nº</th><th>Data e horário</th><th>Local</th><th>Staffs</th><th>Valor (R$)</th></tr></thead><tbody>'+
+   L.map(function(x,i){var v=x.v;return'<tr><td>'+(i+1)+'</td><td>'+esc(periodoDt(v))+(v.horario?', '+esc(v.horario):'')+'</td><td>'+esc(x.local)+'</td><td>'+x.n+'</td><td>'+brl2(x.n*vd)+'</td></tr>'}).join('')+'</tbody></table>'+
+   '<p class="os-tot">Total de staffs: '+n+' &nbsp;&nbsp; Valor total: R$ '+brl2(n*vd)+'</p>'+
+   '<div class="os-sec">PAGAMENTO</div><div class="os-box"><div class="os-r"><b>Forma:</b><span class="os-l"></span></div><div class="os-r"><b>Vencimento:</b><span class="os-l"></span></div>'+lin('Observações:','Valor por profissional por diária: R$ '+brl2(vd)+'.')+'</div>'+
+   '<div class="os-ass"><div>Assinatura do contratante</div><div>Assinatura do prestador</div></div></div>';
+  s.ct.addEventListener('click',function(e){if(!e.target.closest('[data-os="imp"]'))return;document.body.classList.add('imp-rel');var fim=function(){document.body.classList.remove('imp-rel');window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);setTimeout(function(){window.print();setTimeout(fim,1500)},50)})}
 async function telaSaude(){var w=folha('Saúde do sistema','<p class="muted">Carregando…</p>'),ct=w.ct;
   var x=await Promise.all([sb.rpc('saude_sistema'),sb.rpc('erros_recentes')]);var d=x[0].data||{},L=x[1].data||[];
   var TIPO={erro:'Erro no app',demora:'Demorou para abrir',lento:'Servidor lento',rede:'Falha de internet'};
@@ -2216,6 +2285,7 @@ $('s-conta').addEventListener('click',async function(e){var b=e.target.closest('
   if(a==='push'){var g=await sb.auth.getSession();var rr=await window.LisbonApp.ativarPush(sb,g.data.session.user.id,'painel');toast(rr==='ok'?'Pronto! Você recebe aviso de novas candidaturas.':rr==='negado'?'Notificações bloqueadas no navegador.':rr==='instalar'?'No iPhone, instale o painel como app primeiro.':'Não consegui ativar agora.');pushTxt();}
   else if(a==='instala')window.LisbonApp.instalar();else if(a==='senha')trocaSenha();else if(a==='atualiza'){await carrega();toast('Dados atualizados')}else if(a==='csv')csv(todos);
   else if(a==='link-cad')copia('Quer trabalhar em feiras e eventos com a LISBON? Faça seu cadastro: https://lisbonservice.com.br/trabalhe-conosco/','Link copiado. Cole no WhatsApp ou no Instagram.');
+  else if(a==='os')telaOS();
   else if(a==='recado')recado();else if(a==='semcad')semCadastro();else if(a==='bloq')bloqueados();else if(a==='semnotif')semNotif();else if(a==='diretoria')diretoria();
   else if(a==='ver-cad')window.open('/trabalhe-conosco/','_blank');else if(a==='site')window.open('/','_blank');
   else if(a==='sair'){await idbLimpa();await sb.auth.signOut();location.hash='';view('v-login')}});
