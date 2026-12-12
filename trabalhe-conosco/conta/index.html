@@ -758,15 +758,18 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261211234218"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261211235611"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
   if(c==='são paulo'){if(p>=10&&p<=19)return'Centro';if(p>=20&&p<=29)return'Zona Norte';if((p>=30&&p<=39)||(p>=80&&p<=84))return'Zona Leste';if((p>=40&&p<=49)||(p>=57&&p<=59))return'Zona Sul';if(p>=50&&p<=56)return'Zona Oeste';return'Centro'}
   if(GSP.indexOf(c)>=0)return'Grande SP';if(LIT.indexOf(c)>=0)return'Litoral de SP';return'Interior de SP';}
-async function j(u){var r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('http '+r.status);return r.json()}
-async function cep(c){c=String(c||'').replace(/\D/g,'');if(c.length!==8)return null;var d=await j('https://viacep.com.br/ws/'+c+'/json/');if(!d||d.erro)return null;
-  return{cep:c,logradouro:d.logradouro||'',bairro:d.bairro||'',cidade:d.localidade||'',uf:d.uf||''};}
+async function j(u,ms){var ac=window.AbortController?new AbortController():null,t=ac?setTimeout(function(){ac.abort()},ms||8000):0;try{var r=await fetch(u,{headers:{'Accept':'application/json'},signal:ac?ac.signal:undefined});if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e}return await r.json()}finally{if(t)clearTimeout(t)}}
+async function cep(c){c=String(c||'').replace(/\D/g,'');if(c.length!==8)return null;
+  /* serviço principal: ViaCEP; se cair ou demorar, usa a BrasilAPI */
+  try{var d=await j('https://viacep.com.br/ws/'+c+'/json/',6000);if(d&&d.erro)return null;if(d&&d.uf)return{cep:c,logradouro:d.logradouro||'',bairro:d.bairro||'',cidade:d.localidade||'',uf:d.uf||''}}catch(x){}
+  try{var b=await j('https://brasilapi.com.br/api/cep/v1/'+c,8000);if(b&&b.state)return{cep:c,logradouro:b.street||'',bairro:b.neighborhood||'',cidade:b.city||'',uf:b.state||''}}catch(x2){if(x2&&x2.status===404)return null;throw x2}
+  return null;}
 function r3(x){return Math.round(x*1000)/1000}
 async function nomi(params){var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&'+params;var d=await j(u);if(d&&d[0])return{lat:r3(+d[0].lat),lng:r3(+d[0].lon)};return null}
 async function coords(e){
