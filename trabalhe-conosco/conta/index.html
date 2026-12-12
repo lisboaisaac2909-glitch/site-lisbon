@@ -730,7 +730,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </nav>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>/* Proteção: registra erros e mostra aviso se o app demorar para abrir */
+<script>window.LISBON_SB={url:"https://kredilbafdveqmzymvfq.supabase.co",key:"sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_"};</script><script>/* Compatibilidade com celulares antigos (navegador sem globalThis, ex.: Android 8 com Samsung Internet antigo) */
+if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
+/* Proteção: registra erros e mostra aviso se o app demorar para abrir */
 (function(){
   var APP=/\/painel\//.test(location.pathname)?'painel':(/\/coordenador\//.test(location.pathname)?'coord':'conta'),envios=0,vistos={};
   function token(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var s=JSON.parse(localStorage.getItem(k));return s&&s.access_token}}}catch(e){}return null}
@@ -754,11 +756,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     manda('demora','O app não abriu em 10 segundos',{lib:!!window.supabase,online:navigator.onLine!==false});
     var d=document.createElement('div');d.id='lb-demora';
     d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#0b0b0b;color:#f3f3f1;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Arial,sans-serif;text-align:center');
-    d.innerHTML='<div style="max-width:340px"><div style="font-size:40px;margin-bottom:10px">📶</div><p style="font-size:20px;font-weight:700;margin:0 0 8px">Está demorando para abrir</p><p style="color:#bdbdb6;margin:0 0 20px;line-height:1.45">'+(navigator.onLine===false?'Parece que você está sem internet. Confira o Wi-Fi ou os dados móveis.':'Pode ser a internet lenta. Toque no botão para tentar de novo.')+'</p><button type="button" style="background:#ffc400;color:#0b0b0b;border:0;border-radius:999px;padding:15px 28px;font-size:17px;font-weight:700;cursor:pointer">Tentar de novo</button></div>';
+    d.innerHTML='<div style="max-width:340px"><div style="font-size:40px;margin-bottom:10px">📶</div><p style="font-size:20px;font-weight:700;margin:0 0 8px">Está demorando para abrir</p><p style="color:#bdbdb6;margin:0 0 20px;line-height:1.45">'+(navigator.onLine===false?'Parece que você está sem internet. Confira o Wi-Fi ou os dados móveis.':(!window.supabase?'Pode ser a internet lenta ou o navegador do celular desatualizado. Toque para tentar de novo. Se continuar, abra este link no <b>Google Chrome</b> ou atualize o navegador.':'Pode ser a internet lenta. Toque no botão para tentar de novo.'))+'</p><button type="button" style="background:#ffc400;color:#0b0b0b;border:0;border-radius:999px;padding:15px 28px;font-size:17px;font-weight:700;cursor:pointer">Tentar de novo</button></div>';
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261211235611"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261212202603"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
