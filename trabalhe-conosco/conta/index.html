@@ -395,6 +395,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .sl-box li.ok i{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
 
 .dir-box{display:grid;gap:4px;margin:0 0 14px;padding:16px;border-radius:16px;border:1.5px solid #5ec8ff;background:rgba(94,200,255,.09);color:inherit;text-decoration:none}#pf-dir{margin-top:16px}.dir-box b{font-size:16px}.dir-box span{color:var(--soft);font-size:14px}
+.dias .cheg{color:var(--ac);font-weight:600}
 /* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
 .cmod{--ground:var(--bg)}
 .cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -760,7 +761,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261212221845"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261212233954"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1233,7 +1234,7 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   if(!v){$('vaga-box').innerHTML='<div class="vazio">Essa vaga não está mais disponível.</div>';return}
   var n=dias(v),m=MIN[v.id],h='';
   h+='<div class="vh">'+(v._km==null?'<div class="circ nd">— km</div>':'<div class="circ">'+kmTxt(v._km)+' km</div>')+'<div><h1>'+esc(v.titulo)+'</h1><div class="cid">'+esc(v.cidade?v.cidade+'/SP':'')+'</div>'+(v.remuneracao||v.data_pagamento||totalV(v)?'<div class="pg"><small>Pagamento</small><b>'+esc(totalV(v)?brlS(totalV(v).vd)+' por dia':(v.remuneracao||'A combinar'))+'</b>'+(totalV(v)&&totalV(v).n>1?'<small class="pg-t">Total: <b>'+esc(brlS(totalV(v).t))+'</b> ('+totalV(v).n+' dias)</small>':'')+(v.valor_diaria!=null&&v.remuneracao&&!/^R\$\s*[\d.,]+\s*por dia$/i.test(v.remuneracao)?'<small style="display:block;margin-top:4px">'+esc(v.remuneracao)+'</small>':'')+(v.data_pagamento?'<small style="display:block;margin-top:4px">Cai no dia '+esc(dBr(v.data_pagamento))+'</small>':'')+'</div>':'')+'</div></div>';
-  h+='<div class="sec"><h2 class="h">Detalhes</h2><div class="dias"><b>'+(salteados(v)?'Dias '+esc(listaDiasTxt(diasDe(v))):esc(dCurta(v.data_inicio))+(n>1?' a '+esc(dCurta(v.data_fim)):''))+'</b><span class="muted">'+[v.horario,n+(n===1?' diária':' diárias'),v.quantidade?v.quantidade+(v.quantidade==1?' vaga':' vagas'):''].filter(Boolean).map(esc).join(' · ')+'</span>'+
+  h+='<div class="sec"><h2 class="h">Detalhes</h2><div class="dias"><b>'+(salteados(v)?'Dias '+esc(listaDiasTxt(diasDe(v))):esc(dCurta(v.data_inicio))+(n>1?' a '+esc(dCurta(v.data_fim)):''))+'</b>'+(v.chegada?'<span class="cheg">🕛 Chegada: '+esc(v.chegada)+'</span>':'')+'<span class="muted">'+[v.horario,n+(n===1?' diária':' diárias'),v.quantidade?v.quantidade+(v.quantidade==1?' vaga':' vagas'):''].filter(Boolean).map(esc).join(' · ')+'</span>'+
      '<span>'+(v.funcoes||[]).map(esc).join(' · ')+'</span></div></div>';
   h+='<div class="sec"><h2 class="h">Local</h2><p style="margin:0 0 4px;font-size:19px">'+esc(v.local_nome)+(v.cidade?', '+esc(v.cidade)+'/SP':'')+'</p><p class="txt">O endereço completo e o ponto de encontro são passados pela LISBON para quem for selecionado.</p>';
   if(v.lat!=null){var d=.012,bb=[v.lng-d*1.6,v.lat-d,v.lng+d*1.6,v.lat+d].map(function(x){return x.toFixed(4)}).join(',');h+='<div class="mapa"><iframe title="Região do trabalho" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox='+bb+'&amp;layer=mapnik"></iframe></div>'}

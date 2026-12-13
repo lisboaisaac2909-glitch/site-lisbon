@@ -392,6 +392,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .sl-box li.ok i{background:var(--ac);border-color:var(--ac);color:#0b0b0b}
 
 .dir-box{display:grid;gap:4px;margin:0 0 14px;padding:16px;border-radius:16px;border:1.5px solid #5ec8ff;background:rgba(94,200,255,.09);color:inherit;text-decoration:none}#pf-dir{margin-top:16px}.dir-box b{font-size:16px}.dir-box span{color:var(--soft);font-size:14px}
+.dias .cheg{color:var(--ac);font-weight:600}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(4,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -884,7 +885,11 @@ details.blk summary{white-space:normal}
 .os-total{margin:14px 0 18px;background:#0b0b0b;color:#fff;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}.os-total b{color:#FFC400;font-size:20px}
 .os-r{display:flex;gap:8px;margin-bottom:8px}.os-r b{width:90px;flex:none;display:inline;font-size:12.5px}.os-l{flex:1;border-bottom:1px solid #222;height:14px}
 .os-ass{display:flex;gap:30px;margin-top:48px}.os-ass div{flex:1;border-top:1px solid #222;padding-top:4px;font-size:11px;text-align:center}
-.gh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0}.gh-row .h.gh{margin:0}.gh-row .btn{width:auto;flex:none}</style>
+.gh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0}.gh-row .h.gh{margin:0}.gh-row .btn{width:auto;flex:none}
+body.diretor .so-adm{display:none}
+.fin-v{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pick.pv{display:flex;align-items:center;gap:10px}.pv-l{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}.pv-l input{width:20px;height:20px;flex:none}.pv-l .bd{display:grid;min-width:0}.pick input.pv-v{width:100px;height:40px;flex:none;text-align:right}
+.osl{display:grid;gap:8px}.osl-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.osl-h>div{display:grid;gap:2px;min-width:0}.osl-b{display:flex;gap:8px;align-items:center}.osl-b select{flex:1;min-width:0}.osl-b .btn{width:auto;flex:none}</style>
 </head>
 <body class="adm">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1024,6 +1029,7 @@ details.blk summary{white-space:normal}
     <div><span class="l">Dias de trabalho</span><div class="seg3 c2" id="vg-dm" role="group" aria-label="Como são os dias"><button type="button" data-dm="seg" aria-pressed="true">Dias seguidos</button><button type="button" data-dm="esc" aria-pressed="false">Escolher os dias</button></div></div>
     <div class="row2" id="vg-seg"><div><label class="l" for="vg-ini">Primeiro dia</label><input id="vg-ini" type="date"></div><div><label class="l" for="vg-fim">Último dia</label><input id="vg-fim" type="date"></div></div>
     <div id="vg-esc" hidden><p class="muted sm" style="margin:0 0 8px">Toque nos dias em que vai ter trabalho. Toque de novo para tirar.</p><div class="cal" id="vg-cal"></div><p class="cal-r" id="vg-dtxt"></p></div>
+    <div><label class="l" for="vg-cheg">Horário de chegada <span class="opt">(se for diferente do início do trabalho)</span></label><input id="vg-cheg" type="text" maxlength="60" placeholder="Ex.: 00:00 (o trabalho começa às 5h)"></div>
     <div class="row2"><div><label class="l" for="vg-hor">Horário</label><input id="vg-hor" type="text" maxlength="120" placeholder="Ex.: 7h às 17h"></div><div><label class="l" for="vg-qtd">Quantas pessoas</label><input id="vg-qtd" type="number" min="1" max="1000" inputmode="numeric"></div></div>
     <div class="row2"><div><label class="l" for="vg-vd">Valor por dia (R$)</label><input id="vg-vd" type="text" inputmode="decimal" maxlength="10" placeholder="Ex.: 170"></div><div><label class="l" for="vg-pag">Data de pagamento</label><input id="vg-pag" type="date"></div></div>
     <div class="tot" id="vg-tot" hidden></div>
@@ -1032,6 +1038,7 @@ details.blk summary{white-space:normal}
     <div><label class="l" for="vg-uni">Uniforme necessário</label><input id="vg-uni" type="text" maxlength="200" placeholder="Toque nas peças abaixo ou escreva"><div id="vg-uni-p" class="uni-p"></div></div>
     <div><label class="l" for="vg-extra">Informações extras</label><textarea id="vg-extra" rows="2" maxlength="1000" placeholder="Ex.: Alimentação e transporte inclusos"></textarea><div id="vg-extra-p" class="uni-p"></div></div>
     <div><label class="l" for="vg-cli">Cliente <span class="opt">(para a ordem de serviço)</span></label><select id="vg-cli"><option value="">Sem cliente</option></select></div>
+    <div class="so-adm"><label class="l" for="vg-cob">Valor cobrado do cliente por diária (R$) <span class="opt">(só você vê · se vazio, usa o do cliente)</span></label><input id="vg-cob" type="text" inputmode="decimal" maxlength="10" placeholder="Ex.: 240"></div>
     <div class="avisos" id="vg-avisos"><b>Como avisar os profissionais desta vaga</b>
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
       <label class="ck"><input type="checkbox" id="vg-mail"> Também por e-mail <span class="muted" id="vg-n-mail"></span></label>
@@ -1078,7 +1085,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261212221845"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261212233954"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1169,7 +1176,7 @@ var $=function(id){return document.getElementById(id)};
 var STATUS=['Novo','Avaliado','Na equipe','Inativo'], SC=['Interessado','Selecionado','Não selecionado'];
 var DIRETOR=false, DIRS=new Set(), AV={}, todos=[], fotos={}, VAGAS=[], INT={}, sel=new Set(), selModo=false, LOCAL=null, segV='Aberta', usuario='';
 var COORD={}, VCOORD={}, AVC=[], OCOR=[];
-var VPRIV={}, PRES={}, HIST={}, OKPAG=new Set(), PIXK={}, VVIST={}, RECADOS=[], FAZMINI=[], mesFin='';
+var FIN={}, OSL=[], VPRIV={}, PRES={}, HIST={}, OKPAG=new Set(), PIXK={}, VVIST={}, RECADOS=[], FAZMINI=[], mesFin='';
 var F={q:'',pro:'',ativo:'',status:'',funcao:'',regiao:'',disp:'',idioma:'',genero:'',uni:'',veic:'',foto:'',wa:'',exp:'',cidade:'',curso:'',raio:'',ordem:'recentes'};
 var NOMEF={pro:'Selo',ativo:'Uso do app',funcao:'Função',regiao:'Região',disp:'Disponibilidade',idioma:'Idioma',genero:'Gênero',uni:'Camiseta',veic:'Veículo',foto:'Foto',wa:'Avisos',exp:'Experiência',cidade:'Cidade',curso:'Curso',raio:'Distância'};
 
@@ -1275,6 +1282,7 @@ async function carrega(){
   AV={};(x[2].data||[]).forEach(function(a){AV[a.vaga_id+'|'+a.candidato_id]=a});
   VAGAS=x[0].data||[];INT={};(x[1].data||[]).forEach(function(c){(INT[c.vaga_id]=INT[c.vaga_id]||[]).push(c)});
   VPRIV={};(x[3].data||[]).forEach(function(p){VPRIV[p.vaga_id]=p});
+  try{var xf=await Promise.all([DIRETOR?{data:[]}:T(function(){return sb.from('vagas_fin').select('*').order('vaga_id')}),carregaClientes()]);FIN={};(xf[0].data||[]).forEach(function(f){FIN[f.vaga_id]=f})}catch(_){}
   PRES={};(x[4].data||[]).forEach(function(p){var k=p.vaga_id+'|'+p.candidato_id;(PRES[k]=PRES[k]||{})[p.dia]=p});
   await carregaVistas();OKPAG=new Set((x[5].data||[]).filter(function(d){return d.pix_chave}).map(function(d){return d.id}));PIXK={};(x[5].data||[]).forEach(function(d){if(d.pix_chave)PIXK[d.id]=String(d.pix_chave).trim().toLowerCase().replace(/[\s().\-\/]/g,'')});
   RECADOS=x[6].data||[];calcHist();
@@ -1568,26 +1576,27 @@ function telaFin(){if(!mesFin)mesFin=hoje().slice(0,7);var it=[],pagos=[],custo=
     if(i.compareceu!==false&&!i.pago)it.push({v:v,i:i,c:c});
     if(i.pago&&i.pago_em&&i.pago_em.slice(0,7)===mesFin)pagos.push({v:v,i:i,c:c});
     if(v.data_inicio.slice(0,7)===mesFin&&i.compareceu!==false&&i.valor!=null)custo+= +i.valor})});
+  var FM=resumoMes(mesFin);
   var tot=it.reduce(function(s,x){return s+ +(x.i.valor||0)},0),totP=pagos.reduce(function(s,x){return s+ +(x.i.valor||0)},0),sem=it.filter(function(x){return x.i.valor==null}).length;
   var grupos=[];it.forEach(function(x){var g=grupos.find(function(y){return y.v.id===x.v.id});if(!g)grupos.push(g={v:x.v,l:[]});g.l.push(x)});
   function linha(x,pg){return'<button type="button" class="cand" data-pg="'+esc(x.v.id)+'|'+esc(x.c.id)+'"><div class="ft">'+foto(x.c)+'</div><div class="bd"><div class="nm">'+esc(x.c.nome)+'</div><div class="lc">'+esc(pg?x.v.titulo+' · pago em '+dt(x.i.pago_em):(x.i.diarias?String(x.i.diarias).replace('.',',')+' diária(s)':'Sem diárias registradas'))+'</div><div class="fn">'+(x.i.valor!=null?'<span class="st '+(pg?'st-Na equipe':'st-Novo')+'">'+brl(x.i.valor)+'</span>':'<span class="st st-Inativo">Sem valor</span>')+'</div></div>'+(pg?'<span class="go" style="color:var(--ac)">›</span>':'<span class="btn sm pg-b" style="pointer-events:none">'+vi('din')+'Pagar</span>')+'</button>'}
   var h='<div class="fin" style="grid-column:1/-1"><div class="fin-m"><label class="l" for="fin-mes">Mês</label><input type="month" id="fin-mes" value="'+esc(mesFin)+'"></div>'+
-    '<div class="kpis"><div class="kpi hl"><b>'+brl(tot)+'</b><span>A pagar agora ('+it.length+(it.length===1?' pessoa':' pessoas')+')'+(sem?' · '+sem+' sem valor':'')+'</span></div><div class="kpi"><b>'+brl(totP)+'</b><span>Pago em '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+brl(custo)+'</b><span>Custo das vagas de '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+VAGAS.filter(function(v){return v.data_inicio.slice(0,7)===mesFin}).length+'</b><span>Vagas no mês</span></div></div>';
+    '<div class="kpis"><div class="kpi hl"><b>'+brl(tot)+'</b><span>A pagar agora ('+it.length+(it.length===1?' pessoa':' pessoas')+')'+(sem?' · '+sem+' sem valor':'')+'</span></div><div class="kpi"><b>'+brl(totP)+'</b><span>Pago em '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+brl(custo)+'</b><span>Custo das vagas de '+esc(nomeMes(mesFin))+'</span></div><div class="kpi"><b>'+VAGAS.filter(function(v){return v.data_inicio.slice(0,7)===mesFin}).length+'</b><span>Vagas no mês</span></div></div>'+(DIRETOR?'':lucroMesHtml(FM,nomeMes(mesFin)));
   h+='<h2 class="h gh">A pagar</h2>'+(grupos.length?grupos.map(function(g){var t=g.l.reduce(function(s,x){return s+ +(x.i.valor||0)},0);
       return'<div class="fin-g"><div class="fin-h"><div><b>'+esc(g.v.titulo)+'</b><small>'+esc(dt(g.v.data_inicio))+' · '+g.l.length+(g.l.length===1?' pessoa':' pessoas')+' · '+brl(t)+'</small></div><div class="fin-bt"><button class="btn sm" type="button" data-pagatudo="'+esc(g.v.id)+'">'+vi('ok')+'Pagar todos</button><button class="btn out sm" type="button" data-pixv="'+esc(g.v.id)+'">'+vi('dup')+'Copiar Pix</button></div></div><div class="cands" style="grid-template-columns:1fr">'+g.l.map(function(x){return linha(x)}).join('')+'</div></div>'}).join('')
     :'<div class="vazio">Nada a pagar. Quando você registrar o trabalho de alguém na vaga, aparece aqui até marcar como pago.</div>');
   h+='<h2 class="h gh">Pagos em '+esc(nomeMes(mesFin))+' <span>'+pagos.length+'</span></h2>'+(pagos.length?'<div class="cands" style="grid-template-columns:1fr">'+pagos.sort(function(a,b){return a.i.pago_em<b.i.pago_em?1:-1}).map(function(x){return linha(x,true)}).join('')+'</div>':'<div class="vazio-s">Nenhum pagamento registrado neste mês.</div>')+'</div>';
   $('vg-lista').innerHTML=h;
   $('fin-mes').addEventListener('change',function(){if(this.value){mesFin=this.value;telaFin()}});}
-$('vg-lista').addEventListener('click',async function(e){var pt=e.target.closest('[data-pagatudo]'),px=e.target.closest('[data-pixv]');
+if(!window.__vgPT){window.__vgPT=1;$('vg-lista').addEventListener('click',async function(e){var pt=e.target.closest('[data-pagatudo]'),px=e.target.closest('[data-pixv]');
   if(px){var v0=VAGAS.find(function(z){return z.id===px.dataset.pixv});if(v0)listaPix(v0,listaVaga(v0).filter(function(x){return x.i.status==='Selecionado'}));return}
-  if(!pt)return;var v=VAGAS.find(function(z){return z.id===pt.dataset.pagatudo});if(!v)return;
+  if(!pt)return;var v=VAGAS.find(function(z){return z.id===pt.dataset.pagatudo});if(!v)return;return pagarVarios(v,telaFin);
   var l=(INT[v.id]||[]).filter(function(i){return i.status==='Selecionado'&&i.compareceu!==false&&!i.pago}),com=l.filter(function(i){return i.valor!=null});
   if(!com.length)return toast('Registre o valor de cada pessoa antes (toque no nome).');
   var t=com.reduce(function(s,i){return s+ +i.valor},0);
   if(!confirm('Marcar '+com.length+(com.length===1?' pagamento':' pagamentos')+' ('+brl(t)+') como pago hoje?'+(l.length>com.length?'\n\n'+(l.length-com.length)+' sem valor ficam de fora.':'')+'\n\nCada pessoa recebe o aviso de pagamento no app.'))return;
   pt.disabled=true;var ids=com.map(function(i){return i.candidato_id}),d=hoje();var r=await sb.from('candidaturas').update({pago:true,pago_em:d}).eq('vaga_id',v.id).in('candidato_id',ids);pt.disabled=false;
-  if(r.error)return toast('Não consegui marcar');com.forEach(function(i){i.pago=true;i.pago_em=d;window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:i.candidato_id,evento:'pago'})});calcHist();toast(com.length+' pagamento(s) registrados');telaFin();});
+  if(r.error)return toast('Não consegui marcar');com.forEach(function(i){i.pago=true;i.pago_em=d;window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:i.candidato_id,evento:'pago'})});calcHist();toast(com.length+' pagamento(s) registrados');telaFin();});}
 document.querySelectorAll('[data-sv]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.sv===segV))});
   if(segV==='pag')return telaFin();
   var l=VAGAS.filter(function(v){return v.status===segV});if(segV==='Encerrada')l=l.slice().reverse();
@@ -1606,7 +1615,7 @@ function calDias(el,sel,onChange){var hj=hoje(),base=sel.length?d0(sel[0]):d0(hj
 function consecutivos(L){for(var i=1;i<L.length;i++){var a=d0(L[i-1]);a.setUTCDate(a.getUTCDate()+1);if(a.toISOString().slice(0,10)!==L[i])return false}return true}
 function numBR(s){s=String(s||'').replace(/[^\d.,]/g,'');if(!s)return null;if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');var n=+s;return isNaN(n)?null:n}
 function formVaga(v,dup){setTimeout(function(){var s=document.querySelector('#vg-cli');if(s&&s.options.length<=1)enchCli(s,v&&v.cliente_id)},0);var w=folha(dup?'Duplicar vaga':v?'Editar vaga':'Nova vaga',$('tpl-vaga').content.cloneNode(true)),ct=w.ct,q=function(s){return ct.querySelector(s)},LOC=v&&v.lat!=null?{lat:v.lat,lng:v.lng,cep:v.cep,cidade:v.cidade}:null;
-  if(v){q('#vg-titulo').value=v.titulo;q('#vg-local').value=v.local_nome;q('#vg-cep').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'';q('#vg-ini').value=v.data_inicio||'';q('#vg-fim').value=v.data_fim||'';q('#vg-hor').value=v.horario||'';q('#vg-qtd').value=v.quantidade||'';
+  if(v){q('#vg-titulo').value=v.titulo;q('#vg-local').value=v.local_nome;q('#vg-cep').value=v.cep?v.cep.slice(0,5)+'-'+v.cep.slice(5):'';q('#vg-ini').value=v.data_inicio||'';q('#vg-fim').value=v.data_fim||'';q('#vg-hor').value=v.horario||'';q('#vg-cheg').value=v.chegada||'';q('#vg-cob').value=FIN[v.id]&&FIN[v.id].valor_cobrado!=null?brl2(+FIN[v.id].valor_cobrado):'';q('#vg-qtd').value=v.quantidade||'';
     q('#vg-rem').value=v.remuneracao||'';q('#vg-pag').value=v.data_pagamento||'';q('#vg-desc').value=v.descricao||'';q('#vg-uni').value=v.uniforme||'';q('#vg-extra').value=v.info_extra||'';enchCli(q('#vg-cli'),v.cliente_id);q('#vg-cep-info').textContent=v.cidade||'';var vp=VPRIV[v.id]||{};q('#vg-end').value=vp.endereco||'';q('#vg-cont').value=vp.contato||'';q('#vg-salva').textContent=dup?'Publicar vaga':'Salvar alterações';if(dup){q('#vg-ini').value='';q('#vg-fim').value='';q('#vg-pag').value=''}
     ct.querySelectorAll('input[name=vf]').forEach(function(i){i.checked=v.funcoes.indexOf(i.value)>=0});
     q('#vg-vd').value=v.valor_diaria!=null?String(v.valor_diaria).replace('.',',').replace(/,00$/,''):'';if(v.valor_diaria==null&&vDia(v)!=null&&/^\s*R?\$?\s*[\d.,]+\s*(reais\s*)?(por dia|\/dia|a di[aá]ria|di[aá]ria)?\s*$/i.test(v.remuneracao||'')){q('#vg-vd').value=String(vDia(v)).replace('.',',');q('#vg-rem').value=''}}
@@ -1660,7 +1669,7 @@ function formVaga(v,dup){setTimeout(function(){var s=document.querySelector('#vg
       if(!c)q('#vg-cep-info').textContent+=' (sem localização: a distância não será calculada)';}catch(er){LOC=null;q('#vg-cep-info').textContent='Não consegui buscar o CEP agora.'}});
   ct.querySelector('form').addEventListener('submit',async function(ev){ev.preventDefault();var e=q('#vg-err');e.textContent='';
     var f=Array.prototype.slice.call(ct.querySelectorAll('input[name=vf]:checked')).map(function(i){return i.value});
-    var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,dias:null,valor_diaria:numBR(q('#vg-vd').value),horario:q('#vg-hor').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,
+    var row={titulo:q('#vg-titulo').value.trim(),funcoes:f,local_nome:q('#vg-local').value.trim(),data_inicio:q('#vg-ini').value,data_fim:q('#vg-fim').value||null,dias:null,valor_diaria:numBR(q('#vg-vd').value),horario:q('#vg-hor').value.trim()||null,chegada:q('#vg-cheg').value.trim()||null,quantidade:q('#vg-qtd').value?+q('#vg-qtd').value:null,
       remuneracao:q('#vg-rem').value.trim()||null,data_pagamento:q('#vg-pag').value||null,descricao:q('#vg-desc').value.trim()||null,uniforme:q('#vg-uni').value.trim()||null,info_extra:q('#vg-extra').value.trim()||null,cliente_id:q('#vg-cli').value||null,
       cep:LOC?LOC.cep:null,cidade:LOC?LOC.cidade:null,lat:LOC?LOC.lat:null,lng:LOC?LOC.lng:null};
     if(!(v&&!dup))row.prioridade_ate=q('#vg-prio').checked&&todos.some(function(c){return c.selo_pro})?new Date(Date.now()+30*60000).toISOString():null;
@@ -1672,10 +1681,15 @@ function formVaga(v,dup){setTimeout(function(){var s=document.querySelector('#vg
     if(row.titulo.length<3)return e.textContent='Escreva o título da vaga.';if(!f.length)return e.textContent='Escolha pelo menos uma função.';
     if(row.local_nome.length<2)return e.textContent='Escreva o local.';if(!row.data_inicio)return e.textContent='Escolha o primeiro dia.';
     if(row.data_fim&&row.data_fim<row.data_inicio)return e.textContent='O último dia não pode ser antes do primeiro.';
+    var cobT=q('#vg-cob').value.trim(),cob=cobT?numBR(cobT):null;if(cobT&&cob==null)return e.textContent='O valor cobrado do cliente não está certo. Use só números, ex.: 240.';
     var pv={endereco:q('#vg-end').value.trim()||null,contato:q('#vg-cont').value.trim()||null};
-    var b=q('#vg-salva');b.disabled=true;var nova=!(v&&!dup);var r=!nova?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(Object.assign({status:'Aberta'},row)).select('id').single();
+    var v0=v?JSON.parse(JSON.stringify(v)):null,pa0=Object.assign({},VPRIV[v?v.id:'']||{});var b=q('#vg-salva');b.disabled=true;var nova=!(v&&!dup);var r=!nova?await sb.from('vagas').update(row).eq('id',v.id):await sb.from('vagas').insert(Object.assign({status:'Aberta'},row)).select('id').single();
     if(r.error){b.disabled=false;return e.textContent='Não consegui salvar a vaga. Confira os campos.'}
     var vid=nova?r.data.id:v.id;if(CSEL!==(VCOORD[vid]||null)){var rc=CSEL?await sb.from('vaga_coord').upsert({vaga_id:vid,coord_id:CSEL}):(VCOORD[vid]?await sb.from('vaga_coord').delete().eq('vaga_id',vid):{error:null});if(rc.error)toast('A vaga foi salva, mas não consegui definir o coordenador');else if(CSEL)VCOORD[vid]=CSEL;else delete VCOORD[vid]}if(pv.endereco||pv.contato||VPRIV[vid]){var r4=await sb.from('vagas_privado').upsert(Object.assign({vaga_id:vid,updated_at:new Date().toISOString()},pv));if(r4.error)toast('A vaga foi salva, mas não consegui salvar o endereço completo')}
+    if(!DIRETOR){var fa=FIN[vid]&&FIN[vid].valor_cobrado!=null?+FIN[vid].valor_cobrado:null;if(fa!==cob){var rf=await sb.from('vagas_fin').upsert({vaga_id:vid,valor_cobrado:cob,updated_at:new Date().toISOString()});if(rf.error)toast('A vaga foi salva, mas não consegui salvar o valor cobrado');else FIN[vid]={vaga_id:vid,valor_cobrado:cob}}}
+    var naV=(INT[v&&v.id]||[]).filter(function(i){return i.status==='Selecionado'&&i.compareceu!==false}).length;if(!nova&&naV>0){var mud=[];if(row.data_inicio!==v0.data_inicio||(row.data_fim||null)!==(v0.data_fim||null)||JSON.stringify(row.dias||null)!==JSON.stringify(v0.dias||null))mud.push('a data');if((row.horario||null)!==(v0.horario||null))mud.push('o horário');if((row.chegada||null)!==(v0.chegada||null))mud.push('o horário de chegada');
+      var pa=pa0;if(row.local_nome!==v0.local_nome||(pv.endereco||null)!==(pa.endereco||null)||(pv.contato||null)!==(pa.contato||null))mud.push('o local');if((row.descricao||null)!==(v0.descricao||null)||(row.uniforme||null)!==(v0.uniforme||null))mud.push(row.uniforme!==v0.uniforme&&(row.descricao||null)===(v0.descricao||null)?'o uniforme':'a descrição do trabalho');
+      if(mud.length){var na=naV;if(confirm('Você mudou '+juntaE(mud)+'.\n\nAvisar '+(na===1?'a pessoa aprovada':'os '+na+' aprovados')+' pelo app?')){window.LisbonApp.avisar(sb,{tipo:'mudanca',vaga_id:vid,mudou:mud.slice(0,4)});toast('Avisando a equipe aprovada')}}}
     b.disabled=false;if(nova){var em=q('#vg-mail').checked;try{localStorage.setItem('lisbon_vg_mail',em?'1':'0')}catch(x){}window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:vid,email:em})}
     w.fecha();toast(v&&!dup?'Vaga atualizada':'Vaga publicada');await carrega();});
   var novaV=!(v&&!dup);q('#vg-avisos').hidden=!novaV;var nPro=todos.filter(function(c){return c.selo_pro&&!c.bloqueado}).length;q('#vg-n-pro').textContent=nPro?'('+nPro+(nPro===1?' pessoa tem o selo)':' pessoas têm o selo)'):'(ninguém tem o selo ainda: todos recebem juntos)';var mp='1';try{mp=localStorage.getItem('lisbon_vg_mail')||'1'}catch(x){}q('#vg-mail').checked=mp==='1';
@@ -1713,6 +1727,7 @@ function textoDivulga(v){
   if(v.funcoes&&v.funcoes.length)L.push('👷 *Função:* '+v.funcoes.join(', '));
   L.push('📍 *Local:* '+v.local_nome+(v.cidade&&v.local_nome.indexOf(v.cidade)<0?' ('+v.cidade+')':''));
   L.push((salteados(v)?'📅 *Dias:* ':'📅 *Data:* ')+data);
+  if(v.chegada)L.push('🕛 *Chegada:* '+v.chegada);
   if(hor)L.push('⏰ *Horário:* '+hor);
   if(v.quantidade)L.push('👥 *Vagas:* '+v.quantidade+(v.quantidade>1?' pessoas':' pessoa'));
   var tv=totalV(v);if(tv&&v.valor_diaria!=null)L.push('💰 *Pagamento:* '+brlS(tv.vd)+' por dia'+(tv.n>1?' · *total '+brlS(tv.t)+'* ('+tv.n+' dias)':'')+(rem&&!/^R\$\s*[\d.,]+\s*(por dia|\/dia|di[aá]ria)?$/i.test(rem)?'\n   '+rem:''));
@@ -1760,6 +1775,7 @@ function msgAprovado(v,c){var p=VPRIV[v.id]||{},L=[];
   L.push('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos 👋');L.push('');
   L.push('Você foi *aprovado(a)* para o trabalho:');L.push('*'+v.titulo+'*');L.push('');
   L.push('📅 *'+(salteados(v)?'Dias':'Data')+':* '+periodo(v));
+  if(v.chegada)L.push('🕛 *Chegada:* '+v.chegada);
   if(v.horario)L.push('⏰ *Horário:* '+horTxt(v.horario));
   L.push('📍 *Endereço:* '+(p.endereco||(v.local_nome+(v.cidade?' – '+v.cidade:''))));
   if(p.contato)L.push('🤝 *Encontro / contato:* '+p.contato);
@@ -2047,9 +2063,9 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     '<div class="cont'+(cheia?' ok':'')+'"><div class="cn"><b>'+sl+'</b>'+(q?'<span>/'+q+'</span>':'')+'</div><div><strong>'+(cheia?'Equipe completa ✓':q?'Faltam '+(q-sl)+' para completar':sl===1?'aprovado':'aprovados')+'</strong><small>'+nInt+' aguardando · '+nRes+' na reserva'+(nFt?' · <span style="color:var(--red)">'+nFt+(nFt===1?' faltou (não conta)':' faltaram (não contam)')+'</span>':'')+'</small></div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div>'+
     (function(){var pub=todos.filter(function(c){return!c.bloqueado&&(c.funcoes||[]).some(function(f){return(v.funcoes||[]).indexOf(f)>=0})}),vs=VVIST[v.id]||{},nv=pub.filter(function(c){return vs[c.id]}).length;if(!pub.length)return'';return'<p class="vs-vaga">👁 <b>'+nv+' de '+pub.length+'</b> '+(pub.length===1?'pessoa da função viu':'pessoas da função viram')+' esta vaga no app'+(nv<pub.length&&v.status==='Aberta'?' · <span class="muted">quem não viu pode receber o "Avisar todos de novo"</span>':'')+'</p>'})()+
     vaAcoes(v,nInt,sl,sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length,nesteDia)+
-    (sls.length?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl><div class="va-f" style="border:0;padding-top:6px;justify-content:flex-start"><button type="button" data-pix style="flex:0 1 auto">'+vi('rel')+'Copiar lista de Pix</button></div></div>':'')+
+    (sls.length?'<div class="blk"><h3>Equipe e pagamento</h3><dl class="dl"><dt>A pagar</dt><dd><b style="color:var(--ac)">'+brl(aPagar)+'</b></dd><dt>Já pago</dt><dd>'+brl(pago)+'</dd></dl>'+(DIRETOR?'':lucroHtml(v))+'<div class="va-f" style="border:0;padding-top:6px;justify-content:flex-start;flex-wrap:wrap"><button type="button" data-pagv style="flex:0 1 auto">'+vi('din')+'Pagar vários</button><button type="button" data-pix style="flex:0 1 auto">'+vi('rel')+'Copiar lista de Pix</button></div></div>':'')+
     blocoCoord(v)+
-    '<div class="blk"><h3>Detalhes</h3><dl class="dl">'+li('No app',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Endereço completo',vp.endereco)+li('Encontro / contato',vp.contato)+li(salteados(v)?'Dias':'Data',periodoDt(v)+(diasV(v)>1?' ('+diasV(v)+' dias)':''))+li('Horário',v.horario)+li('Pessoas',v.quantidade)+li('Pagamento',totalTxt(v)||v.remuneracao)+(totalTxt(v)&&v.remuneracao&&!/^R\$\s*[\d.,]+\s*(por dia|\/dia)?$/i.test(v.remuneracao)?li('Obs. pagamento',v.remuneracao):'')+li('Paga em',v.data_pagamento?dt(v.data_pagamento):'')+li('Funções',v.funcoes.join(', '))+li('Uniforme',v.uniforme)+li('Descrição',v.descricao)+li('Extras',v.info_extra)+'</dl></div>';
+    '<div class="blk"><h3>Detalhes</h3><dl class="dl">'+li('No app',v.local_nome+(v.cidade?' · '+v.cidade:''))+li('Endereço completo',vp.endereco)+li('Encontro / contato',vp.contato)+li(salteados(v)?'Dias':'Data',periodoDt(v)+(diasV(v)>1?' ('+diasV(v)+' dias)':''))+li('Chegada',v.chegada)+li('Horário',v.horario)+li('Pessoas',v.quantidade)+li('Pagamento',totalTxt(v)||v.remuneracao)+(totalTxt(v)&&v.remuneracao&&!/^R\$\s*[\d.,]+\s*(por dia|\/dia)?$/i.test(v.remuneracao)?li('Obs. pagamento',v.remuneracao):'')+li('Paga em',v.data_pagamento?dt(v.data_pagamento):'')+li('Funções',v.funcoes.join(', '))+li('Uniforme',v.uniforme)+li('Descrição',v.descricao)+li('Extras',v.info_extra)+'</dl></div>';
   if(!lista.length)h+='<h3 class="h gh">Candidatos da vaga</h3><div class="vazio-s">Ninguém na vaga ainda. Use "Buscar candidatos perto", convide pela ficha do candidato ou divulgue no WhatsApp.</div>';
   GRUPOS.forEach(function(g){var it=lista.filter(function(x){return grupoDe(x.i.status)===g[0]});if(!it.length)return;
     h+=((g[0]==='int'||g[0]==='res')&&it.length>1?'<div class="gh-row"><h3 class="h gh">'+g[1]+' <span>'+it.length+'</span></h3><button class="btn sm out" type="button" data-varios="'+g[0]+'">☑ Marcar vários</button></div>':'<h3 class="h gh">'+g[1]+' <span>'+it.length+'</span></h3>')+it.map(function(x){var c=x.c,s=x.i.status,a=AV[v.id+'|'+c.id],gr=g[0],ctrl='',trab='';
@@ -2084,6 +2100,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     if(e.target.closest('[data-edita]')){w.fecha();formVaga(v);return}
     if(e.target.closest('[data-dup]')){w.fecha();formVaga(v,true);return}
     if(e.target.closest('[data-pdf]'))return pdfEquipe(v,sls.filter(function(x){return!faltouVaga(v,x.i)}).map(function(x){return x.c}));
+    if(e.target.closest('[data-pagv]'))return pagarVarios(v,de);
     if(e.target.closest('[data-pix]'))return listaPix(v,sls);
     if(e.target.closest('[data-reavisa]'))return reavisar(v,function(){w.fecha();verVaga(v.id)});
     if(e.target.closest('[data-reabre]')||(e.target.closest('[data-encerra]')&&v.status!=='Aberta')){return reabrir(v,function(){w.fecha();verVaga(v.id)})}
@@ -2210,15 +2227,40 @@ async function carregaClientes(){var r=await sb.from('os_clientes').select('*').
 async function enchCli(sel,val){if(!sel)return;if(!CLIENTES)await carregaClientes();sel.innerHTML='<option value="">Sem cliente</option>'+CLIENTES.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>'}).join('');sel.value=val||''}
 function brl2(n){return(Math.round(n*100)/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function isoHoje(d){var x=d||new Date();return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function lucroHtml(v){var f=finVaga(v);if(f.cobrado==null)return'<p class="muted sm fin-v">Coloque quanto o cliente paga por diária (em Editar a vaga ou no cadastro do cliente) para ver o lucro desta vaga.</p>';
+  return'<dl class="dl fin-v"><dt>Cobrado do cliente</dt><dd>'+brl(f.cobrado)+' <span class="muted sm">('+String(f.staffs).replace('.',',')+' × '+brl(f.cd)+')</span></dd><dt>Imposto (6%)</dt><dd>− '+brl(f.imposto)+'</dd><dt>Custo da equipe</dt><dd>− '+brl(f.custo)+(f.sem?' <span class="muted sm">('+f.sem+' sem valor)</span>':'')+'</dd><dt>Lucro</dt><dd><b style="color:'+(f.lucro>=0?'var(--green)':'var(--red)')+'">'+brl(f.lucro)+'</b></dd></dl>'}
+function resumoMes(m){var r={cob:0,imp:0,custo:0,lucro:0,n:0,semCob:[]};VAGAS.forEach(function(v){if(v.data_inicio.slice(0,7)!==m)return;var f=finVaga(v);if(!f.staffs)return;r.n++;if(f.cobrado==null){r.semCob.push(v);return}r.cob+=f.cobrado;r.imp+=f.imposto;r.custo+=f.custo;r.lucro+=f.lucro});return r}
+function lucroMesHtml(F,nm){if(!F.cob&&!F.semCob.length)return'';if(!F.cob)return'<h2 class="h gh">Resultado de '+esc(nm)+'</h2><p class="muted sm" style="margin:0">Para ver faturamento e lucro, coloque o valor cobrado por diária no cadastro do cliente ou em Editar a vaga. Vagas com equipe sem esse valor: '+esc(F.semCob.slice(0,4).map(function(v){return v.titulo}).join(', '))+(F.semCob.length>4?'…':'')+'.</p>';return'<h2 class="h gh">Resultado de '+esc(nm)+'</h2><div class="kpis"><div class="kpi"><b>'+brl(F.cob)+'</b><span>Faturado dos clientes</span></div><div class="kpi"><b>'+brl(F.imp)+'</b><span>Imposto (6%)</span></div><div class="kpi"><b>'+brl(F.custo)+'</b><span>Custo das equipes</span></div><div class="kpi"><b style="color:'+(F.lucro>=0?'var(--green)':'var(--red)')+'">'+brl(F.lucro)+'</b><span>Lucro do mês</span></div></div>'+
+  (F.semCob.length?'<p class="muted sm" style="margin:6px 0 0">'+F.semCob.length+(F.semCob.length===1?' vaga com equipe ainda não tem':' vagas com equipe ainda não têm')+' valor cobrado e ficaram de fora: '+esc(F.semCob.slice(0,4).map(function(v){return v.titulo}).join(', '))+(F.semCob.length>4?'…':'')+'</p>':'')}
+function pagarVarios(v,depois){var l=(INT[v.id]||[]).filter(function(i){return i.status==='Selecionado'&&i.compareceu!==false&&!i.pago}).map(function(i){var c=todos.find(function(x){return x.id===i.candidato_id});var d=Number(i.diarias)>0?+i.diarias:diasV(v);return{i:i,c:c,d:d,val:i.valor!=null?+i.valor:sugereValor(v,d)}}).filter(function(x){return x.c});
+  if(!l.length)return toast('Ninguém a pagar nesta vaga');
+  var h='<p class="muted" style="margin:0">Marque quem você já pagou. O valor vem da vaga e pode ser corrigido. Cada pessoa recebe o aviso de pagamento no app.</p><button class="link" type="button" data-todos style="justify-self:start">Marcar todos ('+l.length+')</button>'+
+    '<div class="picks">'+l.map(function(x,k){return'<div class="pick pv"><label class="pv-l"><input type="checkbox" data-k="'+k+'"><span class="ft">'+foto(x.c)+'</span><span class="bd"><b>'+esc(x.c.nome)+'</b><small>'+String(x.d).replace('.',',')+(x.d===1?' diária':' diárias')+(OKPAG.has(x.c.id)?'':' · <span style="color:var(--red)">sem Pix</span>')+'</small></span></label><input class="pv-v" data-v="'+k+'" inputmode="decimal" aria-label="Valor" value="'+(x.val!=null?brl2(x.val):'')+'" placeholder="R$"></div>'}).join('')+'</div>'+
+    '<div><label class="l" for="pv-dt">Data do pagamento</label><input id="pv-dt" type="date" value="'+hoje()+'"></div>'+
+    '<div class="pick-bar"><span id="pk-n">0 marcados</span><div class="pk-b" style="grid-template-columns:1fr 1fr"><button class="btn" type="button" data-ok>✓ Marcar como pagos</button><button class="btn out" type="button" data-cpix>Copiar Pix dos marcados</button></div></div>';
+  var s=folha('Pagar vários · '+v.titulo,h,depois),ct=s.ct;
+  function marc(){return Array.prototype.map.call(ct.querySelectorAll('[data-k]:checked'),function(i){return l[+i.dataset.k]})}
+  function conta(){var m=marc(),t=0;m.forEach(function(x){var n=numBR(ct.querySelector('[data-v="'+l.indexOf(x)+'"]').value);if(n)t+=n});ct.querySelector('#pk-n').textContent=m.length+(m.length===1?' marcado':' marcados')+(m.length?' · '+brl(t):'');ct.querySelectorAll('.pick').forEach(function(p){p.classList.toggle('on',p.querySelector('[data-k]').checked)});var bt=ct.querySelector('[data-todos]');var tudo=m.length===l.length;bt.textContent=tudo?'Desmarcar todos':'Marcar todos ('+l.length+')';bt.dataset.on=tudo?'1':''}
+  ct.addEventListener('change',conta);ct.addEventListener('input',function(e){if(e.target.dataset.v!=null)conta()});
+  ct.querySelector('[data-todos]').addEventListener('click',function(){var on=!this.dataset.on;ct.querySelectorAll('[data-k]').forEach(function(i){i.checked=on});conta()});
+  ct.querySelector('[data-cpix]').addEventListener('click',function(){var m=marc();if(!m.length)return toast('Marque pelo menos uma pessoa');listaPix(v,m.map(function(x){return{i:x.i,c:x.c}}))});
+  ct.querySelector('[data-ok]').addEventListener('click',async function(){var m=marc();if(!m.length)return toast('Marque pelo menos uma pessoa');var falta=m.filter(function(x){var vv=ct.querySelector('[data-v="'+l.indexOf(x)+'"]').value.trim();return vv===''||numBR(vv)==null});
+    if(falta.length)return toast('Coloque o valor de '+falta[0].c.nome.split(' ')[0]);var d=ct.querySelector('#pv-dt').value||hoje(),b=this;b.disabled=true;var erro=0;
+    await Promise.all(m.map(async function(x){var val=numBR(ct.querySelector('[data-v="'+l.indexOf(x)+'"]').value)||0,row={compareceu:true,diarias:x.d,valor:val,pago:true,pago_em:d};var r=await sb.from('candidaturas').update(row).eq('vaga_id',v.id).eq('candidato_id',x.c.id);if(r.error){erro++;return}Object.assign(x.i,row);window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:x.c.id,evento:'pago'})}));
+    b.disabled=false;calcHist();if(erro)toast('Não consegui marcar '+erro+'. Tente de novo.');else{toast(m.length+' pagamento(s) registrados');s.fecha()}})}
+var IMPOSTO=0.06;
+function cobradoDia(v){var f=FIN[v.id];if(f&&f.valor_cobrado!=null)return+f.valor_cobrado;var c=v.cliente_id&&CLIENTES.find(function(x){return x.id===v.cliente_id});return c&&c.valor_diaria!=null?+c.valor_diaria:null}
+function finVaga(v){var st=staffsVaga(v),cd=cobradoDia(v),custo=0,sem=0;(INT[v.id]||[]).forEach(function(i){if(i.status!=='Selecionado'||i.compareceu===false)return;if(i.valor!=null)custo+= +i.valor;else{var sg=sugereValor(v,Number(i.diarias)>0?+i.diarias:diasV(v));if(sg!=null)custo+=sg;else sem++}});
+  var cob=cd!=null?st.n*cd:null,imp=cob!=null?cob*IMPOSTO:null;return{staffs:st.n,cd:cd,cobrado:cob,custo:custo,imposto:imp,lucro:cob!=null?cob-imp-custo:null,sem:sem}}
 function staffsVaga(v){var l=(INT[v.id]||[]).filter(function(i){return i.status==='Selecionado'&&i.compareceu!==false});
   var n=l.reduce(function(s,i){var d=Number(i.diarias);return s+(d>0?d:(i.diarias===0?0:1))},0);return{n:Math.round(n*10)/10,pessoas:l.length}}
 async function telaOS(){await carregaClientes();var hoje=new Date(),ini=isoHoje(new Date(hoje.getFullYear(),hoje.getMonth(),1)),fim=isoHoje(new Date(hoje.getTime()+7*864e5));
-  var w=folha('Ordem de serviço','<div style="display:grid;gap:12px">'+
+  var w=folha('Ordem de serviço','<div style="display:grid;gap:12px">'+'<button class="btn out" type="button" id="os-ver">📂 Ordens de serviço emitidas</button>'+
     '<div><label class="l" for="os-cli">Cliente</label><select id="os-cli"></select></div>'+
     '<div id="os-novo" class="blk" hidden><h3>Cadastrar cliente</h3><div style="display:grid;gap:8px"><input id="oc-nome" placeholder="Nome curto (ex.: Allparty)" maxlength="80"><input id="oc-razao" placeholder="Razão social" maxlength="160"><input id="oc-cnpj" placeholder="CNPJ ou CPF" maxlength="20"><input id="oc-end" placeholder="Endereço" maxlength="200"><input id="oc-cont" placeholder="Contato (telefone · e-mail)" maxlength="160"><input id="oc-vd" placeholder="Valor da diária cobrada (R$)" inputmode="decimal" maxlength="10"><button class="btn" type="button" id="oc-salva">Salvar cliente</button></div></div>'+
     '<div class="row2"><div><label class="l" for="os-ini">De</label><input id="os-ini" type="date" value="'+ini+'"></div><div><label class="l" for="os-fim">Até</label><input id="os-fim" type="date" value="'+fim+'"></div></div>'+
     '<div><label class="l" for="os-vd">Valor da diária por profissional (R$)</label><input id="os-vd" type="text" inputmode="decimal" maxlength="10"></div>'+
-    '<div id="os-l"></div><div id="os-tot" class="tot"></div><p class="err" id="os-err" role="alert"></p>'+
+    '<div id="os-l"></div><button class="btn out sm" type="button" id="os-man" style="justify-self:start">+ Adicionar item manual</button><div id="os-tot" class="tot"></div><p class="err" id="os-err" role="alert"></p>'+
     '<button class="btn" type="button" id="os-gera">Gerar ordem de serviço</button></div>'),ct=w.ct,q=function(s){return ct.querySelector(s)};
   function enche(){q('#os-cli').innerHTML='<option value="">Escolha o cliente…</option>'+CLIENTES.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>'}).join('')+'<option value="+">+ Cadastrar cliente novo</option>'}
   enche();if(CLIENTES.length===1)q('#os-cli').value=CLIENTES[0].id;
@@ -2226,34 +2268,56 @@ async function telaOS(){await carregaClientes();var hoje=new Date(),ini=isoHoje(
   function cli(){return CLIENTES.find(function(c){return c.id===q('#os-cli').value})}
   function lista(){var c=cli(),a=q('#os-ini').value,b=q('#os-fim').value;if(c&&!q('#os-vd').value&&c.valor_diaria)q('#os-vd').value=brl2(Number(c.valor_diaria));
     var vs=VAGAS.filter(function(v){return(!a||(v.data_fim||v.data_inicio)>=a)&&(!b||v.data_inicio<=b)}).sort(function(x,y){return x.data_inicio<y.data_inicio?-1:x.data_inicio>y.data_inicio?1:String(x.horario||'').localeCompare(String(y.horario||''))});
-    LIN=vs.map(function(v){var s=staffsVaga(v);return{v:v,ok:!!c&&v.cliente_id===c.id,n:s.n,p:s.pessoas,local:v.local_nome+(v.cidade&&v.local_nome.indexOf(v.cidade)<0?', '+v.cidade:'')}});
-    q('#os-l').innerHTML=LIN.length?'<p class="muted sm" style="margin:0 0 6px">Marque os trabalhos que entram. O número de pessoas vem de quem compareceu (faltas não contam). Pode corrigir antes de gerar.</p>'+LIN.map(function(x,i){var v=x.v;return'<div class="os-it'+(x.ok?' on':'')+'" data-i="'+i+'"><label class="os-ck"><input type="checkbox" data-ok="'+i+'"'+(x.ok?' checked':'')+'><span><b>'+esc(periodoDt(v))+(v.horario?' · '+esc(v.horario):'')+'</b><small>'+esc(v.titulo)+(v.cliente_id&&(!c||v.cliente_id!==c.id)?' · <i>outro cliente</i>':'')+'</small></span></label>'+
-      '<div class="os-ed"><input data-loc="'+i+'" value="'+esc(x.local)+'" maxlength="200" aria-label="Local na OS"><label>Staffs <input data-n="'+i+'" type="number" min="0" step="1" value="'+x.n+'"></label></div></div>'}).join(''):'<p class="muted">Nenhuma vaga nesse período.</p>';total()}
+    var MAN=LIN.filter(function(x){return x.man});LIN=vs.map(function(v){var s=staffsVaga(v);return{v:v,ok:!!c&&v.cliente_id===c.id,n:s.n,p:s.pessoas,local:v.local_nome+(v.cidade&&v.local_nome.indexOf(v.cidade)<0?', '+v.cidade:''),quando:periodoDt(v)+(v.horario?', '+v.horario:'')}}).concat(MAN);
+    q('#os-l').innerHTML=LIN.length?'<p class="muted sm" style="margin:0 0 6px">Marque os trabalhos que entram. O número de pessoas vem de quem compareceu (faltas não contam). Pode corrigir antes de gerar.</p>'+LIN.map(function(x,i){var v=x.v;if(x.man)return'<div class="os-it on" data-i="'+i+'"><div class="os-ck" style="justify-content:space-between"><b>Item manual</b><button class="link red" type="button" data-rm="'+i+'">Tirar</button></div><div class="os-ed"><input data-q="'+i+'" value="'+esc(x.quando)+'" maxlength="80" placeholder="Data e horário (ex.: 11/12, 8h às 18h)" aria-label="Data e horário"></div><div class="os-ed"><input data-loc="'+i+'" value="'+esc(x.local)+'" maxlength="200" placeholder="Local" aria-label="Local na OS"><label>Staffs <input data-n="'+i+'" type="number" min="0" step="1" value="'+x.n+'"></label></div></div>';return'<div class="os-it'+(x.ok?' on':'')+'" data-i="'+i+'"><label class="os-ck"><input type="checkbox" data-ok="'+i+'"'+(x.ok?' checked':'')+'><span><b>'+esc(periodoDt(v))+(v.horario?' · '+esc(v.horario):'')+'</b><small>'+esc(v.titulo)+(v.cliente_id&&(!c||v.cliente_id!==c.id)?' · <i>outro cliente</i>':'')+'</small></span></label>'+
+      '<div class="os-ed"><input data-loc="'+i+'" value="'+esc(x.local)+'" maxlength="200" aria-label="Local na OS"><label>Staffs <input data-n="'+i+'" type="number" min="0" step="1" value="'+x.n+'"></label></div></div>'}).join(''):'<p class="muted">Nenhuma vaga nesse período. Use "+ Adicionar item manual" para trabalhos que não estão no painel.</p>';total()}
   function total(){var vd=numBR(q('#os-vd').value)||0,s=0,n=0;LIN.forEach(function(x){if(x.ok){n+=Number(x.n)||0}});s=n*vd;q('#os-tot').hidden=!n;q('#os-tot').textContent=n?'Total: '+n+' diária'+(n===1?'':'s')+' · R$ '+brl2(s):''}
   q('#os-cli').addEventListener('change',function(){if(this.value==='+'){q('#os-novo').hidden=false;this.value='';return}q('#os-novo').hidden=true;q('#os-vd').value='';lista()});
   ['#os-ini','#os-fim'].forEach(function(s){q(s).addEventListener('change',lista)});q('#os-vd').addEventListener('input',total);
-  q('#os-l').addEventListener('input',function(e){var t=e.target;if(t.dataset.n!=null){LIN[t.dataset.n].n=Number(t.value)||0;total()}if(t.dataset.loc!=null)LIN[t.dataset.loc].local=t.value});
+  q('#os-l').addEventListener('input',function(e){var t=e.target;if(t.dataset.n!=null){LIN[t.dataset.n].n=Number(t.value)||0;total()}if(t.dataset.loc!=null)LIN[t.dataset.loc].local=t.value;if(t.dataset.q!=null)LIN[t.dataset.q].quando=t.value});
+  q('#os-l').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b){LIN.splice(+b.dataset.rm,1);lista()}});
+  q('#os-man').addEventListener('click',function(){LIN.push({man:true,ok:true,n:1,local:'',quando:''});lista();var ins=ct.querySelectorAll('[data-q]');if(ins.length)ins[ins.length-1].focus()});
+  q('#os-ver').addEventListener('click',function(){telaOSLista()});
   q('#os-l').addEventListener('change',function(e){var t=e.target;if(t.dataset.ok!=null){LIN[t.dataset.ok].ok=t.checked;t.closest('.os-it').classList.toggle('on',t.checked);total()}});
   q('#oc-salva').addEventListener('click',async function(){var row={nome:q('#oc-nome').value.trim(),razao:q('#oc-razao').value.trim()||null,cnpj:q('#oc-cnpj').value.trim()||null,endereco:q('#oc-end').value.trim()||null,contato:q('#oc-cont').value.trim()||null,valor_diaria:numBR(q('#oc-vd').value)};
     if(!row.nome)return toast('Digite o nome do cliente');this.disabled=true;var r=await sb.from('os_clientes').insert(row).select('*').single();this.disabled=false;if(r.error)return toast('Não consegui salvar o cliente');
     CLIENTES.push(r.data);CLIENTES.sort(function(a,b){return a.nome.localeCompare(b.nome,'pt')});enche();q('#os-cli').value=r.data.id;q('#os-novo').hidden=true;q('#os-vd').value='';lista();toast('Cliente salvo')});
   q('#os-gera').addEventListener('click',async function(){var c=cli(),er=q('#os-err');er.textContent='';if(!c)return er.textContent='Escolha o cliente.';var vd=numBR(q('#os-vd').value);if(!vd)return er.textContent='Digite o valor da diária.';
     var L=LIN.filter(function(x){return x.ok&&Number(x.n)>0});if(!L.length)return er.textContent='Marque pelo menos um trabalho com pessoas.';
+    var mv=L.find(function(x){return x.man&&(!x.quando.trim()||!x.local.trim())});if(mv)return er.textContent='Preencha a data e o local do item manual.';
     // guarda o cliente nas vagas marcadas que ainda não tinham cliente
-    var semCli=L.filter(function(x){return!x.v.cliente_id}).map(function(x){return x.v.id});
-    if(semCli.length){var u=await sb.from('vagas').update({cliente_id:c.id}).in('id',semCli);if(!u.error)L.forEach(function(x){if(!x.v.cliente_id)x.v.cliente_id=c.id})}
-    docOS(c,L,vd)});
+    var semCli=L.filter(function(x){return x.v&&!x.v.cliente_id}).map(function(x){return x.v.id});
+    if(semCli.length){var u=await sb.from('vagas').update({cliente_id:c.id}).in('id',semCli);if(!u.error)L.forEach(function(x){if(x.v&&!x.v.cliente_id)x.v.cliente_id=c.id})}
+    var it=L.map(function(x){return{quando:x.quando.trim(),local:x.local.trim(),n:Number(x.n),vaga_id:x.v?x.v.id:null}}),nd=it.reduce(function(s,x){return s+x.n},0);
+    var cs={nome:c.nome,razao:c.razao,cnpj:c.cnpj,endereco:c.endereco,contato:c.contato};this.disabled=true;
+    var r=await sb.from('os_emitidas').insert({cliente_id:c.id,cliente:cs,de:q('#os-ini').value||null,ate:q('#os-fim').value||null,valor_diaria:vd,diarias:nd,total:nd*vd,itens:it}).select('*').single();this.disabled=false;
+    if(r.error||!r.data||!r.data.numero){toast('Não consegui numerar a OS. Gerei sem número.');return docOS(c,it,vd)}
+    OSL.unshift(r.data);toast('OS nº '+String(r.data.numero).padStart(4,'0')+' salva');docOS(c,it,vd,r.data.numero,isoHoje(r.data.criado_em?new Date(r.data.criado_em):new Date()))});
   lista()}
-function docOS(c,L,vd){var n=L.reduce(function(s,x){return s+(Number(x.n)||0)},0),locais={};L.forEach(function(x){locais[x.local]=1});var nl=Object.keys(locais).length;
+var OSST={Emitida:'st-Novo',Enviada:'st-Novo',Paga:'st-Na equipe',Cancelada:'st-Inativo'};
+async function telaOSLista(){var w=folha('Ordens de serviço emitidas','<p class="muted">Carregando…</p>'),ct=w.ct;
+  var r=await sb.from('os_emitidas').select('*').order('numero',{ascending:false}).limit(300);if(r.error){ct.innerHTML='<p class="err">Não consegui carregar.</p>';return}OSL=r.data||[];
+  function pinta(){var rec={},tr=0;OSL.forEach(function(o){if(o.status==='Emitida'||o.status==='Enviada'){var k=o.cliente&&o.cliente.nome||'Sem cliente';rec[k]=(rec[k]||0)+ +o.total;tr+= +o.total}});
+    ct.innerHTML=(OSL.length?'<div class="kpis"><div class="kpi hl"><b>'+brl(tr)+'</b><span>A receber dos clientes</span></div><div class="kpi"><b>'+OSL.length+'</b><span>OS emitidas</span></div></div>'+
+      (Object.keys(rec).length?'<p class="muted sm" style="margin:0">'+Object.keys(rec).map(function(k){return esc(k)+': <b>'+brl(rec[k])+'</b>'}).join(' · ')+'</p>':'')+
+      OSL.map(function(o,i){return'<div class="blk osl" data-i="'+i+'"><div class="osl-h"><div><b>Nº '+String(o.numero).padStart(4,'0')+' · '+esc(o.cliente&&o.cliente.nome||'')+'</b><small class="muted">Emitida em '+esc(dt(isoHoje(new Date(o.criado_em))))+' · '+String(o.diarias).replace('.',',')+' diárias · '+brl(o.total)+'</small></div><span class="st '+OSST[o.status]+'">'+esc(o.status)+(o.status==='Paga'&&o.pago_em?' '+esc(dt(o.pago_em)):'')+'</span></div>'+
+        '<div class="osl-b"><select data-st="'+i+'" aria-label="Situação">'+['Emitida','Enviada','Paga','Cancelada'].map(function(s){return'<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button class="btn sm out" type="button" data-ab="'+i+'">Abrir / imprimir</button></div></div>'}).join('')
+      :'<div class="vazio-s">Nenhuma OS emitida ainda. As próximas que você gerar ficam guardadas aqui com número.</div>')}
+  pinta();
+  ct.addEventListener('click',function(e){var b=e.target.closest('[data-ab]');if(!b)return;var o=OSL[+b.dataset.ab];docOS(o.cliente||{},o.itens||[],+o.valor_diaria,o.numero,isoHoje(new Date(o.criado_em)))});
+  ct.addEventListener('change',async function(e){var sl=e.target.closest('[data-st]');if(!sl)return;var o=OSL[+sl.dataset.st],st=sl.value,row={status:st,pago_em:st==='Paga'?(o.pago_em||hoje()):null};
+    if(st==='Paga'){var d=prompt('Data em que o cliente pagou (dd/mm/aaaa):',dt(row.pago_em));if(d===null){sl.value=o.status;return}var m=d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)row.pago_em=m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)}
+    var r=await sb.from('os_emitidas').update(row).eq('id',o.id);if(r.error){sl.value=o.status;return toast('Não consegui salvar')}Object.assign(o,row);toast('OS nº '+String(o.numero).padStart(4,'0')+': '+st);pinta()})}
+function docOS(c,L,vd,num,emi){var n=L.reduce(function(s,x){return s+(Number(x.n)||0)},0),locais={};L.forEach(function(x){locais[x.local]=1});var nl=Object.keys(locais).length;
   var s=folha('Ordem de serviço','');s.el.classList.add('rel');
   var lin=function(r,v){return'<div class="os-r"><b>'+r+'</b><span>'+esc(v||'')+'</span></div>'};
   s.ct.innerHTML='<div class="rel-acts acts"><button class="btn" type="button" data-os="imp">Imprimir / salvar PDF</button></div>'+
    '<div class="rel-doc os-doc">'+
-   '<div class="os-top"><div><div class="os-marca">LISBON</div><div class="os-sub">Agência de Eventos</div></div><div class="os-tit"><div>ORDEM DE SERVIÇO</div><span>Nº ________ · Emissão '+esc(dt(isoHoje()))+'</span></div></div><div class="os-faixa"></div>'+
+   '<div class="os-top"><div><div class="os-marca">LISBON</div><div class="os-sub">Agência de Eventos</div></div><div class="os-tit"><div>ORDEM DE SERVIÇO</div><span>Nº '+(num?String(num).padStart(4,'0'):'________')+' · Emissão '+esc(dt(emi||isoHoje()))+'</span></div></div><div class="os-faixa"></div>'+
    '<div class="os-cards"><div class="os-card"><div class="os-rot">PRESTADOR</div><b>LISBON Agência de Eventos</b><div>Isaac Mota Lisboa</div><div>CNPJ 58.132.438/0001-03</div><div>11 96194-1858</div><div>contato@lisbonservice.com.br</div></div>'+
    '<div class="os-card"><div class="os-rot">CONTRATANTE</div><b>'+esc(c.razao||c.nome)+'</b>'+(c.cnpj?'<div>CNPJ/CPF '+esc(c.cnpj)+'</div>':'')+(c.endereco?'<div>'+esc(c.endereco)+'</div>':'')+(c.contato?'<div>'+esc(c.contato)+'</div>':'')+'<div>Local: '+esc(nl===1?Object.keys(locais)[0]:(nl===2?'dois':nl===3?'três':'vários')+' locais, ver tabela')+'</div></div></div>'+
    '<div class="os-rot os-rt">PROFISSIONAIS E SERVIÇOS</div><table><thead><tr><th>Nº</th><th>Data e horário</th><th>Local</th><th class="os-n">Staffs</th><th class="os-n">Valor (R$)</th></tr></thead><tbody>'+
-   L.map(function(x,i){var v=x.v;return'<tr><td>'+(i+1)+'</td><td>'+esc(periodoDt(v))+(v.horario?', '+esc(v.horario):'')+'</td><td>'+esc(x.local)+'</td><td class="os-n">'+x.n+'</td><td class="os-n">'+brl2(x.n*vd)+'</td></tr>'}).join('')+'</tbody></table>'+
+   L.map(function(x,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(x.quando)+'</td><td>'+esc(x.local)+'</td><td class="os-n">'+x.n+'</td><td class="os-n">'+brl2(x.n*vd)+'</td></tr>'}).join('')+'</tbody></table>'+
    '<div class="os-total"><span>Total · '+n+' diária'+(n===1?'':'s')+' × R$ '+brl2(vd)+'</span><b>R$ '+brl2(n*vd)+'</b></div>'+
    '<div class="os-cards"><div class="os-card"><div class="os-rot">PAGAMENTO</div><div class="os-r"><b>Forma:</b><span class="os-l"></span></div><div class="os-r"><b>Vencimento:</b><span class="os-l"></span></div></div>'+
    '<div class="os-card"><div class="os-rot">OBSERVAÇÕES</div><div>Valor por profissional por diária: R$ '+brl2(vd)+'.</div></div></div>'+
