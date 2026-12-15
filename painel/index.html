@@ -1163,7 +1163,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215182917"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215185828"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -2519,14 +2519,37 @@ async function notaOS(o,depois){if(!o)return;var w=folha('Nota fiscal · '+nfNum
   var hist=ns.length?'<div class="blk"><h3>Tentativas desta OS</h3>'+ns.map(function(n){var s=NF_ST[n.status]||[n.status,''];return'<p style="margin:0 0 8px"><span class="st '+s[1]+'">'+esc(s[0])+'</span> <small class="muted">'+esc(new Date(n.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+(n.ambiente==='restricted'?' · teste':'')+(n.numero_nfse?' · nº '+esc(n.numero_nfse):'')+'</small>'+(n.status!=='emitida'&&nfMsg(n)?'<br><small style="color:var(--red)">'+esc(nfMsg(n))+'</small>':'')+'</p>'}).join('')+'</div>':'';
   var topo='<div class="aviso-vaga">🧪 <b>Ambiente de testes do governo.</b> Esta nota não tem valor fiscal.</div>'+
     '<div class="blk"><h3>'+esc(c.razao||c.nome||'Cliente')+'</h3><p style="margin:0">'+(cnpj.length===14?'CNPJ '+esc(c.cnpj):'<b style="color:var(--red)">Cliente sem CNPJ.</b> Coloque o CNPJ no cadastro do cliente e gere a OS de novo.')+'<br>Valor da nota: <b>'+brl(o.total)+'</b> (total da OS)</p></div>';
-  if(em){ct.innerHTML=topo+'<div class="blk"><h3>✅ Nota nº '+esc(em.numero_nfse||'?')+' emitida</h3><p class="muted" style="margin:0">Chave de acesso: '+esc(em.chave||'')+'</p></div>'+hist;return}
-  if(cnpj.length!==14){ct.innerHTML=topo+hist;return}
+  var ca=ns.find(function(n){return n.status==='cancelada'});
+  function blocoNota(n,cancelada){return'<div class="blk"><h3>'+(cancelada?'🚫 Nota nº '+esc(n.numero_nfse||'?')+' cancelada':'✅ Nota nº '+esc(n.numero_nfse||'?')+' emitida')+'</h3><p class="muted" style="margin:0 0 10px;word-break:break-all">Chave de acesso: '+esc(n.chave||'')+'</p><button class="btn sm out" type="button" data-pdf="'+n.id+'">📄 PDF da nota</button><div data-pdfl="'+n.id+'"></div></div>'}
+  function pdfLiga(){ct.querySelectorAll('[data-pdf]').forEach(function(b){b.addEventListener('click',async function(){var id=+b.dataset.pdf,box=ct.querySelector('[data-pdfl="'+id+'"]');b.disabled=true;b.textContent='Gerando o PDF…';box.innerHTML='';
+    var f;try{f=await sb.functions.invoke('nfse',{body:{acao:'nota-pdf',id:id}})}catch(_){f={error:true}}b.disabled=false;b.textContent='📄 PDF da nota';
+    var d=f&&f.data||{};if(!d.ok||!d.pdf_b64){box.innerHTML='<p class="err">'+esc(d.erro||'Não consegui gerar o PDF.')+'</p>';return}
+    var bin=atob(d.pdf_b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})),nome='NFSe-'+(d.numero||id)+'.pdf';
+    box.innerHTML='<div style="display:flex;gap:8px;margin-top:10px"><a class="btn sm" href="'+url+'" target="_blank" rel="noopener" style="flex:1">Abrir PDF</a><a class="btn sm out" href="'+url+'" download="'+esc(nome)+'" style="flex:1">Baixar</a></div>'})})}
+  if(em){ct.innerHTML=topo+blocoNota(em,false)+
+      '<div class="blk"><details><summary style="cursor:pointer;font-weight:600">Cancelar esta nota</summary><div style="display:grid;gap:10px;margin-top:10px"><div><label class="l" for="nf-cmot">Motivo</label><select id="nf-cmot"><option value="">Escolha…</option><option value="1">Erro na emissão</option><option value="2">Serviço não prestado</option><option value="9">Outros</option></select></div>'+
+      '<div><label class="l" for="nf-ctxt">Explique o motivo (pelo menos 15 letras)</label><textarea id="nf-ctxt" rows="2" maxlength="255"></textarea></div><p class="err" id="nf-cerr" role="alert" style="margin:0"></p><button class="btn" type="button" id="nf-cok" style="background:var(--red)">Cancelar nota</button></div></details></div>'+hist;
+    pdfLiga();
+    q('#nf-cok').addEventListener('click',async function(){var er=q('#nf-cerr');er.textContent='';var mot=q('#nf-cmot').value,tx=q('#nf-ctxt').value.trim();
+      if(!mot)return er.textContent='Escolha o motivo.';if(tx.length<15)return er.textContent='Explique o motivo com pelo menos 15 letras.';
+      if(!confirm('Cancelar a nota nº '+(em.numero_nfse||'?')+' de '+brl(o.total)+'? Depois de cancelada, ela não volta.'))return;
+      var b=this;b.disabled=true;b.textContent='Enviando ao governo…';
+      var f;try{f=await sb.functions.invoke('nfse',{body:{acao:'nota-cancelar',id:em.id,motivo:mot,texto:tx}})}catch(_){f={error:true}}b.disabled=false;b.textContent='Cancelar nota';
+      var d=f&&f.data||{};
+      if(d.ok){em.status='cancelada';ct.innerHTML=topo+blocoNota(em,true)+'<p class="muted">O governo registrou o cancelamento. Se precisar, você pode emitir uma nota nova para esta OS.</p>';pdfLiga();toast('Nota cancelada');return}
+      if(d.erro)return er.textContent=d.erro;
+      if(d.mensagens&&d.mensagens.length)return er.textContent='O governo recusou: '+d.mensagens.join(' ');
+      er.textContent='Não consegui cancelar'+(d.http?' (código '+d.http+')':'')+'. O Claude já consegue ver o motivo.'});
+    return}
+  var cab=ca?blocoNota(ca,true):'';
+  if(cnpj.length!==14){ct.innerHTML=topo+cab+hist;pdfLiga();return}
   /* preenche com a última nota do mesmo cliente e com as vagas da OS */
   var ant=todas.find(function(n){return n.tomador&&n.tomador.cnpj===cnpj&&n.tomador.cep})||{},ta=ant.tomador||{},ea=ta.evento||{};
   var vs=(o.itens||[]).map(function(it){return it.vaga_id&&VAGAS.find(function(v){return v.id===it.vaga_id})}).filter(Boolean);
   var v0=vs[0]||{},dIni=vs.length?vs.map(function(v){return v.data_inicio}).sort()[0]:(o.de||''),dFim=vs.length?vs.map(function(v){return v.data_fim||v.data_inicio}).sort().slice(-1)[0]:(o.ate||'');
   var inp=function(id,lab,val,extra){return'<div><label class="l" for="'+id+'">'+lab+'</label><input id="'+id+'" value="'+esc(val||'')+'"'+(extra||'')+'></div>'};
-  ct.innerHTML=topo+hist+
+  ct.innerHTML=topo+cab+hist+
     '<div class="blk"><h3>Endereço do cliente</h3><div style="display:grid;gap:10px">'+inp('nf-tcep','CEP',ta.cep||'',' inputmode="numeric" maxlength="9"')+'<p class="muted sm" id="nf-tcid" style="margin:-4px 0 0"></p>'+inp('nf-tlgr','Rua',ta.logradouro,' maxlength="125"')+'<div class="row2">'+inp('nf-tnro','Número',ta.numero,' maxlength="10"')+inp('nf-tbai','Bairro',ta.bairro,' maxlength="60"')+'</div></div></div>'+
     '<div class="blk"><h3>Evento</h3><div style="display:grid;gap:10px">'+inp('nf-enome','Nome do evento',ea.nome||v0.titulo||'',' maxlength="255"')+
       '<div><label class="l" for="nf-tipo">Tipo do evento</label><select id="nf-tipo"><option value="">Escolha…</option>'+NF_TIPOS.map(function(t){return'<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</select></div>'+
@@ -2535,6 +2558,7 @@ async function notaOS(o,depois){if(!o)return;var w=folha('Nota fiscal · '+nfNum
     '<div class="blk"><h3>Serviço</h3><div style="display:grid;gap:10px"><div><label class="l" for="nf-desc">Descrição que vai na nota</label><textarea id="nf-desc" rows="3" maxlength="1000">'+esc('Prestação de serviço de staff de apoio para eventos. '+nfNum(o)+'.')+'</textarea></div>'+
       '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="nf-ret" checked style="width:22px;height:22px"> <span>ISS retido pelo cliente (alíquota 2,01%)</span></label></div></div>'+
     '<p class="err" id="nf-err" role="alert"></p><button class="btn" type="button" id="nf-ok">🧾 Emitir nota de teste</button><div id="nf-res"></div>';
+  pdfLiga();
   async function buscaCep(pre){var cep=q('#nf-'+pre+'cep').value,info=q('#nf-'+pre+'cid');var d=null;try{d=await window.LisbonGeo.cep(cep)}catch(_){}
     if(!d){if(String(cep).replace(/\D/g,'').length===8)info.textContent='Não achei esse CEP.';return}info.textContent=d.cidade+' / '+d.uf;
     var lg=q('#nf-'+pre+'lgr'),ba=q('#nf-'+pre+'bai');if(!lg.value&&d.logradouro)lg.value=d.logradouro;if(!ba.value&&d.bairro)ba.value=d.bairro}
