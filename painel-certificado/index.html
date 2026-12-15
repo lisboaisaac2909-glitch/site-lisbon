@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Certificado digital | LISBON</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#0b0b0b;--card:#161615;--line:#2c2c29;--ac:#ffc400;--ink:#f3f3f1;--soft:#b4b4ae;--red:#ff6b5b;--green:#5fd08a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:26px;margin:6px 0 4px}a{color:var(--ac)}
+.muted{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{font:inherit;color:var(--ink);background:#0f0f0e;border:1.5px solid var(--line);border-radius:12px;padding:14px 15px;width:100%;min-height:52px}
+input:focus{outline:none;border-color:var(--ac)}
+button{font:inherit;font-weight:700;width:100%;min-height:54px;margin-top:18px;border:0;border-radius:14px;background:var(--ac);color:#111;cursor:pointer}
+button:disabled{opacity:.55}
+.ok{color:var(--green)}.erro{color:var(--red)}
+.linha{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <p class="muted" style="margin:0"><a href="/painel/">‹ Voltar ao painel</a></p>
+  <h1>Certificado digital</h1>
+  <p class="muted">Aqui você guarda o e-CNPJ A1 da LISBON para o painel emitir a nota fiscal. O arquivo e a senha vão direto para o cofre do sistema e não aparecem para ninguém depois.</p>
+
+  <div id="carregando" class="card muted">Conferindo seu acesso…</div>
+  <div id="semLogin" class="card" hidden>Entre no <a href="/painel/">painel</a> com a sua conta e depois volte para esta página.</div>
+  <div id="semAcesso" class="card erro" hidden>Só o administrador do painel pode usar esta página.</div>
+
+  <div id="atual" class="card" hidden></div>
+
+  <form id="form" class="card" hidden autocomplete="off">
+    <label for="arq">Arquivo do certificado (.pfx ou .p12)</label>
+    <input id="arq" type="file">
+    <label for="senha">Senha do certificado</label>
+    <input id="senha" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+    <button id="enviar" type="submit">Guardar no cofre</button>
+    <p id="msg" class="linha" role="status"></p>
+  </form>
+</main>
+<script src="/js/supabase-2.45.4.js"></script>
+<script>
+(function(){
+  var sb = window.supabase.createClient("https://kredilbafdveqmzymvfq.supabase.co", "sb_publishable_gKL5Q7Sf1U8bumxqCCT64A_lj0tcPS_");
+  var $ = function(id){ return document.getElementById(id); };
+  function mostra(id){ ["carregando","semLogin","semAcesso"].forEach(function(x){ $(x).hidden = x !== id; }); }
+  function data(iso){ try { return new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }); } catch(e){ return iso; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  async function chama(body){
+    var r = await sb.functions.invoke("nfse", { body: body });
+    if (r.error) {
+      var d = null;
+      try { d = await r.error.context.json(); } catch(e) {}
+      throw new Error((d && d.erro) || "Não consegui falar com o sistema. Confira a internet e tente de novo.");
+    }
+    return r.data;
+  }
+  function pintaAtual(c){
+    var el = $("atual");
+    if (!c) { el.innerHTML = '<b>Nenhum certificado guardado ainda.</b>'; el.hidden = false; return; }
+    el.innerHTML = '<div class="ok"><b>Certificado guardado</b></div>' +
+      '<div class="linha">Titular: ' + esc(c.titular) + '</div>' +
+      '<div class="linha">Válido até: ' + esc(data(c.valido_ate)) + '</div>' +
+      '<div class="linha muted">Guardado em ' + esc(data(c.salvo_em)) + '. Se mandar outro, ele substitui este.</div>';
+    el.hidden = false;
+  }
+  function lerArquivo(f){
+    return new Promise(function(ok, falha){
+      var fr = new FileReader();
+      fr.onload = function(){ ok(String(fr.result).replace(/^data:[^,]*,/, "")); };
+      fr.onerror = function(){ falha(new Error("Não consegui ler o arquivo.")); };
+      fr.readAsDataURL(f);
+    });
+  }
+  async function inicio(){
+    var s = await sb.auth.getSession();
+    if (!s.data || !s.data.session) { mostra("semLogin"); return; }
+    var p = await sb.rpc("meu_papel");
+    if (p.error || p.data !== "admin") { mostra("semAcesso"); return; }
+    mostra(null);
+    $("form").hidden = false;
+    try { var st = await chama({ acao: "certificado-status" }); pintaAtual(st.certificado); } catch(e) { pintaAtual(null); }
+  }
+  $("form").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var f = $("arq").files[0], senha = $("senha").value, msg = $("msg"), b = $("enviar");
+    msg.className = "linha"; msg.textContent = "";
+    if (!f) { msg.className = "linha erro"; msg.textContent = "Escolha o arquivo do certificado."; return; }
+    if (f.size > 150000) { msg.className = "linha erro"; msg.textContent = "Esse arquivo é grande demais para ser um certificado .pfx."; return; }
+    if (!senha) { msg.className = "linha erro"; msg.textContent = "Digite a senha do certificado."; return; }
+    b.disabled = true; b.textContent = "Guardando…";
+    try {
+      var pfx = await lerArquivo(f);
+      var r = await chama({ acao: "certificado-guardar", pfx_b64: pfx, senha: senha });
+      pfx = null;
+      $("arq").value = ""; $("senha").value = "";
+      msg.className = "linha ok"; msg.textContent = "Pronto. O certificado abriu e foi guardado no cofre.";
+      pintaAtual({ titular: r.titular, valido_ate: r.valido_ate, salvo_em: new Date().toISOString() });
+    } catch(e) {
+      msg.className = "linha erro"; msg.textContent = e.message;
+    } finally {
+      $("senha").value = "";
+      b.disabled = false; b.textContent = "Guardar no cofre";
+    }
+  });
+  inicio().catch(function(){ mostra("semLogin"); });
+})();
+</script>
+</body>
+</html>
