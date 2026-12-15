@@ -908,7 +908,10 @@ body.diretor .so-adm{display:none}
 .av-in{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#151515}.av-in>span{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}.rate-i{display:flex;gap:2px}.rate-i button{background:none;border:0;padding:4px 2px;font-size:27px;line-height:1;color:#3a3a36;cursor:pointer;min-width:34px;min-height:40px}.rate-i button.on{color:var(--ac)}
 .va-opc{margin:6px 0 8px}
 .va-sug{border-color:rgba(255,196,0,.55);background:rgba(255,196,0,.08)}.sg-n{display:inline-block;min-width:26px;color:var(--ac)}.pick.sug .bd small{white-space:normal;line-height:1.35}
-.sg-rl{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);margin:2px 0 8px}.sg-rl input{width:18px;height:18px;flex:none}</style>
+.sg-rl{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);margin:2px 0 8px}.sg-rl input{width:18px;height:18px;flex:none}
+.sg-l{display:grid;gap:10px}.sg-i{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.sg-i.ch{border-color:rgba(37,211,102,.5)}.sg-i .ft{grid-row:span 2}.sg-i .bd{display:grid;gap:3px;min-width:0}.sg-i .bd small{color:var(--soft);line-height:1.35}
+.sg-b{display:flex;gap:12px;align-items:center}.sg-wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#0b0b0b;font-weight:700;border-radius:999px;padding:9px 16px;text-decoration:none}.sg-wa svg{width:18px;height:18px}.sg-ok{color:var(--green)!important}.sg-i .ft{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--card2);display:grid;place-items:center;color:var(--ac);font-weight:700}.sg-i .ft img{width:100%;height:100%;object-fit:cover}
+</style>
 </head>
 <body class="adm">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1115,7 +1118,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261214235816"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215000457"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1844,23 +1847,32 @@ function completa(v){if(v.status!=='Aberta')return;var q=v.quantidade||0;if(!q||
     var r=await sb.from('vagas').update({status:'Encerrada'}).eq('id',v.id);if(r.error){b.disabled=false;return toast('Não consegui encerrar')}
     v.status='Encerrada';if(b.dataset.c==='res'&&ag.length)await mudaStatus(v,ag,'Reserva');
     s.fecha();document.querySelectorAll('.sheet').forEach(function(x){x.remove()});document.body.style.overflow='';toast(b.dataset.c==='res'?'Vaga encerrada. '+ag.length+' na reserva.':'Vaga encerrada');await carrega();verVaga(v.id)})}
-function pontua(x){var c=x.c,n=NOTA[c.id],h=HIST[c.id]||{t:0,f:0},m=n?n.m:4,f=n?n.f:h.f,t=h.t||0,km=x.km,sc=m*20+(c.selo_pro?8:0)+Math.min(t,10)*1.5-f*12-(km!=null?Math.min(km,60)*0.4:8)-(OKPAG.has(c.id)?0:15);
-  return{sc:sc,m:n?n.m:null,f:f,t:t,km:km,pix:OKPAG.has(c.id),pro:!!c.selo_pro}}
-function sugerida(v,depois){var q=v.quantidade||0,falta=Math.max(0,q-nAprov(v));if(!falta)return toast('A equipe já está completa');
-  var l=listaVaga(v).filter(function(x){return(x.i.status==='Interessado'||x.i.status==='Reserva')&&!x.c.bloqueado}).map(function(x){x.p=pontua(x);return x}).sort(function(a,b){return b.p.sc-a.p.sc});
-  if(!l.length)return toast('Ninguém se candidatou ainda. Use "Buscar perto" para convidar.');
-  var N=Math.min(falta,l.length),nInt=l.filter(function(x){return x.i.status==='Interessado'}).length;
-  var h='<p class="muted" style="margin:0">Faltam <b style="color:var(--ac)">'+falta+'</b> para completar a equipe de '+q+'. Já deixei marcados os <b>'+N+' melhores</b>, pela ordem: nota, selo, experiência, faltas, distância e Pix cadastrado. Confira e troque se quiser.</p>'+
-    (l.length<falta?'<p class="re-av" style="margin:0">Só '+l.length+(l.length===1?' pessoa se candidatou':' pessoas se candidataram')+'. Para completar, use "Buscar perto" e convide mais gente.</p>':'')+
-    '<div class="picks">'+l.map(function(x,k){var c=x.c,p=x.p,mot=[p.m!=null?'★ '+nFmt(p.m):'Sem nota',p.km!=null?fmtKm(p.km):'',p.t?p.t+(p.t===1?' trabalho':' trabalhos'):'Novato',p.f?'<span style="color:var(--red)">'+p.f+(p.f===1?' falta':' faltas')+'</span>':'0 faltas',p.pix?'':'<span style="color:var(--red)">sem Pix</span>'].filter(Boolean).join(' · ');
-      return'<label class="pick sug"><input type="checkbox" value="'+esc(c.id)+'"'+(k<N?' checked':'')+'><span class="ft">'+foto(c)+'</span><span class="bd"><b><span class="sg-n">'+(k+1)+'º</span> '+esc(c.nome)+'</b><small>'+mot+'</small><span class="fn">'+(p.pro?'<span class="selo pro">⭐ Profissional LISBON</span> ':'')+(x.i.status==='Reserva'?'<span class="tg">Na reserva</span>':'')+'</span></span></label>'}).join('')+'</div>'+
-    '<div class="pick-bar"><span id="pk-n"></span>'+(nInt>N?'<label class="sg-rl"><input type="checkbox" id="sg-res"> Pôr na reserva quem aguardava e não foi marcado</label>':'')+'<div class="pk-b" style="grid-template-columns:1fr"><button class="btn" type="button" data-ok>✓ Aprovar os marcados</button></div></div>';
-  var s=folha('Equipe sugerida',h,depois),ct=s.ct;
-  function conta(){var n=ct.querySelectorAll('.pick input:checked').length;ct.querySelector('#pk-n').textContent=n+(n===1?' marcado':' marcados')+(n>falta?' (passa de '+falta+')':'');ct.querySelectorAll('.pick').forEach(function(p){p.classList.toggle('on',p.querySelector('input').checked)})}
-  conta();ct.addEventListener('change',conta);
-  ct.querySelector('[data-ok]').addEventListener('click',async function(){var ids=Array.prototype.map.call(ct.querySelectorAll('.pick input:checked'),function(i){return i.value});if(!ids.length)return toast('Marque pelo menos uma pessoa');
-    var b=this;b.disabled=true;var ok=await mudaStatus(v,ids,'Selecionado');if(ok){var rs=ct.querySelector('#sg-res');if(rs&&rs.checked){var resto=l.filter(function(x){return x.i.status==='Interessado'&&ids.indexOf(x.c.id)<0}).map(function(x){return x.c.id});if(resto.length)await mudaStatus(v,resto,'Reserva')}}
-    b.disabled=false;if(!ok)return;toast(ids.length+' aprovado(s). Mande a confirmação em "WhatsApp da equipe".');s.fecha();completa(v)})}
+function sugDias(v){try{return diasVaga(v)}catch(e){return[v.data_inicio]}}
+function ocupado(c,v){var d=sugDias(v);for(var k=0;k<VAGAS.length;k++){var o=VAGAS[k];if(o.id===v.id)continue;var it=(INT[o.id]||[]).find(function(i){return i.candidato_id===c.id&&i.status==='Selecionado'&&i.compareceu!==false});if(!it)continue;var od=sugDias(o);if(od.some(function(x){return d.indexOf(x)>=0}))return o}return null}
+function sugChamados(vid){try{return JSON.parse(localStorage.getItem('lisbon_sug_'+vid)||'[]')}catch(e){return[]}}
+function marcaSug(vid,cid){var l=sugChamados(vid);if(l.indexOf(cid)<0){l.push(cid);try{localStorage.setItem('lisbon_sug_'+vid,JSON.stringify(l))}catch(e){}}}
+function msgSug(v,c,km){var n=c.nome.split(' ')[0],L=['Oi, '+n+'! Aqui é da LISBON.','Tenho um trabalho '+(km!=null?'perto de você ('+(km<1?'menos de 1 km':Math.round(km)+' km')+')':'para você')+' e lembrei de você:','','📌 *'+v.titulo+'*','📅 '+periodo(v)];
+  if(v.chegada)L.push('🕛 Chegada: '+v.chegada);if(v.horario)L.push('⏰ '+horTxt(v.horario));L.push('📍 '+v.local_nome+(v.cidade?' · '+v.cidade:''));var tt=totalTxt(v)||v.remuneracao;if(tt)L.push('💰 '+tt);if(v.uniforme)L.push('👕 '+v.uniforme);
+  L.push('','Te mandei o convite no app. É só abrir e tocar em *Aceitar*:','https://lisbonservice.com.br/trabalhe-conosco/conta/#vaga/'+v.id,'','Posso contar com você?');return L.join('\n')}
+function sugerida(v,depois){var q=v.quantidade||0,falta=Math.max(0,q-nAprov(v)),loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null,naVaga={};(INT[v.id]||[]).forEach(function(i){naVaga[i.candidato_id]=i.status});
+  var l=todos.filter(function(c){if(c.bloqueado||naVaga[c.id])return false;if((v.funcoes||[]).length&&!(c.funcoes||[]).some(function(f){return v.funcoes.indexOf(f)>=0}))return false;if(v.alvo_genero&&c.genero!==v.alvo_genero)return false;return true})
+    .map(function(c){var n=NOTA[c.id],h=HIST[c.id]||{t:0,f:0},km=(loc&&c.lat!=null)?G.km(loc,c):null,m=n?n.m:4,f=n?n.f:h.f,oc=ocupado(c,v),pix=OKPAG.has(c.id);
+      var sc=m*15+(c.selo_pro?8:0)+Math.min(h.t||0,10)*1.5-f*15-(km!=null?Math.min(km,80):40)-(pix?0:10)-(oc?200:0);return{c:c,km:km,m:n?n.m:null,f:f,t:h.t||0,oc:oc,pix:pix,sc:sc}})
+    .sort(function(a,b){return b.sc-a.sc});
+  if(!l.length)return toast('Não achei ninguém na base com a função desta vaga');
+  var cham=sugChamados(v.id),MOSTRA=20;
+  var s=folha('Pessoas sugeridas','',depois),ct=s.ct;
+  function linha(x,k){var c=x.c,ch=cham.indexOf(c.id)>=0,mot=[x.km!=null?'📍 '+fmtKm(x.km):'📍 sem endereço',x.m!=null?'★ '+nFmt(x.m):'Sem nota',x.t?x.t+(x.t===1?' trabalho':' trabalhos'):'Novato',x.f?'<span style="color:var(--red)">'+x.f+(x.f===1?' falta':' faltas')+'</span>':'0 faltas'].join(' · ');
+    return'<div class="sg-i'+(ch?' ch':'')+'" data-cid="'+esc(c.id)+'"><span class="ft">'+foto(c)+'</span><div class="bd"><b><span class="sg-n">'+(k+1)+'º</span> '+esc(c.nome)+'</b><small>'+mot+'</small><span class="fn">'+(c.selo_pro?'<span class="selo pro">⭐ Profissional LISBON</span> ':'')+(x.oc?'<span class="tg" style="color:var(--red)">Já escalado(a) no mesmo dia: '+esc(x.oc.titulo)+'</span> ':'')+(x.pix?'':'<span class="tg">sem Pix</span> ')+(ch?'<span class="tg sg-ok">✓ Chamado</span>':'')+'</span></div>'+
+      '<div class="sg-b">'+(c.whatsapp?'<a class="sg-wa" href="'+esc(wa(c,msgSug(v,c,x.km)))+'" target="_blank" rel="noopener" data-chama="'+esc(c.id)+'">'+vi('wa')+'WhatsApp</a>':'<span class="muted sm">sem WhatsApp</span>')+'<button class="link" type="button" data-ficha="'+esc(c.id)+'">Ficha</button></div></div>'}
+  function pinta(){ct.innerHTML='<p class="muted" style="margin:0">'+(q?(falta?'Faltam <b style="color:var(--ac)">'+falta+'</b> para completar a equipe de '+q+'. ':'A equipe já está completa. '):'')+'Pessoas da base que fazem <b>'+esc((v.funcoes||[]).join(', ')||'esta função')+'</b>, na ordem: mais perto, sem falta, melhor nota e mais experiência. Quem já está na vaga não aparece.</p>'+
+    '<p class="sm muted" style="margin:0">Ao tocar em <b>WhatsApp</b>, a mensagem já vai pronta com o trabalho e o link, e a pessoa recebe o convite no app para aceitar.</p>'+
+    '<div class="sg-l">'+l.slice(0,MOSTRA).map(linha).join('')+'</div>'+(l.length>MOSTRA?'<button class="btn out" type="button" data-mais>Mostrar mais ('+(l.length-MOSTRA)+')</button>':'')}
+  pinta();
+  ct.addEventListener('click',function(e){var m=e.target.closest('[data-mais]');if(m){MOSTRA+=20;pinta();return}
+    var fi=e.target.closest('[data-ficha]');if(fi){var cc=todos.find(function(x){return x.id===fi.dataset.ficha});ficha(fi.dataset.ficha);return}
+    var a=e.target.closest('[data-chama]');if(!a)return;var cid=a.dataset.chama;marcaSug(v.id,cid);if(cham.indexOf(cid)<0)cham.push(cid);var row=a.closest('.sg-i');row.classList.add('ch');var fn=row.querySelector('.fn');if(fn&&!fn.querySelector('.sg-ok'))fn.insertAdjacentHTML('beforeend','<span class="tg sg-ok">✓ Chamado</span>');
+    if(!naVaga[cid]){naVaga[cid]='Convidado';sb.from('candidaturas').insert({vaga_id:v.id,candidato_id:cid,status:'Convidado'}).then(function(r){if(r.error)return;window.LisbonApp.avisar(sb,{tipo:'status',vaga_id:v.id,candidato_id:cid});(INT[v.id]=INT[v.id]||[]).push({vaga_id:v.id,candidato_id:cid,status:'Convidado',created_at:new Date().toISOString()})})}})}
 function varios(v,depois,gr){var RES=gr==='res',l=listaVaga(v).filter(function(x){return x.i.status===(RES?'Reserva':'Interessado')}),q=v.quantidade||0,falta=Math.max(0,q-nAprov(v));
   var h='<p class="muted" style="margin:0">'+(q?(falta?'Faltam <b style="color:var(--ac)">'+falta+'</b> para completar a equipe de '+q+'. ':'A equipe já está completa. '):'')+'Marque as pessoas e escolha embaixo o que fazer com todas de uma vez.</p>'+
     '<button class="link" type="button" data-todos style="justify-self:start">Marcar todos ('+l.length+')</button>'+
@@ -2029,8 +2041,8 @@ function blocoCoord(v){var avs=AVC.filter(function(a){return a.vaga_id===v.id}),
     (oc.length?'<p class="l" style="margin:12px 0 6px;font-weight:700">Ocorrências</p>'+oc.map(function(o){return'<p style="margin:0 0 8px"><b>'+esc(o.candidato_id?nm(o.candidato_id).split(' ')[0]:'Geral')+'</b> · <span class="muted sm">'+esc(new Date(o.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</span><br>'+esc(o.texto)+'</p>'}).join(''):'')+'</div>'}
 function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
   if(v.status!=='Aberta')h+='<button class="va-re" type="button" data-reabre>'+vi('abre')+'<span>Reabrir esta vaga<small>Volta para o app e avisa todo mundo de novo</small></span></button>';
-  var qv=v.quantidade||0,nPool=listaVaga(v).filter(function(x){return(x.i.status==='Interessado'||x.i.status==='Reserva')&&!x.c.bloqueado}).length;
-  if(v.status==='Aberta'&&qv>sl&&nPool)h+='<button type="button" class="va-co va-sug" data-sug>'+vi('ok')+'<span>Montar equipe sugerida<small>O painel escolhe os '+Math.min(qv-sl,nPool)+' melhores por nota, distância e faltas</small></span><em>Montar</em></button>';
+  var qv=v.quantidade||0;
+  if(v.status==='Aberta'&&!dataPassou(v)&&(!qv||qv>sl))h+='<button type="button" class="va-co va-sug" data-sug>'+vi('wa')+'<span>Chamar pessoas sugeridas<small>Quem mora perto, não falta e tem boa nota · chame no WhatsApp</small></span><em>Ver</em></button>';
   if(nInt||sl)h+='<div class="va-top">'+(nInt?'<button class="va-p va-am" type="button" data-varios>'+vi('ok')+'<span>Aprovar<small>'+nInt+' aguardando</small></span></button>':'')+
     (sl?'<button class="va-p va-wa" type="button" data-confwa>'+vi('wa')+'<span>WhatsApp da equipe<small>'+nEnv+' de '+sl+' avisados</small></span></button>':'')+'</div>';
   var T=[];
