@@ -1163,7 +1163,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215190635"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215194633"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -2499,25 +2499,33 @@ var NF_TIPOS=[['feira','Feira de negócios'],['convencao','Convenção ou congre
 var NF_ST={emitida:['Emitida','st-Na equipe'],rejeitada:['Recusada','st-Inativo'],erro:['Falhou','st-Inativo'],enviando:['Enviando','st-Novo'],cancelada:['Cancelada','st-Inativo']};
 function nfNum(o){return'OS nº '+String(o.numero).padStart(4,'0')}
 function nfMsg(n){var t=n&&n.erros&&n.erros.tentativas;if(!t||!t.length)return'';var r=t[t.length-1].resposta||{};var l=(r.erros||r.Erros||[]).map(function(e){return e.Descricao||e.descricao||''}).filter(Boolean);return l.join(' ')}
+async function nfAvulsas(){var r=await sb.from('nfse_emitidas').select('*').is('os_id',null).eq('ambiente','production').in('status',['emitida','cancelada']).order('id',{ascending:false}).limit(100);return r.error?[]:(r.data||[])}
 async function nfDaOs(){var r=await sb.from('nfse_emitidas').select('id,os_id,status,numero_nfse,ambiente,criado_em,valor,erros').not('os_id','is',null).order('id',{ascending:false}).limit(500);return r.error?null:(r.data||[])}
 async function telaNotas(){var w=folha('Notas fiscais','<p class="muted">Carregando…</p>'),ct=w.ct;
-  var x=await Promise.all([sb.from('os_emitidas').select('*').order('numero',{ascending:false}).limit(300),nfDaOs()]);
+  var x=await Promise.all([sb.from('os_emitidas').select('*').order('numero',{ascending:false}).limit(300),nfDaOs(),nfAvulsas()]);
   if(x[0].error||!x[1]){ct.innerHTML='<p class="err">Não consegui carregar.</p>';return}
-  var L=(x[0].data||[]).filter(function(o){return o.status!=='Cancelada'}),N=x[1];
+  var L=(x[0].data||[]).filter(function(o){return o.status!=='Cancelada'}),N=x[1],A=x[2];
   function pinta(){ct.innerHTML='<div class="aviso-vaga">🧾 <b>Notas de verdade.</b> As notas emitidas aqui têm valor fiscal e vão para o governo.</div>'+
+    '<button class="btn" type="button" data-nfav="novo" style="width:100%;margin-bottom:14px">➕ Nova nota avulsa (sem OS)</button>'+
+    (A.length?'<h3 style="margin:6px 0 10px">Notas avulsas</h3>'+A.map(function(n,i){var cn=n.status==='cancelada',tm=n.tomador||{};
+      return'<div class="blk osl"><div class="osl-h"><div><b>Nota nº '+esc(n.numero_nfse||'?')+' · '+esc(tm.nome||'')+'</b><small class="muted">'+brl(n.valor)+' · '+esc(new Date(n.emitida_em||n.criado_em).toLocaleDateString('pt-BR'))+'</small></div><span class="st '+(cn?'st-Inativo':'st-Na equipe')+'">'+(cn?'Cancelada':'Emitida')+'</span></div>'+
+        '<div class="osl-b"><button class="btn sm out" type="button" data-nfav="'+i+'" style="flex:1">Ver nota</button></div></div>'}).join('')+'<h3 style="margin:18px 0 10px">Notas das OS</h3>':'')+
     (L.length?L.map(function(o,i){var ns=N.filter(function(n){return n.os_id===o.id&&n.ambiente==='production'}),em=ns.find(function(n){return n.status==='emitida'}),ul=ns[0];
       var st=em?'<span class="st st-Na equipe">Nota nº '+esc(em.numero_nfse||'?')+'</span>':ul?'<span class="st '+(NF_ST[ul.status]||['',''])[1]+'">'+esc((NF_ST[ul.status]||[ul.status])[0])+'</span>':'<span class="st st-Novo">Sem nota</span>';
       return'<div class="blk osl"><div class="osl-h"><div><b>'+nfNum(o)+' · '+esc(o.cliente&&o.cliente.nome||'')+'</b><small class="muted">'+brl(o.total)+' · emitida em '+esc(dt(isoHoje(new Date(o.criado_em))))+'</small></div>'+st+'</div>'+
         '<div class="osl-b"><button class="btn sm'+(em?' out':'')+'" type="button" data-nfo="'+i+'" style="flex:1">'+(em?'Ver nota':'🧾 Emitir nota')+'</button></div></div>'}).join('')
     :'<div class="vazio-s">Nenhuma OS ainda. Gere uma OS em "Nova OS" e depois emita a nota dela aqui.</div>')}
   pinta();
-  ct.addEventListener('click',function(e){var b=e.target.closest('[data-nfo]');if(b)notaOS(L[+b.dataset.nfo],async function(){N=await nfDaOs()||N;pinta()})})}
-async function notaOS(o,depois){if(!o)return;var w=folha('Nota fiscal · '+nfNum(o),'<p class="muted">Carregando…</p>',depois),ct=w.ct,q=function(s){return ct.querySelector(s)};
-  var c=o.cliente||{},cnpj=String(c.cnpj||'').replace(/\D/g,'');
+  var volta=async function(){var y=await Promise.all([nfDaOs(),nfAvulsas()]);N=y[0]||N;A=y[1];pinta()};
+  ct.addEventListener('click',function(e){var b=e.target.closest('[data-nfo]');if(b)return notaOS(L[+b.dataset.nfo],volta);
+    var a=e.target.closest('[data-nfav]');if(a)notaOS({avulsa:true,nota:a.dataset.nfav==='novo'?null:A[+a.dataset.nfav]},volta)})}
+async function notaOS(o,depois){if(!o)return;var av=!!o.avulsa;var w=folha(av?(o.nota?'Nota avulsa nº '+(o.nota.numero_nfse||'?'):'Nova nota avulsa'):'Nota fiscal · '+nfNum(o),'<p class="muted">Carregando…</p>',depois),ct=w.ct,q=function(s){return ct.querySelector(s)};
+  var c=av?(o.nota?{nome:(o.nota.tomador||{}).nome,cnpj:(o.nota.tomador||{}).cnpj}:{}):(o.cliente||{}),cnpj=String(c.cnpj||'').replace(/\D/g,'');
   var r=await sb.from('nfse_emitidas').select('*').order('id',{ascending:false}).limit(200);var todas=r.data||[];
-  var ns=todas.filter(function(n){return n.os_id===o.id}),em=ns.find(function(n){return n.status==='emitida'});
-  var hist=ns.length?'<div class="blk"><h3>Tentativas desta OS</h3>'+ns.map(function(n){var s=NF_ST[n.status]||[n.status,''];return'<p style="margin:0 0 8px"><span class="st '+s[1]+'">'+esc(s[0])+'</span> <small class="muted">'+esc(new Date(n.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+(n.ambiente==='restricted'?' · teste':'')+(n.numero_nfse?' · nº '+esc(n.numero_nfse):'')+'</small>'+(n.status!=='emitida'&&nfMsg(n)?'<br><small style="color:var(--red)">'+esc(nfMsg(n))+'</small>':'')+'</p>'}).join('')+'</div>':'';
-  var topo=
+  var ns=av?(o.nota?[o.nota]:[]):todas.filter(function(n){return n.os_id===o.id}),em=ns.find(function(n){return n.status==='emitida'});
+  var hist=!av&&ns.length?'<div class="blk"><h3>Tentativas desta OS</h3>'+ns.map(function(n){var s=NF_ST[n.status]||[n.status,''];return'<p style="margin:0 0 8px"><span class="st '+s[1]+'">'+esc(s[0])+'</span> <small class="muted">'+esc(new Date(n.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+(n.ambiente==='restricted'?' · teste':'')+(n.numero_nfse?' · nº '+esc(n.numero_nfse):'')+'</small>'+(n.status!=='emitida'&&nfMsg(n)?'<br><small style="color:var(--red)">'+esc(nfMsg(n))+'</small>':'')+'</p>'}).join('')+'</div>':'';
+  var topo=av?(o.nota?'<div class="blk"><h3>'+esc(c.nome||'Cliente')+'</h3><p style="margin:0">CNPJ '+esc(cnpj)+'<br>Valor da nota: <b>'+brl(o.nota.valor)+'</b></p></div>':
+    '<div class="blk"><h3>Cliente e valor</h3><div style="display:grid;gap:10px"><div><label class="l" for="nf-ccnpj">CNPJ do cliente</label><input id="nf-ccnpj" inputmode="numeric" maxlength="18"></div><div><label class="l" for="nf-cnome">Nome ou razão social</label><input id="nf-cnome" maxlength="300"></div><div><label class="l" for="nf-cval">Valor da nota (R$)</label><input id="nf-cval" inputmode="decimal" placeholder="Ex.: 3.600,00"></div></div></div>'):
     '<div class="blk"><h3>'+esc(c.razao||c.nome||'Cliente')+'</h3><p style="margin:0">'+(cnpj.length===14?'CNPJ '+esc(c.cnpj):'<b style="color:var(--red)">Cliente sem CNPJ.</b> Coloque o CNPJ no cadastro do cliente e gere a OS de novo.')+'<br>Valor da nota: <b>'+brl(o.total)+'</b> (total da OS)</p></div>';
   var real=function(n){return n.ambiente==='production'};
   em=ns.find(function(n){return n.status==='emitida'&&real(n)});
@@ -2539,16 +2547,16 @@ async function notaOS(o,depois){if(!o)return;var w=folha('Nota fiscal · '+nfNum
     b.disabled=true;b.textContent='Enviando ao governo…';
     var f;try{f=await sb.functions.invoke('nfse',{body:{acao:'nota-cancelar',id:id,motivo:mot,texto:tx}})}catch(_){f={error:true}}b.disabled=false;b.textContent='Cancelar nota';
     var d=f&&f.data||{};
-    if(d.ok){n.status='cancelada';var bl=ct.querySelector('[data-nb="'+id+'"]');if(bl)bl.outerHTML=blocoNota(n);toast('Nota cancelada');if(real(n))setTimeout(function(){alert('O governo registrou o cancelamento. Feche e abra a OS de novo se quiser emitir uma nota nova.')},50);return}
+    if(d.ok){n.status='cancelada';var bl=ct.querySelector('[data-nb="'+id+'"]');if(bl)bl.outerHTML=blocoNota(n);toast('Nota cancelada');if(real(n))setTimeout(function(){alert(av?'O governo registrou o cancelamento.':'O governo registrou o cancelamento. Feche e abra a OS de novo se quiser emitir uma nota nova.')},50);return}
     if(d.erro)return er.textContent=d.erro;
     if(d.mensagens&&d.mensagens.length)return er.textContent='O governo recusou: '+d.mensagens.join(' ');
     er.textContent='Não consegui cancelar'+(d.http?' (código '+d.http+')':'')+'. O Claude já consegue ver o motivo.'});
   var cab=(em?blocoNota(em):'')+outras.map(blocoNota).join('');
-  if(em){ct.innerHTML=topo+cab+hist;return}
-  if(cnpj.length!==14){ct.innerHTML=topo+cab+hist;return}
+  if(em||(av&&o.nota)){ct.innerHTML=topo+cab+hist;return}
+  if(!av&&cnpj.length!==14){ct.innerHTML=topo+cab+hist;return}
   /* preenche com a última nota do mesmo cliente e com as vagas da OS */
   var ant=todas.find(function(n){return n.tomador&&n.tomador.cnpj===cnpj&&n.tomador.cep})||{},ta=ant.tomador||{},ea=ta.evento||{};
-  var vs=(o.itens||[]).map(function(it){return it.vaga_id&&VAGAS.find(function(v){return v.id===it.vaga_id})}).filter(Boolean);
+  var vs=av?[]:(o.itens||[]).map(function(it){return it.vaga_id&&VAGAS.find(function(v){return v.id===it.vaga_id})}).filter(Boolean);
   var v0=vs[0]||{},dIni=vs.length?vs.map(function(v){return v.data_inicio}).sort()[0]:(o.de||''),dFim=vs.length?vs.map(function(v){return v.data_fim||v.data_inicio}).sort().slice(-1)[0]:(o.ate||'');
   var inp=function(id,lab,val,extra){return'<div><label class="l" for="'+id+'">'+lab+'</label><input id="'+id+'" value="'+esc(val||'')+'"'+(extra||'')+'></div>'};
   ct.innerHTML=topo+cab+hist+
@@ -2557,23 +2565,29 @@ async function notaOS(o,depois){if(!o)return;var w=folha('Nota fiscal · '+nfNum
       '<div><label class="l" for="nf-tipo">Tipo do evento</label><select id="nf-tipo"><option value="">Escolha…</option>'+NF_TIPOS.map(function(t){return'<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</select></div>'+
       '<div class="row2"><div><label class="l" for="nf-eini">Começou em</label><input id="nf-eini" type="date" value="'+esc(dIni)+'"></div><div><label class="l" for="nf-efim">Terminou em</label><input id="nf-efim" type="date" value="'+esc(dFim)+'"></div></div>'+
       inp('nf-ecep','CEP do local do evento',v0.cep||'',' inputmode="numeric" maxlength="9"')+'<p class="muted sm" id="nf-ecid" style="margin:-4px 0 0">O ISS é do município onde o evento acontece.</p>'+inp('nf-elgr','Rua do local','',' maxlength="125"')+'<div class="row2">'+inp('nf-enro','Número','',' maxlength="10"')+inp('nf-ebai','Bairro','',' maxlength="60"')+'</div></div></div>'+
-    '<div class="blk"><h3>Serviço</h3><div style="display:grid;gap:10px"><div><label class="l" for="nf-desc">Descrição que vai na nota</label><textarea id="nf-desc" rows="3" maxlength="1000">'+esc('Prestação de serviço de staff de apoio para eventos. '+nfNum(o)+'.')+'</textarea></div>'+
+    '<div class="blk"><h3>Serviço</h3><div style="display:grid;gap:10px"><div><label class="l" for="nf-desc">Descrição que vai na nota</label><textarea id="nf-desc" rows="3" maxlength="1000">'+esc('Prestação de serviço de staff de apoio para eventos.'+(av?'':' '+nfNum(o)+'.'))+'</textarea></div>'+
       '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="nf-ret" checked style="width:22px;height:22px"> <span>ISS retido pelo cliente (alíquota 2,01%)</span></label></div></div>'+
     '<div class="aviso-vaga">🧾 <b>Nota de verdade.</b> Esta nota tem valor fiscal e vai para o governo.</div><p class="err" id="nf-err" role="alert"></p><button class="btn" type="button" id="nf-ok">🧾 Emitir nota fiscal</button><div id="nf-res"></div>';
   async function buscaCep(pre){var cep=q('#nf-'+pre+'cep').value,info=q('#nf-'+pre+'cid');var d=null;try{d=await window.LisbonGeo.cep(cep)}catch(_){}
     if(!d){if(String(cep).replace(/\D/g,'').length===8)info.textContent='Não achei esse CEP.';return}info.textContent=d.cidade+' / '+d.uf;
     var lg=q('#nf-'+pre+'lgr'),ba=q('#nf-'+pre+'bai');if(!lg.value&&d.logradouro)lg.value=d.logradouro;if(!ba.value&&d.bairro)ba.value=d.bairro}
   ['t','e'].forEach(function(p){var i=q('#nf-'+p+'cep');i.addEventListener('change',function(){buscaCep(p)});if(i.value)buscaCep(p)});
+  /* avulsa: ao digitar um CNPJ já usado, completa nome e endereço da última nota dele */
+  if(av)q('#nf-ccnpj').addEventListener('change',function(){var d=this.value.replace(/\D/g,'');if(d.length!==14)return;var a=todas.find(function(n){return n.tomador&&n.tomador.cnpj===d});if(!a)return;var t=a.tomador;
+    if(!q('#nf-cnome').value&&t.nome)q('#nf-cnome').value=t.nome;
+    [['tcep','cep'],['tlgr','logradouro'],['tnro','numero'],['tbai','bairro']].forEach(function(k){var i=q('#nf-'+k[0]);if(!i.value&&t[k[1]])i.value=t[k[1]]});if(t.cep)buscaCep('t')});
   q('#nf-ok').addEventListener('click',async function(){var er=q('#nf-err'),res=q('#nf-res');er.textContent='';res.innerHTML='';
-    var body={acao:'emitir-os',os_id:o.id,tipo:q('#nf-tipo').value,descricao:q('#nf-desc').value,issRetido:q('#nf-ret').checked,
+    var valor=av?Number(q('#nf-cval').value.replace(/[^\d,.]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')):Number(o.total),nomeC=av?q('#nf-cnome').value.trim():(c.razao||c.nome);
+    if(av){if(q('#nf-ccnpj').value.replace(/\D/g,'').length!==14)return er.textContent='Coloque o CNPJ do cliente (14 números).';if(!nomeC)return er.textContent='Coloque o nome do cliente.';if(!(valor>0))return er.textContent='Coloque o valor da nota.'}
+    var body={acao:av?'emitir-avulsa':'emitir-os',os_id:av?undefined:o.id,cliente:av?{cnpj:q('#nf-ccnpj').value,nome:nomeC}:undefined,valor:av?valor:undefined,tipo:q('#nf-tipo').value,descricao:q('#nf-desc').value,issRetido:q('#nf-ret').checked,
       tomador:{cep:q('#nf-tcep').value,logradouro:q('#nf-tlgr').value,numero:q('#nf-tnro').value,bairro:q('#nf-tbai').value},
       evento:{nome:q('#nf-enome').value,dtIni:q('#nf-eini').value,dtFim:q('#nf-efim').value,cep:q('#nf-ecep').value,logradouro:q('#nf-elgr').value,numero:q('#nf-enro').value,bairro:q('#nf-ebai').value}};
     if(!body.tipo)return er.textContent='Escolha o tipo do evento.';
-    if(!confirm('Emitir a nota fiscal de '+brl(o.total)+' para '+(c.razao||c.nome)+'? Ela vai para o governo com valor fiscal.'))return;
+    if(!confirm('Emitir a nota fiscal de '+brl(valor)+' para '+nomeC+'? Ela vai para o governo com valor fiscal.'))return;
     var b=this;b.disabled=true;b.textContent='Enviando ao governo…';
     var f;try{f=await sb.functions.invoke('nfse',{body:body})}catch(_){f={error:true}}b.disabled=false;b.textContent='🧾 Emitir nota fiscal';
     var d=f&&f.data||{};
-    if(d.ok){res.innerHTML='<div class="blk"><h3>✅ Deu certo</h3><p style="margin:0">O governo aceitou a nota nº <b>'+esc(d.numero_nfse||'?')+'</b>. Feche e abra a OS de novo para ver o PDF.</p></div>';b.hidden=true;toast('Nota emitida');return}
+    if(d.ok){res.innerHTML='<div class="blk"><h3>✅ Deu certo</h3><p style="margin:0">O governo aceitou a nota nº <b>'+esc(d.numero_nfse||'?')+'</b>. '+(av?'Volte para a lista de notas e abra a nota para ver o PDF.':'Feche e abra a OS de novo para ver o PDF.')+'</p></div>';b.hidden=true;toast('Nota emitida');return}
     if(d.erro)return er.textContent=d.erro;
     if(d.mensagens&&d.mensagens.length)return er.textContent='O governo recusou: '+d.mensagens.join(' ');
     er.textContent='Não consegui emitir'+(d.http?' (código '+d.http+')':'')+'. O Claude já consegue ver o motivo.'})}
