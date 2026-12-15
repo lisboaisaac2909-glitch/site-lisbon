@@ -918,7 +918,8 @@ body.diretor .so-adm{display:none}
 .mod-box{display:grid;gap:6px;padding:12px 14px;border:1px solid rgba(255,196,0,.45);background:rgba(255,196,0,.07);border-radius:14px;margin:0 0 14px}
 .mod-salva{display:grid;gap:8px;margin:4px 0 12px}.ck-l{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft)}.ck-l input{width:20px;height:20px;flex:none;margin-top:2px}
 .va-urg .urg-i{font-size:22px;width:28px;text-align:center}.va-urg.on{border-color:rgba(255,107,91,.6);background:rgba(255,107,91,.08)}
-.pill.urg{background:rgba(255,107,91,.16);color:#ff8a7a}</style>
+.pill.urg{background:rgba(255,107,91,.16);color:#ff8a7a}
+.va-co .urg-i{flex:none!important;font-size:22px;width:24px}.va-urg small,.va-sug small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-urg b,.va-sug b{font-weight:700}</style>
 </head>
 <body class="adm">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1126,7 +1127,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215002326"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215080919"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1667,6 +1668,7 @@ function formVaga(v,dup,tit){setTimeout(function(){var s=document.querySelector(
   if(DEMOD){ct.insertAdjacentHTML('afterbegin','<div class="mod-box"><span>⚡ Modelo: <b>'+esc(DEMOD.nome)+'</b></span><small class="muted">Confira os dados, escolha a data e publique.</small><button class="link red" type="button" id="vg-delmod" style="justify-self:start">Excluir este modelo</button></div>');
     q('#vg-delmod').addEventListener('click',async function(){if(!confirm('Excluir o modelo "'+DEMOD.nome+'"? As vagas já criadas não mudam.'))return;var r=await sb.from('vaga_modelos').delete().eq('id',DEMOD.id);if(r.error)return toast('Não consegui excluir');MODELOS=MODELOS.filter(function(x){return x.id!==DEMOD.id});toast('Modelo excluído');w.fecha();formVaga()})}
   if((v&&!dup)||DEMOD){var mb=q('#vg-modbox');if(mb)mb.hidden=true}
+  if(!v||DEMOD)setTimeout(function(){var pn=w.el.querySelector('.pn');if(pn)pn.scrollTop=0;ct.scrollTop=0;if(document.activeElement&&ct.contains(document.activeElement))document.activeElement.blur()},80);
   var mk=q('#vg-mod');if(mk)mk.addEventListener('change',function(){q('#vg-modn').hidden=!mk.checked;if(mk.checked&&!q('#vg-modn').value)q('#vg-modn').value=q('#vg-local').value.trim()})
   var DM=v&&salteados(v)?'esc':'seg',CAL=calDias(q('#vg-cal'),v&&salteados(v)&&!dup?diasDe(v):[],function(){diasInfo();totInfo()});
   function setDM(m){DM=m;q('#vg-seg').hidden=m!=='seg';q('#vg-esc').hidden=m!=='esc';q('#vg-dm').querySelectorAll('[data-dm]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.dm===m))});totInfo()}
@@ -2084,8 +2086,8 @@ function blocoCoord(v){var avs=AVC.filter(function(a){return a.vaga_id===v.id}),
 function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
   if(v.status!=='Aberta')h+='<button class="va-re" type="button" data-reabre>'+vi('abre')+'<span>Reabrir esta vaga<small>Volta para o app e avisa todo mundo de novo</small></span></button>';
   var qv=v.quantidade||0;
-  if(v.status==='Aberta'&&!dataPassou(v)&&(v.urgente||!qv||qv>sl))h+='<button type="button" class="va-co va-urg'+(v.urgente?' on':'')+'" data-urg><span class="urg-i" aria-hidden="true">🔥</span><span>'+(v.urgente?'Vaga urgente'+(v.bonus_urgencia?' · +'+brlS(+v.bonus_urgencia)+'/diária':''):'Marcar como urgente')+'<small>'+(v.urgente?'Avisar de novo, mudar bônus ou tirar':'Avisa só quem mora perto, com bônus')+'</small></span><em>'+(v.urgente?'Ver':'Marcar')+'</em></button>';
-  if(v.status==='Aberta'&&!dataPassou(v)&&(!qv||qv>sl))h+='<button type="button" class="va-co va-sug" data-sug>'+vi('wa')+'<span>Chamar pessoas sugeridas<small>Quem mora perto, não falta e tem boa nota · chame no WhatsApp</small></span><em>Ver</em></button>';
+  if(v.status==='Aberta'&&!dataPassou(v)&&(v.urgente||!qv||qv>sl))h+='<button type="button" class="va-co va-urg'+(v.urgente?' on':'')+'" data-urg><span class="urg-i" aria-hidden="true">🔥</span><span><b>'+(v.urgente?'Vaga urgente'+(v.bonus_urgencia?' · +'+brlS(+v.bonus_urgencia)+'/diária':''):'Marcar como urgente')+'</b><small>'+(v.urgente?'Avisar de novo, mudar bônus ou tirar':'Avisa só quem mora perto, com bônus')+'</small></span><em>'+(v.urgente?'Ver':'Marcar')+'</em></button>';
+  if(v.status==='Aberta'&&!dataPassou(v)&&(!qv||qv>sl))h+='<button type="button" class="va-co va-sug" data-sug>'+vi('wa')+'<span><b>Chamar pessoas sugeridas</b><small>Quem mora perto, não falta e tem boa nota · chame no WhatsApp</small></span><em>Ver</em></button>';
   if(nInt||sl)h+='<div class="va-top">'+(nInt?'<button class="va-p va-am" type="button" data-varios>'+vi('ok')+'<span>Aprovar<small>'+nInt+' aguardando</small></span></button>':'')+
     (sl?'<button class="va-p va-wa" type="button" data-confwa>'+vi('wa')+'<span>WhatsApp da equipe<small>'+nEnv+' de '+sl+' avisados</small></span></button>':'')+'</div>';
   var T=[];
