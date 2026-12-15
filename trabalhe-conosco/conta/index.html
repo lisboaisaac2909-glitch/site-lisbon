@@ -409,6 +409,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
 @media print{html:has(body.imp-inf),body.imp-inf{background:#fff!important}#inf-doc .n{white-space:nowrap}}
 .ganhos .gan-wa{color:var(--ac)!important;font-weight:600}
+
+.urg{display:inline-block;background:#ff5b45;color:#fff;font-weight:800;font-size:12px;letter-spacing:.3px;border-radius:999px;padding:4px 10px;margin-right:6px}
+.urg-ban{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:rgba(255,91,69,.12);border:1px solid rgba(255,91,69,.55);margin:0 0 14px}.urg-ban b{color:#ff8a7a;font-size:18px}.urg-ban span{color:var(--soft)}
 /* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
 .cmod{--ground:var(--bg)}
 .cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -777,7 +780,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215000457"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215002326"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1213,6 +1216,7 @@ function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini
   var hr=new Date().getHours(),nome=(CAD.nome||'').trim().split(/\s+/)[0]||'';
   $('ini-topo').hidden=false;$('ini-oi').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(nome?', '+nome:'');
   var st=$('ini-st');if(!falta()&&CAD.selo_pro){st.textContent='⭐ Profissional LISBON';st.className='st pro';st.onclick=function(){location.hash='#perfil'};st.setAttribute('role','link')}else if(falta()){st.textContent='● Complete seu perfil';st.className='st pend';st.setAttribute('role','link');st.onclick=function(){location.hash='#perfil/completar'}}else{st.textContent='● Perfil completo';st.className='st ok';st.onclick=null;st.removeAttribute('role')}
+  p=p.slice().sort(function(a,b){return(b.urgente?1:0)-(a.urgente?1:0)});
   var n=p.length,l2=FINI==='todas'?(p.some(function(v){return v._km!=null&&v._km<=25})?'perto de você':'na sua função'):FINI==='15'?'até 15 km':FINI==='fds'?'no fim de semana':'na sua função';
   $('ini-h').innerHTML=n?esc(n+(n===1?' vaga':' vagas'))+'<span>'+esc(l2)+'</span>':'Nenhuma vaga<span>'+esc(FINI==='todas'?'na sua função':l2)+'</span>';
   $('ini-f').innerHTML=todas.length?FL.map(function(f){return'<button type="button" data-fini="'+f[0]+'" aria-pressed="'+(f[0]===FINI)+'">'+esc(f[1])+'</button>'}).join(''):'';
@@ -1223,8 +1227,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-fini
 function valorV(v){if(v.valor_diaria!=null&&v.valor_diaria!=='')return{v:brlS(+v.valor_diaria),dia:true};var t=v.remuneracao||'',m=t.match(/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?/);if(!m)return null;return{v:'R$ '+m[1]+(m[2]&&m[2]!=='00'?','+m[2]:''),dia:/di[aá]ri|por dia|\/dia/i.test(t)}}
 function nova(v){return v.created_at&&(Date.now()-new Date(v.created_at).getTime())<48*36e5}
 function quando(v){var n=dias(v);return(salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio)+(n>1?' a '+dCurta(v.data_fim):''))+(v.horario?' · '+v.horario:'')}
+function urgTag(v){return v.urgente?'<span class="urg">🔥 URGENTE'+(v.bonus_urgencia?' · +'+brlS(+v.bonus_urgencia)+' de bônus':'')+'</span>':''}
 function destaque(v){var r=valorV(v);
-  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+('<span class="vd-tl">'+(nova(v)?'<span class="nv">NOVA</span>':'')+(v._match===false?'<span class="of">Outra função</span>':'')+(emPrio(v)?'<span class="pmao">⭐ Primeira mão</span>':'')+'</span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
+  return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+('<span class="vd-tl">'+urgTag(v)+(nova(v)?'<span class="nv">NOVA</span>':'')+(v._match===false?'<span class="of">Outra função</span>':'')+(emPrio(v)?'<span class="pmao">⭐ Primeira mão</span>':'')+'</span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
     '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+infoV(v)+
     '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+(totalV(v)&&totalV(v).n>1?'<em class="vd-tt">Total '+esc(brlS(totalV(v).t))+' · '+totalV(v).n+' dias</em>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">Candidatar</span></div></a>'}
 function pagoEm(v){if(!v.data_pagamento)return'';var d=d0(v.data_pagamento);return['dom','seg','ter','qua','qui','sex','sáb'][d.getUTCDay()]+', '+dBr(v.data_pagamento).slice(0,5)}
@@ -1236,7 +1241,7 @@ function infoV(v){var n=dias(v),it=[];
   if(v.uniforme)it.push(['Uniforme',v.uniforme]);
   return'<dl class="vd-inf">'+it.map(function(x){return'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>'}
 function linhaVaga(v){var r=valorV(v);
-  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div><b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+(emPrio(v)?' <span class="pmao">⭐ Primeira mão</span>':'')+'</b><span>'+esc((salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio))+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
+  return'<a class="vlin" href="#vaga/'+esc(v.id)+'"><div>'+(v.urgente?'<span>'+urgTag(v)+'</span>':'')+'<b>'+esc(v.titulo)+(nova(v)?' <span class="nv">NOVA</span>':'')+(emPrio(v)?' <span class="pmao">⭐ Primeira mão</span>':'')+'</b><span>'+esc((salteados(v)?'Dias '+listaDiasTxt(diasDe(v)):dCurta(v.data_inicio))+(v.horario?' · '+v.horario:'')+' · '+(v.local_nome||v.cidade||'')+(v._km!=null?' · '+kmTxt(v._km)+' km':''))+'</span>'+(v.data_pagamento?'<span class="pgd">Pagamento em '+esc(pagoEm(v))+'</span>':'')+'</div>'+(r?'<em>'+esc(r.v)+'</em>':'')+'</a>'}
 function dirAltura(){var f=$('dir-frame');if(!f)return;var tp=document.querySelector('.top'),nv=document.querySelector('.nav'),y=tp?tp.getBoundingClientRect().bottom:0,nb=0;if(nv&&!document.body.classList.contains('travado')){var r=nv.getBoundingClientRect();if(r.top>innerHeight/2)nb=r.height}f.style.height=Math.max(320,innerHeight-y-nb)+'px'}
 window.addEventListener('resize',dirAltura);
 function telaDir(){if(!SOU_DIR){if(DIR_CHK){history.replaceState(null,'',location.pathname+'#inicio');return telaInicio()}nav('inicio');sec('s-dir');$('dir-main').innerHTML='<p class="muted" style="padding:24px 16px">Carregando…</p>';return}
@@ -1249,6 +1254,7 @@ function telaJobs(){nav('jobs');sec('s-jobs');var m=minhas();
 function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.id===id});if(v)vista(v.id);acesso();
   if(!v){$('vaga-box').innerHTML='<div class="vazio">Essa vaga não está mais disponível.</div>';return}
   var n=dias(v),m=MIN[v.id],h='';
+  if(v.urgente&&v.status==='Aberta')h+='<div class="urg-ban"><b>🔥 Vaga urgente</b><span>'+(v.bonus_urgencia?'+'+brlS(+v.bonus_urgencia)+' de bônus por diária, além do valor da vaga. ':'')+'A LISBON precisa de gente rápido para este trabalho.</span></div>';
   h+='<div class="vh">'+(v._km==null?'<div class="circ nd">— km</div>':'<div class="circ">'+kmTxt(v._km)+' km</div>')+'<div><h1>'+esc(v.titulo)+'</h1><div class="cid">'+esc(v.cidade?v.cidade+'/SP':'')+'</div>'+(v.remuneracao||v.data_pagamento||totalV(v)?'<div class="pg"><small>Pagamento</small><b>'+esc(totalV(v)?brlS(totalV(v).vd)+' por dia':(v.remuneracao||'A combinar'))+'</b>'+(totalV(v)&&totalV(v).n>1?'<small class="pg-t">Total: <b>'+esc(brlS(totalV(v).t))+'</b> ('+totalV(v).n+' dias)</small>':'')+(v.valor_diaria!=null&&v.remuneracao&&!/^R\$\s*[\d.,]+\s*por dia$/i.test(v.remuneracao)?'<small style="display:block;margin-top:4px">'+esc(v.remuneracao)+'</small>':'')+(v.data_pagamento?'<small style="display:block;margin-top:4px">Cai no dia '+esc(dBr(v.data_pagamento))+'</small>':'')+'</div>':'')+'</div></div>';
   h+='<div class="sec"><h2 class="h">Detalhes</h2><div class="dias"><b>'+(salteados(v)?'Dias '+esc(listaDiasTxt(diasDe(v))):esc(dCurta(v.data_inicio))+(n>1?' a '+esc(dCurta(v.data_fim)):''))+'</b>'+(v.chegada?'<span class="cheg">🕛 Chegada: '+esc(v.chegada)+'</span>':'')+'<span class="muted">'+[v.horario,n+(n===1?' diária':' diárias'),v.quantidade?v.quantidade+(v.quantidade==1?' vaga':' vagas'):''].filter(Boolean).map(esc).join(' · ')+'</span>'+
      '<span>'+(v.funcoes||[]).map(esc).join(' · ')+'</span></div></div>';
