@@ -953,6 +953,7 @@ body.diretor .so-adm{display:none}
 .va-urg .urg-i{font-size:22px;width:28px;text-align:center}.va-urg.on{border-color:rgba(255,107,91,.6);background:rgba(255,107,91,.08)}
 .pill.urg{background:rgba(255,107,91,.16);color:#ff8a7a}
 .va-co .urg-i{flex:none!important;font-size:22px;width:24px}.va-urg small,.va-sug small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-urg b,.va-sug b{font-weight:700}.va-wa small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-wa b{font-weight:700}.wa-res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.5}
+.wa-sel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.wa-sel .link{font-size:14px}.wa-l{display:grid;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px}.wa-p{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.wa-p:last-child{border-bottom:0}.wa-p input{width:22px;height:22px;flex:none;accent-color:var(--ac)}.wa-p b{display:block;font-weight:600}.wa-p small{color:var(--soft);font-size:13px}
 </style>
 </head>
 <body class="adm">
@@ -1162,7 +1163,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215140729"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215141104"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1932,19 +1933,28 @@ function waAlvo(v,raio){var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null,naVaga={}
 async function waVaga(v,depois){var RAIOS=[15,30,60,0],raio=v.lat!=null?30:0,ja={};
   var h='<p class="muted" style="margin:0">Manda a vaga no WhatsApp de quem tem a função e aceitou receber avisos. Quem já recebeu esta vaga (nesta data) não recebe de novo.</p>'+
     '<div><span class="l">Quem mora até</span><div class="fchips" id="wa-raio" role="group">'+RAIOS.map(function(r){return'<button type="button" data-r="'+r+'" aria-pressed="'+(r===raio)+'"'+(r&&v.lat==null?' disabled':'')+'>'+(r?r+' km':'Todos')+'</button>'}).join('')+'</div>'+(v.lat==null?'<small class="muted">Esta vaga não tem CEP, então vai para todos da função.</small>':'')+'</div>'+
-    '<div class="wa-res" id="wa-n">Carregando…</div><p class="err" id="wa-err" role="alert"></p>'+
+    '<div class="wa-res" id="wa-n">Carregando…</div><div class="wa-sel"><span class="l" style="margin:0">Quem recebe</span><span><button type="button" class="link" id="wa-todos">Marcar todos</button> · <button type="button" class="link" id="wa-nenhum">Desmarcar todos</button></span></div><input id="wa-busca" type="search" placeholder="Buscar pelo nome"><div class="wa-l" id="wa-l"></div><p class="err" id="wa-err" role="alert"></p>'+
     '<button class="btn" type="button" id="wa-ok" disabled>Enviar no WhatsApp</button>';
-  var s=folha('Avisar no WhatsApp',h,depois),ct=s.ct,cfg=null;
-  function lista(){return waAlvo(v,raio).filter(function(c){return!ja[c.id]})}
+  var s=folha('Avisar no WhatsApp',h,depois),ct=s.ct,cfg=null,fora={},busca='';
+  var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null;
+  function todosAlvo(){return waAlvo(v,raio).filter(function(c){return!ja[c.id]}).map(function(c){return{c:c,km:loc&&c.lat!=null?G.km(loc,c):null}}).sort(function(a,b){return(a.km==null?1e9:a.km)-(b.km==null?1e9:b.km)})}
+  function lista(){return todosAlvo().filter(function(x){return!fora[x.c.id]}).map(function(x){return x.c})}
+  function pinta(){var L=todosAlvo(),bq=busca.toLowerCase(),el=ct.querySelector('#wa-l');
+    el.innerHTML=L.filter(function(x){return!bq||x.c.nome.toLowerCase().indexOf(bq)>=0}).map(function(x){return'<label class="wa-p"><input type="checkbox" data-wp="'+esc(x.c.id)+'"'+(fora[x.c.id]?'':' checked')+'><span><b>'+esc(x.c.nome)+'</b><small>'+esc((x.c.cidade||'')+(x.km!=null?' · '+fmtKm(x.km):''))+'</small></span></label>'}).join('')||'<p class="muted sm" style="margin:8px 0">Ninguém com esse nome.</p>';conta()}
+  ct.querySelector('#wa-l').addEventListener('change',function(e){var i=e.target.closest('[data-wp]');if(!i)return;if(i.checked)delete fora[i.dataset.wp];else fora[i.dataset.wp]=1;conta()});
+  ct.querySelector('#wa-todos').addEventListener('click',function(){fora={};pinta()});
+  ct.querySelector('#wa-nenhum').addEventListener('click',function(){todosAlvo().forEach(function(x){fora[x.c.id]=1});pinta()});
+  ct.querySelector('#wa-busca').addEventListener('input',function(){busca=this.value.trim();pinta()});
   function conta(){var L=lista(),n=Math.min(L.length,250),el=ct.querySelector('#wa-n'),b=ct.querySelector('#wa-ok');var nj=Object.keys(ja).length;
     if(cfg===false){el.innerHTML='<b>Falta ligar o WhatsApp ao painel.</b> Coloque a chave do Sent nas configurações (peça ajuda ao Claude).';b.disabled=true;return}
+    var tot=todosAlvo().length;if(!n&&tot){el.innerHTML='Nenhuma pessoa marcada. Marque na lista quem deve receber.';b.disabled=true;b.textContent='Enviar no WhatsApp';return}
     if(!n){el.innerHTML=(nj?'<b>'+nj+'</b> já '+(nj===1?'recebeu':'receberam')+' esta vaga. ':'')+'<span style="color:var(--red)">Ninguém novo para avisar'+(raio?' até '+raio+' km. Aumente a distância.':'.')+'</span>';b.disabled=true;return}
-    var lo=n*(0.0068+0.015),hi=n*(0.0625+0.015);el.innerHTML='<b>'+n+(n===1?' pessoa':' pessoas')+'</b> vão receber'+(raio?' (até '+raio+' km)':'')+'.'+(L.length>250?' Limite de 250 por vez.':'')+(nj?'<br><span class="muted">'+nj+' já '+(nj===1?'recebeu':'receberam')+' antes e não recebem de novo.</span>':'')+
+    var lo=n*(0.0068+0.015),hi=n*(0.0625+0.015);el.innerHTML='<b>'+n+(n===1?' pessoa</b> vai receber':' pessoas</b> vão receber')+''+(n<tot?' (de '+tot+' da função'+(raio?' até '+raio+' km':'')+')':(raio?' (até '+raio+' km)':''))+'.'+(L.length>250?' Limite de 250 por vez.':'')+(nj?'<br><span class="muted">'+nj+' já '+(nj===1?'recebeu':'receberam')+' antes e não recebem de novo.</span>':'')+
       '<br><span class="muted">Custo estimado: de US$ '+lo.toFixed(2).replace('.',',')+' a US$ '+hi.toFixed(2).replace('.',',')+' (depende de como o WhatsApp classificar a mensagem).</span>';b.disabled=cfg!==true;b.textContent='Enviar para '+n+(n===1?' pessoa':' pessoas')}
-  ct.querySelector('#wa-raio').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b||b.disabled)return;raio=+b.dataset.r;ct.querySelectorAll('#wa-raio [data-r]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});conta()});
+  ct.querySelector('#wa-raio').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b||b.disabled)return;raio=+b.dataset.r;ct.querySelectorAll('#wa-raio [data-r]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});pinta()});
   try{var r=await sb.from('whatsapp_envios').select('candidato_id,status').eq('vaga_id',v.id).eq('tipo','vaga@'+v.data_inicio);(r.data||[]).forEach(function(x){if(x.status==='enviado')ja[x.candidato_id]=1})}catch(_){}
   try{var ci=await sb.functions.invoke('whatsapp',{body:{acao:'info'}});cfg=!!(ci&&ci.data&&ci.data.configurado)}catch(_){cfg=false}
-  conta();
+  pinta();
   ct.querySelector('#wa-ok').addEventListener('click',async function(){var L=lista().slice(0,250),b=this,er=ct.querySelector('#wa-err');if(!L.length)return;
     if(!confirm('Enviar esta vaga no WhatsApp para '+L.length+(L.length===1?' pessoa?':' pessoas?')))return;b.disabled=true;b.textContent='Enviando…';er.textContent='';
     try{var a=await sb.functions.invoke('whatsapp',{body:{tipo:'vaga',vaga_id:v.id,ids:L.map(function(c){return c.id})}}),d=a&&a.data||{};
