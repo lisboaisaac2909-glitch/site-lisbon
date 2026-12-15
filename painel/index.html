@@ -409,6 +409,27 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
 .urg{display:inline-block;background:#ff5b45;color:#fff;font-weight:800;font-size:12px;letter-spacing:.3px;border-radius:999px;padding:4px 10px;margin-right:6px}
 .urg-ban{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:rgba(255,91,69,.12);border:1px solid rgba(255,91,69,.55);margin:0 0 14px}.urg-ban b{color:#ff8a7a;font-size:18px}.urg-ban span{color:var(--soft)}
+
+/* v35 interface */
+.ttl{font-family:inherit!important;font-weight:500!important;text-transform:none!important;font-size:22px!important;color:var(--ink)!important;display:flex;align-items:center;gap:10px;margin:28px 0 10px!important;letter-spacing:0!important}.ttl:before{content:"";width:4px;height:24px;background:var(--ac);border-radius:2px}
+.sub{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}.sub:first-child{margin-top:4px}
+.nt.novo{border-color:var(--line);background:#1b1a14}.nt.novo b:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-left:8px;vertical-align:middle}
+.nt .ico svg{width:20px;height:20px;fill:var(--ac)}.ic{fill:currentColor}
+.job .km.dtb b{font-size:32px}.job .km.dtb span{font-size:14px;letter-spacing:.06em}.job .km.dtb.pas{background:var(--card2);color:var(--soft)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}.ir{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.ir:last-child{border-bottom:0}.ir>svg{width:20px;height:20px;flex:none;fill:var(--ac);margin-top:2px}.ir b{display:block;font-weight:600}.ir small{color:var(--soft);font-size:14px}
+.cta.fixa{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;background:linear-gradient(to top,var(--bg) 75%,transparent);padding:16px 0 10px;margin-top:16px}
+.prox{display:grid;gap:10px;margin:0 0 18px}.px-t{font-size:15px;color:var(--soft)}.px-t b{color:var(--ac)}
+.px-c{display:flex;gap:0;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--ac);border-radius:18px;overflow:hidden}.px-c .km{flex:none;width:86px;background:var(--ac);color:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;line-height:1}.px-c .km b{font-size:34px}.px-c .km span{font-size:14px}
+.px-b{display:grid;gap:6px;padding:14px 16px;min-width:0}.px-b>b{font-size:18px}.px-b span{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:14px}.px-b span svg{width:16px;height:16px;fill:var(--ac);flex:none}
+.px-a{display:grid;grid-template-columns:1fr 1fr;gap:10px}.px-a .btn{display:flex;align-items:center;justify-content:center;gap:6px}.px-a .btn svg{width:18px;height:18px;fill:currentColor}
+.alerta.fina{padding:12px 14px;gap:8px;border-color:var(--line);background:var(--card)}.alerta.fina>b{font-size:15px}.alerta.fina .muted{font-size:14px}.alerta.fina .btn{min-height:42px;font-size:15px}
+.fina-d summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none}.fina-d summary::-webkit-details-marker{display:none}.fina-d summary b{font-size:15px}.fina-v{color:var(--ac);font-size:14px;white-space:nowrap}.fina-d[open] summary .fina-v{display:none}.fina-d>div{margin-top:10px}
+.gan-l1 b{display:flex;align-items:center;gap:8px}.gan-l1 b svg{width:20px;height:20px;fill:var(--ac)}
+.sl-bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:6px 0 2px}.sl-bar i{display:block;height:100%;background:var(--ac);border-radius:99px}.sl-n{font-size:13px}
+#gan-box .ganhos{background:none;border:0;padding:0}
+.boas{font-size:20px;font-weight:700;text-align:center;margin:4px 0 0;line-height:1.3}.boas-s{color:var(--soft);text-align:center;margin:-4px 0 6px;font-size:15px}
+.boas{margin:10px 0 0!important}.boas-s{margin:2px 0 14px!important}
+.px-a .btn{white-space:nowrap;font-size:16px;padding-left:10px;padding-right:10px}
 /* ---------- painel (sobre conta-app.css) ---------- */
 .adm .nav{grid-template-columns:repeat(5,1fr)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -860,7 +881,11 @@ html.embed .nav a svg{width:18px!important;height:18px!important}
 html.embed .nav .dot{top:6px!important;left:auto!important;right:8px!important}
 html.embed main.app{margin-left:0!important;padding:16px 14px 40px!important;max-width:none!important}
 html.embed [data-ac="sair"],html.embed [data-ac="senha"],html.embed #m-sair{display:none!important}
-@media(max-width:400px){html.embed .nav a svg{display:none}}
+html.embed .nav{background:#0d0d0d!important;padding:4px 2px 0!important}
+html.embed .nav a{flex-direction:column!important;gap:4px!important;padding:10px 2px 9px!important;font-size:12px!important;font-weight:600!important;color:#9a9a9a!important;background:none!important;border-bottom:3px solid transparent!important;white-space:nowrap;min-width:0;letter-spacing:0}
+html.embed .nav a svg{width:22px!important;height:22px!important;display:block!important}
+html.embed .nav a.on,html.embed .nav a[aria-current="page"]{color:var(--ac)!important;border-bottom-color:var(--ac)!important;background:rgba(255,204,0,.07)!important}
+html.embed .nav .dot{top:6px!important;right:calc(50% - 18px)!important}
 #dr-q,#dr-e,#dr-n{width:100%;box-sizing:border-box;min-width:0}
 details.blk{overflow:hidden;min-width:0;max-width:100%}
 details.blk summary{white-space:normal}
@@ -1127,7 +1152,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215080919"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215103828"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
