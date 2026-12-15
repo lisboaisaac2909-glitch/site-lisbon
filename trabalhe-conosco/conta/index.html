@@ -396,6 +396,19 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
 .dir-box{display:grid;gap:4px;margin:0 0 14px;padding:16px;border-radius:16px;border:1.5px solid #5ec8ff;background:rgba(94,200,255,.09);color:inherit;text-decoration:none}#pf-dir{margin-top:16px}.dir-box b{font-size:16px}.dir-box span{color:var(--soft);font-size:14px}
 .dias .cheg{color:var(--ac);font-weight:600}
+
+.gan-l1{margin:0 0 14px}
+.gan-prox{display:grid;gap:2px;padding:16px 18px;border-radius:16px;background:rgba(255,196,0,.1);border:1px solid rgba(255,196,0,.45);margin:0 0 12px}.gan-prox span{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:.3px}.gan-prox b{font-size:28px;color:var(--ac)}.gan-prox small{color:var(--soft)}
+.gan-pix{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin:0 0 14px}.gan-pix>div{display:grid;gap:2px;min-width:0}
+.gan-f{display:grid;gap:10px;margin:0 0 12px}.gan-f select{max-width:140px}
+.gan-i{border-bottom:1px solid var(--line)}.gan-i:last-child{border-bottom:0}.gan-l .gan-i>a:first-child{border-bottom:0}.gan-wa{display:block;font-size:13px;color:var(--ac);padding:0 0 12px;text-decoration:underline}
+#inf-doc{display:none}
+@media print{body.imp-inf>*:not(#inf-doc){display:none!important}body.imp-inf{background:#fff!important}body.imp-inf #inf-doc{display:block!important;color:#111;font-family:Arial,sans-serif;padding:10mm}
+#inf-doc .inf-top{background:#0b0b0b;color:#fff;padding:14px 18px;border-radius:6px;border-bottom:5px solid #FFC400;-webkit-print-color-adjust:exact;print-color-adjust:exact}#inf-doc .inf-top b{display:block;font-size:20px;letter-spacing:2px}#inf-doc .inf-top small{color:#ccc}
+#inf-doc h1{font-size:18px;margin:18px 0 8px}#inf-doc table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}#inf-doc th,#inf-doc td{border-bottom:1px solid #ddd;padding:7px 6px;text-align:left}#inf-doc th{background:#f3f2ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}#inf-doc .n{text-align:right}#inf-doc tfoot td{font-weight:700;border-top:2px solid #111}#inf-doc .inf-obs{font-size:11px;color:#555;margin-top:16px}}
+
+@media print{html:has(body.imp-inf),body.imp-inf{background:#fff!important}#inf-doc .n{white-space:nowrap}}
+.ganhos .gan-wa{color:var(--ac)!important;font-weight:600}
 /* coordenação dentro do app (gerado de painel-app.css + coord-app.css) */
 .cmod{--ground:var(--bg)}
 .cmod .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -589,6 +602,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       <div class="alerta" id="ini-bloq" hidden style="border-color:rgba(255,107,91,.5);background:rgba(255,107,91,.08)"><b style="color:var(--red)">Sua conta está bloqueada</b><span class="muted" id="ini-bloq-m">No momento você não pode se candidatar às vagas da LISBON. Se acha que houve um engano, fale com a gente.</span><a class="btn" href="https://api.whatsapp.com/send?phone=5511961941858" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
       <div class="alerta" id="ini-push" hidden></div>
       <div class="alerta inst" id="ini-inst" hidden><b>Instale o app da LISBON</b><span class="muted">Abra as vagas direto da tela do seu celular, como um aplicativo.</span><div style="display:flex;gap:10px"><button class="btn" type="button" data-instala>Instalar</button><button class="btn dark" type="button" id="inst-nao" style="max-width:130px">Agora não</button></div></div>
+      <a class="vlin gan-l1" id="ini-ganhos" href="#ganhos" hidden></a>
       <div class="sec" id="ini-cand" hidden><h2 class="h">Minhas candidaturas</h2><div class="jobs" id="ini-cand-l"></div><a class="btn dark mais" href="#jobs">Ver todas as candidaturas</a></div>
 
     </section>
@@ -598,6 +612,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       <h2 class="h">Seus trabalhos</h2>
       <div class="jobs" id="jobs-l"></div>
     </section>
+
+    <section id="s-ganhos" hidden><div id="gan-box"></div></section>
 
     <!-- detalhe da vaga -->
     <section id="s-vaga" hidden>
@@ -761,7 +777,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261214232608"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261214233952"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -964,7 +980,7 @@ var AQUI=location.origin+'/trabalhe-conosco/conta/';
 try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
 var RASC=null,INDICADOS=null,TROCAR=false;
 var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-app'];
-var SECS=['s-inicio','s-jobs','s-vaga','s-notif','s-perfil','s-editar','s-coord','s-dir'];var COORD=null,SOU_COORD=false,COORD_CHK=false,SOU_DIR=false,DIR_CHK=false;
+var SECS=['s-inicio','s-jobs','s-ganhos','s-vaga','s-notif','s-perfil','s-editar','s-coord','s-dir'];var COORD=null,SOU_COORD=false,COORD_CHK=false,SOU_DIR=false,DIR_CHK=false;
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
 
 function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id});if(id!=='v-carregando'&&window.LisbonPronto)LisbonPronto()}
@@ -1188,7 +1204,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
 function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto','ini-topo'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;if(CAD.bloqueio_auto&&CAD.bloqueado_ate){var dd=new Date(CAD.bloqueado_ate).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});$('ini-bloq-m').textContent='Você teve 3 faltas em 30 dias e, pelos Termos de Uso, ficou sem poder se candidatar por 6 meses. A conta volta a funcionar sozinha em '+dd+'. Se alguma falta foi registrada errado, fale com a gente.'}return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
   $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;$('ini-topo').hidden=!CAD;if(!CAD)return;
-  var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
+  iniGanhos();var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML=m.slice(0,3).map(cartao).join('');
   var todas=VG.filter(function(v){return aberta(v)&&!MIN[v.id]&&v._match&&!soPro(v)}).sort(function(x,y){return(y._match-x._match)||String(y.created_at||'').localeCompare(String(x.created_at||''))||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
   var temKm=CAD.lat!=null,FL=[['todas','Todas']];if(temKm)FL.push(['15','Até 15 km']);FL.push(['fds','Fim de semana']);
   if(!FL.some(function(f){return f[0]===FINI}))FINI='todas';
@@ -1292,6 +1308,44 @@ function seloBox(){var b=$('pf-selo');if(!b)return;if(!CAD){b.innerHTML='';retur
     function it(ok,t){return'<li class="'+(ok?'ok':'')+'"><i>'+(ok?'✓':'')+'</i>'+t+'</li>'}
     var nt=d.avaliacoes?String(d.nota).replace('.',','):null;
     l.innerHTML=it(d.trabalhos>=3,'Fazer 3 trabalhos <span class="muted">('+Math.min(d.trabalhos,3)+' de 3)</span>')+it(d.faltas_6m===0,'Nenhuma falta nos últimos 6 meses'+(d.faltas_6m?' <span class="muted">('+d.faltas_6m+(d.faltas_6m===1?' falta)':' faltas)')+'</span>':''))+it(d.avaliacoes>0&&d.nota>=4.5,'Nota 4,5 ou mais <span class="muted">('+(nt?'sua nota: '+nt:'ainda sem avaliação')+')</span>')},function(){})}catch(x){}}
+function hojeIso(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var WA_LISBON='5511961941858',GAN_ANO=null,GAN_MES='todos';
+function ganhosItens(){return VG.filter(function(v){var m=MIN[v.id];return m&&m.status==='Selecionado'}).map(function(v){var m=MIN[v.id];return{v:v,m:m,ref:(m.pago&&m.pago_em)?m.pago_em:v.data_inicio}}).sort(function(a,b){return a.ref<b.ref?1:-1})}
+function proxPag(it){var p=it.filter(function(x){return x.m.compareceu!==false&&x.m.valor!=null&&!x.m.pago});if(!p.length)return null;var t=p.reduce(function(s,x){return s+ +x.m.valor},0),ds=p.map(function(x){return x.v.data_pagamento}).filter(Boolean).sort();return{t:t,n:p.length,d:ds[0]||null}}
+function iniGanhos(){var el=$('ini-ganhos');if(!el)return;var it=ganhosItens().filter(function(x){return x.m.compareceu!==false});if(!it.length||!CAD||CAD.bloqueado){el.hidden=true;return}
+  var rec=it.filter(function(x){return x.m.pago&&x.m.valor!=null}).reduce(function(s,x){return s+ +x.m.valor},0),pp=proxPag(it);
+  el.hidden=false;el.innerHTML='<div><b>💰 Meus ganhos</b><span>'+(pp?'A receber: '+brl(pp.t)+(pp.d?' em '+dBr(pp.d):''):'Recebido: '+brl(rec))+'</span></div><em>Ver ›</em>'}
+function mascPix(t,k){if(!k)return'';k=String(k);if(/@/.test(k)){var a=k.split('@');return a[0].slice(0,2)+'•••@'+a[1]}var d=k.replace(/\s/g,'');return'•••• '+d.slice(-4)}
+function waDuvida(x){var t='Oi, aqui é '+(CAD&&CAD.nome||'')+'. Tenho uma dúvida sobre o pagamento do trabalho "'+x.v.titulo+'" de '+dBr(x.v.data_inicio)+(x.m.valor!=null?' ('+brl(x.m.valor)+')':'')+'.';return'https://api.whatsapp.com/send?phone='+WA_LISBON+'&text='+encodeURIComponent(t)}
+function telaGanhos(){nav('perfil');sec('s-ganhos');var all=ganhosItens(),box=$('gan-box');
+  var anos=[];all.forEach(function(x){var a=x.ref.slice(0,4);if(anos.indexOf(a)<0)anos.push(a)});var anoAt=hojeIso().slice(0,4);if(anos.indexOf(anoAt)<0)anos.unshift(anoAt);anos.sort().reverse();
+  if(!GAN_ANO||anos.indexOf(GAN_ANO)<0)GAN_ANO=anos[0];
+  var doAno=all.filter(function(x){return x.ref.slice(0,4)===GAN_ANO}),meses=[];doAno.forEach(function(x){var mm=x.ref.slice(5,7);if(meses.indexOf(mm)<0)meses.push(mm)});meses.sort();
+  if(GAN_MES!=='todos'&&meses.indexOf(GAN_MES)<0)GAN_MES='todos';
+  var L=doAno.filter(function(x){return GAN_MES==='todos'||x.ref.slice(5,7)===GAN_MES}),ok=L.filter(function(x){return x.m.compareceu!==false});
+  var rec=ok.filter(function(x){return x.m.pago&&x.m.valor!=null}).reduce(function(s,x){return s+ +x.m.valor},0),arec=ok.filter(function(x){return!x.m.pago&&x.m.valor!=null}).reduce(function(s,x){return s+ +x.m.valor},0);
+  var pp=proxPag(all),NM=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  var pix=!FRESCO?'<span class="muted">Carregando…</span>':DADOS&&DADOS.pix_chave?'<b>Pix'+(DADOS.pix_tipo?' ('+esc(DADOS.pix_tipo)+')':'')+'</b> '+esc(mascPix(DADOS.pix_tipo,DADOS.pix_chave)):'<span style="color:var(--red)">Nenhuma chave Pix cadastrada</span>';
+  box.innerHTML='<div class="ganhos"><button class="back" type="button" onclick="history.length>1?history.back():(location.hash=\'#inicio\')">← Voltar</button><h2 class="h">Meus ganhos</h2>'+
+    (pp?'<div class="gan-prox"><span>Próximo pagamento</span><b>'+brl(pp.t)+'</b><small>'+(pp.d?'Previsto para '+dBr(pp.d):'A data será informada pela LISBON')+' · '+pp.n+(pp.n===1?' trabalho':' trabalhos')+'</small></div>':'')+
+    '<div class="gan-pix"><div><small class="muted">Seus pagamentos vão para</small><div>'+pix+'</div></div><a class="link" href="#perfil/bancarios">Trocar</a></div>'+
+    '<div class="gan-f"><select id="gan-ano" aria-label="Ano">'+anos.map(function(a){return'<option'+(a===GAN_ANO?' selected':'')+'>'+a+'</option>'}).join('')+'</select><div class="fchips" role="group" aria-label="Mês"><button type="button" data-gm="todos" aria-pressed="'+(GAN_MES==='todos')+'">Ano todo</button>'+meses.map(function(mm){return'<button type="button" data-gm="'+mm+'" aria-pressed="'+(GAN_MES===mm)+'">'+NM[+mm]+'</button>'}).join('')+'</div></div>'+
+    '<div class="gk"><div><b style="color:var(--green)">'+brl(rec)+'</b><span>Recebido</span></div><div><b style="color:var(--ac)">'+brl(arec)+'</b><span>A receber</span></div><div><b>'+ok.length+'</b><span>'+(ok.length===1?'Trabalho':'Trabalhos')+'</span></div></div>'+
+    (L.length?'<div class="gl gan-l">'+L.map(function(x){var m=x.m;return'<div class="gan-i"><a href="#vaga/'+esc(x.v.id)+'"><span><b>'+esc(x.v.titulo)+'</b><small>'+esc(dBr(x.v.data_inicio))+(m.diarias?' · '+String(m.diarias).replace('.',',')+(+m.diarias===1?' diária':' diárias'):'')+'</small></span><span class="v">'+(m.compareceu===false?'<small style="color:var(--red)">Falta</small>':m.valor!=null?'<b>'+brl(m.valor)+'</b><small style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(x.v.data_pagamento?' em '+dBr(x.v.data_pagamento):''))+'</small>':'<small>Aprovado</small>')+'</span></a>'+(m.compareceu!==false?'<a class="gan-wa" href="'+esc(waDuvida(x))+'" target="_blank" rel="noopener">Dúvida sobre este pagamento?</a>':'')+'</div>'}).join('')+'</div>':'<p class="muted">Nenhum trabalho neste período.</p>')+
+    '<button class="btn dark" type="button" id="gan-inf" style="margin-top:16px">📄 Informe de pagamentos de '+GAN_ANO+'</button><p class="muted sm" style="margin:8px 0 0">Lista tudo o que você recebeu da LISBON no ano. Serve para declarar imposto ou comprovar renda.</p></div>';
+  $('gan-ano').onchange=function(){GAN_ANO=this.value;GAN_MES='todos';telaGanhos()};
+  box.querySelectorAll('[data-gm]').forEach(function(b){b.onclick=function(){GAN_MES=b.dataset.gm;telaGanhos()}});
+  $('gan-inf').onclick=function(){informe(GAN_ANO,all)}}
+function informe(ano,all){var pg=all.filter(function(x){return x.m.pago&&x.m.valor!=null&&x.m.compareceu!==false&&x.ref.slice(0,4)===ano}).sort(function(a,b){return a.ref<b.ref?-1:1});
+  if(!pg.length)return toast('Nenhum pagamento recebido em '+ano);
+  if(!FRESCO)return toast('Carregando seus dados… tente de novo em um instante.');
+  var tot=pg.reduce(function(s,x){return s+ +x.m.valor},0),cpf=DADOS&&DADOS.cpf?String(DADOS.cpf).replace(/\D/g,'').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'';
+  var d=$('inf-doc');if(!d){d=document.createElement('div');d.id='inf-doc';document.body.appendChild(d)}
+  d.innerHTML='<div class="inf-top"><div><b>LISBON Agência de Eventos</b><small>CNPJ 58.132.438/0001-03 · (11) 96194-1858 · contato@lisbonservice.com.br</small></div></div>'+
+    '<h1>Informe de pagamentos recebidos · '+esc(ano)+'</h1><p><b>Profissional:</b> '+esc(CAD.nome)+(cpf?' · <b>CPF:</b> '+esc(cpf):'')+'</p>'+
+    '<table><thead><tr><th>Data do pagamento</th><th>Trabalho</th><th>Diárias</th><th class="n">Valor</th></tr></thead><tbody>'+pg.map(function(x){return'<tr><td>'+esc(dBr(x.ref))+'</td><td>'+esc(x.v.titulo)+'</td><td>'+(x.m.diarias?String(x.m.diarias).replace('.',','):'1')+'</td><td class="n">'+brl(x.m.valor)+'</td></tr>'}).join('')+'</tbody><tfoot><tr><td colspan="3">Total recebido em '+esc(ano)+'</td><td class="n">'+brl(tot)+'</td></tr></tfoot></table>'+
+    '<p class="inf-obs">Valores pagos pela LISBON Agência de Eventos ao profissional acima por serviços prestados em eventos, como autônomo. Documento informativo gerado pelo app da LISBON em '+esc(dBr(hojeIso()))+', com base nos pagamentos registrados.</p>';
+  document.body.classList.add('imp-inf');var fim=function(){document.body.classList.remove('imp-inf');window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);window.addEventListener('hashchange',fim,{once:true});setTimeout(function(){window.print()},100)}
 function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');seloBox();avatar($('pf-av'));$('pf-nome').textContent=CAD.nome;
   $('pf-cid').innerHTML='<svg class="ic"><use href="#i-pin"/></svg>'+esc(CAD.cidade||'');
   $('pf-tr').textContent=Object.keys(MIN).filter(function(k){return MIN[k].status==='Selecionado'&&MIN[k].compareceu!==false}).length;$('pf-email').textContent='Conta: '+user.email;
@@ -1299,7 +1353,7 @@ function telaPerfil(){estadoPush();nav('perfil');sec('s-perfil');seloBox();avata
   var tr=VG.filter(function(v){var m=MIN[v.id];return m&&m.status==='Selecionado'}).map(function(v){return{v:v,m:MIN[v.id]}}).sort(function(a,b){return a.v.data_inicio<b.v.data_inicio?1:-1});
   var rec=0,arec=0,n=0;tr.forEach(function(x){if(x.m.compareceu===false)return;n++;if(x.m.valor!=null){if(x.m.pago)rec+= +x.m.valor;else arec+= +x.m.valor}});
   $('pf-ganhos').innerHTML='<div class="gk"><div><b style="color:var(--green)">'+brl(rec)+'</b><span>Recebido</span></div><div><b style="color:var(--ac)">'+brl(arec)+'</b><span>A receber</span></div><div><b>'+n+'</b><span>'+(n===1?'Trabalho':'Trabalhos')+'</span></div></div>'+
-    (tr.length?'<div class="gl">'+tr.slice(0,20).map(function(x){var m=x.m;return'<a href="#vaga/'+esc(x.v.id)+'"><span><b>'+esc(x.v.titulo)+'</b><small>'+esc(dBr(x.v.data_inicio))+(m.diarias?' · '+String(m.diarias).replace('.',',')+' diária(s)':'')+'</small></span><span class="v">'+(m.compareceu===false?'<small style="color:var(--red)">Falta</small>':m.valor!=null?'<b>'+brl(m.valor)+'</b><small style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(x.v.data_pagamento?' em '+dBr(x.v.data_pagamento):''))+'</small>':'<small>Aprovado</small>')+'</span></a>'}).join('')+'</div>':'<p class="muted" style="margin:0">Quando você trabalhar com a LISBON, seus pagamentos aparecem aqui.</p>');
+    '<a class="btn dark mais" href="#ganhos" style="margin-top:12px">Ver meus ganhos e pagamentos ›</a>'+(false?'<div class="gl">'+tr.slice(0,20).map(function(x){var m=x.m;return'<a href="#vaga/'+esc(x.v.id)+'"><span><b>'+esc(x.v.titulo)+'</b><small>'+esc(dBr(x.v.data_inicio))+(m.diarias?' · '+String(m.diarias).replace('.',',')+' diária(s)':'')+'</small></span><span class="v">'+(m.compareceu===false?'<small style="color:var(--red)">Falta</small>':m.valor!=null?'<b>'+brl(m.valor)+'</b><small style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(x.v.data_pagamento?' em '+dBr(x.v.data_pagamento):''))+'</small>':'<small>Aprovado</small>')+'</span></a>'}).join('')+'</div>':'');
   var link=AQUI+'?ref='+user.id+'#criar',txt='Oi! Estou trabalhando em feiras e eventos com a LISBON. Eles estão chamando gente para trabalhar (carregador, recepção, staff, limpeza e mais). Cadastre-se pelo meu link: '+link;
   $('pf-ind-wa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);$('pf-ind-cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast('Link copiado')},function(){prompt('Copie seu link:',link)})};
   if(INDICADOS==null)sb.rpc('meus_indicados').then(function(r){if(!r.error){INDICADOS=r.data||0;indN()}});else indN();}
@@ -1466,6 +1520,7 @@ function rota(){if(recuperando){view('v-nova');return}
   if(h==='coord'||/^coord\//.test(h))return telaCoord(h.slice(6));
   if(h==='dir')return telaDir();
   if(h==='jobs')return telaJobs();
+  if(h==='ganhos')return telaGanhos();
   if(h==='notif')return telaNotif();
   if(/^perfil\//.test(h)&&!FRESCO){ESPERA_PERFIL='#'+h;history.replaceState(null,'',location.pathname+'#perfil');toast('Carregando seus dados… um instante.');return CAD?telaPerfil():null}
   if(/^perfil\//.test(h))return telaEditar(h.slice(7));
