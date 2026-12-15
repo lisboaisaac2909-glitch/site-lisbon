@@ -45,6 +45,13 @@ button:disabled{opacity:.55}
     <button id="enviar" type="submit">Guardar no cofre</button>
     <p id="msg" class="linha" role="status"></p>
   </form>
+
+  <div id="teste" class="card" hidden>
+    <b>Nota de teste</b>
+    <p class="muted" style="margin:6px 0 0">Emite uma nota de R$ 10,00 para a GAP no ambiente de testes do governo. Ela não tem valor fiscal e não vale como nota de verdade. Serve só para confirmar que o painel consegue emitir.</p>
+    <button id="btnTeste" type="button">Emitir nota de teste</button>
+    <p id="msgTeste" class="linha" role="status"></p>
+  </div>
 </main>
 <script src="/js/supabase-2.45.4.js"></script>
 <script>
@@ -71,6 +78,7 @@ button:disabled{opacity:.55}
       '<div class="linha">Válido até: ' + esc(data(c.valido_ate)) + '</div>' +
       '<div class="linha muted">Guardado em ' + esc(data(c.salvo_em)) + '. Se mandar outro, ele substitui este.</div>';
     el.hidden = false;
+    $("teste").hidden = false;
   }
   function lerArquivo(f){
     return new Promise(function(ok, falha){
@@ -109,6 +117,25 @@ button:disabled{opacity:.55}
     } finally {
       $("senha").value = "";
       b.disabled = false; b.textContent = "Guardar no cofre";
+    }
+  });
+  $("btnTeste").addEventListener("click", async function(){
+    var b = $("btnTeste"), msg = $("msgTeste");
+    msg.className = "linha"; msg.textContent = "";
+    b.disabled = true; b.textContent = "Enviando ao governo…";
+    try {
+      var r = await chama({ acao: "teste-emitir" });
+      if (r.ok) {
+        msg.className = "linha ok";
+        msg.textContent = "Deu certo. O governo aceitou a nota de teste" + (r.numero_nfse ? " número " + r.numero_nfse : "") + ".";
+      } else {
+        msg.className = "linha erro";
+        msg.textContent = "O governo recusou a nota de teste" + (r.mensagens && r.mensagens.length ? ": " + r.mensagens.join(" | ") : " (código " + r.http + ")") + ". O Claude já consegue ver o motivo.";
+      }
+    } catch(e) {
+      msg.className = "linha erro"; msg.textContent = e.message;
+    } finally {
+      b.disabled = false; b.textContent = "Emitir nota de teste";
     }
   });
   inicio().catch(function(){ mostra("semLogin"); });
