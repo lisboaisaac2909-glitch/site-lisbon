@@ -952,7 +952,8 @@ body.diretor .so-adm{display:none}
 .mod-salva{display:grid;gap:8px;margin:4px 0 12px}.ck-l{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft)}.ck-l input{width:20px;height:20px;flex:none;margin-top:2px}
 .va-urg .urg-i{font-size:22px;width:28px;text-align:center}.va-urg.on{border-color:rgba(255,107,91,.6);background:rgba(255,107,91,.08)}
 .pill.urg{background:rgba(255,107,91,.16);color:#ff8a7a}
-.va-co .urg-i{flex:none!important;font-size:22px;width:24px}.va-urg small,.va-sug small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-urg b,.va-sug b{font-weight:700}</style>
+.va-co .urg-i{flex:none!important;font-size:22px;width:24px}.va-urg small,.va-sug small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-urg b,.va-sug b{font-weight:700}.va-wa small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-wa b{font-weight:700}.wa-res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.5}
+</style>
 </head>
 <body class="adm">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1116,6 +1117,7 @@ body.diretor .so-adm{display:none}
     <div class="avisos" id="vg-avisos"><b>Como avisar os profissionais desta vaga</b>
       <label class="ck"><input type="checkbox" checked disabled> Notificação no celular (app) <span class="muted" id="vg-n-push"></span></label>
       <label class="ck"><input type="checkbox" id="vg-mail"> Também por e-mail <span class="muted" id="vg-n-mail"></span></label>
+      <label class="ck"><input type="checkbox" id="vg-wa"> Também pelo WhatsApp <span class="muted">(pago · antes de enviar você vê quantas pessoas e o custo)</span></label>
       <label class="ck"><input type="checkbox" id="vg-prio" checked> ⭐ Profissionais LISBON recebem 30 minutos antes <span class="muted" id="vg-n-pro"></span></label>
       <p class="muted sm" id="vg-cota" style="margin:0"></p></div>
     <div class="alvo" id="vg-alvo"><b>Quem recebe o aviso</b>
@@ -1160,7 +1162,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261215105638"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261215130634"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1776,7 +1778,7 @@ function formVaga(v,dup,tit){setTimeout(function(){var s=document.querySelector(
       var pa=pa0;if(row.local_nome!==v0.local_nome||(pv.endereco||null)!==(pa.endereco||null)||(pv.contato||null)!==(pa.contato||null))mud.push('o local');if((row.descricao||null)!==(v0.descricao||null)||(row.uniforme||null)!==(v0.uniforme||null))mud.push(row.uniforme!==v0.uniforme&&(row.descricao||null)===(v0.descricao||null)?'o uniforme':'a descrição do trabalho');
       if(mud.length){var na=naV;if(confirm('Você mudou '+juntaE(mud)+'.\n\nAvisar '+(na===1?'a pessoa aprovada':'os '+na+' aprovados')+' pelo app?')){window.LisbonApp.avisar(sb,{tipo:'mudanca',vaga_id:vid,mudou:mud.slice(0,4)});toast('Avisando a equipe aprovada')}}}
     b.disabled=false;if(nova){var em=q('#vg-mail').checked;try{localStorage.setItem('lisbon_vg_mail',em?'1':'0')}catch(x){}window.LisbonApp.avisar(sb,{tipo:'vaga',vaga_id:vid,email:em})}
-    w.fecha();toast(v&&!dup?'Vaga atualizada':'Vaga publicada');await carrega();});
+    var qwa=nova&&q('#vg-wa')&&q('#vg-wa').checked;w.fecha();toast(v&&!dup?'Vaga atualizada':'Vaga publicada');await carrega();if(qwa){var vw=VAGAS.find(function(x){return x.id===vid});if(vw)waVaga(vw)}});
   var novaV=!(v&&!dup);q('#vg-avisos').hidden=!novaV;var nPro=todos.filter(function(c){return c.selo_pro&&!c.bloqueado}).length;q('#vg-n-pro').textContent=nPro?'('+nPro+(nPro===1?' pessoa tem o selo)':' pessoas têm o selo)'):'(ninguém tem o selo ainda: todos recebem juntos)';var mp='1';try{mp=localStorage.getItem('lisbon_vg_mail')||'1'}catch(x){}q('#vg-mail').checked=mp==='1';
   if(novaV)sb.rpc('contagem_avisos').then(function(r){var d=r.data;if(!d)return;q('#vg-n-push').textContent='· '+d.push+(d.push===1?' pessoa ativou':' pessoas ativaram');q('#vg-n-mail').textContent='· '+d.email+(d.email===1?' pessoa aceita':' pessoas aceitam');
     q('#vg-cota').textContent='E-mails usados hoje: '+d.emails_hoje+' de 250. Vão só para quem tem a função da vaga e mora até 60 km. Desmarque o e-mail para economizar o limite.'});
@@ -1924,6 +1926,31 @@ function urgente(v,depois){var tem=!!v.urgente,RAIOS=[10,15,20,30,50];
     try{var a=await sb.functions.invoke('avisar',{body:{tipo:'urgente',vaga_id:v.id,ids:ids.slice(0,500)}});var dd=a&&a.data||{};toast('🔥 Vaga urgente. Aviso enviado'+(dd.ok!=null?' para '+dd.ok+' celular(es)':''))}catch(_){toast('Vaga marcada como urgente, mas o aviso falhou')}
     b.disabled=false;s.fecha()});
   var tb=ct.querySelector('#ur-tira');if(tb)tb.addEventListener('click',async function(){var row={urgente:false,bonus_urgencia:null};var r=await sb.from('vagas').update(row).eq('id',v.id);if(r.error)return toast('Não consegui tirar');Object.assign(v,row);toast('Urgência retirada');s.fecha()})}
+function waAlvo(v,raio){var loc=v.lat!=null?{lat:v.lat,lng:v.lng}:null,naVaga={};(INT[v.id]||[]).forEach(function(i){naVaga[i.candidato_id]=1});
+  return todos.filter(function(c){if(c.bloqueado||naVaga[c.id]||!c.aceite_whatsapp||String(c.whatsapp||'').replace(/\D/g,'').length<10)return false;if((v.funcoes||[]).length&&!(c.funcoes||[]).some(function(f){return v.funcoes.indexOf(f)>=0}))return false;if(v.alvo_genero&&c.genero!==v.alvo_genero)return false;
+    if(raio&&loc){if(c.lat==null)return false;return G.km(loc,c)<=raio}return true})}
+async function waVaga(v,depois){var RAIOS=[15,30,60,0],raio=v.lat!=null?30:0,ja={};
+  var h='<p class="muted" style="margin:0">Manda a vaga no WhatsApp de quem tem a função e aceitou receber avisos. Quem já recebeu esta vaga não recebe de novo.</p>'+
+    '<div><span class="l">Quem mora até</span><div class="fchips" id="wa-raio" role="group">'+RAIOS.map(function(r){return'<button type="button" data-r="'+r+'" aria-pressed="'+(r===raio)+'"'+(r&&v.lat==null?' disabled':'')+'>'+(r?r+' km':'Todos')+'</button>'}).join('')+'</div>'+(v.lat==null?'<small class="muted">Esta vaga não tem CEP, então vai para todos da função.</small>':'')+'</div>'+
+    '<div class="wa-res" id="wa-n">Carregando…</div><p class="err" id="wa-err" role="alert"></p>'+
+    '<button class="btn" type="button" id="wa-ok" disabled>Enviar no WhatsApp</button>';
+  var s=folha('Avisar no WhatsApp',h,depois),ct=s.ct,cfg=null;
+  function lista(){return waAlvo(v,raio).filter(function(c){return!ja[c.id]})}
+  function conta(){var L=lista(),n=Math.min(L.length,250),el=ct.querySelector('#wa-n'),b=ct.querySelector('#wa-ok');var nj=Object.keys(ja).length;
+    if(cfg===false){el.innerHTML='<b>Falta ligar o WhatsApp ao painel.</b> Coloque a chave do Sent nas configurações (peça ajuda ao Claude).';b.disabled=true;return}
+    if(!n){el.innerHTML=(nj?'<b>'+nj+'</b> já '+(nj===1?'recebeu':'receberam')+' esta vaga. ':'')+'<span style="color:var(--red)">Ninguém novo para avisar'+(raio?' até '+raio+' km. Aumente a distância.':'.')+'</span>';b.disabled=true;return}
+    var lo=n*(0.0068+0.015),hi=n*(0.0625+0.015);el.innerHTML='<b>'+n+(n===1?' pessoa':' pessoas')+'</b> vão receber'+(raio?' (até '+raio+' km)':'')+'.'+(L.length>250?' Limite de 250 por vez.':'')+(nj?'<br><span class="muted">'+nj+' já '+(nj===1?'recebeu':'receberam')+' antes e não recebem de novo.</span>':'')+
+      '<br><span class="muted">Custo estimado: de US$ '+lo.toFixed(2).replace('.',',')+' a US$ '+hi.toFixed(2).replace('.',',')+' (depende de como o WhatsApp classificar a mensagem).</span>';b.disabled=cfg!==true;b.textContent='Enviar para '+n+(n===1?' pessoa':' pessoas')}
+  ct.querySelector('#wa-raio').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b||b.disabled)return;raio=+b.dataset.r;ct.querySelectorAll('#wa-raio [data-r]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});conta()});
+  try{var r=await sb.from('whatsapp_envios').select('candidato_id,status').eq('vaga_id',v.id).eq('tipo','vaga');(r.data||[]).forEach(function(x){if(x.status==='enviado')ja[x.candidato_id]=1})}catch(_){}
+  try{var ci=await sb.functions.invoke('whatsapp',{body:{acao:'info'}});cfg=!!(ci&&ci.data&&ci.data.configurado)}catch(_){cfg=false}
+  conta();
+  ct.querySelector('#wa-ok').addEventListener('click',async function(){var L=lista().slice(0,250),b=this,er=ct.querySelector('#wa-err');if(!L.length)return;
+    if(!confirm('Enviar esta vaga no WhatsApp para '+L.length+(L.length===1?' pessoa?':' pessoas?')))return;b.disabled=true;b.textContent='Enviando…';er.textContent='';
+    try{var a=await sb.functions.invoke('whatsapp',{body:{tipo:'vaga',vaga_id:v.id,ids:L.map(function(c){return c.id})}}),d=a&&a.data||{};
+      if(a.error||d.erro){b.disabled=false;b.textContent='Tentar de novo';return er.textContent=d.erro==='sem_chave'?'Falta a chave do Sent nas configurações.':'Não consegui enviar agora. Tente de novo.'}
+      toast('WhatsApp: '+d.enviados+' enviada'+(d.enviados===1?'':'s')+(d.erros?' · '+d.erros+' com erro':''));s.fecha()}
+    catch(_){b.disabled=false;b.textContent='Tentar de novo';er.textContent='Não consegui enviar agora. Tente de novo.'}})}
 function sugDias(v){try{return diasVaga(v)}catch(e){return[v.data_inicio]}}
 function ocupado(c,v){var d=sugDias(v);for(var k=0;k<VAGAS.length;k++){var o=VAGAS[k];if(o.id===v.id)continue;var it=(INT[o.id]||[]).find(function(i){return i.candidato_id===c.id&&i.status==='Selecionado'&&i.compareceu!==false});if(!it)continue;var od=sugDias(o);if(od.some(function(x){return d.indexOf(x)>=0}))return o}return null}
 function sugChamados(vid){try{return JSON.parse(localStorage.getItem('lisbon_sug_'+vid)||'[]')}catch(e){return[]}}
@@ -2120,6 +2147,7 @@ function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
   if(v.status!=='Aberta')h+='<button class="va-re" type="button" data-reabre>'+vi('abre')+'<span>Reabrir esta vaga<small>Volta para o app e avisa todo mundo de novo</small></span></button>';
   var qv=v.quantidade||0;
   if(v.status==='Aberta'&&!dataPassou(v)&&(v.urgente||!qv||qv>sl))h+='<button type="button" class="va-co va-urg'+(v.urgente?' on':'')+'" data-urg><span class="urg-i" aria-hidden="true">🔥</span><span><b>'+(v.urgente?'Vaga urgente'+(v.bonus_urgencia?' · +'+brlS(+v.bonus_urgencia)+'/diária':''):'Marcar como urgente')+'</b><small>'+(v.urgente?'Avisar de novo, mudar bônus ou tirar':'Avisa só quem mora perto, com bônus')+'</small></span><em>'+(v.urgente?'Ver':'Marcar')+'</em></button>';
+  if(v.status==='Aberta'&&!dataPassou(v))h+='<button type="button" class="va-co va-wa" data-wa><span class="urg-i" aria-hidden="true">📲</span><span><b>Avisar no WhatsApp</b><small>Manda a vaga no WhatsApp de quem tem a função</small></span><em>Enviar</em></button>';
   if(v.status==='Aberta'&&!dataPassou(v)&&(!qv||qv>sl))h+='<button type="button" class="va-co va-sug" data-sug>'+vi('wa')+'<span><b>Chamar pessoas sugeridas</b><small>Quem mora perto, não falta e tem boa nota · chame no WhatsApp</small></span><em>Ver</em></button>';
   if(nInt||sl)h+='<div class="va-top">'+(nInt?'<button class="va-p va-am" type="button" data-varios>'+vi('ok')+'<span>Aprovar<small>'+nInt+' aguardando</small></span></button>':'')+
     (sl?'<button class="va-p va-wa" type="button" data-confwa>'+vi('wa')+'<span>WhatsApp da equipe<small>'+nEnv+' de '+sl+' avisados</small></span></button>':'')+'</div>';
@@ -2234,7 +2262,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
     if(e.target.closest('[data-addeq]')||e.target.closest('[data-subst]'))return addEquipe(v,de);
     if(e.target.closest('[data-coord]'))return escolheCoord(v,de);
     var bqs=e.target.closest('[data-bqs]');if(bqs){w.fecha();return ficha(bqs.dataset.bqs)}
-    if(e.target.closest('[data-sug]'))return sugerida(v,de);if(e.target.closest('[data-urg]'))return urgente(v,de);if(e.target.closest('[data-salvamod]'))return salvaModeloDe(v);var vr=e.target.closest('[data-varios]');if(vr)return varios(v,de,vr.dataset.varios||'int');
+    if(e.target.closest('[data-sug]'))return sugerida(v,de);if(e.target.closest('[data-urg]'))return urgente(v,de);if(e.target.closest('[data-wa]'))return waVaga(v,de);if(e.target.closest('[data-salvamod]'))return salvaModeloDe(v);var vr=e.target.closest('[data-varios]');if(vr)return varios(v,de,vr.dataset.varios||'int');
     if(e.target.closest('[data-confwa]'))return confWa(v);
     if(e.target.closest('[data-presenca]'))return presenca(v,de);
     var cx=e.target.closest('[data-cancela]');if(cx){var cid2=cx.closest('[data-cid]').dataset.cid;var r3=await sb.from('candidaturas').delete().eq('vaga_id',v.id).eq('candidato_id',cid2);if(r3.error)return toast('Não consegui');INT[v.id]=(INT[v.id]||[]).filter(function(c){return c.candidato_id!==cid2});de();return}
