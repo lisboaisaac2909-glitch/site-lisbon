@@ -892,7 +892,8 @@ body.diretor .so-adm{display:none}
 .osl{display:grid;gap:8px}.osl-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.osl-h>div{display:grid;gap:2px;min-width:0}.osl-b{display:flex;gap:8px;align-items:center}.osl-b select{flex:1;min-width:0}.osl-b .btn{width:auto;flex:none}
 .fin-ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.fin-ac .btn{width:100%}#v-app .nav{grid-template-columns:repeat(5,1fr)}#v-app .nav a{font-size:12px;padding-left:2px;padding-right:2px}
 
-.av-in{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#151515}.av-in>span{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}.rate-i{display:flex;gap:2px}.rate-i button{background:none;border:0;padding:4px 2px;font-size:27px;line-height:1;color:#3a3a36;cursor:pointer;min-width:34px;min-height:40px}.rate-i button.on{color:var(--ac)}</style>
+.av-in{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#151515}.av-in>span{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}.rate-i{display:flex;gap:2px}.rate-i button{background:none;border:0;padding:4px 2px;font-size:27px;line-height:1;color:#3a3a36;cursor:pointer;min-width:34px;min-height:40px}.rate-i button.on{color:var(--ac)}
+.va-opc{margin:6px 0 8px}</style>
 </head>
 <body class="adm">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -967,23 +968,29 @@ body.diretor .so-adm{display:none}
     </section>
     <section id="s-conta" hidden>
       <div class="pf"><span class="av" id="ct-av">I</span><div><h1 id="ct-nome">Isaac</h1><div class="muted sm">Administrador da LISBON</div></div></div>
-      <h2 class="ttl">Minha conta</h2>
+      <h2 class="ttl">Equipe</h2>
       <div class="lista">
-        <button type="button" data-ac="senha"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Alterar senha<span class="ch">›</span></button>
-        <button type="button" data-ac="instala" id="ct-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o painel como app<span class="ch">›</span></button>
-        <button type="button" data-ac="push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="ct-push">Avisar neste aparelho quando alguém se candidatar</span><span class="ch">›</span></button>
         <button type="button" data-ac="recado"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Enviar recado para os profissionais<span class="ch">›</span></button>
         <button type="button" data-ac="semcad"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Quem criou conta e não terminou o cadastro<span class="ch">›</span></button>
-        <button type="button" data-ac="diretoria"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.8c1.7.8 2.8 2.6 3 5.2"/></svg>Diretoria <span class="muted">(acessos)</span><span class="ch">›</span></button>
         <button type="button" data-ac="semnotif"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M3 3l18 18"/></svg>Sem notificação <span class="muted" id="ct-nnotif"></span><span class="ch">›</span></button>
         <button type="button" data-ac="bloq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Contas bloqueadas <span class="muted" id="ct-nbloq"></span><span class="ch">›</span></button>
-        <button type="button" data-ac="atualiza"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Atualizar dados<span class="ch">›</span></button>
-        <button type="button" data-ac="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Baixar planilha de todos os candidatos<span class="ch">›</span></button>
+        <button type="button" data-ac="diretoria"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.8c1.7.8 2.8 2.6 3 5.2"/></svg>Diretoria <span class="muted">(acessos)</span><span class="ch">›</span></button>
       </div>
-      <h2 class="ttl">Links</h2>
+      <h2 class="ttl">Divulgar o cadastro</h2>
       <div class="lista">
         <button type="button" data-ac="link-cad"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copiar link de cadastro para divulgar<span class="ch">›</span></button>
         <button type="button" data-ac="ver-cad"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver a página de cadastro<span class="ch">›</span></button>
+      </div>
+      <h2 class="ttl">Este aparelho</h2>
+      <div class="lista">
+        <button type="button" data-ac="push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="ct-push">Avisar neste aparelho quando alguém se candidatar</span><span class="ch">›</span></button>
+        <button type="button" data-ac="instala" id="ct-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o painel como app<span class="ch">›</span></button>
+        <button type="button" data-ac="atualiza"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Atualizar dados<span class="ch">›</span></button>
+      </div>
+      <h2 class="ttl">Dados e conta</h2>
+      <div class="lista">
+        <button type="button" data-ac="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Baixar planilha de todos os candidatos<span class="ch">›</span></button>
+        <button type="button" data-ac="senha"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Alterar senha<span class="ch">›</span></button>
         <button type="button" data-ac="site"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Site da LISBON<span class="ch">›</span></button>
       </div>
       <div style="margin-top:28px"><button class="btn out" type="button" data-ac="sair" style="color:var(--red);border-color:var(--red)">Sair da conta</button></div>
@@ -1093,7 +1100,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261213035645"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261214232608"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -2001,8 +2008,8 @@ function vaAcoes(v,nInt,sl,nEnv,nesteDia){var h='';
   if(v.status==='Aberta'&&!dataPassou(v)){var ua=ultAviso(v.id);h+='<button type="button" class="va-co va-ra" data-reavisa>'+vi('sino')+'<span>Avisar todos de novo<small>'+(ua?'Último aviso: '+esc(quandoTxt(ua)):'Manda a notificação da vaga outra vez')+'</small></span><em>Enviar</em></button>'}
   var cn=VCOORD[v.id]?(todos.find(function(c){return c.id===VCOORD[v.id]})||{nome:''}).nome:'';
   h+='<button type="button" class="va-co" data-coord>'+vi('coord')+'<span>'+(cn?'Coordenador: <b>'+esc(cn)+'</b>':'Definir coordenador da vaga')+'</span><em>'+(cn?'Trocar':'Escolher')+'</em></button>';
-  h+='<div class="va-f"><button type="button" data-edita>'+vi('edit')+'Editar</button><button type="button" data-dup>'+vi('dup')+'Duplicar</button><button type="button" data-encerra class="'+(v.status==='Aberta'?'x':'')+'">'+vi(v.status==='Aberta'?'fim':'abre')+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>';
   return h}
+function vaOpc(v){return'<h3 class="h gh">Opções da vaga</h3><div class="va-f va-opc"><button type="button" data-edita>'+vi('edit')+'Editar</button><button type="button" data-dup>'+vi('dup')+'Duplicar</button><button type="button" data-encerra class="'+(v.status==='Aberta'?'x':'')+'">'+vi(v.status==='Aberta'?'fim':'abre')+(v.status==='Aberta'?'Encerrar':'Reabrir')+'</button></div>'}
 function ultAviso(id){try{return+localStorage.getItem('lisbon_ra_'+id)||0}catch(e){return 0}}
 function quandoTxt(t){var d=new Date(t),h=new Date(),mm=Math.round((h-d)/6e4);if(mm<1)return'agora mesmo';if(mm<60)return'há '+mm+' min';var hr=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);return(d.toDateString()===h.toDateString()?'hoje':d.getDate()+'/'+(d.getMonth()+1))+' às '+hr}
 function reavisar(v,depois){var ua=ultAviso(v.id),rec=ua&&Date.now()-ua<3*3600e3,nTot=0;
@@ -2067,7 +2074,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
   var aPagar=sls.filter(function(x){return x.i.valor&&!x.i.pago&&x.i.compareceu!==false}).reduce(function(s,x){return s+ +x.i.valor},0),pago=sls.filter(function(x){return x.i.pago}).reduce(function(s,x){return s+ +(x.i.valor||0)},0);
   var env=waEnviados(v.id),h0=hoje(),nesteDia=trabalhaHoje(v,h0);
   function li(k,val){return val?'<dt>'+k+'</dt><dd>'+esc(val)+'</dd>':''}
-  var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(periodo(v))+'</p>'+(dataPassou(v)?'<p class="re-av" style="margin:10px 0 0">⚠️ A data desta vaga já passou e ela não aparece mais para os trabalhadores. Toque em <b>Encerrar</b> lá embaixo, ou em Editar para mudar a data.</p>':'')+'</div>'+
+  var h='<div><h2 class="nome-g">'+esc(v.titulo)+'</h2><p class="muted" style="margin:4px 0 0">'+esc(v.status==='Aberta'?'Vaga aberta':'Vaga encerrada')+' · '+esc(periodo(v))+'</p>'+(dataPassou(v)?'<p class="re-av" style="margin:10px 0 0">⚠️ A data desta vaga já passou e ela não aparece mais para os trabalhadores. Toque em <b>Encerrar</b> em Opções da vaga, no fim desta tela, ou em Editar para mudar a data.</p>':'')+'</div>'+
     '<div class="cont'+(cheia?' ok':'')+'"><div class="cn"><b>'+sl+'</b>'+(q?'<span>/'+q+'</span>':'')+'</div><div><strong>'+(cheia?'Equipe completa ✓':q?'Faltam '+(q-sl)+' para completar':sl===1?'aprovado':'aprovados')+'</strong><small>'+nInt+' aguardando · '+nRes+' na reserva'+(nFt?' · <span style="color:var(--red)">'+nFt+(nFt===1?' faltou (não conta)':' faltaram (não contam)')+'</span>':'')+'</small></div>'+(q?'<div class="prog"><i style="width:'+Math.min(100,Math.round(sl/q*100))+'%"></i></div>':'')+'</div>'+
     (function(){var pub=todos.filter(function(c){return!c.bloqueado&&(c.funcoes||[]).some(function(f){return(v.funcoes||[]).indexOf(f)>=0})}),vs=VVIST[v.id]||{},nv=pub.filter(function(c){return vs[c.id]}).length;if(!pub.length)return'';return'<p class="vs-vaga">👁 <b>'+nv+' de '+pub.length+'</b> '+(pub.length===1?'pessoa da função viu':'pessoas da função viram')+' esta vaga no app'+(nv<pub.length&&v.status==='Aberta'?' · <span class="muted">quem não viu pode receber o "Avisar todos de novo"</span>':'')+'</p>'})()+
     vaAcoes(v,nInt,sl,sls.filter(function(x){return env.indexOf(x.c.id)>=0}).length,nesteDia)+
@@ -2087,7 +2094,7 @@ function verVaga(id){var v=VAGAS.find(function(x){return x.id===id});if(!v){toas
       if(gr==='sel'&&faltouVaga(v,x.i))ctrl='<div class="sub-f"><span><b>Faltou</b> · a vaga fica livre para outra pessoa</span><button type="button" class="btn sm" data-subst>'+vi('add')+'Colocar outra pessoa</button></div>'+ctrl;
       return'<div class="int" data-cid="'+esc(c.id)+'"><div class="ft">'+foto(c)+'</div><div class="bd"><div class="top-i"><b class="lk" data-ficha="'+esc(c.id)+'" style="cursor:pointer">'+esc(c.nome)+'</b><a class="wa" style="width:38px;height:38px" target="_blank" rel="noopener" href="'+esc(wa(c,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON. Sobre a vaga "'+v.titulo+'" ('+dt(v.data_inicio)+'): '))+'" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>'+
         '<span class="muted sm">'+(x.km!=null?fmtKm(x.km)+' · ':'')+esc(c.bairro||c.regiao||'')+'</span>'+'<span class="fn">'+notaHtml(c.id,true)+seloHtml(c.id)+'</span>'+ctrl+trab+'</div></div>'}).join('')});
-  var w=folha(v.titulo,h),ct=w.ct;function de(){var p=w.el.querySelector('.pn'),y1=p?p.scrollTop:0,y2=ct.scrollTop;w.fecha();verVaga(v.id);var ns=document.querySelectorAll('.sheet'),n=ns.length?ns[ns.length-1].querySelector('.pn'):null;if(n){n.scrollTop=y1;var nc=n.querySelector('.ct');if(nc)nc.scrollTop=y2}}
+  h+=vaOpc(v);var w=folha(v.titulo,h),ct=w.ct;function de(){var p=w.el.querySelector('.pn'),y1=p?p.scrollTop:0,y2=ct.scrollTop;w.fecha();verVaga(v.id);var ns=document.querySelectorAll('.sheet'),n=ns.length?ns[ns.length-1].querySelector('.pn'):null;if(n){n.scrollTop=y1;var nc=n.querySelector('.ct');if(nc)nc.scrollTop=y2}}
   ct.addEventListener('click',async function(e){
     var avb=e.target.closest('[data-av]');if(avb){var cid=avb.closest('[data-cid]').dataset.cid,n=+avb.dataset.av,k0=v.id+'|'+cid,ant=AV[k0],box=avb.parentNode,cc=todos.find(function(x){return x.id===cid});
       function pinta(nn){box.querySelectorAll('[data-av]').forEach(function(b){b.classList.toggle('on',+b.dataset.av<=nn)});box.previousSibling.textContent=nn?'Sua nota':'Avaliar'}
