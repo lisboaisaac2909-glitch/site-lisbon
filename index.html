@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Construindo uma Nação</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Jogo de estratégia: governe um país ou estado."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nação"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0c3c4c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="i180.png"><link rel="icon" href="i192.png"><link rel="stylesheet" href="app.css"></head><body><div id="app">
+
+<section id="start"><div class="pic" id="pic0"></div>
+<form id="form"><h1>Construindo uma Nação</h1><p>Equilibre economia, qualidade de vida, política e meio ambiente e deixe um país melhor para os próximos governos.</p>
+<button type="button" class="big" id="cont" hidden>Continuar jogo salvo</button>
+<button type="button" class="big" data-a="camp" style="background:var(--sky);color:var(--ink);box-shadow:0 4px 0 #b98a14">Campanha: 8 missões</button>
+<div class="two"><label><input type="radio" name="cargo" value="P" id="cP" checked><b>Presidente</b><small>País inteiro, juros e comércio exterior</small></label>
+<label><input type="radio" name="cargo" value="G" id="cG"><b>Governador</b><small>Um estado que depende de verba federal</small></label></div>
+<div class="two" id="ter"><label><input type="radio" name="ter" id="tR" checked><b>Mundo real</b><small>Países e estados com dados de 2026</small></label><label><input type="radio" name="ter" id="tF"><b>Fictício</b><small>Crie e personalize seu território</small></label></div>
+<div id="boxR" style="display:grid;gap:14px"><label class="fld">País<select id="pais"></select></label><label class="fld" id="ufL" hidden>Estado<select id="uf"></select></label><div class="inf" id="inf"></div><button type="button" class="big alt" data-a="mundo" style="background:#155569">Ver mapa-múndi</button><button type="button" class="big alt" id="bEst" data-a="est" style="background:#155569">Ver economia dos estados</button></div>
+<div class="fld" id="lugB"><span id="lugL">País</span><input id="lugar" aria-label="Nome do território" maxlength="18" placeholder="Aurora" autocomplete="off"></div>
+<label class="fld" id="cenL">Situação inicial<select id="cen"><option value="eq">Equilibrada (recomendada)</option><option value="di">Dívida elevada</option><option value="in">Inflação extrema</option><option value="po">Região esquecida e desemprego alto</option><option value="am">Crise ambiental</option><option value="co">Corrupção generalizada</option><option value="ri">Território rico</option></select></label>
+<details id="opts"><summary>Seu nome, perfil e dificuldade</summary><div><div class="fld"><span>Seu nome</span><input id="nome" aria-label="Seu nome" maxlength="18" placeholder="Alex" autocomplete="off"></div>
+<label class="fld">Seu perfil<select id="pf"></select></label><p id="pft" style="font-size:15px"></p>
+<label class="fld">Dificuldade<select id="dif"><option value="fa">Fácil: mais dinheiro, menos crises</option><option value="no" selected>Normal: equilibrada</option><option value="di">Difícil: pouco dinheiro, oposição forte</option><option value="re">Realista: previsões incertas</option></select></label>
+</div></details>
+
+<details id="perso"><summary>Personalizar o território</summary><div>
+<div class="fld"><span>Bandeira</span><div class="fx"><span id="bp"></span><input type="color" id="b1" value="#e2412f" aria-label="Cor 1"><input type="color" id="b2" value="#ffc83d" aria-label="Cor 2"><select id="b3" aria-label="Desenho"><option value="lis">Faixas</option><option value="cir">Círculo</option><option value="cru">Cruz</option><option value="dia">Diagonal</option></select></div></div>
+<div class="two"><div class="fld"><span>Capital</span><input id="cap" aria-label="Nome da capital" maxlength="10" placeholder="Capital" autocomplete="off"></div><div class="fld"><span>Moeda</span><input id="moe" aria-label="Símbolo da moeda" maxlength="3" placeholder="$" autocomplete="off"></div></div>
+<label class="fld">Recurso natural<select id="rcs"><option value="min">Minérios</option><option value="pet">Petróleo (preço instável)</option><option value="lit">Lítio</option><option value="ter">Terras férteis (estável)</option></select></label>
+<label class="fld">Relação com os vizinhos<select id="rel"><option value="0">Neutra</option><option value="10">Amigável</option><option value="-14">Tensa</option></select></label></div></details>
+<label class="ck"><input type="checkbox" id="tuc" checked>Jogar com tutorial</label>
+<button class="big">Tomar posse</button><p id="rec"></p></form></section>
+
+
+
+<div id="hud" hidden><div class="top"><div class="id"><span id="bd"></span><div><div class="f" id="lug"></div><small id="dt"></small></div></div><button class="ib" id="bpai" data-t="pai" aria-label="Painel com gráficos"><svg viewBox="0 0 24 24"><path d="M3 20V12h4v8zM10 20V8h4v12zM17 20V3h4v17z"/></svg></button><button class="ib" id="cfg" data-a="cfg" aria-label="Opções, salvar e ajuda"><svg viewBox="0 0 24 24"><path d="M3 5h18v3H3zM3 10.500h18v3H3zM3 16h18v3H3z"/></svg></button></div><div id="ms"></div></div>
+<main id="main" hidden></main>
+<div id="tut" hidden role="status"></div><nav id="nav" hidden></nav><div id="sh" hidden role="dialog" aria-modal="true"><div id="shc"></div></div>
+<section id="end" hidden></section><div id="toast" hidden role="status"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="app.js"></script></body></html>
