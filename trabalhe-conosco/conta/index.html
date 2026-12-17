@@ -702,6 +702,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <button type="button" data-ir="privacidade"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacidade<span class="ch">›</span></button>
         <button type="button" data-push id="pf-push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="pf-push-t">Ativar notificações</span><span class="ch">›</span></button>
         <button type="button" data-instala id="pf-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o app no celular<span class="ch">›</span></button>
+        <button type="button" data-ir="email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Alterar e-mail<span class="ch">›</span></button>
         <button type="button" data-ir="senha"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Alterar senha<span class="ch">›</span></button>
       </div>
       <p class="muted" id="pf-email" style="font-size:14px;margin-top:18px"></p>
@@ -743,6 +744,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <div data-sec="foto" class="gal" data-gal="modelo"><div class="gal-h"><b>Fotos de modelo / book</b><label class="btn sm out">Adicionar<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div><div class="gal-l"></div></div>
         <div data-sec="foto" class="gal" data-gal="elenco"><div class="gal-h"><b>Fotos de elenco / corpo inteiro</b><label class="btn sm out">Adicionar<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div><div class="gal-l"></div></div>
         <div data-sec="contato"><label for="p-whats" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">WhatsApp com DDD</label><input id="p-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></div>
+        <div data-sec="contato"><p class="muted" style="margin:0;font-size:14px">E-mail de acesso: <b id="p-email-ac"></b> · <a href="#perfil/email">Trocar e-mail</a></p></div>
         <div data-sec="contato"><label class="ck"><input type="checkbox" id="p-whatsok"> Quero receber avisos de vagas pelo WhatsApp.</label></div>
         <div data-sec="contato"><label class="ck"><input type="checkbox" id="p-emailok"> Quero receber vagas e avisos da LISBON por e-mail.</label></div>
         <div data-sec="endereco"><label for="p-cep" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CEP da sua casa <span class="opt">(estado de SP)</span></label><input id="p-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required></div>
@@ -771,6 +773,16 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <a class="ajuda" id="p-ajuda" href="#" target="_blank" rel="noopener" hidden>💬 Travou? Fale com a LISBON no WhatsApp</a>
         <div class="passo-bts"><button class="btn dark" type="button" id="p-ant" hidden>← Voltar</button><button class="btn" type="submit" id="p-btn">Salvar</button></div>
         <div data-sec="privacidade" class="danger" data-so-edicao><button class="link red" type="button" id="p-apagar">Apagar meu cadastro e minha conta</button></div>
+      </form>
+      <form id="f-email" class="form" novalidate hidden>
+        <h2>Alterar e-mail</h2>
+        <p class="muted" id="em-atual" style="margin:0"></p>
+        <div><label for="em-novo" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">E-mail novo</label><input id="em-novo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"></div>
+        <div><label for="em-novo2" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Confirme o e-mail novo</label><input id="em-novo2" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120"></div>
+        <div><label for="em-senha" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Sua senha atual <span class="opt">(para confirmar que é você)</span></label><input id="em-senha" type="password" autocomplete="current-password"></div>
+        <p class="err" id="em-err" role="alert"></p>
+        <button class="btn" type="submit">Salvar novo e-mail</button>
+        <p class="muted" style="margin:0;font-size:14px">Depois de trocar, você entra no app com o e-mail novo e a mesma senha.</p>
       </form>
       <form id="f-senha" class="form" novalidate hidden>
         <h2>Alterar senha</h2>
@@ -822,7 +834,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261216221412"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261217094155"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1435,7 +1447,7 @@ function indN(){$('pf-ind-n').textContent=INDICADOS?INDICADOS+(INDICADOS===1?' p
 document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){ir('perfil/'+b.dataset.ir)})});
 document.querySelector('[data-volta-perfil]').addEventListener('click',function(){ir(CAD?'perfil':'inicio')});
 
-var TIT={completar:'Complete seu perfil',contato:'Contato',pessoais:'Informações pessoais',interesses:'Interesses',endereco:'Endereço',foto:'Foto',experiencia:'Experiências',privacidade:'Privacidade',bancarios:'Dados bancários',senha:'Alterar senha'};
+var TIT={completar:'Complete seu perfil',contato:'Contato',pessoais:'Informações pessoais',interesses:'Interesses',endereco:'Endereço',foto:'Foto',experiencia:'Experiências',privacidade:'Privacidade',bancarios:'Dados bancários',senha:'Alterar senha',email:'Alterar e-mail'};
 function marca(name,vals){document.querySelectorAll('input[name="'+name+'"]').forEach(function(i){i.checked=(vals||[]).indexOf(i.value)>=0})}
 function lidos(name){return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){return i.value})}
 function fmtCpf(d){d=(d||'').replace(/\D/g,'').slice(0,11);return d.length<4?d:d.length<7?d.slice(0,3)+'.'+d.slice(3):d.length<10?d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6):d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6,9)+'-'+d.slice(9)}
@@ -1520,13 +1532,14 @@ async function gravaUI(novo){var b=$('p-btn'),txt=b.textContent,err=$('p-err');b
   finally{b.disabled=false;b.textContent=txt}}
 $('p-ant').addEventListener('click',function(){if(PASSO>0){PASSO--;mostraPasso()}});
 var EMCURSO=false;
-function telaEditar(s){if(!TIT[s])s='completar';if(!CAD&&s!=='senha')s='completar';nav('perfil');sec('s-editar');
+function telaEditar(s){if(!TIT[s])s='completar';if(!CAD&&s!=='senha'&&s!=='email')s='completar';$('f-email').hidden=s!=='email';nav('perfil');sec('s-editar');
   if(s==='completar'&&EMCURSO){MODO=s;$('f-senha').hidden=true;$('f-perfil').hidden=false;return mostraPasso()}
   MODO=s;$('ed-passo').hidden=true;$('p-ant').hidden=true;
+  if(s==='email'){$('f-senha').hidden=true;$('f-perfil').hidden=true;$('em-novo').value=$('em-novo2').value=$('em-senha').value='';$('em-err').textContent='';$('em-atual').textContent='E-mail atual: '+(user&&user.email||'');return}
   var senha=s==='senha';$('f-senha').hidden=!senha;$('f-perfil').hidden=senha;
   if(senha){$('s-senha').value=$('s-senha2').value='';$('s-err').textContent='';var av=$('s-aviso');if(!av){av=document.createElement('p');av.id='s-aviso';av.className='muted';av.style.margin='0';$('f-senha').querySelector('h2').after(av)}
     av.textContent=TROCAR?'Você entrou com uma senha temporária que a LISBON te passou. Crie agora uma senha só sua para continuar.':'';av.hidden=!TROCAR;$('f-senha').querySelector('h2').textContent=TROCAR?'Crie sua nova senha':'Alterar senha';return}
-  preenche();if(s==='completar'){EMCURSO=true;if(!CAD&&RASC)aplica(RASC);var ini=PASSOS.findIndex(function(_,i){return erroPasso(i)});PASSO=ini<0?0:ini;return mostraPasso()}
+  preenche();var pea=$('p-email-ac');if(pea)pea.textContent=user&&user.email||'';if(s==='completar'){EMCURSO=true;if(!CAD&&RASC)aplica(RASC);var ini=PASSOS.findIndex(function(_,i){return erroPasso(i)});PASSO=ini<0?0:ini;return mostraPasso()}
   $('ed-titulo').textContent=TIT[s];$('ed-intro').hidden=true;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!(s==='completar'||el.dataset.sec.split(' ').indexOf(s)>=0)});
   document.querySelector('[data-so-edicao]').hidden=s!=='privacidade';
@@ -1573,6 +1586,17 @@ $('p-apagar').addEventListener('click',async function(){
   try{var tudo=[fotoPath,fotoPath?user.id+'/foto_mini.jpg':null].concat(Object.values(galJson()).reduce(function(a,b){return a.concat(b)},[])).filter(Boolean);if(tudo.length)await sb.storage.from('candidatos').remove(tudo);
     var r=await sb.rpc('excluir_minha_conta');if(r.error)throw r.error;apagaCopias();await sb.auth.signOut();user=null;CAD=null;carregado=false;history.replaceState(null,'',location.pathname);msg('Seu cadastro e sua conta foram apagados.');}
   catch(e){$('p-err').textContent='Não consegui apagar agora. Tente de novo ou fale com a LISBON.'}});
+$('f-email').addEventListener('submit',async function(ev){ev.preventDefault();var n1=$('em-novo').value.trim().toLowerCase(),n2=$('em-novo2').value.trim().toLowerCase(),sn=$('em-senha').value,err=$('em-err'),bt=ev.target.querySelector('button[type=submit]');err.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n1))return err.textContent='Digite um e-mail válido.';
+  if(n1!==n2)return err.textContent='Os dois e-mails não são iguais.';
+  if(user&&n1===String(user.email||'').toLowerCase())return err.textContent='Esse já é o seu e-mail.';
+  if(!sn)return err.textContent='Digite a sua senha atual.';
+  bt.disabled=true;try{var r=await sb.functions.invoke('conta-email',{body:{acao:'trocar',email:n1,senha:sn}}),d=r.data;
+    if(!d&&r.error&&r.error.context&&r.error.context.json){try{d=await r.error.context.json()}catch(_){}}d=d||{};
+    if(!d.ok){err.textContent={senha_errada:'Senha incorreta.',em_uso:'Esse e-mail já tem cadastro no app. Se for seu, fale com a LISBON.',igual:'Esse já é o seu e-mail.',email_invalido:'Digite um e-mail válido.'}[d.erro]||'Não consegui trocar agora. Tente de novo.';return}
+    $('em-senha').value='';try{var rs=await sb.auth.refreshSession();if(rs&&rs.data&&rs.data.user)user=rs.data.user;else user.email=d.email}catch(_){user.email=d.email}
+    var pe=$('pf-email');if(pe)pe.textContent='Conta: '+d.email;var pea=$('p-email-ac');if(pea)pea.textContent=d.email;toast('Pronto! Seu e-mail agora é '+d.email);ir(CAD?'perfil':'perfil/completar');
+  }catch(e){err.textContent='Sem conexão. Tente de novo.'}finally{bt.disabled=false}});
 $('f-senha').addEventListener('submit',async function(ev){ev.preventDefault();var s1=$('s-senha').value,s2=$('s-senha2').value,err=$('s-err');err.textContent='';
   if(s1.length<8)return err.textContent='A senha precisa ter pelo menos 8 caracteres.';if(s1!==s2)return err.textContent='As duas senhas não são iguais.';
   var r=await sb.auth.updateUser({password:s1,data:{trocar_senha:false}});if(r.error)return err.textContent=traduz(r.error);var eraT=TROCAR;TROCAR=false;toast(eraT?'Pronto! Sua nova senha está salva.':'Senha alterada');ir(eraT?(CAD?'inicio':'perfil/completar'):(CAD?'perfil':'inicio'));});
@@ -1588,7 +1612,7 @@ function rota(){if(recuperando){view('v-nova');return}
   if(!carregado)return;view('v-app');$('menu').hidden=true;pontoNotif();
   var ndir=SOU_DIR&&h==='dir';document.body.classList.toggle('travado',preso()&&!ndir);
   if(TROCAR&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/senha');return telaEditar('senha')}
-  if(preso()&&!ndir&&h!=='dir'&&h!=='perfil/completar'&&h!=='perfil/senha'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
+  if(preso()&&!ndir&&h!=='dir'&&h!=='perfil/completar'&&h!=='perfil/senha'&&h!=='perfil/email'){history.replaceState(null,'',location.pathname+'#perfil/completar');return telaEditar('completar')}
   var pv=vagaPend();if(pv){limpaPend();if(h!=='vaga/'+pv.id){location.hash='vaga/'+pv.id;return}}
   if(/^vaga\//.test(h))return telaVaga(h.slice(5));
   if(h==='coord'||/^coord\//.test(h))return telaCoord(h.slice(6));
