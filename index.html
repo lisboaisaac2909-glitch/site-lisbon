@@ -3,6 +3,7 @@
 <section id="start"><div class="pic" id="pic0"></div>
 <form id="form"><h1>Construindo uma Nação</h1><p>Equilibre economia, qualidade de vida, política e meio ambiente e deixe um país melhor para os próximos governos.</p>
 <button type="button" class="big" id="cont" hidden>Continuar jogo salvo</button>
+<button type="button" class="big alt" id="bjg" data-a="jgs" style="background:#155569" hidden>Minhas partidas</button>
 <button type="button" class="big" data-a="camp" style="background:var(--sky);color:var(--ink);box-shadow:0 4px 0 #b98a14">Campanha: 8 missões</button>
 <div class="two"><label><input type="radio" name="cargo" value="P" id="cP" checked><b>Presidente</b><small>País inteiro, juros e comércio exterior</small></label>
 <label><input type="radio" name="cargo" value="G" id="cG"><b>Governador</b><small>Um estado que depende de verba federal</small></label></div>
@@ -10,9 +11,10 @@
 <div id="boxR" style="display:grid;gap:14px"><label class="fld">País<select id="pais"></select></label><label class="fld" id="ufL" hidden>Estado<select id="uf"></select></label><div class="inf" id="inf"></div><button type="button" class="big alt" data-a="mundo" style="background:#155569">Ver mapa-múndi</button><button type="button" class="big alt" id="bEst" data-a="est" style="background:#155569">Ver economia dos estados</button></div>
 <div class="fld" id="lugB"><span id="lugL">País</span><input id="lugar" aria-label="Nome do território" maxlength="18" placeholder="Aurora" autocomplete="off"></div>
 <label class="fld" id="cenL">Situação inicial<select id="cen"><option value="eq">Equilibrada (recomendada)</option><option value="di">Dívida elevada</option><option value="in">Inflação extrema</option><option value="po">Região esquecida e desemprego alto</option><option value="am">Crise ambiental</option><option value="co">Corrupção generalizada</option><option value="ri">Território rico</option></select></label>
+<div class="two" id="modo"><label><input type="radio" name="modo" id="mC" checked><b>Clássico</b><small>Rápido e mais simples</small></label><label><input type="radio" name="modo" id="mV"><b>Vida real</b><small>Orçamento preso, dólar, reformas e crises. Difícil</small></label></div>
 <details id="opts"><summary>Seu nome, perfil e dificuldade</summary><div><div class="fld"><span>Seu nome</span><input id="nome" aria-label="Seu nome" maxlength="18" placeholder="Alex" autocomplete="off"></div>
 <label class="fld">Seu perfil<select id="pf"></select></label><p id="pft" style="font-size:15px"></p>
-<label class="fld">Dificuldade<select id="dif"><option value="fa">Fácil: mais dinheiro, menos crises</option><option value="no" selected>Normal: equilibrada</option><option value="di">Difícil: pouco dinheiro, oposição forte</option><option value="re">Realista: previsões incertas</option></select></label>
+<label class="fld">Dificuldade<select id="dif"><option value="fa">Fácil: mais dinheiro, crises leves</option><option value="no" selected>Normal: equilibrada</option><option value="di">Difícil: pouco dinheiro, crises mais fortes</option><option value="re">Realista: previsões incertas, um pouco mais duro que o Normal</option></select></label>
 <label class="fld">Economia<select id="efc"><option value="0" selected>Realista: recessões, juros e desgaste de verdade</option><option value="1">Mais fácil: cresce mais e erra menos</option></select></label>
 </div></details>
 
@@ -31,6 +33,8 @@
 <div id="tut" hidden role="status"></div><nav id="nav" hidden></nav><div id="sh" hidden role="dialog" aria-modal="true"><div id="shc"></div></div>
 <section id="end" hidden></section><div id="toast" hidden role="status"></div>
 </div>
+
+
 
 
 
