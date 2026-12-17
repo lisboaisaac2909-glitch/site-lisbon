@@ -1164,7 +1164,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261216190007"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261216221412"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -2458,7 +2458,7 @@ async function telaOS(){await carregaClientes();var hoje=new Date(),ini=isoHoje(
   function enche(){q('#os-cli').innerHTML='<option value="">Escolha o cliente…</option>'+CLIENTES.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.nome)+'</option>'}).join('')+'<option value="+">+ Cadastrar cliente novo</option>'}
   enche();if(CLIENTES.length===1)q('#os-cli').value=CLIENTES[0].id;
   var LIN=[];
-  function cli(){return CLIENTES.find(function(c){return c.id===q('#os-cli').value})}
+  function cli(){return (CLIENTES||[]).find(function(c){return c.id===q('#os-cli').value})}
   function lista(){var c=cli(),a=q('#os-ini').value,b=q('#os-fim').value;if(c&&!q('#os-vd').value&&c.valor_diaria)q('#os-vd').value=brl2(Number(c.valor_diaria));
     var vs=VAGAS.filter(function(v){return(!a||(v.data_fim||v.data_inicio)>=a)&&(!b||v.data_inicio<=b)}).sort(function(x,y){return x.data_inicio<y.data_inicio?-1:x.data_inicio>y.data_inicio?1:String(x.horario||'').localeCompare(String(y.horario||''))});
     var MAN=LIN.filter(function(x){return x.man});LIN=vs.map(function(v){var s=staffsVaga(v);return{v:v,ok:!!c&&v.cliente_id===c.id,n:s.n,p:s.pessoas,local:v.local_nome+(v.cidade&&v.local_nome.indexOf(v.cidade)<0?', '+v.cidade:''),quando:periodoDt(v)+(v.horario?', '+v.horario:'')}}).concat(MAN);
