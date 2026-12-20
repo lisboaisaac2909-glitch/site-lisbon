@@ -15,3 +15,13 @@
 .atl button{background:#e5f1ee;border-radius:12px;padding:10px 6px;font-weight:700;font-size:14px;line-height:1.2;box-shadow:0 2px #b5d0ca;min-height:48px}
 .al20{padding-bottom:0}
 @media(min-width:900px){#app.mp main{grid-auto-flow:dense}#app.mp main>.esq{grid-column:2;grid-row:1/span 4}#app.mp main>.pad{grid-column:1}}
+
+button.op{position:relative;font-weight:800;color:var(--ink)}
+button.op small{font-weight:500;color:#3b5560;margin-top:3px;line-height:1.35}
+button.op small b{color:var(--ink);font-weight:800}
+button.op:not(:disabled):not([aria-pressed=true]){padding-right:42px}
+button.op:not(:disabled):not([aria-pressed=true])::after{content:"\203A";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:800;color:#1c6f86;line-height:1}
+button.op:disabled{background:#f1eee4;color:#7d7a6c;box-shadow:inset 0 0 0 2px #ddd5bd;cursor:default}
+button.op:disabled small,button.op:disabled small b{color:#878373}
+button.op[aria-pressed=true]:disabled{background:#ffe7a3;color:var(--ink);box-shadow:inset 0 0 0 3px var(--deep)}
+button.op[aria-pressed=true]:disabled small{color:#3b5560}button.op[aria-pressed=true]:disabled small b{color:var(--ink)}
