@@ -14,3 +14,4 @@
 .atl.atl1{grid-template-columns:1fr}
 .atl button{background:#e5f1ee;border-radius:12px;padding:10px 6px;font-weight:700;font-size:14px;line-height:1.2;box-shadow:0 2px #b5d0ca;min-height:48px}
 .al20{padding-bottom:0}
+@media(min-width:900px){#app.mp main{grid-auto-flow:dense}#app.mp main>.esq{grid-column:2;grid-row:1/span 4}#app.mp main>.pad{grid-column:1}}
