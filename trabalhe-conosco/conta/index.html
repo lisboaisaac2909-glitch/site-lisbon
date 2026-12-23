@@ -834,7 +834,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261217094155"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261222212445"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -908,7 +908,7 @@ async function ativarPush(sb,uid,app){
   if(!suportaPush())return'sem';
   var p=await Notification.requestPermission();if(p!=='granted')return'negado';
   var r=await navigator.serviceWorker.ready;var s=await r.pushManager.getSubscription();
-  if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+  if(!s){try{s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)})}catch(e){return'falha'}}
   var j=s.toJSON();var x=await sb.rpc('salva_push',{ep:j.endpoint,chave:j.keys.p256dh,aut:j.keys.auth,ap:app});if(x.error)x=await sb.from('push_inscricoes').upsert({endpoint:j.endpoint,user_id:uid,p256dh:j.keys.p256dh,auth:j.keys.auth,app:app});
   return x.error?'erro':'ok';}
 async function diagPush(){var ua=navigator.userAgent,pl=ios?'iphone':/android/i.test(ua)?'android':'outro',r={plataforma:pl,instalado:!!standalone};
@@ -1200,7 +1200,7 @@ function falta(){if(!FRESCO&&FALTA_C===false)return false;return CAD&&(!DADOS||!
 function incompleto(){return !CAD||falta()}
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
 document.addEventListener('click',async function(e){if(!e.target.closest('[data-push]')||!user)return;var r=await window.LisbonApp.ativarPush(sb,user.id,'conta');
-  toast(r==='ok'?'Notificações ativadas!':r==='negado'?'As notificações estão bloqueadas. Veja no Início como liberar.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':'Não consegui ativar agora.');window.LisbonApp.reportaPush(sb,user.id).then(estadoPush);});
+  toast(r==='ok'?'Notificações ativadas!':r==='negado'?'As notificações estão bloqueadas. Veja no Início como liberar.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':r==='falha'?'Este celular não deixou ativar as notificações. Abra o app pelo Google Chrome e tente de novo.':'Não consegui ativar agora.');window.LisbonApp.reportaPush(sb,user.id).then(estadoPush);});
 
 /* boas-vindas: instalar o app e ativar as notificações logo na entrada */
 var BV_ABERTA=false;
@@ -1222,7 +1222,7 @@ async function boasVindas(forca){if(!user||!CAD||BV_ABERTA||CAD.bloqueado)return
     if(a==='depois')return fecha();
     if(a==='inst'){var r=await A.instalar();inst=A.instalado()||r==='accepted';render();if(inst&&push)setTimeout(fecha,900);return}
     if(a==='push'){b.disabled=true;b.textContent='Ativando…';var r2=await A.ativarPush(sb,user.id,'conta');A.reportaPush(sb,user.id).then(function(){pushInicio()});push=r2==='ok';negado=r2==='negado';render();
-      if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
+      if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='falha')toast('Este celular não deixou ativar as notificações. Abra o app pelo Google Chrome e tente de novo.');else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
   A.ao(function(){inst=A.instalado();if(document.body.contains(w))render()});}
 var TERMOS_V='2.4',TERMOS_HTML=null;
 function lerTermos(){var w=document.createElement('div');w.className='sheet';
