@@ -992,6 +992,7 @@ body.diretor .so-adm{display:none}
     <div class="menu" id="menu" hidden>
       <button type="button" id="m-atualiza">Atualizar dados</button>
       <button type="button" id="m-senha">Alterar senha</button>
+      <button type="button" id="m-testers">E-mails para testar o app (Android)</button>
       <a href="/trabalhe-conosco/" target="_blank" rel="noopener">Ver página de cadastro</a>
       <button type="button" class="sair" id="m-sair">Sair da conta</button>
     </div>
@@ -1164,7 +1165,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261223224132"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261224044253"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1315,6 +1316,23 @@ function trocaSenha(){$('menu').hidden=true;
     if(a.length<8)return e.textContent='Use pelo menos 8 caracteres.';if(a!==b)return e.textContent='As duas senhas não são iguais.';
     var r=await sb.auth.updateUser({password:a});if(r.error)return e.textContent='Não consegui trocar a senha. Tente outra.';h.fecha();toast('Senha alterada');});}
 $('m-senha').addEventListener('click',trocaSenha);
+$('m-testers').addEventListener('click',async function(){$('menu').hidden=true;
+  var h=folha('Testadores do app (Android)','<p class="muted" style="margin:0">Carregando…</p>');
+  var r=await sb.rpc('admin_testadores_android');
+  if(r.error){h.ct.innerHTML='<p class="err">Não consegui buscar a lista agora. Tente de novo.</p>';return}
+  var L=r.data||[];if(!L.length){h.ct.innerHTML='<p class="muted">Ninguém com Android e Gmail encontrado.</p>';return}
+  var n=Math.min(20,L.length);
+  function lista(q){return L.slice(0,q).map(function(x){return x.contato}).join(', ')}
+  h.ct.innerHTML='<p class="muted" style="margin:0">'+L.length+' profissionais usam o app num celular Android e se cadastraram com Gmail. Os da equipe e os que entraram há menos tempo aparecem primeiro.</p>'+
+    '<div><label class="l" for="tt-q">Quantos copiar</label><input id="tt-q" type="number" min="1" max="'+L.length+'" value="'+n+'"></div>'+
+    '<textarea id="tt-l" rows="6" readonly style="width:100%;font-size:14px"></textarea>'+
+    '<button class="btn" type="button" id="tt-c">Copiar e-mails</button>'+
+    '<p class="muted" style="margin:0;font-size:14px">Cole na lista de testadores do teste fechado no Play Console. Depois mande o link do teste para essas pessoas no WhatsApp: elas precisam aceitar, instalar e ficar 14 dias.</p>'+
+    '<div style="max-height:260px;overflow:auto"><table style="width:100%;font-size:14px;border-collapse:collapse"><tbody>'+L.map(function(x,i){return'<tr><td style="padding:4px 6px;color:var(--soft)">'+(i+1)+'</td><td style="padding:4px 6px">'+esc(x.nome)+(x.status==='Na equipe'?' <small class="muted">· equipe</small>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  var ta=h.ct.querySelector('#tt-l'),qq=h.ct.querySelector('#tt-q');
+  function at(){var q=Math.max(1,Math.min(L.length,parseInt(qq.value,10)||n));ta.value=lista(q)}at();qq.addEventListener('input',at);
+  h.ct.querySelector('#tt-c').addEventListener('click',async function(){try{await navigator.clipboard.writeText(ta.value);toast('E-mails copiados')}catch(e){ta.select();document.execCommand('copy');toast('E-mails copiados')}});
+});
 
 /* papel no servidor: 'admin', 'diretor', 'nao' (sem acesso) ou 'falha' (sem resposta) */
 async function papelServidor(){var p=await sb.rpc('meu_papel');if(!p.error&&p.data==='admin')return'admin';
