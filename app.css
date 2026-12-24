@@ -45,3 +45,6 @@ button.op[aria-pressed=true]:disabled small{color:#3b5560}button.op[aria-pressed
 .lk20{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .lk20 i{font-style:normal;font-size:12px;border-radius:8px;padding:2px 6px}
 .fa20{background:#d6efe0;color:#1b6f4c}.co20{background:#f8dcd6;color:#a52417}
+
+/* v27 08 */
+.t8{font-size:13px;margin-top:8px}.t8 th,.t8 td{padding:3px 4px;border-bottom:1px solid #e8dcb8;white-space:nowrap}.t8 th{font-size:12px;font-weight:700}
