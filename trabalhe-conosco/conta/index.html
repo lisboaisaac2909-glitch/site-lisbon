@@ -270,6 +270,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 .nt-c{display:grid;gap:6px;min-width:0}
 .nt-t{white-space:pre-line;line-height:1.45;overflow-wrap:anywhere}
+.nt-lk{color:var(--ac);text-decoration:underline;font-weight:600;word-break:break-all}
 
 .aviso-vaga{background:rgba(245,196,0,.12);border:1px solid rgba(245,196,0,.45);color:var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.4}
 /* início: vagas em destaque */
@@ -834,7 +835,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261222212445"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261224061847"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1378,8 +1379,10 @@ function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
 function visto(){try{return localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){return''}}
 function pontoNotif(){var s=visto();$('notif-dot').hidden=!CAD||!eventos().some(function(e){return e.t>s})}
 function grupoNt(t){var d=new Date(t),h=new Date();h.setHours(0,0,0,0);if(d>=h)return'Hoje';var w=new Date(h);w.setDate(w.getDate()-6);return d>=w?'Esta semana':'Antes'}
+/* deixa os links do texto clicáveis (texto já escapado) */
+function linkTxt(t){return esc(t).replace(/((?:https?:\/\/|www\.)[^\s<]+|(?:lisbonservice\.com\.br|wa\.me|chat\.whatsapp\.com|g\.page|forms\.gle)\/[^\s<]*)/gi,function(u){var f=u.replace(/[.,;:!?)]+$/,''),r=u.slice(f.length),href=/^https?:/i.test(f)?f:'https://'+f;return'<a class="nt-lk" href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+f+'</a>'+r})}
 function telaNotif(){nav('notif');sec('s-notif');estadoPush();var s=visto(),ev=eventos();
-  $('notif-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para receber avisos de vagas.</div>':ev.length?ev.map(function(e,k){var IC={'✅':'i-check','💰':'i-money','✉️':'i-mail','📢':'i-mega','📣':'i-mega','⏳':'i-hour'},g=grupoNt(e.t),gp=k?grupoNt(ev[k-1].t):'';return(g!==gp?'<h3 class="sub">'+g+'</h3>':'')+'<a class="nt'+(e.t>s?' novo':'')+'" href="'+(e.v?'#vaga/'+esc(e.v):'#notif')+'"><span class="ico">'+(IC[e.ico]?svgI(IC[e.ico]):e.ico)+'</span><span class="nt-c"><b>'+esc(e.tit)+'</b><span class="nt-t">'+esc(e.txt)+'</span><small>'+esc(new Date(e.t).toLocaleDateString('pt-BR'))+'</small></span></a>'}).join(''):'<div class="vazio">Nenhuma notificação ainda. Quando sair uma vaga para o seu perfil ou a LISBON responder sua candidatura, aparece aqui.</div>';
+  $('notif-l').innerHTML=!CAD?'<div class="vazio">Complete seu perfil para receber avisos de vagas.</div>':ev.length?ev.map(function(e,k){var IC={'✅':'i-check','💰':'i-money','✉️':'i-mail','📢':'i-mega','📣':'i-mega','⏳':'i-hour'},g=grupoNt(e.t),gp=k?grupoNt(ev[k-1].t):'';var tg=e.v?'a':'div';return(g!==gp?'<h3 class="sub">'+g+'</h3>':'')+'<'+tg+' class="nt'+(e.t>s?' novo':'')+'"'+(e.v?' href="#vaga/'+esc(e.v)+'"':'')+'><span class="ico">'+(IC[e.ico]?svgI(IC[e.ico]):e.ico)+'</span><span class="nt-c"><b>'+esc(e.tit)+'</b><span class="nt-t">'+(e.v?esc(e.txt):linkTxt(e.txt))+'</span><small>'+esc(new Date(e.t).toLocaleDateString('pt-BR'))+'</small></span></'+tg+'>'}).join(''):'<div class="vazio">Nenhuma notificação ainda. Quando sair uma vaga para o seu perfil ou a LISBON responder sua candidatura, aparece aqui.</div>';
   try{localStorage.setItem('lisbon_nt_'+user.id,new Date().toISOString())}catch(e){}$('notif-dot').hidden=true;}
 function seloBox(){var b=$('pf-selo');if(!b)return;if(!CAD){b.innerHTML='';return}
   if(CAD.selo_pro){b.innerHTML='<div class="sl-box on"><b>⭐ Você é Profissional LISBON</b><span>Você recebe as vagas 30 minutos antes de todo mundo. Continue sem faltas e com nota alta para manter o selo.</span></div>';return}
