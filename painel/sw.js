@@ -11,8 +11,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
     const rede=fetch(r,{cache:'no-store'}).then(res=>guarda(r,res));
     e.respondWith(caches.match(r).then(m=>m||caches.match(self.registration.scope)).then(m=>{
       if(!m)return rede.catch(()=>new Response('Sem internet. Tente de novo.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}}));
-      // internet lenta: espera até 2,5 s pela versão nova; depois abre a guardada (a nova continua baixando para a próxima vez)
-      return Promise.race([rede.catch(()=>m),new Promise(ok=>setTimeout(()=>ok(m),2500))]);
+      // internet lenta: espera até 1,2 s pela versão nova; depois abre a guardada (a nova continua baixando para a próxima vez)
+      return Promise.race([rede.catch(()=>m),new Promise(ok=>setTimeout(()=>ok(m),1200))]);
     }));
     e.waitUntil(rede.catch(()=>{}));return}
   e.respondWith(fetch(r).then(res=>{if(/\.(png|webp|woff2|jpg)$/.test(u.pathname))guarda(r,res);return res}).catch(()=>caches.match(r)))});

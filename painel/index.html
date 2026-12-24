@@ -1164,7 +1164,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261222212445"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261223224132"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1307,7 +1307,7 @@ $('f-login').addEventListener('submit',async function(ev){ev.preventDefault();va
   $('l-senha').value='';entrar();});
 $('ola').addEventListener('click',function(e){e.stopPropagation();$('menu').hidden=!$('menu').hidden});
 document.addEventListener('click',function(e){if(!e.target.closest('#menu'))$('menu').hidden=true});
-$('m-sair').addEventListener('click',async function(){await sb.auth.signOut();location.hash='';view('v-login')});
+$('m-sair').addEventListener('click',async function(){guardaPapel(null);await sb.auth.signOut();location.hash='';view('v-login')});
 $('m-atualiza').addEventListener('click',async function(){$('menu').hidden=true;await carrega();toast('Dados atualizados')});
 function trocaSenha(){$('menu').hidden=true;
   var h=folha('Alterar senha','<p class="muted" style="margin:0">A nova senha também vale para o app LISBON Visitas.</p><div><label class="l" for="ns1">Nova senha</label><input id="ns1" type="password" autocomplete="new-password"></div><div><label class="l" for="ns2">Repita a nova senha</label><input id="ns2" type="password" autocomplete="new-password"></div><p class="err" id="ns-err"></p><button class="btn" type="button" data-ok>Salvar nova senha</button>');
@@ -1316,14 +1316,29 @@ function trocaSenha(){$('menu').hidden=true;
     var r=await sb.auth.updateUser({password:a});if(r.error)return e.textContent='Não consegui trocar a senha. Tente outra.';h.fecha();toast('Senha alterada');});}
 $('m-senha').addEventListener('click',trocaSenha);
 
+/* papel no servidor: 'admin', 'diretor', 'nao' (sem acesso) ou 'falha' (sem resposta) */
+async function papelServidor(){var p=await sb.rpc('meu_papel');if(!p.error&&p.data==='admin')return'admin';
+  var gg=await sb.rpc('sou_gestor');if(!gg.error&&gg.data===true)return'diretor';return(p.error&&gg.error)?'falha':'nao'}
+function papelGuardado(){try{return JSON.parse(localStorage.getItem('lb_papel')||'null')}catch(e){return null}}
+function guardaPapel(o){try{if(o)localStorage.setItem('lb_papel',JSON.stringify(o));else localStorage.removeItem('lb_papel')}catch(e){}}
+function semAcesso(){guardaPapel(null);sb.auth.signOut().catch(function(){});$('l-err').textContent='Este acesso é só para a administração da LISBON.';view('v-login')}
 async function entrar(){
-  var p=await sb.rpc('meu_papel'),ok=!p.error&&p.data==='admin';DIRETOR=false;
-  if(!ok){var gg=await sb.rpc('sou_gestor');DIRETOR=!gg.error&&gg.data===true;ok=DIRETOR}
-  if(!ok){await sb.auth.signOut();$('l-err').textContent='Este acesso é só para a administração da LISBON.';view('v-login');return}
+  var g=await sb.auth.getSession(),s=g.data.session,uid=s?s.user.id:null,c=papelGuardado();
+  /* abre na hora com o acesso guardado deste usuário e confere com o servidor em paralelo */
+  if(uid&&c&&c.uid===uid&&(c.p==='admin'||c.p==='diretor')){
+    papelServidor().then(function(p){if(p==='nao')semAcesso();else if(p!=='falha'&&p!==c.p){guardaPapel({uid:uid,p:p,nome:c.nome});location.reload()}}).catch(function(){});
+    return abreApp(s,c.p,c.nome)}
+  var p=await papelServidor();
+  if(p==='falha'){$('l-err').textContent='Não consegui conferir seu acesso. Veja a internet e entre de novo.';view('v-login');return}
+  if(p!=='admin'&&p!=='diretor')return semAcesso();
+  return abreApp(s,p,null)}
+async function abreApp(s,papel,nomeG){DIRETOR=papel==='diretor';
   document.body.classList.toggle('diretor',DIRETOR);
-  var g=await sb.auth.getSession();usuario=g.data.session?g.data.session.user.email.replace('@lisbon.app',''):'';
+  usuario=s?s.user.email.replace('@lisbon.app',''):'';
   var nome=/^isaac/i.test(usuario)?'Isaac':usuario;
-  if(DIRETOR){try{var dn=await sb.from('diretoria').select('nome').eq('id',g.data.session.user.id).maybeSingle();nome=(dn.data&&dn.data.nome)||usuario.split('@')[0]}catch(x){nome=usuario.split('@')[0]}}$('top-nm').textContent='Olá, '+nome;$('top-av').textContent=$('ct-av').textContent=(nome[0]||'A').toUpperCase();$('ct-nome').textContent=nome;
+  if(DIRETOR){if(nomeG)nome=nomeG;else{try{var dn=await sb.from('diretoria').select('nome').eq('id',s.user.id).maybeSingle();nome=(dn.data&&dn.data.nome)||usuario.split('@')[0]}catch(x){nome=usuario.split('@')[0]}}}
+  if(s)guardaPapel({uid:s.user.id,p:papel,nome:DIRETOR?nome:null});
+  $('top-nm').textContent='Olá, '+nome;$('top-av').textContent=$('ct-av').textContent=(nome[0]||'A').toUpperCase();$('ct-nome').textContent=nome;
   view('v-app');sec('s-inicio');$('s-inicio').innerHTML='<p class="muted">Carregando…</p>';await carrega();}
 /* busca todas as linhas (o servidor entrega no máximo 1000 por vez) */
 function T(f){return(async function(){var q0=f();if(!q0||typeof q0.range!=='function')return q0;var out=[],de=0;
