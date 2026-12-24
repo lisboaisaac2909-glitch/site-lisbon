@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.lisbonservice.trabalhos",
+      "sha256_cert_fingerprints": [
+        "09:14:0A:7D:66:60:17:82:CA:3A:B6:FC:2E:EB:0A:4A:B1:CE:43:9A:44:59:57:27:DA:1C:9D:D1:A1:0C:B4:CB"
+      ]
+    }
+  }
+]
