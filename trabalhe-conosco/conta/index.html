@@ -847,7 +847,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261225154447"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261225155233"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -873,7 +873,9 @@ function km(a,b){var R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,
 return{regiao:regiao,cep:cep,coords:coords,lugar:lugar,km:km};})();
 </script><script>window.LisbonApp=(function(){
 var evt=null,ouvintes=[];
-var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+/* aberto pelo app LISBON STAFF da Play Store (TWA): o Android avisa no referrer só na primeira abertura, então guarda */
+var twa=false;try{twa=(document.referrer||'').indexOf('android-app://br.com.lisbonservice.trabalhos')===0;if(twa)localStorage.setItem('lisbon_twa','1');else twa=localStorage.getItem('lisbon_twa')==='1'}catch(e){}
+var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||twa;
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
 var reg=null;
 /* atualização automática: quando sai versão nova do site, recarrega (ou mostra aviso se a pessoa está preenchendo algo) */
@@ -1225,16 +1227,16 @@ document.addEventListener('click',async function(e){if(!e.target.closest('[data-
 
 /* boas-vindas: instalar o app e ativar as notificações logo na entrada */
 var BV_ABERTA=false;
-async function boasVindas(forca){if(!user||!CAD||BV_ABERTA||CAD.bloqueado)return;var A=window.LisbonApp;if(!A)return;
+async function boasVindas(forca){if(!user||BV_ABERTA||(CAD&&CAD.bloqueado))return;var A=window.LisbonApp;if(!A)return;
   var inst=A.instalado(),push=await A.pushAtivo();if(inst&&push)return;
   if(!forca){var ult=0,fx=0;try{ult=+localStorage.getItem('lisbon_bv')||0;fx=+localStorage.getItem('lisbon_push_falha')||0}catch(x){}if(Date.now()-ult<20*3600e3)return;if(inst&&!push&&Date.now()-fx<72*3600e3)return}
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),negado=('Notification' in window)&&Notification.permission==='denied';
-  var w=document.createElement('div');w.className='sheet bv';BV_ABERTA=true;
+  var w=document.createElement('div');w.className='sheet bv';BV_ABERTA=true;var inst0=inst;
   function render(){w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Antes de começar"><div class="ct">'+
     '<img src="/img/icon-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block"><h2 style="margin:0;font-size:26px">Antes de começar 👋</h2>'+
-    '<p style="margin:0;font-size:17px">Faça estes 2 passos para <b>não perder nenhuma vaga</b>. As vagas são preenchidas rápido, e quem recebe o aviso primeiro sai na frente.</p>'+
-    '<div class="bv-p'+(inst?' ok':'')+'"><span class="bv-n">'+(inst?'✓':'1')+'</span><div><b>Instalar o app</b><small>'+(inst?'Pronto! O app já está no seu celular.':'O ícone da LISBON fica na tela do celular, junto com seus apps.')+'</small>'+(inst?'':'<button class="btn" type="button" data-bv="inst">📲 Instalar agora</button>')+'</div></div>'+
-    '<div class="bv-p'+(push?' ok':'')+'"><span class="bv-n">'+(push?'✓':'2')+'</span><div><b>Ativar as notificações</b><small>'+(push?'Pronto! Você vai receber as vagas no celular.':negado?'As notificações estão bloqueadas. Abra as configurações do celular, procure o app ou o navegador e permita as notificações.':(ios&&!inst)?'No iPhone, primeiro instale o app (passo 1) e abra pelo ícone da LISBON na tela de início. Aí volte aqui e ative.':'Receba no celular as vagas perto de você e o aviso quando for aprovado(a).')+'</small>'+
+    '<p style="margin:0;font-size:17px">'+(inst0?'Ative as notificações para <b>não perder nenhuma vaga</b>. As vagas são preenchidas rápido, e quem recebe o aviso primeiro sai na frente. Você também fica sabendo na hora quando for aprovado(a) e quando o pagamento sair.':'Faça estes 2 passos para <b>não perder nenhuma vaga</b>. As vagas são preenchidas rápido, e quem recebe o aviso primeiro sai na frente.')+'</p>'+
+    (inst0?'':'<div class="bv-p'+(inst?' ok':'')+'"><span class="bv-n">'+(inst?'✓':'1')+'</span><div><b>Instalar o app</b><small>'+(inst?'Pronto! O app já está no seu celular.':'O ícone da LISBON fica na tela do celular, junto com seus apps.')+'</small>'+(inst?'':'<button class="btn" type="button" data-bv="inst">📲 Instalar agora</button>')+'</div></div>')+
+    '<div class="bv-p'+(push?' ok':'')+'"><span class="bv-n">'+(push?'✓':inst0?'🔔':'2')+'</span><div><b>Ativar as notificações</b><small>'+(push?'Pronto! Você vai receber as vagas no celular.':negado?'As notificações estão bloqueadas. Abra as configurações do celular, procure o app ou o navegador e permita as notificações.':(ios&&!inst)?'No iPhone, primeiro instale o app (passo 1) e abra pelo ícone da LISBON na tela de início. Aí volte aqui e ative.':'Receba no celular as vagas perto de você e o aviso quando for aprovado(a).')+'</small>'+
       (push||negado||(ios&&!inst)?'':'<button class="btn" type="button" data-bv="push">🔔 Ativar notificações</button>')+'</div></div>'+
     '<button class="btn dark" type="button" data-bv="depois">'+(inst&&push?'Continuar':'Agora não')+'</button></div></div>'}
   render();document.body.appendChild(w);
