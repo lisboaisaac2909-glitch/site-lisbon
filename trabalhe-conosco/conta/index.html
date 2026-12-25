@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"><script>if(top!==self){document.documentElement.style.display="none";try{top.location.replace(location.href)}catch(e){}}</script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
 <title>Área do profissional | LISBON</title>
 <meta name="description" content="Área do profissional cadastrado na LISBON: vagas perto de você, suas candidaturas e seu perfil.">
 <meta name="robots" content="noindex,nofollow">
@@ -22,11 +23,12 @@
 @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/archivo-latin-600-normal.woff2) format('woff2')}
 :root{--bg:#0b0b0b;--card:#161615;--card2:#1e1e1c;--line:#2c2c29;--ac:#ffc400;--ink:#f3f3f1;--soft:#b4b4ae;--red:#ff6b5b;--green:#5fd08a;--fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--ft:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
+:root{color-scheme:dark}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ft);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
 a{color:var(--ac)}
 button{font:inherit;color:inherit;cursor:pointer}
-input,select,textarea{font:inherit;color:var(--ink);background:#0f0f0e;border:1.5px solid var(--line);border-radius:12px;padding:14px 15px;width:100%;min-height:52px}
+input,select,textarea{font:inherit;color:var(--ink);background:#0f0f0e;border:1.5px solid #6b6b65;border-radius:12px;padding:14px 15px;width:100%;min-height:52px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
 textarea{min-height:110px;resize:vertical}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -183,7 +185,7 @@ legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px;paddin
 .gal-l:empty{display:none}
 .gal-l .th{position:relative;width:92px;height:92px;border-radius:10px;overflow:hidden;background:#000}
 .gal-l .th img{width:100%;height:100%;object-fit:cover}
-.gal-l .th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:14px;line-height:1}
+.gal-l .th button{position:absolute;top:2px;right:2px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:14px;line-height:1}
 .notifs{display:grid;gap:10px}
 .nt{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit}
 .nt.novo{border-color:var(--ac)}
@@ -254,7 +256,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .bv-p.ok{border-color:rgba(95,208,138,.5)}
 .bv-p.ok .bv-n{background:var(--green)}
 .sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
-.sheet .pn{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom));animation:sobe .2s ease-out}
+.sheet .pn{background:var(--bg);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom));animation:sobe .2s ease-out}
 @keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet .hd{position:sticky;top:0;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
 .sheet .hd b{font-size:18px;flex:1}
@@ -322,10 +324,10 @@ html,body{overflow-x:hidden;max-width:100%}
 .vd-v .vd-tt{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--ac);margin-top:2px;font-family:inherit;letter-spacing:0}
 .pg .pg-t{display:block;margin-top:4px}.pg .pg-t b{font-size:inherit;color:var(--ac)}
 
-.ck.ck-mini{font-size:13px;line-height:1.4;color:var(--soft)}.ck.ck-mini input{width:20px;height:20px}
+.ck.ck-mini{font-size:15px;line-height:1.45;color:var(--soft)}.ck.ck-mini input{width:20px;height:20px}
 
 /* caixas de marcar redondas */
-.ck input[type=checkbox],.ck-r{-webkit-appearance:none;appearance:none;flex:none;width:26px!important;height:26px!important;min-height:0!important;margin:0!important;border-radius:50%;border:2px solid #5a5a55;background:transparent;display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ck input[type=checkbox],.ck-r{-webkit-appearance:none;appearance:none;flex:none;width:26px!important;height:26px!important;min-height:0!important;margin:0!important;border-radius:50%;border:2px solid #7a7a73;background:transparent;display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
 .ck input[type=checkbox]::after{content:'';width:12px;height:7px;border:solid #0b0b0b;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg) scale(0);transition:transform .15s}
 .ck input[type=checkbox]:checked{background:var(--ac);border-color:var(--ac)}
 .ck input[type=checkbox]:checked::after{transform:translateY(-2px) rotate(-45deg) scale(1)}
@@ -346,7 +348,7 @@ fieldset>.gr-t:first-of-type{margin-top:4px}
 .chips.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chips.grade.um{grid-template-columns:1fr}
 .chip.tile{display:block}
-.chip.tile span{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;line-height:1.25;background:#121211;text-align:left}
+.chip.tile span{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:10px 12px;border:1.5px solid #6b6b65;border-radius:14px;font-size:15px;line-height:1.25;background:#121211;text-align:left}
 .chip.tile span i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #5a5a55;display:grid;place-content:center}
 .chip.tile input:checked+span{background:rgba(255,196,0,.10);color:inherit;border-color:var(--ac);font-weight:600}
 .chip.tile input:checked+span i{background:var(--ac);border-color:var(--ac)}
@@ -508,7 +510,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .cmod .cq-b button[aria-pressed="true"]{background:rgba(95,208,138,.15);border-color:var(--green);color:var(--green)}
 .cmod .cq-b button.f[aria-pressed="true"]{background:rgba(255,107,91,.14);border-color:#ff6b5b;color:#ff8a7a}
 .cmod .estrelas{display:flex;gap:6px}
-.cmod .estrelas button{font-size:34px;line-height:1;background:none;border:0;color:#3a3a36;cursor:pointer;padding:4px;min-width:44px;min-height:44px}
+.cmod .estrelas button{font-size:34px;line-height:1;background:none;border:0;color:#6b6b65;cursor:pointer;padding:4px;min-width:44px;min-height:44px}
 .cmod .estrelas button.on{color:var(--ac)}
 .cmod .sn{display:flex;flex-direction:column;gap:6px}
 .cmod .sn>span{font-weight:600;font-size:15px}
@@ -615,6 +617,15 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   </div>
 </div>
 
+<!-- sem conexão ao carregar -->
+<div id="v-offline" class="auth" hidden>
+  <div class="card">
+    <a href="/"><img class="logo" src="/img/logo-lisbon.png" alt="LISBON" width="170" height="60"></a>
+    <p class="center" style="margin:0 0 20px">Não consegui carregar seus dados. Confira a internet e tente de novo. Nada do seu cadastro foi perdido.</p>
+    <div class="f"><button class="btn" type="button" id="off-tentar">Tentar de novo</button><button class="btn out" type="button" data-sair>Sair da conta</button></div>
+  </div>
+</div>
+
 <!-- conta da equipe interna -->
 <div id="v-interno" class="auth" hidden>
   <div class="card">
@@ -669,7 +680,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
     <!-- notificações -->
     <section id="s-notif" hidden>
-      <h2 class="h">Notificações</h2>
+      <h2 class="h">Avisos</h2>
       <div class="alerta" id="push-box" hidden style="margin-bottom:14px"><b>Receba avisos no celular</b><span class="muted">Saiba na hora quando sair uma vaga perto de você ou quando a LISBON responder sua candidatura.</span><button class="btn" type="button" data-push>Ativar notificações</button></div>
       <div id="notif-l" class="notifs"></div>
     </section>
@@ -715,7 +726,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       <form id="f-perfil" class="form" novalidate>
         <div id="ed-passo" class="passo" hidden><div class="passo-t"><span id="ed-passo-n"></span><span id="ed-passo-nome"></span></div><div class="passo-barra"><i id="ed-passo-i"></i></div></div>
         <h2 id="ed-titulo">Meu perfil</h2>
-        <p class="muted" id="ed-intro" hidden style="margin:-8px 0 0">São só 2 passos rápidos para você já ver as vagas. Documentos, foto e Pix você completa depois, antes de se candidatar.</p>
+        <p class="muted" id="ed-intro" hidden style="margin:-8px 0 0">São 5 passos curtos (uns 5 minutos): seus dados, trabalho, documentos, foto e Pix. Quando terminar, você já pode ver as vagas e se candidatar.</p>
         <a class="dir-box" id="ed-dir" href="#dir" hidden><b>🗂️ Você é da Diretoria da LISBON</b><span>Não precisa terminar este cadastro para gerenciar. Toque para abrir a aba Diretoria.</span></a>
         <div id="ed-aviso" class="alerta" hidden style="margin:0"><b>Falta pouco para liberar as vagas</b><span class="muted">Complete os documentos, a foto e o Pix para ver as vagas e se candidatar. O que você já preencheu fica salvo.</span></div>
 
@@ -727,7 +738,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         </div>
         <div data-sec="basico contato"><label for="p-nome" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Nome completo</label><input id="p-nome" type="text" autocomplete="name" required maxlength="120"></div>
         <div data-sec="basico" class="maior-box"><label class="ck"><input type="checkbox" id="p-maior"> <span><b>Tenho 18 anos ou mais.</b> <span class="muted">Marque para continuar.</span></span></label></div>
-        <div data-sec="pessoais" class="row"><div><label for="p-gen" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Gênero <span style="font-weight:400;color:#8a8a84">(opcional)</span></label><select id="p-gen"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div>
+        <div data-sec="pessoais" class="row"><div><label for="p-gen" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Gênero <span style="font-weight:400;color:#8a8a84">(algumas vagas pedem)</span></label><select id="p-gen"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div>
           <div><label for="p-nasc" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Data de nascimento</label><input id="p-nasc" type="date" min="1930-01-01"></div></div>
         <div data-sec="pessoais" class="row"><div><label for="p-cpf" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CPF</label><input id="p-cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"></div>
           <div><label for="p-rg" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">RG <span class="opt">(opcional)</span></label><input id="p-rg" type="text" maxlength="20" autocomplete="off"></div></div>
@@ -750,7 +761,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <div data-sec="contato"><label class="ck"><input type="checkbox" id="p-emailok"> Quero receber vagas e avisos da LISBON por e-mail.</label></div>
         <div data-sec="endereco"><label for="p-cep" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">CEP da sua casa <span class="opt">(estado de SP)</span></label><input id="p-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required></div>
         <div data-sec="endereco" class="end" id="p-end" aria-live="polite"></div>
-        <div data-sec="endereco" class="row"><div><label for="p-num" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Número</label><input id="p-num" type="text" maxlength="10" inputmode="numeric"></div><div><label for="p-comp" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Complemento <span class="opt">(opcional)</span></label><input id="p-comp" type="text" maxlength="60" placeholder="Apto, bloco…"></div></div>
+        <div data-sec="endereco" class="row"><div><label for="p-num" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Número</label><input id="p-num" type="text" maxlength="10" inputmode="text" autocomplete="off" placeholder="123 ou S/N"></div><div><label for="p-comp" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Complemento <span class="opt">(opcional)</span></label><input id="p-comp" type="text" maxlength="60" placeholder="Apto, bloco…"></div></div>
         <div data-sec="bancarios"><p class="muted" style="margin:0">Para receber seus pagamentos. A chave Pix é obrigatória. A conta bancária é opcional.</p></div>
         <div data-sec="bancarios" class="row"><div><label for="p-pixt" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Tipo de chave Pix</label><select id="p-pixt"><option value="">Escolha</option><option>CPF</option><option>CNPJ</option><option>Celular</option><option>E-mail</option><option>Chave aleatória</option></select></div><div><label for="p-pix" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Chave Pix</label><input id="p-pix" type="text" maxlength="80" autocomplete="off"></div></div>
         <div data-sec="bancarios" class="row"><div><label for="p-banco" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Banco <span class="opt">(opcional)</span></label><input id="p-banco" type="text" maxlength="60" placeholder="Ex.: Nubank"></div><div><label for="p-tconta" style="display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px">Tipo de conta <span class="opt">(opcional)</span></label><select id="p-tconta"><option value="">Escolha</option><option>Corrente</option><option>Poupança</option></select></div></div>
@@ -767,13 +778,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         <fieldset data-sec="experiencia"><legend>Tamanho de camiseta <span style="font-weight:400;color:#8a8a84">(opcional)</span></legend><div class="chips"><label class="chip"><input type="radio" name="uniforme" value="PP"><span>PP</span></label><label class="chip"><input type="radio" name="uniforme" value="P"><span>P</span></label><label class="chip"><input type="radio" name="uniforme" value="M"><span>M</span></label><label class="chip"><input type="radio" name="uniforme" value="G"><span>G</span></label><label class="chip"><input type="radio" name="uniforme" value="GG"><span>GG</span></label><label class="chip"><input type="radio" name="uniforme" value="XG"><span>XG</span></label></div></fieldset>
         <div data-sec="privacidade" class="checks">
           <label class="ck"><input type="checkbox" id="p-dados"> Autorizo a LISBON a guardar estes dados, incluindo o CEP para calcular a distância até os trabalhos, e a usá-los para me chamar. Posso apagar meu cadastro quando quiser.</label>
-          <label class="ck ck-mini"><input type="checkbox" id="p-verif"><span>Autorizo a LISBON a conferir meu CPF na Receita Federal, para confirmar minha identidade e liberar minha entrada nos locais de evento. Essa informação é sigilosa: só a LISBON vê e não é repassada. Posso retirar esta autorização falando com a LISBON.</span></label>
+          <label class="ck ck-mini"><input type="checkbox" id="p-verif"><span>Autorizo a LISBON a conferir meu CPF na Receita Federal, para confirmar minha identidade e liberar minha entrada nos locais de evento. O resultado da consulta é sigiloso e só a LISBON vê. Quando eu for selecionado(a) para um evento, a LISBON pode enviar meu nome e documento ao organizador, só para liberar minha entrada (credenciamento). Posso retirar esta autorização falando com a LISBON.</span></label>
           <label class="ck ck-mini"><input type="checkbox" id="p-termos"><span>Li e aceito os <a href="/trabalhe-conosco/termos/" data-ler-termos>Termos de Uso e a Política de Privacidade</a> da LISBON.</span></label>
         </div>
         <p class="err" id="p-err" role="alert"></p>
         <a class="ajuda" id="p-ajuda" href="#" target="_blank" rel="noopener" hidden>💬 Travou? Fale com a LISBON no WhatsApp</a>
         <div class="passo-bts"><button class="btn dark" type="button" id="p-ant" hidden>← Voltar</button><button class="btn" type="submit" id="p-btn">Salvar</button></div>
-        <div data-sec="privacidade" class="danger" data-so-edicao><button class="link red" type="button" id="p-apagar">Apagar meu cadastro e minha conta</button></div>
+        <div data-sec="privacidade" class="danger" data-so-edicao><button class="link red" type="button" id="p-apagar" data-apagar-conta>Apagar meu cadastro e minha conta</button><p class="muted sm" style="margin:8px 0 0">Também dá para pedir pelo site: <a href="/excluir-conta/" target="_blank" rel="noopener">lisbonservice.com.br/excluir-conta</a></p></div>
+        <p id="ed-apagar" class="center" hidden style="margin:18px 0 0"><button class="link" type="button" data-apagar-conta style="color:#8a8a84">Não quero continuar: apagar minha conta</button></p>
       </form>
       <form id="f-email" class="form" novalidate hidden>
         <h2>Alterar e-mail</h2>
@@ -835,7 +847,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261225154134"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261225154447"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -920,8 +932,10 @@ async function diagPush(){var ua=navigator.userAgent,pl=ios?'iphone':/android/i.
   if(await pushAtivo())r.estado='ativo';else if(ios&&!standalone)r.estado='ios_instalar';else if(!suportaPush())r.estado='sem_suporte';else if(Notification.permission==='denied')r.estado='negado';else r.estado='pendente';return r}
 async function reportaPush(sb,uid){try{if(suportaPush()&&Notification.permission==='granted'){try{var rg=await navigator.serviceWorker.ready,sx=await rg.pushManager.getSubscription();if(sx){var jx=sx.toJSON();await sb.rpc('salva_push',{ep:jx.endpoint,chave:jx.keys.p256dh,aut:jx.keys.auth,ap:/\/painel\//.test(location.pathname)?'painel':'conta'})}}catch(e){}}var d=await diagPush();var k=JSON.stringify(d);var ant='';try{ant=localStorage.getItem('lisbon_pe_'+uid)||''}catch(e){}
   if(ant!==k){var x=await sb.from('push_estado').upsert({user_id:uid,estado:d.estado,plataforma:d.plataforma,instalado:d.instalado,atualizado_em:new Date().toISOString()});if(!x.error){try{localStorage.setItem('lisbon_pe_'+uid,k)}catch(e){}}}return d}catch(e){return null}}
+async function desligarPush(sb){try{localStorage.removeItem('lisbon_push_ok')}catch(e){}if(!suportaPush())return;try{var rg=await Promise.race([navigator.serviceWorker.ready,new Promise(function(_,n){setTimeout(n,3000)})]);var s=await rg.pushManager.getSubscription();if(!s)return;
+  try{await sb.from('push_inscricoes').delete().eq('endpoint',s.endpoint)}catch(e){}try{await s.unsubscribe()}catch(e){}}catch(e){}}
 function avisar(sb,body){try{if(sb.functions)sb.functions.invoke('avisar',{body:body}).catch(function(){})}catch(e){}}
-return{passosIOS:passosIOS,diagPush:diagPush,reportaPush:reportaPush,suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
+return{desligarPush:desligarPush,passosIOS:passosIOS,diagPush:diagPush,reportaPush:reportaPush,suportaPush:suportaPush,pushAtivo:pushAtivo,ativarPush:ativarPush,avisar:avisar,instalado:function(){return standalone},pode:pode,instalar:instalar,ao:function(f){ouvintes.push(f)},reg:function(){return reg?Promise.resolve(reg):('serviceWorker' in navigator?navigator.serviceWorker.ready:Promise.reject())}};
 })();
 </script><script>(function(){
 window.LisbonCoord=function(o){
@@ -1041,7 +1055,7 @@ var $=function(id){return document.getElementById(id)};
 var AQUI=location.origin+'/trabalhe-conosco/conta/';
 try{var _rf=new URLSearchParams(location.search).get('ref');if(_rf&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(_rf))localStorage.setItem('lisbon_ref',_rf)}catch(e){}
 var RASC=null,INDICADOS=null,TROCAR=false;
-var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-app'];
+var VIEWS=['v-carregando','v-entrar','v-criar','v-esqueci','v-nova','v-msg','v-interno','v-offline','v-app'];
 var SECS=['s-inicio','s-jobs','s-ganhos','s-vaga','s-notif','s-perfil','s-editar','s-coord','s-dir'];var COORD=null,SOU_COORD=false,COORD_CHK=false,SOU_DIR=false,DIR_CHK=false;
 var DADOS=null, GAL={evento:[],modelo:[],elenco:[]}, user=null, CAD=null, INTERNO=false, VG=[], MIN={}, fotoBlob=null, fotoPath=null, fotoUrl=null, END=null, cepSeq=0, recuperando=/type=recovery/.test(location.hash), carregado=false;
 
@@ -1049,7 +1063,7 @@ function view(id){VIEWS.forEach(function(v){$(v).hidden=v!==id});if(id!=='v-carr
 function sec(id){SECS.forEach(function(s){$(s).hidden=s!==id});document.body.classList.toggle('em-dir',id==='s-dir');window.scrollTo(0,0)}
 function msg(t){$('msg-txt').textContent=t;view('v-msg')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){x.hidden=true},2600)}
+function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){x.hidden=true},Math.min(9000,Math.max(2600,String(t).length*60)))}
 function ir(h){if(location.hash==='#'+h)rota();else location.hash=h}
 
 document.querySelectorAll('[data-olho]').forEach(function(b){b.addEventListener('click',function(){var i=$(b.dataset.olho);var v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Esconder':'Mostrar'})});
@@ -1097,7 +1111,8 @@ $('f-nova').addEventListener('submit',async function(ev){ev.preventDefault();
   if(s1!==s2)return err.textContent='As duas senhas não são iguais.';
   var r=await sb.auth.updateUser({password:s1});if(r.error)return err.textContent=traduz(r.error);
   recuperando=false;history.replaceState(null,'',location.pathname+'#inicio');var g=await sb.auth.getSession();await entrou(g.data.session);toast('Senha salva');});
-document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',async function(){apagaCopias();await sb.auth.signOut();user=null;CAD=null;carregado=false;lembra(true);$('menu').hidden=true;history.replaceState(null,'',location.pathname+'#entrar');rota()})});
+$('off-tentar').addEventListener('click',function(){location.reload()});
+document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',async function(){b.disabled=true;SAINDO=true;try{await window.LisbonApp.desligarPush(sb)}catch(x){}b.disabled=false;apagaCopias();await sb.auth.signOut({scope:'local'});SAINDO=false;user=null;CAD=null;carregado=false;lembra(true);$('menu').hidden=true;history.replaceState(null,'',location.pathname+'#entrar');rota()})});
 
 /* ---------- topo ---------- */
 $('ola').addEventListener('click',function(e){e.stopPropagation();var m=$('menu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))});
@@ -1114,13 +1129,14 @@ async function entrou(session){try{sb.rpc('sou_gestor').then(function(r){SOU_DIR
   var x0=await Promise.all([sb.from('perfis').select('id').eq('id',user.id).maybeSingle(),sb.from('candidatos').select('*').eq('id',user.id).maybeSingle(),sb.from('candidatos_dados').select('*').eq('id',user.id).maybeSingle()]);
   var interno=x0[0];INTERNO=!!interno.data;if(INTERNO){apagaCopias();view('v-interno');return}
   if(cp&&(x0[1].error||x0[2].error)){setTimeout(function(){if(!FRESCO&&user&&user.id===session.user.id)entrou(session)},15000);return}
+  if(x0[1].error||x0[2].error){view('v-offline');return}
   var r=x0[1];CAD=r.data||null;var dd=x0[2];DADOS=dd.data||null;
   RASC=null;if(!CAD){try{var rr=await sb.from('cadastro_progresso').select('rascunho').eq('user_id',user.id).maybeSingle();RASC=rr.data&&rr.data.rascunho||null}catch(x){}}
-  await carregaGal();
   fotoPath=CAD&&CAD.foto_path||null;fotoUrl=null;
-  var pf=fotoPath?sb.storage.from('candidatos').createSignedUrl(fotoPath,3600).then(function(u){if(!u.error)fotoUrl=u.data.signedUrl},function(){}):Promise.resolve();
-  try{await Promise.all([pf,carregaVagas()])}catch(e){if(!cp)throw e}
-  FRESCO=true;FALTA_C=null;guardaCopia();carregado=true;topo();view('v-app');
+  /* foto pequena (~10 KB) para o topo; se não existir, usa a grande */
+  var pf=fotoPath?sb.storage.from('candidatos').createSignedUrl(user.id+'/foto_mini.jpg',3600).then(function(u){if(!u.error&&u.data){fotoUrl=u.data.signedUrl;return}return sb.storage.from('candidatos').createSignedUrl(fotoPath,3600).then(function(u2){if(!u2.error)fotoUrl=u2.data.signedUrl})}).catch(function(){}):Promise.resolve();
+  try{await Promise.all([carregaGal(),pf,carregaVagas()])}catch(e){if(!cp)throw e}
+  FRESCO=true;FALTA_C=null;guardaCopia();carregado=true;topo();view('v-app');leAvisos();
   if(ESPERA_PERFIL){var ep=ESPERA_PERFIL;ESPERA_PERFIL=null;if(location.hash==='#perfil')location.hash=ep}
   if(!location.hash||/^#(entrar|criar|esqueci)?$/.test(location.hash))history.replaceState(null,'',location.pathname+(CAD?'#inicio':'#perfil/completar'));
   rota();setTimeout(function(){boasVindas(false)},900);window.LisbonApp.reportaPush(sb,user.id).then(function(){pushInicio()});}
@@ -1154,7 +1170,7 @@ async function carregaVagas(){
   if(!a.error&&!b.error)guardaCopia();
   derivaVagas();}
 function derivaVagas(){var eu=CAD&&CAD.lat!=null?{lat:CAD.lat,lng:CAD.lng}:null;
-  VG.forEach(function(v){v._km=(eu&&v.lat!=null)?G.km(eu,v):null;v._gen=!v.alvo_genero||v.alvo_genero===CAD.genero;v._match=v._gen&&(v.funcoes||[]).some(function(f){return(CAD.funcoes||[]).indexOf(f)>=0})});}
+  VG.forEach(function(v){v._km=(eu&&v.lat!=null)?G.km(eu,v):null;v._semGen=!!v.alvo_genero&&!CAD.genero;v._gen=!v.alvo_genero||v._semGen||v.alvo_genero===CAD.genero;v._match=v._gen&&(v.funcoes||[]).some(function(f){return(CAD.funcoes||[]).indexOf(f)>=0})});}
 /* cópia guardada no celular para abrir na hora (sem CPF, Pix ou documentos) */
 var FRESCO=true,FALTA_C=null,ESPERA_PERFIL=null;
 function chaveCopia(){return'lb_copia_'+(user&&user.id)}
@@ -1188,7 +1204,7 @@ function svgI(id){return'<svg class="ic"><use href="#'+id+'"/></svg>'}
 function kmBloco(v){return v._km==null?'<div class="km nd"><b>—</b><span>km</span></div>':'<div class="km"><b>'+kmTxt(v._km)+'</b><span>km</span></div>'}
 var ST={Convidado:['Convite!','match'],Recusou:['Recusado','enc'],Interessado:['Aguardando aprovação','int'],Selecionado:['Aprovado(a)','sel'],'Não selecionado':['Não aprovado(a)','nao'],Reserva:['Lista de reserva','int']};
 function pill(v){var m=MIN[v.id];if(m&&m.status==='Selecionado'&&m.pago)return'<span class="pill sel">Pago</span>';if(m&&m.status==='Selecionado'&&m.valor!=null&&m.compareceu!==false)return'<span class="pill int">A receber</span>';if(m)return'<span class="pill '+ST[m.status][1]+'">'+ST[m.status][0]+'</span>';
-  if(v.status!=='Aberta')return'<span class="pill enc">Encerrada</span>';return v._match?'<span class="pill match">Combina</span>':''}
+  if(v.status!=='Aberta')return'<span class="pill enc">Encerrada</span>';if(v._semGen&&v._match)return'<span class="pill int">Informe o gênero</span>';return v._match?'<span class="pill match">Combina</span>':''}
 function cartao(v){var n=dias(v);
   return'<a class="job" href="#vaga/'+esc(v.id)+'" style="text-decoration:none;color:inherit">'+dataBloco(v)+'<div class="bd"><div class="t"><h3>'+esc(v.titulo)+'</h3>'+pill(v)+'</div>'+
     '<div class="ln"><svg class="ic"><use href="#i-cal"/></svg>'+n+(n===1?' diária':' diárias')+' · '+esc(dCurta(v.data_inicio))+'</div>'+
@@ -1205,7 +1221,7 @@ function falta(){if(!FRESCO&&FALTA_C===false)return false;return CAD&&(!DADOS||!
 function incompleto(){return !CAD||falta()}
 document.addEventListener('click',function(e){if(e.target.closest('[data-instala]'))window.LisbonApp.instalar()});
 document.addEventListener('click',async function(e){if(!e.target.closest('[data-push]')||!user)return;var r=await window.LisbonApp.ativarPush(sb,user.id,'conta');
-  toast(r==='ok'?'Notificações ativadas!':r==='negado'?'As notificações estão bloqueadas. Veja no Início como liberar.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':r==='falha'?'Este celular não deixou ativar as notificações. Abra o app pelo Google Chrome e tente de novo.':'Não consegui ativar agora.');window.LisbonApp.reportaPush(sb,user.id).then(estadoPush);});
+  toast(r==='ok'?'Notificações ativadas!':r==='negado'?'As notificações estão bloqueadas. Veja no Início como liberar.':r==='instalar'?'No iPhone, instale o app primeiro.':r==='sem'?'Este navegador não aceita notificações.':r==='falha'?'Este celular não deixou ativar as notificações. Atualize o Google Chrome na Play Store, abra o LISBON STAFF de novo e tente outra vez.':'Não consegui ativar agora.');window.LisbonApp.reportaPush(sb,user.id).then(estadoPush);});
 
 /* boas-vindas: instalar o app e ativar as notificações logo na entrada */
 var BV_ABERTA=false;
@@ -1227,7 +1243,7 @@ async function boasVindas(forca){if(!user||!CAD||BV_ABERTA||CAD.bloqueado)return
     if(a==='depois')return fecha();
     if(a==='inst'){var r=await A.instalar();inst=A.instalado()||r==='accepted';render();if(inst&&push)setTimeout(fecha,900);return}
     if(a==='push'){b.disabled=true;b.textContent='Ativando…';var r2=await A.ativarPush(sb,user.id,'conta');A.reportaPush(sb,user.id).then(function(){pushInicio()});push=r2==='ok';negado=r2==='negado';render();
-      if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='falha')toast('Este celular não deixou ativar as notificações. Abra o app pelo Google Chrome e tente de novo.');else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
+      if(push){toast('Notificações ativadas! 🔔');if(inst)setTimeout(fecha,900)}else if(r2==='falha')toast('Este celular não deixou ativar as notificações. Atualize o Google Chrome na Play Store, abra o LISBON STAFF de novo e tente outra vez.');else if(r2==='erro')toast('Não consegui ativar agora. Tente de novo.')}});
   A.ao(function(){inst=A.instalado();if(document.body.contains(w))render()});}
 var TERMOS_V='2.4',TERMOS_HTML=null;
 function lerTermos(){var w=document.createElement('div');w.className='sheet';
@@ -1238,7 +1254,7 @@ function lerTermos(){var w=document.createElement('div');w.className='sheet';
   fetch('/trabalhe-conosco/termos/',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html'),x=d.getElementById('termos-txt');if(!x)throw 0;TERMOS_HTML=x.innerHTML;poe(TERMOS_HTML)})
    .catch(function(){ct.innerHTML='<p>Não consegui abrir os termos agora. <a href="/trabalhe-conosco/termos/" target="_blank" rel="noopener">Abrir em outra página</a>.</p>'})}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ler-termos]');if(!a)return;e.preventDefault();lerTermos()});
-var TERMO_VERIF='Autorizo a LISBON a conferir meu CPF na Receita Federal, para confirmar minha identidade e liberar minha entrada nos locais de evento. Essa informação é sigilosa: só a LISBON vê e não é repassada. Posso retirar esta autorização falando com a LISBON.';
+var TERMO_VERIF='Autorizo a LISBON a conferir meu CPF na Receita Federal, para confirmar minha identidade e liberar minha entrada nos locais de evento. O resultado da consulta é sigiloso e só a LISBON vê. Quando eu for selecionado(a) para um evento, a LISBON pode enviar meu nome e documento ao organizador, só para liberar minha entrada (credenciamento). Posso retirar esta autorização falando com a LISBON.';
 function termoVerif(depois){var w=document.createElement('div');w.className='sheet';
   w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Autorização de verificação"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Autorização</b></div><div class="ct"><p style="margin:0;font-size:17px"><b>Verificação de documentos</b></p><p class="muted" style="margin:0">Alguns clientes só liberam a entrada no evento depois de conferir os documentos da equipe. Para continuar se candidatando, precisamos da sua autorização:</p><label class="ck"><input type="checkbox" id="tv-ok"><span>'+esc(TERMO_VERIF)+'</span></label><p class="err" id="tv-err" role="alert"></p><button class="btn" type="button" id="tv-b">Aceitar e continuar</button></div></div>';
   document.body.appendChild(w);function fecha(){w.remove()}
@@ -1267,10 +1283,10 @@ async function atualizaApp(forca){if(!user||!CAD||!carregado||EMCURSO)return;ace
   if(document.querySelector('.sheet'))return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;var y=window.scrollY;rota();window.scrollTo(0,y)}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')atualizaApp()});
 setInterval(function(){if(document.visibilityState==='visible')atualizaApp()},180000);
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.tipo!=='abrir')return;atualizaApp(true).then(function(){var h=String(d.url||'').split('#')[1]||'';if(h&&location.hash!=='#'+h)location.hash=h})});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.tipo==='novo'){leAvisos();if(user)atualizaApp(true);return}if(d.tipo!=='abrir')return;atualizaApp(true).then(function(){var h=String(d.url||'').split('#')[1]||'';if(h&&location.hash!=='#'+h)location.hash=h})});
 $('inst-nao').addEventListener('click',function(){try{localStorage.setItem('lisbon_inst_nao','1')}catch(x){}$('ini-inst').hidden=true});
 function telaInicio(){nav('inicio');sec('s-inicio');if(CAD&&CAD.bloqueado){['ini-push','ini-inst','ini-alerta','ini-cand','ini-perto','ini-topo'].forEach(function(x){$(x).hidden=true});$('ini-bloq').hidden=false;if(CAD.bloqueio_auto&&CAD.bloqueado_ate){var dd=new Date(CAD.bloqueado_ate).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});$('ini-bloq-m').textContent='Você teve 3 faltas em 30 dias e, pelos Termos de Uso, ficou sem poder se candidatar por 6 meses. A conta volta a funcionar sozinha em '+dd+'. Se alguma falta foi registrada errado, fale com a gente.'}return}$('ini-bloq').hidden=true;pushInicio();var nao=false;try{nao=!!localStorage.getItem('lisbon_inst_nao')}catch(x){}$('ini-inst').hidden=!CAD||nao||window.LisbonApp.instalado();$('pf-inst').hidden=window.LisbonApp.instalado();
-  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Você já pode ver as vagas. Para se candidatar, complete documentos, foto e Pix. Leva uns 2 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;$('ini-topo').hidden=!CAD;if(!CAD)return;
+  $('ini-alerta').hidden=!!CAD&&!falta();if(falta()){$('ini-alerta').querySelector('b').textContent='Falta pouco para se candidatar';$('ini-alerta').querySelector('.muted').textContent='Para ver as vagas e se candidatar, complete documentos, foto e Pix. Leva uns 3 minutos.';}$('ini-cand').hidden=$('ini-perto').hidden=!CAD;$('ini-topo').hidden=!CAD;if(!CAD)return;
   iniProx();iniGanhos();var m=minhas();$('ini-cand').hidden=!m.length;$('ini-cand-l').innerHTML='Meus trabalhos <small>('+m.length+')</small>';
   var todas=VG.filter(function(v){return aberta(v)&&!MIN[v.id]&&v._match&&!soPro(v)}).sort(function(x,y){return(y._match-x._match)||String(y.created_at||'').localeCompare(String(x.created_at||''))||((x._km==null?1e9:x._km)-(y._km==null?1e9:y._km))});
   var temKm=CAD.lat!=null,FL=[['todas','Todas']];if(temKm)FL.push(['15','Até 15 km']);FL.push(['fds','Fim de semana']);
@@ -1295,7 +1311,7 @@ function urgTag(v){return v.urgente?'<span class="urg">🔥 URGENTE'+(v.bonus_ur
 function destaque(v){var r=valorV(v);
   return'<a class="vdest" href="#vaga/'+esc(v.id)+'"><div class="vd-tag">'+('<span class="vd-tl">'+urgTag(v)+(nova(v)?'<span class="nv">NOVA</span>':'')+(v._match===false?'<span class="of">Outra função</span>':'')+(emPrio(v)?'<span class="pmao">⭐ Primeira mão</span>':'')+'</span>')+(v._km!=null?'<span class="kmb">'+kmTxt(v._km)+' km</span>':'')+'</div>'+
     '<h3>'+esc(v.titulo)+'</h3><div class="vd-ln"><span><svg class="ic"><use href="#i-cal"/></svg>'+esc(quando(v))+'</span><span><svg class="ic"><use href="#i-pin"/></svg>'+esc(v.local_nome||v.cidade||'')+'</span></div>'+(v.descricao?'<p class="vd-desc"><b>O que vamos fazer:</b> '+esc(v.descricao)+'</p>':'')+infoV(v)+
-    '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+(totalV(v)&&totalV(v).n>1?'<em class="vd-tt">Total '+esc(brlS(totalV(v).t))+' · '+totalV(v).n+' dias</em>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">Candidatar</span></div></a>'}
+    '<div class="vd-pe">'+(r?'<span class="vd-v">'+esc(r.v)+(r.dia?'<small>/diária</small>':'')+(totalV(v)&&totalV(v).n>1?'<em class="vd-tt">Total '+esc(brlS(totalV(v).t))+' · '+totalV(v).n+' dias</em>':'')+'</span>':'<span class="vd-t">'+esc(v.remuneracao||'Valor a combinar')+'</span>')+'<span class="btn vd-b">'+(v._semGen?'Informe o gênero':'Ver e candidatar-se')+'</span></div></a>'}
 function pagoEm(v){if(!v.data_pagamento)return'';var d=d0(v.data_pagamento);return['dom','seg','ter','qua','qui','sex','sáb'][d.getUTCDay()]+', '+dBr(v.data_pagamento).slice(0,5)}
 function infoV(v){var n=dias(v),it=[];
   if(v.funcoes&&v.funcoes.length)it.push(['Função',v.funcoes.join(', ')]);
@@ -1334,30 +1350,40 @@ function telaVaga(id){nav('');sec('s-vaga');var v=VG.find(function(x){return x.i
   h+='<div class="cta'+(!m&&aberta(v)&&!(CAD&&CAD.bloqueado)?' fixa':'')+'">';
   if(CAD&&CAD.bloqueado)h+='<div class="estado muted">Sua conta está bloqueada. Fale com a LISBON pelo WhatsApp.</div>';
   else if(!m&&aberta(v)&&soPro(v))h+='<div class="estado"><b>⭐ Vaga em primeira mão para Profissionais LISBON</b><br><span class="muted">Libera para todos às '+new Date(v.prioridade_ate).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})+'. Quer receber as vagas antes? Veja como ganhar o selo no seu Perfil.</span></div>';
+  else if(!m&&aberta(v)&&v._semGen&&v._match)h+='<div class="estado"><b>Esta vaga é para '+(v.alvo_genero==='Feminino'?'mulheres':'homens')+'.</b><br><span class="muted">Para se candidatar, informe seu gênero no perfil.</span></div><a class="btn" href="#perfil/pessoais">Informar meu gênero</a>';
   else if(!m&&aberta(v)&&v._gen===false)h+='<div class="estado"><b>Esta vaga é só para '+(v.alvo_genero==='Feminino'?'mulheres':'homens')+'.</b><br><span class="muted">Fique de olho: logo sai outra vaga para você.</span></div>';
   else if(!m&&aberta(v)&&!v._match)h+='<div class="estado"><b>Esta vaga é só para quem faz '+esc(juntaFun(v.funcoes))+'.</b><br><span class="muted">Se você também faz essa função, marque no seu perfil para poder se candidatar.</span></div><a class="btn out" href="#perfil/interesses">Marcar funções no perfil</a>';
   else if(incompleto())h+='<a class="btn" href="#perfil/completar">Complete seu perfil para se candidatar</a>';
   else if(!m)h+=aberta(v)?'<button class="btn" type="button" data-cand="'+esc(v.id)+'">Candidatar-se</button>':'<div class="estado muted">'+(v.status==='Aberta'?'Este trabalho já aconteceu.':'Esta vaga foi encerrada.')+'</div>';
-  else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada. Aguardando aprovação.</b><br><span class="muted">Você recebe um aviso quando a LISBON aprovar. Acompanhe em Meus jobs.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
+  else if((m.status==='Interessado'||m.status==='Reserva'||m.status==='Convidado')&&!aberta(v))h+='<div class="estado muted">Esta vaga foi encerrada. Desta vez você não foi chamado(a). Continue de olho nas próximas vagas.</div>';
+  else if(m.status==='Interessado')h+='<div class="estado"><b>Candidatura enviada. Aguardando aprovação.</b><br><span class="muted">Você recebe um aviso quando a LISBON aprovar. Acompanhe em Trabalhos.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Desistir desta vaga</button>';
   else if(m.status==='Convidado')h+='<div class="estado" style="border-color:var(--ac)"><b style="color:var(--ac)">A LISBON convidou você para este trabalho!</b><br><span class="muted">Se aceitar, você já entra na equipe.</span></div><button class="btn" type="button" data-resp="1">Aceitar convite</button><button class="link red" type="button" data-resp="0">Recusar</button>';
   else if(m.status==='Reserva')h+='<div class="estado"><b>Você está na lista de reserva.</b><br><span class="muted">A equipe está completa por enquanto. Se abrir uma vaga, a LISBON chama você primeiro e você recebe um aviso.</span></div><button class="link red" type="button" data-des="'+esc(v.id)+'">Sair da reserva</button>';
   else if(m.status==='Recusou')h+='<div class="estado muted">Você recusou este convite.</div>';
   else if(m.status==='Selecionado')h+=m.compareceu===false?'<div class="estado muted">Falta registrada neste trabalho.</div>':m.valor!=null?'<div class="estado"><b>Pagamento: '+brl(m.valor)+'</b><br><span class="'+(m.pago?'':'muted')+'" style="'+(m.pago?'color:var(--green)':'')+'">'+(m.pago?'Pago'+(m.pago_em?' em '+dBr(m.pago_em):''):'A receber'+(v.data_pagamento?' em '+dBr(v.data_pagamento):''))+'</span>'+(m.diarias?'<br><span class="muted sm">'+String(m.diarias).replace('.',',')+' diária(s) trabalhada(s)</span>':'')+'</div>'
-     :'<div class="estado" style="border-color:rgba(95,208,138,.5)"><b style="color:var(--green)">Você foi aprovado(a)! Está na equipe.</b><br><span class="muted">A LISBON vai chamar você no WhatsApp com o endereço e o horário.</span></div>';
+     :'<div class="estado" style="border-color:rgba(95,208,138,.5)"><b style="color:var(--green)">Você foi aprovado(a)! Está na equipe.</b><br><span class="muted">A LISBON vai chamar você no WhatsApp com o endereço e o horário.</span></div>'+(passou(v)?'':'<a class="link red" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone='+WA_LISBON+'&amp;text='+encodeURIComponent('Olá! Fui aprovado(a) na vaga "'+v.titulo+'" ('+dCurta(v.data_inicio)+'), mas não vou conseguir ir.'+(CAD&&CAD.nome?' Meu nome: '+CAD.nome:''))+'">Não vou conseguir ir</a>');
   else h+='<div class="estado muted">Desta vez você não foi aprovado(a). Continue de olho nas próximas vagas.</div>';
   $('vaga-box').innerHTML=h+'</div>';}
 $('voltar').addEventListener('click',function(){if(history.length>1)history.back();else ir('inicio')});
 function brl(n){return'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 $('vaga-box').addEventListener('click',async function(ev){var rs=ev.target.closest('[data-resp]');if(rs){var vid=location.hash.slice(6),ok=rs.dataset.resp==='1';if(!ok&&!confirm('Recusar este convite?'))return;rs.disabled=true;
-    var rr=await sb.rpc('responder_convite',{v:vid,aceita:ok});if(rr.error){rs.disabled=false;return toast('Não consegui responder. Tente de novo.')}MIN[vid].status=ok?'Selecionado':'Recusou';window.LisbonApp.avisar(sb,{tipo:'candidatura',vaga_id:vid});MIN[vid].updated_at=new Date().toISOString();toast(ok?'Convite aceito!':'Convite recusado');telaVaga(vid);return}
+    var rr=await sb.rpc('responder_convite',{v:vid,aceita:ok});if(rr.error){rs.disabled=false;var em=String(rr.error.message||'');try{await carregaVagas()}catch(x){}telaVaga(vid);return toast(/encerrad/i.test(em)?'Esta vaga já foi encerrada.':/bloque/i.test(em)?'Sua conta está bloqueada. Fale com a LISBON.':ehRede(rr.error)?'Sem internet agora. Tente de novo.':'Não consegui responder este convite. Fale com a LISBON pelo WhatsApp.')}MIN[vid].status=ok?'Selecionado':'Recusou';window.LisbonApp.avisar(sb,{tipo:'candidatura',vaga_id:vid});MIN[vid].updated_at=new Date().toISOString();toast(ok?'Convite aceito!':'Convite recusado');telaVaga(vid);return}
   var c=ev.target.closest('[data-cand]'),d=ev.target.closest('[data-des]');
   if(c){var vc=VG.find(function(x){return x.id===c.dataset.cand});if(vc)return confirmaCand(vc,function(){enviaCand(c)});return enviaCand(c)}
-  if(d){if(!confirm(MIN[d.dataset.des]&&MIN[d.dataset.des].status==='Reserva'?'Sair da lista de reserva?':'Desistir desta vaga?'))return;var r2=await sb.from('candidaturas').delete().eq('vaga_id',d.dataset.des).eq('candidato_id',user.id);
-    if(r2.error){toast('Não consegui agora. Tente de novo.');return}delete MIN[d.dataset.des];toast('Você desistiu da vaga');telaVaga(d.dataset.des);}});
+  if(d){if(!confirm(MIN[d.dataset.des]&&MIN[d.dataset.des].status==='Reserva'?'Sair da lista de reserva?':'Desistir desta vaga?'))return;var vd=d.dataset.des,eraRes=MIN[vd]&&MIN[vd].status==='Reserva';d.disabled=true;var r2=await sb.from('candidaturas').delete().eq('vaga_id',vd).eq('candidato_id',user.id).select('vaga_id');d.disabled=false;
+    if(r2.error){toast(ehRede(r2.error)?'Sem internet agora. Tente de novo.':'Não consegui agora. Tente de novo.');return}
+    if(!r2.data||!r2.data.length){try{await carregaVagas()}catch(x){}telaVaga(vd);var st=MIN[vd]&&MIN[vd].status;alert(st==='Selecionado'?'Você já foi aprovado(a) nesta vaga, então não dá para desistir pelo app. Se não puder ir, avise a LISBON pelo WhatsApp (11) 96194-1858 o quanto antes.':'Não consegui tirar sua candidatura. Fale com a LISBON pelo WhatsApp (11) 96194-1858.');return}
+    delete MIN[vd];toast(eraRes?'Você saiu da lista de reserva':'Você desistiu da vaga');telaVaga(vd);}});
+function ehRede(e){var m=String((e&&(e.message||e.details))||e||'');return !navigator.onLine||(!(e&&e.code)&&/fetch|network|load failed|timeout|conex/i.test(m))}
+async function motivoRecusa(vid){try{var a=await Promise.all([sb.from('candidatos').select('*').eq('id',user.id).maybeSingle(),sb.from('candidatos_dados').select('*').eq('id',user.id).maybeSingle()]);if(a[0].data)CAD=a[0].data;if(a[1].data)DADOS=a[1].data;derivaVagas()}catch(x){}
+  var v=VG.find(function(x){return x.id===vid});if(CAD&&CAD.bloqueado)return'Sua conta está bloqueada. Fale com a LISBON.';if(falta())return'Falta completar seu perfil (documentos, foto ou Pix). Complete e tente de novo.';
+  if(!v)return'Esta vaga não está mais disponível.';if(!aberta(v))return'Esta vaga acabou de ser encerrada. Veja as outras vagas no Início.';if(v._semGen)return'Esta vaga pede o gênero no perfil. Informe seu gênero e tente de novo.';if(v._gen===false)return'Esta vaga é só para '+(v.alvo_genero==='Feminino'?'mulheres':'homens')+'.';
+  if(!v._match)return'Esta vaga é para outra função. Se você faz essa função, marque no seu perfil.';if(soPro(v))return'Esta vaga ainda está em primeira mão para Profissionais LISBON. Tente depois do horário que aparece na vaga.';
+  return'A LISBON não liberou esta vaga para o seu perfil agora. Se achar que é engano, fale com a LISBON pelo WhatsApp (11) 96194-1858.'}
 
 async function enviaCand(c){c.disabled=true;c.textContent='Enviando…';var r=await sb.from('candidaturas').insert({vaga_id:c.dataset.cand,candidato_id:user.id});
     if(r.error){var vid=c.dataset.cand,cod=String(r.error.code||'');try{await carregaVagas()}catch(x){}var vv=VG.find(function(x){return x.id===vid});
-      if(cod==='23505'||MIN[vid]){toast('Você já está nesta vaga.')}else if(!vv||vv.status!=='Aberta'){toast('Esta vaga acabou de ser encerrada. Veja as outras vagas no Início.')}else if(CAD&&CAD.bloqueado){toast('Sua conta está bloqueada. Fale com a LISBON.')}else{toast('Não consegui enviar. Confira sua internet e tente de novo.')}
+      if(cod==='23505'||MIN[vid]){toast('Você já está nesta vaga.')}else if(!vv||vv.status!=='Aberta'){toast('Esta vaga acabou de ser encerrada. Veja as outras vagas no Início.')}else if(CAD&&CAD.bloqueado){toast('Sua conta está bloqueada. Fale com a LISBON.')}else if(ehRede(r.error)){toast('Não consegui enviar. Confira sua internet e tente de novo.')}else{alert(await motivoRecusa(vid))}
       if(vv)telaVaga(vid);else location.hash='inicio';return}
     MIN[c.dataset.cand]={vaga_id:c.dataset.cand,status:'Interessado',created_at:new Date().toISOString()};window.LisbonApp.avisar(sb,{tipo:'candidatura',vaga_id:c.dataset.cand});toast('Candidatura enviada!');telaVaga(c.dataset.cand);}
 function confirmaCand(v,ok){var w=document.createElement('div');w.className='sheet';var n=dias(v),LN=function(ic,t){return'<div class="ir">'+svgI(ic)+'<div><b>'+t+'</b></div></div>'};
@@ -1379,8 +1405,12 @@ function eventos(){var ev=[];VG.forEach(function(v){var m=MIN[v.id];
     else if(m&&m.status==='Não selecionado')ev.push({t:m.updated_at||m.created_at,ico:'•',tit:'Candidatura não aprovada',txt:'Desta vez você não foi aprovado(a) para '+v.titulo+'.',v:v.id});
     else if(!m&&aberta(v)&&v._match)ev.push({t:v.created_at,ico:'📣',tit:'Nova vaga para você',txt:v.titulo+' · '+dCurta(v.data_inicio)+(v._km!=null?' · '+kmTxt(v._km)+' km':''),v:v.id});});
   REC.forEach(function(r){ev.push({t:r.created_at,ico:'📢',tit:r.titulo,txt:r.texto,v:''})});
+  AVL.forEach(function(a){var mv=/#vaga\/([0-9a-f-]{36})/.exec(a.url||'');ev.push({t:a.t,ico:/^faltas-/.test(a.tag)?'⚠️':/^urg-/.test(a.tag)?'📣':'📢',tit:a.tit,txt:a.txt,v:mv&&VG.some(function(x){return x.id===mv[1]})?mv[1]:''})});
   return ev.filter(function(e){return e.t}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,30)}
-function visto(){try{return localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){return''}}
+/* avisos que chegaram só pela notificação (mudança no trabalho, faltas, urgente): o service worker guarda no celular */
+var AVL=[];function leAvisos(){try{var rq=indexedDB.open('lisbon-avisos',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('av',{keyPath:'id',autoIncrement:true})};
+  rq.onsuccess=function(){try{var db=rq.result,tx=db.transaction('av','readonly'),g=tx.objectStore('av').getAll();g.onsuccess=function(){var lim=new Date(Date.now()-30*864e5).toISOString();AVL=(g.result||[]).filter(function(a){return a.t>lim&&(!a.uid||!user||a.uid===user.id)&&/^(mud|faltas|urg)-/.test(a.tag||'')});pontoNotif();if(location.hash==='#notif')telaNotif()}}catch(e){}}}catch(e){}}
+function visto(){var v='';try{v=localStorage.getItem('lisbon_nt_'+user.id)||''}catch(e){}if(!v&&user&&user.created_at){v=user.created_at;try{localStorage.setItem('lisbon_nt_'+user.id,v)}catch(e){}}return v}
 function pontoNotif(){var s=visto();$('notif-dot').hidden=!CAD||!eventos().some(function(e){return e.t>s})}
 function grupoNt(t){var d=new Date(t),h=new Date();h.setHours(0,0,0,0);if(d>=h)return'Hoje';var w=new Date(h);w.setDate(w.getDate()-6);return d>=w?'Esta semana':'Antes'}
 /* deixa os links do texto clicáveis (texto já escapado) */
@@ -1480,25 +1510,32 @@ var PASSOS=[{n:'Seus dados',s:['basico','contato','endereco']},{n:'Trabalho e ex
 function mostraPasso(){var p=PASSOS[PASSO];$('ed-passo').hidden=false;$('ed-passo-n').textContent='Passo '+(PASSO+1)+' de '+PASSOS.length;$('ed-passo-nome').textContent=p.n;$('ed-passo-i').style.width=Math.round((PASSO+1)/PASSOS.length*100)+'%';
   $('ed-titulo').textContent=PASSO===0?(CAD?'Complete seu perfil':'Crie seu perfil'):p.n;$('ed-intro').hidden=PASSO!==0||!!CAD;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!el.dataset.sec.split(' ').some(function(x){return p.s.indexOf(x)>=0})});
-  document.querySelector('[data-so-edicao]').hidden=true;$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':'Próximo →';$('p-err').textContent='';ajuda();document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});window.scrollTo(0,0);progresso();
+  document.querySelector('[data-so-edicao]').hidden=true;$('ed-apagar').hidden=!!(CAD&&!preso());$('p-ant').hidden=PASSO===0;$('p-btn').textContent=PASSO===PASSOS.length-1?'Concluir cadastro':'Próximo →';$('p-err').textContent='';ajuda();document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});window.scrollTo(0,0);progresso();
   $('ed-aviso').hidden=!(PASSO>=2&&preso());}
 function ajuda(erro){var a=$('p-ajuda');if(!a)return;a.hidden=MODO!=='completar';if(a.hidden)return;
   a.href='https://api.whatsapp.com/send?phone=5511961941858&text='+encodeURIComponent('Olá! Estou fazendo meu cadastro no app da LISBON e travei no passo "'+PASSOS[PASSO].n+'"'+(erro?': '+erro:'.')+(user&&user.email?' Meu e-mail: '+user.email:''))}
 var PROG_ULT='';function progresso(erro){if(!user||MODO!=='completar'||CAD&&!falta())return;var k=PASSO+'|'+(erro||'');if(k===PROG_ULT)return;PROG_ULT=k;
   try{sb.from('cadastro_progresso').upsert({user_id:user.id,passo:PASSO,ultimo_erro:erro?String(erro).slice(0,300):null,atualizado:new Date().toISOString()}).then(function(){},function(){})}catch(x){}}
+function pixErro(t,k){var d=k.replace(/\D/g,'');
+  if(t==='CPF')return cpfOk(d)?'':'Confira a chave Pix: esse CPF tem algum número errado.';
+  if(t==='CNPJ')return d.length===14?'':'Confira a chave Pix: o CNPJ precisa ter 14 números.';
+  if(t==='Celular'){if(d.length===13&&d.indexOf('55')===0)d=d.slice(2);return /^[1-9][1-9]9\d{8}$/.test(d)?'':'Confira a chave Pix: o celular precisa ter DDD e o 9 na frente.'}
+  if(t==='E-mail')return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(k)?'':'Confira a chave Pix: o e-mail está incompleto.';
+  if(t==='Chave aleatória')return /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(k)?'':'Confira a chave Pix: a chave aleatória tem 32 letras e números (copie do app do seu banco).';
+  return''}
 function erroPasso(i){var nome=$('p-nome').value.trim(),w=$('p-whats').value.replace(/\D/g,'');if(w.length>=12&&w.indexOf('55')===0)w=w.slice(2);
   if(i===0){if(nome.length<3)return'Digite seu nome completo.';if(!$('p-maior').checked)return'Confirme que você tem 18 anos ou mais.';
-    if(w.length<10||w.length>11)return'Digite o WhatsApp com DDD, por exemplo (11) 90000-0000.';if(!END)return'Digite o CEP da sua casa (estado de São Paulo).';if(!$('p-num').value.trim())return'Coloque o número da casa.';}
+    if(!/^[1-9][1-9]9\d{8}$/.test(w))return'Digite o WhatsApp com DDD e o 9 na frente, por exemplo (11) 90000-0000.';if(!END)return'Digite o CEP da sua casa (estado de São Paulo).';if(!$('p-num').value.trim())return'Coloque o número da casa.';}
   if(i===1){if(!lidos('funcoes').length)return'Escolha pelo menos uma função.';if(!lidos('exp')[0])return'Conte sua experiência em feiras e eventos.';if(!$('p-dados').checked)return'Para continuar, autorize a LISBON a guardar seus dados (no fim da página).';if(!CAD&&!$('p-verif').checked)return'Para continuar, autorize a verificação de documentos (no fim da página).';if(!CAD&&!$('p-termos').checked)return'Para continuar, leia e aceite os Termos de Uso (no fim da página).';}
   if(i===2){var nasc=$('p-nasc').value,alt=$('p-alt').value.replace(',','.').trim(),cnpj=$('p-cnpj').value.replace(/\D/g,'');
     if(!nasc)return'Coloque sua data de nascimento.';if(idade(nasc)<18)return'O cadastro é só para maiores de 18 anos.';
     if(!cpfOk($('p-cpf').value.replace(/\D/g,'')))return'Confira o CPF: algum número está errado.';if(cnpj&&cnpj.length!==14)return'O CNPJ precisa ter 14 números.';
     if(alt&&!(+alt>=1.2&&+alt<=2.3))return'Escreva a altura assim: 1,70.';if($('p-etnia').value&&!$('p-aceap').checked)return'Para guardar a cor/etnia, marque a autorização logo abaixo dela.';}
   if(i===3){if(!fotoBlob&&!fotoPath)return'Envie uma foto do seu rosto. Ela é obrigatória para se candidatar.';}
-  if(i===4){if(!$('p-pix').value.trim())return'Coloque sua chave Pix para receber os pagamentos.';if(!$('p-pixt').value)return'Escolha o tipo da chave Pix.';}
+  if(i===4){if(!$('p-pix').value.trim())return'Coloque sua chave Pix para receber os pagamentos.';if(!$('p-pixt').value)return'Escolha o tipo da chave Pix.';var pe=pixErro($('p-pixt').value,$('p-pix').value.trim());if(pe)return pe;}
   return'';}
 
-var MAPA_ERRO=[[/nome completo/i,'p-nome'],[/18 anos ou mais/i,'p-maior'],[/WhatsApp/i,'p-whats'],[/CEP/i,'p-cep'],[/número da casa/i,'p-num'],[/função/i,'@funcoes'],[/experiência/i,'@exp'],[/verificação de documentos/i,'p-verif'],[/Termos de Uso/i,'p-termos'],[/autorize/i,'p-dados'],
+var MAPA_ERRO=[[/^Confira a chave Pix/,'p-pix'],[/nome completo/i,'p-nome'],[/18 anos ou mais/i,'p-maior'],[/WhatsApp/i,'p-whats'],[/CEP/i,'p-cep'],[/número da casa/i,'p-num'],[/função/i,'@funcoes'],[/experiência/i,'@exp'],[/verificação de documentos/i,'p-verif'],[/Termos de Uso/i,'p-termos'],[/autorize/i,'p-dados'],
   [/nascimento|maiores de 18/i,'p-nasc'],[/CPF/i,'p-cpf'],[/CNPJ/i,'p-cnpj'],[/altura/i,'p-alt'],[/etnia/i,'p-aceap'],[/foto/i,'p-arq'],[/tipo da chave/i,'p-pixt'],[/chave Pix/i,'p-pix']];
 function marcaErro(msg){document.querySelectorAll('.campo-erro').forEach(function(x){x.classList.remove('campo-erro')});document.querySelectorAll('.msg-campo').forEach(function(x){x.remove()});
   var alvo=null;for(var i=0;i<MAPA_ERRO.length;i++)if(MAPA_ERRO[i][0].test(msg)){var id=MAPA_ERRO[i][1];alvo=id[0]==='@'?document.querySelector('#f-perfil input[name="'+id.slice(1)+'"]'):$(id);break}
@@ -1526,16 +1563,16 @@ async function grava(novo){
     idiomas_nivel:niv,habilidades:hab,aceite_dados:true,aceite_verificacao_em:$('p-verif').checked?(CAD&&CAD.aceite_verificacao_em||new Date().toISOString()):null,aceite_whatsapp:$('p-whatsok').checked,aceite_email:$('p-emailok').checked};
   if($('p-termos').checked)row.termos_versao=TERMOS_V;
   if(novo){try{var rf=localStorage.getItem('lisbon_ref');if(rf&&rf!==user.id)row.indicado_por=rf}catch(x){}}
-  if(cpfOk(cpf)&&!(DADOS&&DADOS.cpf===cpf)){var cu=await sb.rpc('cpf_em_uso',{c:cpf});if(cu&&cu.data===true)throw{cpfDup:true}}
-  var r=await sb.from('candidatos').upsert(row);if(r.error)throw r.error;
+  var r=CAD?await sb.from('candidatos').upsert(row):await sb.from('candidatos').insert(row);if(r.error){if(!CAD&&r.error.code==='23505')throw{jaExiste:true};throw r.error}
+  if(!CAD)CAD=Object.assign({},row);
   var priv={id:user.id,data_nascimento:nasc&&idade(nasc)>=18?nasc:null,cpf:cpfOk(cpf)?cpf:null,rg:$('p-rg').value.trim()||null,cnpj:cnpj.length===14?cnpj:null,numero:$('p-num').value.trim()||null,complemento:$('p-comp').value.trim()||null,
     pix_tipo:$('p-pixt').value||null,pix_chave:$('p-pix').value.trim()||null,banco:$('p-banco').value.trim()||null,tipo_conta:$('p-tconta').value||null,agencia:$('p-ag').value.trim()||null,conta:$('p-conta').value.trim()||null,
     etnia:etnia&&$('p-aceap').checked?etnia:null,cor_olhos:null,cor_cabelo:null,aceite_aparencia:!!etnia&&$('p-aceap').checked};
-  var r2=await sb.from('candidatos_dados').upsert(priv);if(r2.error){if(r2.error.code==='23505')throw{cpfDup:true};throw r2.error}DADOS=priv;CAD=Object.assign({},CAD||{},row);if(novo)delete CAD.indicado_por;}
+  var r2=DADOS?await sb.from('candidatos_dados').upsert(priv):await sb.from('candidatos_dados').insert(priv);if(r2.error){if(r2.error.code==='23505'&&!DADOS&&/pkey/.test(String(r2.error.message||'')))throw{jaExiste:true};if(r2.error.code==='23505')throw{cpfDup:true};throw r2.error}DADOS=priv;CAD=Object.assign({},CAD||{},row);if(novo)delete CAD.indicado_por;}
 async function gravaUI(novo){var b=$('p-btn'),txt=b.textContent,err=$('p-err');b.disabled=true;b.textContent='Salvando…';
   var rede=function(e){var m=String((e&&(e.message||e.error||e.details))||e||'');return /fetch|network|load failed|internet|timeout|conex/i.test(m)};
   try{var eF;for(var tent=0;tent<3;tent++){try{await grava(novo);return true}catch(e0){if(!rede(e0)||tent===2){eF=e0;break}b.textContent='Internet lenta, tentando de novo…';await new Promise(function(r){setTimeout(r,2500)})}}
-  throw eF}catch(e){if(e&&e.cpfDup){var m='Este CPF já está cadastrado em outra conta da LISBON. Entre com a conta que você já tem ou fale com a LISBON pelo WhatsApp (11) 96194-1858.';err.textContent=m;progresso('CPF repetido');marcaErro('Confira o CPF');return false}err.textContent=rede(e)?'A internet caiu e não deu para salvar. Seus dados continuam aqui: quando a internet voltar, toque de novo em "'+txt.replace('→','').trim()+'". Se puder, use o Wi-Fi.':'Não consegui salvar. Confira a internet e tente de novo.';progresso('Erro ao salvar: '+((e&&(e.message||e.error))||'desconhecido'));ajuda('não consegui salvar');return false}
+  throw eF}catch(e){if(e&&/CPF bloqueado/i.test(String(e.message||''))){err.textContent=String(e.message).replace(/^.*?(CPF bloqueado[^.]*).*$/,'$1')+'. Esse CPF não pode se cadastrar de novo agora. Se achar que é engano, fale com a LISBON pelo WhatsApp (11) 96194-1858.';marcaErro('Confira o CPF');return false}if(e&&e.jaExiste){err.textContent='Encontramos um cadastro seu já salvo. Vou abrir de novo para carregar seus dados.';setTimeout(function(){location.reload()},2500);return false}if(e&&e.cpfDup){var m='Este CPF já está cadastrado em outra conta da LISBON. Entre com a conta que você já tem ou fale com a LISBON pelo WhatsApp (11) 96194-1858.';err.textContent=m;progresso('CPF repetido');marcaErro('Confira o CPF');return false}err.textContent=rede(e)?'A internet caiu e não deu para salvar. Seus dados continuam aqui: quando a internet voltar, toque de novo em "'+txt.replace('→','').trim()+'". Se puder, use o Wi-Fi.':(e&&e.code==='23514')?'Algum dado está fora do formato (por exemplo data de nascimento ou WhatsApp). Confira os campos e tente de novo.':(e&&(e.code==='42501'||e.code==='PGRST301'))?'Sua sessão terminou. Saia da conta, entre de novo e toque em salvar.':'Não consegui salvar. Toque de novo; se continuar, fale com a LISBON pelo WhatsApp (11) 96194-1858.';progresso('Erro ao salvar: '+((e&&(e.message||e.error))||'desconhecido'));ajuda('não consegui salvar');return false}
   finally{b.disabled=false;b.textContent=txt}}
 $('p-ant').addEventListener('click',function(){if(PASSO>0){PASSO--;mostraPasso()}});
 var EMCURSO=false;
@@ -1549,7 +1586,7 @@ function telaEditar(s){if(!TIT[s])s='completar';if(!CAD&&s!=='senha'&&s!=='email
   preenche();var pea=$('p-email-ac');if(pea)pea.textContent=user&&user.email||'';if(s==='completar'){EMCURSO=true;if(!CAD&&RASC)aplica(RASC);var ini=PASSOS.findIndex(function(_,i){return erroPasso(i)});PASSO=ini<0?0:ini;return mostraPasso()}
   $('ed-titulo').textContent=TIT[s];$('ed-intro').hidden=true;
   document.querySelectorAll('#f-perfil [data-sec]').forEach(function(el){el.hidden=!(s==='completar'||el.dataset.sec.split(' ').indexOf(s)>=0)});
-  document.querySelector('[data-so-edicao]').hidden=s!=='privacidade';
+  document.querySelector('[data-so-edicao]').hidden=s!=='privacidade';$('ed-apagar').hidden=true;
   $('p-btn').textContent=s==='completar'?'Salvar e ver as vagas':'Salvar';}
 
 function mostraEnd(t,erro){var b=$('p-end');
@@ -1588,11 +1625,13 @@ $('f-perfil').addEventListener('submit',async function(ev){ev.preventDefault();v
     EMCURSO=false;await carregaVagas();topo();document.body.classList.toggle('travado',preso());toast('Cadastro completo! Agora você já pode ver as vagas e se candidatar.');setTimeout(function(){boasVindas(true)},1200);return ir('inicio')}
   var lim=falta()?2:PASSOS.length;for(var k2=0;k2<lim;k2++){var e2=erroPasso(k2);if(e2)return err.textContent=e2+' (em "'+PASSOS[k2].n+'")'}
   if(!await gravaUI(false))return;await carregaVagas();topo();toast('Salvo');ir('perfil');});
-$('p-apagar').addEventListener('click',async function(){
-  if(!confirm('Apagar seu cadastro e sua conta na LISBON? Isso não pode ser desfeito.'))return;
-  try{var tudo=[fotoPath,fotoPath?user.id+'/foto_mini.jpg':null].concat(Object.values(galJson()).reduce(function(a,b){return a.concat(b)},[])).filter(Boolean);if(tudo.length)await sb.storage.from('candidatos').remove(tudo);
-    var r=await sb.rpc('excluir_minha_conta');if(r.error)throw r.error;apagaCopias();await sb.auth.signOut();user=null;CAD=null;carregado=false;history.replaceState(null,'',location.pathname);msg('Seu cadastro e sua conta foram apagados.');}
-  catch(e){$('p-err').textContent='Não consegui apagar agora. Tente de novo ou fale com a LISBON.'}});
+document.querySelectorAll('[data-apagar-conta]').forEach(function(bt){bt.addEventListener('click',async function(){
+  if(!confirm('Apagar seu cadastro e sua conta na LISBON? Isso não pode ser desfeito. Os registros de pagamentos já feitos ficam guardados como manda a lei.'))return;
+  bt.disabled=true;try{var tudo=[fotoPath,fotoPath?user.id+'/foto_mini.jpg':null].concat(Object.values(galJson()).reduce(function(a,b){return a.concat(b)},[]));
+    try{var ls=await sb.storage.from('candidatos').list(user.id,{limit:1000});if(ls.data)ls.data.forEach(function(f){tudo.push(user.id+'/'+f.name)})}catch(x){}
+    tudo=tudo.filter(function(x,i,a){return x&&a.indexOf(x)===i});if(tudo.length)await sb.storage.from('candidatos').remove(tudo);
+    var r=await sb.rpc('excluir_minha_conta');if(r.error)throw r.error;SAINDO=true;try{await window.LisbonApp.desligarPush(sb)}catch(x){}apagaCopias();await sb.auth.signOut({scope:'local'});SAINDO=false;user=null;CAD=null;carregado=false;history.replaceState(null,'',location.pathname);msg('Seu cadastro e sua conta foram apagados.');}
+  catch(e){bt.disabled=false;$('p-err').textContent='Não consegui apagar agora. Tente de novo ou peça em lisbonservice.com.br/excluir-conta.'}})});
 $('f-email').addEventListener('submit',async function(ev){ev.preventDefault();var n1=$('em-novo').value.trim().toLowerCase(),n2=$('em-novo2').value.trim().toLowerCase(),sn=$('em-senha').value,err=$('em-err'),bt=ev.target.querySelector('button[type=submit]');err.textContent='';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n1))return err.textContent='Digite um e-mail válido.';
   if(n1!==n2)return err.textContent='Os dois e-mails não são iguais.';
@@ -1632,18 +1671,36 @@ function rota(){if(recuperando){view('v-nova');return}
   if(h==='perfil')return CAD?telaPerfil():telaEditar('completar');
   telaInicio();}
 window.addEventListener('hashchange',function(){if(/access_token|type=recovery/.test(location.hash))return;rota()});
-sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recuperando=true;view('v-nova')}});
+var SAINDO=false;
+sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recuperando=true;view('v-nova')}
+  if(ev==='SIGNED_OUT'&&!SAINDO&&user){setTimeout(function(){apagaCopias();user=null;CAD=null;carregado=false;$('menu').hidden=true;history.replaceState(null,'',location.pathname+'#entrar');rota();toast('Sua sessão terminou. Entre de novo.')},0)}});
 /* link do e-mail que já foi usado ou venceu: avisa na tela de entrar em vez de ficar sem explicação */
 function linkRuim(){var q=location.hash||'';if(!/error_code=|error=access_denied/.test(q))return;
   var exp=/otp_expired|expired|invalid/i.test(decodeURIComponent(q));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   setTimeout(function(){view('v-entrar');var el=$('e-err');if(el)el.textContent=exp?'Esse link de senha já foi usado ou venceu. Toque em "Esqueceu a sua senha?" para receber um novo. Use só o link do e-mail mais recente e toque nele uma vez só.':'Não consegui abrir esse link. Peça um novo em "Esqueceu a sua senha?".'},50)}
 (async function(){
   try{if(expirou){apagaCopias();await sb.auth.signOut({scope:'local'});lembra(true)}
+    /* abre na hora com a cópia do celular, sem esperar o login ser renovado na internet */
+    var pre=null,pE=null;
+    if(!expirou&&!/access_token|type=recovery|error_code/.test(location.hash)){try{var ref=new URL(C.url).hostname.split('.')[0],raw=JSON.parse(localStorage.getItem('sb-'+ref+'-auth-token')||'null');
+      if(raw&&raw.user&&raw.user.id){user=raw.user;if(leCopia())pre=raw.user;else user=null}}catch(x){user=null}}
+    if(pre)pE=entrou({user:pre}).catch(function(){});
     var g=await sb.auth.getSession();
+    if(pre){if(!g.data.session||g.data.session.user.id!==pre.id){user=null;CAD=null;carregado=false;apagaCopias();if(g.data.session&&!recuperando)await entrou(g.data.session);else rota()}else{user=g.data.session.user;await pE}return}
     if(recuperando&&g.data.session){view('v-nova');return}if(g.data.session)await entrou(g.data.session);else{rota();linkRuim()}}
   catch(e){rota()}})();
 })();
 
+;/* botão Voltar do Android (e Esc): fecha a janela que subiu de baixo em vez de trocar a tela */
+(function(){var ignora=0,abertas=0;
+  function topo(){var L=document.querySelectorAll('body > .sheet');return L.length?L[L.length-1]:null}
+  function fechaTopo(){var t=topo();if(!t)return false;var b=t.querySelector('[data-fecha],[data-bv="depois"]');if(b)b.click();else{t.remove();if(!document.querySelector('.sheet'))document.body.style.overflow=''}return true}
+  new MutationObserver(function(ms){var n=document.querySelectorAll('body > .sheet').length;
+    if(n>abertas){for(var i=abertas;i<n;i++){try{history.pushState({lbSheet:1},'',location.href)}catch(e){}}}
+    else if(n<abertas&&history.state&&history.state.lbSheet){ignora=1;try{history.go(-(abertas-n))}catch(e){}}
+    abertas=n}).observe(document.body,{childList:true});
+  window.addEventListener('popstate',function(e){if(ignora>0){ignora--;e.stopImmediatePropagation();return}if(topo()){abertas=Math.max(0,abertas-1);fechaTopo();e.stopImmediatePropagation()}},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechaTopo()});})();
 ;(function(){function m(s){if(s&&s.matches&&s.matches('[data-idioma],[data-hab]'))s.classList.toggle('sim',s.value!=='Não')}document.addEventListener('change',function(e){m(e.target)});document.addEventListener('lisbon-preenche',function(){document.querySelectorAll('[data-idioma],[data-hab]').forEach(m)});setInterval(function(){document.querySelectorAll('[data-idioma],[data-hab]').forEach(m)},1500)})();
 </script>
 </body>
