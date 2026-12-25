@@ -19,5 +19,29 @@ const {TwaManifest, TwaGenerator, ConsoleLog} = require('@bubblewrap/core');
   fs.mkdirSync(dir, {recursive: true});
   await twa.saveToFile(path.join(dir, 'twa-manifest.json'));
   await new TwaGenerator().createTwaProject(dir, twa, log);
+
+  // Abre no Chrome quando ele está instalado: o Samsung Internet não repassa ao app
+  // a permissão de notificação do site, e o app ficava pedindo para ativar.
+  const la = path.join(dir, 'app/src/main/java', ...twa.packageId.split('.'), 'LauncherActivity.java');
+  let src = fs.readFileSync(la, 'utf8');
+  const metodo = `
+    @Override
+    protected com.google.androidbrowserhelper.trusted.TwaLauncher createTwaLauncher() {
+        String chrome = "com.android.chrome";
+        try {
+            android.content.pm.ApplicationInfo ai = getPackageManager().getApplicationInfo(chrome, 0);
+            if (ai.enabled) {
+                return new com.google.androidbrowserhelper.trusted.TwaLauncher(this, chrome, getTaskId());
+            }
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            // Sem Chrome: usa o navegador padrão.
+        }
+        return super.createTwaLauncher();
+    }
+`;
+  const fim = src.lastIndexOf('}');
+  src = src.slice(0, fim) + metodo + '}\n';
+  fs.writeFileSync(la, src);
+  console.log('CHROME_OK');
   console.log('PROJETO_OK');
 })().catch(e => { console.error(e); process.exit(1); });

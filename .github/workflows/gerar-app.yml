@@ -25,6 +25,7 @@ jobs:
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
+          grep -n 'createTwaLauncher' -A4 app/src/main/java/br/com/lisbonservice/trabalhos/LauncherActivity.java
           ./gradlew --no-daemon bundleRelease
           grep -E 'targetSdk|applicationId|versionCode' app/build.gradle
       - name: Guardar na branch
