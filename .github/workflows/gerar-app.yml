@@ -19,7 +19,12 @@ jobs:
         run: |
           npm init -y >/dev/null
           npm i @bubblewrap/core@1
-          VERSAO=$(cut -d' ' -f1 versao.txt) CODIGO=$(cut -d' ' -f2 versao.txt) node gen.js
+          for i in 1 2 3 4 5; do
+            rm -rf projeto
+            if VERSAO=$(cut -d' ' -f1 versao.txt) CODIGO=$(cut -d' ' -f2 versao.txt) node gen.js; then break; fi
+            if [ $i = 5 ]; then exit 1; fi
+            echo "Site não respondeu, tentando de novo"; sleep 30
+          done
       - name: Montar .aab sem assinatura
         working-directory: projeto
         run: |
