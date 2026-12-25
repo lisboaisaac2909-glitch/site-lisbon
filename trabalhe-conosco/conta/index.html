@@ -835,7 +835,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261225143733"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261225154134"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1633,10 +1633,14 @@ function rota(){if(recuperando){view('v-nova');return}
   telaInicio();}
 window.addEventListener('hashchange',function(){if(/access_token|type=recovery/.test(location.hash))return;rota()});
 sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){recuperando=true;view('v-nova')}});
+/* link do e-mail que já foi usado ou venceu: avisa na tela de entrar em vez de ficar sem explicação */
+function linkRuim(){var q=location.hash||'';if(!/error_code=|error=access_denied/.test(q))return;
+  var exp=/otp_expired|expired|invalid/i.test(decodeURIComponent(q));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  setTimeout(function(){view('v-entrar');var el=$('e-err');if(el)el.textContent=exp?'Esse link de senha já foi usado ou venceu. Toque em "Esqueceu a sua senha?" para receber um novo. Use só o link do e-mail mais recente e toque nele uma vez só.':'Não consegui abrir esse link. Peça um novo em "Esqueceu a sua senha?".'},50)}
 (async function(){
   try{if(expirou){apagaCopias();await sb.auth.signOut({scope:'local'});lembra(true)}
     var g=await sb.auth.getSession();
-    if(g.data.session&&!recuperando)await entrou(g.data.session);else rota();}
+    if(recuperando&&g.data.session){view('v-nova');return}if(g.data.session)await entrou(g.data.session);else{rota();linkRuim()}}
   catch(e){rota()}})();
 })();
 
