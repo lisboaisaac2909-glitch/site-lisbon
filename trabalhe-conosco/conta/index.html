@@ -835,7 +835,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261224061847"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261225101750"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -903,15 +903,18 @@ async function instalar(){if(standalone)return'ja';if(evt){evt.prompt();var r=aw
 var VAPID='BCBzrBY_JwzAAp5QDn5nKkCH3okBokDDUTB8uslyuLqlNGvXTcKCyhP2CvHbCOvjoslr0Fxk2OH29oa1MrkMizM';
 function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);var r=atob(s),a=new Uint8Array(r.length);for(var k=0;k<r.length;k++)a[k]=r.charCodeAt(k);return a}
 function suportaPush(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
-async function pushAtivo(){if(!suportaPush()||Notification.permission!=='granted')return false;try{var r=await navigator.serviceWorker.ready;return!!(await r.pushManager.getSubscription())}catch(e){return false}}
-async function ativarPush(sb,uid,app){
+async function pushAtivo(){var on=false;if(suportaPush()&&Notification.permission==='granted'){try{var r=await navigator.serviceWorker.ready;on=!!(await r.pushManager.getSubscription())}catch(e){}}
+  if(!on){var ok=null;try{ok=localStorage.getItem('lisbon_push_ok')}catch(e){}if(ok&&window.LisbonErro)window.LisbonErro('push','Notificações sumiram depois de ativadas',diagCtx())}return on}
+function diagCtx(){return{perm:('Notification' in window)?Notification.permission:'sem',twa:(document.referrer||'').indexOf('android-app://')===0,standalone:!!standalone,ua:/Android [0-9.]+/.exec(navigator.userAgent)?/Android [0-9.]+/.exec(navigator.userAgent)[0]:''}}
+async function ativarPush(sb,uid,app){var res=await ativarPush0(sb,uid,app);if(res!=='ok'&&res!=='instalar'&&window.LisbonErro)window.LisbonErro('push','Ativar notificações: '+res,diagCtx());return res}
+async function ativarPush0(sb,uid,app){
   if(ios&&!standalone){dica();return'instalar'}
   if(!suportaPush())return'sem';
   var p=await Notification.requestPermission();if(p!=='granted')return'negado';
   var r=await navigator.serviceWorker.ready;var s=await r.pushManager.getSubscription();
   if(!s){try{s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)})}catch(e){return'falha'}}
   var j=s.toJSON();var x=await sb.rpc('salva_push',{ep:j.endpoint,chave:j.keys.p256dh,aut:j.keys.auth,ap:app});if(x.error)x=await sb.from('push_inscricoes').upsert({endpoint:j.endpoint,user_id:uid,p256dh:j.keys.p256dh,auth:j.keys.auth,app:app});
-  return x.error?'erro':'ok';}
+  if(!x.error){try{localStorage.setItem('lisbon_push_ok','1')}catch(e){}}return x.error?'erro':'ok';}
 async function diagPush(){var ua=navigator.userAgent,pl=ios?'iphone':/android/i.test(ua)?'android':'outro',r={plataforma:pl,instalado:!!standalone};
   if(await pushAtivo())r.estado='ativo';else if(ios&&!standalone)r.estado='ios_instalar';else if(!suportaPush())r.estado='sem_suporte';else if(Notification.permission==='denied')r.estado='negado';else r.estado='pendente';return r}
 async function reportaPush(sb,uid){try{if(suportaPush()&&Notification.permission==='granted'){try{var rg=await navigator.serviceWorker.ready,sx=await rg.pushManager.getSubscription();if(sx){var jx=sx.toJSON();await sb.rpc('salva_push',{ep:jx.endpoint,chave:jx.keys.p256dh,aut:jx.keys.auth,ap:/\/painel\//.test(location.pathname)?'painel':'conta'})}}catch(e){}}var d=await diagPush();var k=JSON.stringify(d);var ant='';try{ant=localStorage.getItem('lisbon_pe_'+uid)||''}catch(e){}
