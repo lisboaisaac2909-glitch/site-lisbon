@@ -848,7 +848,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261225225052"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261226151408"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1517,7 +1517,7 @@ var MEI=null,NOTAS={},MEI_DATA='2027-02-01';
 function meiTxt(){var el=$('p-mei');if(!el)return;var c=$('p-cnpj').value.replace(/\D/g,''),d=(DADOS&&DADOS.cnpj)||'';el.className='mei-st';
   if(!c){el.textContent='';return}
   if(MEI&&MEI.cnpj===c){if(MEI.ok){el.className='mei-st ok';el.textContent='✅ MEI ativo conferido'+(MEI.razao_social?' · '+MEI.razao_social:'')+(MEI.nome_confere===false?' (o nome do MEI não bate com o seu cadastro; a LISBON vai conferir)':'')}
-    else{el.className='mei-st ruim';el.textContent=MEI.situacao==='NÃO ENCONTRADO'?'❌ Esse CNPJ não foi encontrado na Receita.':MEI.mei===false&&/ATIVA/i.test(MEI.situacao||'')?'❌ Esse CNPJ está ativo, mas não é MEI.':'❌ Esse CNPJ não está ativo na Receita ('+(MEI.situacao||'situação desconhecida')+').'}return}
+    else{el.className='mei-st ruim';el.textContent=MEI.situacao==='NÃO ENCONTRADO'?'❌ Esse CNPJ não foi encontrado na Receita.':MEI.mei===false&&/ATIVA/i.test(MEI.situacao||'')?'❌ Esse CNPJ está ativo, mas não é MEI.':MEI.mei==null&&/ATIVA/i.test(MEI.situacao||'')?'⚠️ O CNPJ está ativo, mas a Receita não informou se é MEI. A LISBON vai conferir.':'❌ Esse CNPJ não está ativo na Receita ('+(MEI.situacao||'situação desconhecida')+').'}return}
   el.textContent=c===d?'Ainda não conferido. Toque em Conferir.':'Toque em Conferir para checar o CNPJ na Receita.'}
 async function conferirMei(){var b=$('p-meibt'),el=$('p-mei'),c=$('p-cnpj').value.replace(/\D/g,'');
   if(c.length!==14){el.className='mei-st ruim';el.textContent='Digite os 14 números do CNPJ.';return}
