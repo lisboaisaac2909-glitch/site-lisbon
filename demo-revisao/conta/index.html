@@ -566,6 +566,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   main.app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 .cmod .cont .cn b{font-family:var(--ft);font-size:34px}.cmod .cont .cn span{font-family:var(--ft);font-size:20px}
+
+/* correção: texto comprido (como um link) não pode empurrar a tela para fora da largura do celular */
+.sheet .ct{overflow-wrap:anywhere}
+.sheet .ct>*{min-width:0}
+.it-h span::before{content:" "}
 </style>
 </head>
 <body>
