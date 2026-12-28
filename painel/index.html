@@ -989,6 +989,10 @@ body.diretor .so-adm{display:none}
   html:not(.embed) .nav .dot{top:7px;border-color:var(--card)}
   html:not(.embed) main.app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
+
+/* correção: texto comprido (como um link) não pode empurrar a tela para fora da largura do celular */
+.sheet .ct{overflow-wrap:anywhere}
+.sheet .ct>*{min-width:0}
 </style>
 </head>
 <body class="adm">
