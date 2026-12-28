@@ -955,6 +955,40 @@ body.diretor .so-adm{display:none}
 .pill.urg{background:rgba(255,107,91,.16);color:#ff8a7a}
 .va-co .urg-i{flex:none!important;font-size:22px;width:24px}.va-urg small,.va-sug small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-urg b,.va-sug b{font-weight:700}.va-wa small{display:block;font-size:13px;color:var(--soft);margin-top:3px;line-height:1.35}.va-wa b{font-weight:700}.wa-res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.5}
 .wa-sel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.wa-sel .link{font-size:14px}.wa-l{display:grid;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px}.wa-p{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.wa-p:last-child{border-bottom:0}.wa-p input{width:22px;height:22px;flex:none;accent-color:var(--ac)}.wa-p b{display:block;font-weight:600}.wa-p small{color:var(--soft);font-size:13px}
+
+/* ---------- visual modelo 2 escuro (só aparência; funções e textos iguais) ---------- */
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.ola{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;min-height:46px;gap:8px}
+.ola .nm{font-size:15px;font-weight:600}
+.av{background:var(--ac);color:#0b0b0b;border:0;font-weight:800}
+.ola .av{width:36px;height:36px}
+.btn{font-weight:700}
+.card h1{font-family:var(--ft);text-transform:none;font-size:26px;letter-spacing:0}
+.h1{font-family:var(--ft);text-transform:none;font-size:28px;font-weight:800;line-height:1.15}
+.kpi{border-radius:20px}
+.kpi b{font-family:var(--ft);font-size:30px}
+.nt-n b,.tot b,.cont .cn b{font-family:var(--ft);font-size:30px}
+.cont .cn span{font-family:var(--ft);font-size:20px}
+.mapa .zn{font-family:var(--ft)}
+.job{border-radius:20px}
+.job .km,.job .dt{font-family:var(--ft)}
+.circ{background:transparent;border:3px solid var(--ac);color:var(--ac);font-family:var(--ft);font-size:22px}
+.pf .tr b{font-family:var(--ft)}
+.ttl{font-family:var(--ft);text-transform:none;font-size:19px;color:var(--ink);margin:26px 0 10px;letter-spacing:0}
+.lista{background:var(--card);border-radius:20px;padding:2px 14px}
+.lista button{font-size:16px;font-weight:600;padding:12px 0}
+.lista button:last-child{border-bottom:0}
+.lista button svg{width:38px;height:38px;padding:7px;border-radius:11px;background:var(--bg)}
+.lista button:hover{background:none}
+@media(max-width:979px){
+  html:not(.embed) .nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);border-radius:22px;padding-bottom:0;overflow:hidden}
+  html:not(.embed) .nav a{padding:9px 2px 10px;gap:3px}
+  html:not(.embed) .nav a svg{width:48px;height:30px;padding:3px 12px;border-radius:999px}
+  html:not(.embed) .nav a[aria-current="page"],html:not(.embed) .nav a[aria-current="page"]:hover{background:transparent;color:var(--ink)}
+  html:not(.embed) .nav a[aria-current="page"] svg{background:var(--ac);fill:#0b0b0b}
+  html:not(.embed) .nav .dot{top:7px;border-color:var(--card)}
+  html:not(.embed) main.app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body class="adm">
