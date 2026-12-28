@@ -993,6 +993,10 @@ body.diretor .so-adm{display:none}
 /* correção: texto comprido (como um link) não pode empurrar a tela para fora da largura do celular */
 .sheet .ct{overflow-wrap:anywhere}
 .sheet .ct>*{min-width:0}
+
+/* foto de perfil: quadrada na ficha; fotos antigas que não são quadradas mostram mais a parte de cima, onde fica o rosto */
+img.pf{object-fit:cover;object-position:50% 25%}
+.foto-g{aspect-ratio:1/1;width:min(100%,320px);max-height:none;margin:0 auto}
 </style>
 </head>
 <body class="adm">
@@ -1354,7 +1358,7 @@ function tel(d){d=d||'';if(d.length===11)return'('+d.slice(0,2)+') '+d.slice(2,7
 function fmtKm(k){return k<1?'<1 km':(k<10?k.toFixed(1).replace('.',','):Math.round(k))+' km'}
 function wa(c,txt){return'https://api.whatsapp.com/send?phone=55'+String(c.whatsapp||'').replace(/\D/g,'')+'&text='+encodeURIComponent(txt||('Olá, '+c.nome.split(' ')[0]+'! Aqui é da LISBON Agência de Eventos. Vi seu cadastro e tenho um trabalho que combina com o seu perfil.'))}
 function ini(n){return esc((n||'?').trim()[0].toUpperCase())}
-function foto(c){var f=c.foto_path&&fotos[c.foto_path];return f?'<img src="'+esc(f)+'" alt="" loading="lazy">':ini(c.nome)}
+function foto(c){var f=c.foto_path&&fotos[c.foto_path];return f?'<img class="pf" src="'+esc(f)+'" alt="" loading="lazy">':ini(c.nome)}
 function obj(o){o=o||{};var k=Object.keys(o);return k.length?k.map(function(n){return n+' ('+o[n].toLowerCase()+')'}).join(', '):''}
 document.querySelectorAll('[data-olho]').forEach(function(b){b.addEventListener('click',function(){var i=$(b.dataset.olho);var v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Esconder':'Mostrar'})});
 
@@ -1679,7 +1683,7 @@ function ficha(id){var c=todos.find(function(x){return x.id===id});if(!c)return;
   var vg=VAGAS.filter(function(v){return(INT[v.id]||[]).some(function(i){return i.candidato_id===c.id})});
   var f=c.foto_path&&fotos[c.foto_path],idi=obj(c.idiomas_nivel)||(c.idiomas||[]).join(', ');if(c.idioma_outro)idi=(idi?idi+', ':'')+c.idioma_outro;
   function li(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''}
-  var h='<div class="foto-g">'+(f?'<img src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><div><h2 class="nome-g">'+esc(c.nome)+'</h2><p class="muted" style="margin:4px 0 0">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+(c._km!=null?' · <b style="color:var(--ac)">'+fmtKm(c._km)+'</b>':'')+'</p></div>'+
+  var h='<div class="foto-g">'+(f?'<img class="pf" src="'+esc(f)+'" alt="Foto de '+esc(c.nome)+'">':'Sem foto')+'</div><div><h2 class="nome-g">'+esc(c.nome)+'</h2><p class="muted" style="margin:4px 0 0">'+esc([c.bairro,c.cidade].filter(Boolean).join(' · '))+(c._km!=null?' · <b style="color:var(--ac)">'+fmtKm(c._km)+'</b>':'')+'</p></div>'+
     (function(){var n=NOTA[c.id];return n?'<div class="nt-box '+notaCls(n.m)+'"><div class="nt-n"><b>'+nFmt(n.m)+'</b><span>Nota LISBON</span></div><div class="nt-d">'+estrelas(n.m)+'<small>'+(n.n?n.n+(n.n===1?' avaliação':' avaliações')+(n.nc?' ('+n.nc+' do coordenador)':''):'Ainda sem avaliação')+' · '+n.t+(n.t===1?' trabalho':' trabalhos')+' · <span'+(n.f?' style="color:var(--red)"':'')+'>'+n.f+(n.f===1?' falta':' faltas')+'</span>'+(n.bq?' · <span style="color:var(--red)">coordenador pediu bloqueio'+(n.bq>1?' '+n.bq+'x':'')+'</span>':'')+'</small></div></div>':'<p class="muted sm" style="margin:-8px 0 0">Ainda sem nota: não trabalhou nem foi avaliado.</p>'})()+'<div class="acts"><a class="btn wa-b" href="'+esc(wa(c))+'" target="_blank" rel="noopener">WhatsApp '+esc(tel(c.whatsapp))+'</a><button class="btn out" type="button" id="fx-conv">Convidar para vaga</button><button class="btn out" type="button" id="fx-rec">🔔 Mandar notificação</button></div>'+
     '<p class="vs-l"><span class="vs '+vistoCls(c)+'">●</span> Usou o app: <b>'+esc(vistoTxt(c))+'</b>'+(c.ultimo_acesso?' <span class="muted sm">· '+esc(new Date(c.ultimo_acesso).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</span>':'')+'</p>'+
     duplicados(c)+
