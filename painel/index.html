@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"><script>if(top!==self){var _ok=false;try{_ok=top.location.origin===location.origin&&/^\/trabalhe-conosco\/conta\//.test(top.location.pathname)&&/[?&]embed=1/.test(location.search)}catch(e){}if(!_ok){document.documentElement.style.display="none";try{top.location.replace(location.href)}catch(e){}}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Painel | LISBON</title>
+<title>Diretoria | LISBON</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/painel/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/img/diretoria-apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="LISBON">
+<meta name="apple-mobile-web-app-title" content="Diretoria">
 <style>@font-face{font-family:'Big Shoulders Display';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/archivo-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/archivo-latin-500-normal.woff2) format('woff2')}
@@ -1013,8 +1013,8 @@ body.diretor .so-adm{display:none}
 <div id="v-login" class="auth" hidden>
   <div class="card">
     <img class="logo" src="/img/logo-lisbon.png" alt="LISBON" width="170" height="60">
-    <h1>Painel</h1>
-    <p class="sub">Acesso do administrador</p>
+    <h1>Diretoria</h1>
+    <p class="sub">Acesso da diretoria da LISBON</p>
     <form id="f-login" class="f" novalidate>
       <div><label class="l" for="l-user">Usuário</label><input id="l-user" type="text" autocomplete="username" autocapitalize="none" required></div>
       <div><label class="l" for="l-senha">Senha</label><div class="pw"><input id="l-senha" type="password" autocomplete="current-password" required><button type="button" data-olho="l-senha">Mostrar</button></div></div>
@@ -1085,7 +1085,7 @@ body.diretor .so-adm{display:none}
       <h2 class="ttl">Este aparelho</h2>
       <div class="lista">
         <button type="button" data-ac="push"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="ct-push">Avisar neste aparelho quando alguém se candidatar</span><span class="ch">›</span></button>
-        <button type="button" data-ac="instala" id="ct-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o painel como app<span class="ch">›</span></button>
+        <button type="button" data-ac="instala" id="ct-inst"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg>Instalar o app da Diretoria<span class="ch">›</span></button>
         <button type="button" data-ac="atualiza"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Atualizar dados<span class="ch">›</span></button>
       </div>
       <h2 class="ttl">Dados e conta</h2>
@@ -1205,7 +1205,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261228034500"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261228043000"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -1266,8 +1266,8 @@ function passosIOS(){return'<style>.ios-p{margin:0;padding:0;list-style:none;dis
 function pode(){return !standalone&&(!!evt||ios||true)}
 function dica(){var w=document.createElement('div');w.className='sheet';
   var passos=ios?passosIOS()
-    :'<ol style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:17px"><li>Toque nos <b>três pontinhos</b> do navegador (em cima, à direita).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone da LISBON aparece junto com os seus apps.</li></ol>';
-  w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Instalar o app"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Instalar o app</b></div><div class="ct"><img src="/img/icon-192.png" alt="" width="96" height="96" style="border-radius:22px;display:block"><p style="margin:0">Com o app instalado, a LISBON abre direto da tela do celular, como um aplicativo.</p>'+passos+'</div></div>';
+    :'<ol style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:17px"><li>Toque nos <b>três pontinhos</b> do navegador (em cima, à direita).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone amarelo da LISBON Diretoria aparece junto com os seus apps.</li></ol>';
+  w.innerHTML='<div class="pn" role="dialog" aria-modal="true" aria-label="Instalar o app"><div class="hd"><button type="button" data-fecha>← Voltar</button><b>Instalar o app</b></div><div class="ct"><img src="/img/diretoria-192.png" alt="" width="96" height="96" style="border-radius:22px;display:block"><p style="margin:0">Com o app instalado, a Diretoria abre direto da tela do celular, como um aplicativo.</p>'+passos+'</div></div>';
   document.body.appendChild(w);w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-fecha]'))w.remove()});}
 async function instalar(){if(standalone)return'ja';if(evt){evt.prompt();var r=await evt.userChoice;evt=null;return r.outcome}dica();return'dica'}
 var VAPID='BCBzrBY_JwzAAp5QDn5nKkCH3okBokDDUTB8uslyuLqlNGvXTcKCyhP2CvHbCOvjoslr0Fxk2OH29oa1MrkMizM';
