@@ -1167,7 +1167,7 @@ if(typeof globalThis==='undefined'){try{window.globalThis=window}catch(e){}}
     d.querySelector('button').onclick=function(){var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)};
     (document.body||document.documentElement).appendChild(d)},10000);
 })();
-</script><script>window.LISBON_VER="20261226151408"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
+</script><script>window.LISBON_VER="20261227221207"</script><script src="/js/supabase-2.45.4.js"></script><script>window.LisbonGeo=(function(){
 var GSP=['arujá','barueri','biritiba-mirim','caieiras','cajamar','carapicuíba','cotia','diadema','embu das artes','embu-guaçu','ferraz de vasconcelos','francisco morato','franco da rocha','guararema','guarulhos','itapecerica da serra','itapevi','itaquaquecetuba','jandira','juquitiba','mairiporã','mauá','mogi das cruzes','osasco','pirapora do bom jesus','poá','ribeirão pires','rio grande da serra','salesópolis','santa isabel','santana de parnaíba','santo andré','são bernardo do campo','são caetano do sul','são lourenço da serra','suzano','taboão da serra','vargem grande paulista'];
 var LIT=['bertioga','cubatão','guarujá','itanhaém','mongaguá','peruíbe','praia grande','santos','são vicente','caraguatatuba','ilhabela','são sebastião','ubatuba','iguape','ilha comprida','cananéia'];
 function regiao(cep,cidade){var c=(cidade||'').toLowerCase().trim(),p=parseInt((cep||'').slice(0,3),10);
@@ -2714,6 +2714,7 @@ async function semCadastro(){var r=await T(function(){return sb.rpc('contas_sem_
   var h='<p class="muted" style="margin:0">Quem criou a conta mas não terminou não aparece em Candidatos e não pode se candidatar.</p>'+
     '<div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><b>'+l.length+'</b><span>Criaram conta e não terminaram</span></div><div class="kpi"><b>'+inc.length+'</b><span>Cadastrados sem foto ou Pix</span></div></div>'+
     '<button class="btn" type="button" data-lembra>Mandar lembrete (e-mail + notificação)</button><p class="muted sm" style="margin:-8px 0 0">Cada pessoa recebe no máximo 1 lembrete a cada 3 dias. O e-mail tem o botão "Terminar meu cadastro".</p>'+
+    (DIRETOR?'':'<button class="btn out" type="button" data-exclui style="color:var(--red);border-color:var(--red)">Excluir contas que não terminaram…</button>')+
     '<div class="blk"><h3>Onde pararam</h3><div class="bars">'+PASSOS_N.map(function(n,i){var v=porPasso[i]||0;return'<div class="barra'+(v?'':' zero')+'"><span class="t">'+(i+1)+'. '+esc(n)+'</span><span class="n">'+v+'</span><span class="tr"><span class="fi" style="width:'+(v?Math.max(4,Math.round(v/mx*100)):0)+'%"></span></span></div>'}).join('')+
       (porPasso['?']?'<div class="barra"><span class="t">Sem registro (antes de hoje)</span><span class="n">'+porPasso['?']+'</span><span class="tr"><span class="fi" style="width:'+Math.max(4,Math.round(porPasso['?']/mx*100))+'%;background:#55554f"></span></span></div>':'')+'</div>'+
       (porPasso['?']?'<p class="muted sm" style="margin:10px 0 0">"Sem registro": a conta foi criada antes de o app começar a anotar o passo. A partir de agora fica tudo registrado.</p>':'')+'</div>'+
@@ -2725,10 +2726,49 @@ async function semCadastro(){var r=await T(function(){return sb.rpc('contas_sem_
   s.ct.addEventListener('click',async function(e){if(e.target.closest('[data-cp]'))return copia(l.map(function(x){return x.email}).join(', '),'E-mails copiados');
     var se=e.target.closest('[data-sn-email]');if(se)return senhaConta(se.dataset.snEmail,se.dataset.snEmail);
     var fc=e.target.closest('[data-fc]');if(fc){e.preventDefault();return ficha(fc.dataset.fc)}
+    if(e.target.closest('[data-exclui]'))return excluiIncompletos(function(){s.fecha();semCadastro()});
     var b=e.target.closest('[data-lembra]');if(!b)return;if(!confirm('Mandar lembrete para quem não terminou o cadastro?\n\nVai e-mail e notificação no celular (para quem ativou). Quem já recebeu lembrete nos últimos 3 dias fica de fora.'))return;
     b.disabled=true;b.textContent='Enviando…';var f=await sb.functions.invoke('avisar',{body:{tipo:'lembrete'}});b.disabled=false;b.textContent='Mandar lembrete (e-mail + notificação)';
     if(f.error||!f.data||f.data.erro)return toast('Não consegui enviar agora. Tente de novo.');var d=f.data;
     folha('Lembrete enviado','<p style="margin:0;font-size:18px">✅ <b>'+d.emails+'</b> e-mail(s) enviados</p><p style="margin:0">📱 <b>'+d.push+'</b> notificação(ões) no celular</p>'+(d.recentes?'<p class="muted" style="margin:0">'+d.recentes+(d.recentes===1?' conta foi criada':' contas foram criadas')+' há menos de 1 hora e ficou de fora, porque a pessoa pode estar preenchendo agora. Aperte de novo mais tarde.</p>':'')+(!d.emails&&!d.push&&!d.recentes&&!d.jaLembrados?'<p class="muted" style="margin:0">Não há ninguém para lembrar agora.</p>':'')+(d.emails&&!d.push?'<p class="muted" style="margin:0">Notificação no celular só chega para quem ativou os avisos no app.</p>':'')+(d.jaLembrados?'<p class="muted" style="margin:0">'+d.jaLembrados+' pessoa(s) já tinham recebido lembrete nos últimos 3 dias e ficaram de fora.</p>':'')+(d.restantes?'<p style="margin:0;color:var(--ac)">'+d.restantes+' e-mail(s) não foram por causa do limite diário. Aperte o botão de novo amanhã.</p>':'')+'<button class="btn" type="button" data-fecha>Ok</button>');});}
+/* excluir contas que não terminaram o cadastro (só admin; o banco confere tudo de novo antes de excluir) */
+function excluiIncompletos(depois){var dias=7,comPerfil=false,lista=[],feito=false;
+  var w=folha('Excluir contas não terminadas','<p class="muted" style="margin:0">Conferindo as contas…</p>',function(){if(feito&&depois)depois()});
+  var MOTS=[['Conta criada há menos','Criaram a conta há pouco tempo e podem estar terminando agora'],['Mexeu no app','Mexeram no app nas últimas 24 horas'],['Está bloqueado','Estão bloqueados (o bloqueio do CPF se perderia)'],['É coordenador','São coordenadores'],['Tem vaga','Têm vaga, presença ou pagamento registrado'],['Indicou','Indicaram outra pessoa']];
+  function motTxt(m){for(var i=0;i<MOTS.length;i++)if(m.indexOf(MOTS[i][0])===0)return MOTS[i][1];return m}
+  async function carrega(){w.ct.innerHTML='<p class="muted" style="margin:0">Conferindo as contas…</p>';
+    var r=await sb.rpc('admin_contas_para_excluir',{p_dias:dias,p_com_perfil:comPerfil});
+    if(r.error){w.ct.innerHTML='<p style="margin:0;color:var(--red)">'+(/administrador/.test(r.error.message||'')?'Só o administrador pode excluir contas.':'Não consegui buscar as contas agora. Tente de novo.')+'</p><button class="btn out" type="button" data-fecha>Voltar</button>';return}
+    lista=r.data||[];desenha()}
+  function desenha(){var vai=lista.filter(function(x){return!x.fica_de_fora}),fora=lista.filter(function(x){return x.fica_de_fora});
+    var mot={};fora.forEach(function(x){var t=motTxt(x.fica_de_fora);mot[t]=(mot[t]||0)+1});
+    var nA=vai.filter(function(x){return x.grupo==='sem_perfil'}).length,nB=vai.length-nA;
+    w.ct.innerHTML='<p style="margin:0"><b>Quem entra na exclusão</b></p>'+
+      '<label class="ck"><input type="checkbox" checked disabled><span><b>Criaram a conta e não começaram o perfil</b><br><small class="muted">Só têm e-mail e senha, nenhum dado.</small></span></label>'+
+      '<label class="ck"><input type="checkbox" data-xp'+(comPerfil?' checked':'')+'><span><b>Também quem começou o perfil e parou</b><br><small class="muted">Falta foto, CPF ou Pix. O que a pessoa já preencheu e as fotos que mandou são apagados junto.</small></span></label>'+
+      '<label style="display:grid;gap:6px"><span>Só contas criadas há mais de</span><select data-xd>'+[1,3,7,15,30].map(function(n){return'<option value="'+n+'"'+(n===dias?' selected':'')+'>'+n+(n===1?' dia':' dias')+'</option>'}).join('')+'</select></label>'+
+      '<div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><b style="color:var(--red)">'+vai.length+'</b><span>Serão excluídas'+(comPerfil&&vai.length?' ('+nA+' sem perfil, '+nB+' com perfil incompleto)':'')+'</span></div><div class="kpi"><b>'+fora.length+'</b><span>Ficam de fora</span></div></div>'+
+      (fora.length?'<div class="blk"><h3>Por que ficam de fora</h3><dl class="dl">'+Object.keys(mot).map(function(k){return'<dt>'+mot[k]+'</dt><dd>'+esc(k)+'</dd>'}).join('')+'</dl></div>':'')+
+      (vai.length?'<details class="blk"><summary style="cursor:pointer"><b>Ver as '+vai.length+(vai.length===1?' conta':' contas')+'</b></summary><div style="display:grid;gap:8px;margin-top:12px">'+vai.map(function(x){return'<div class="sm" style="border-bottom:1px solid var(--line);padding-bottom:6px"><b style="word-break:break-all">'+esc(x.email||'(sem e-mail)')+'</b>'+(x.nome?' · '+esc(x.nome):'')+'<br><small class="muted">'+(x.grupo==='sem_perfil'?'Sem perfil':'Perfil incompleto')+' · conta criada em '+esc(data(x.criado))+(x.visto?' · último acesso '+esc(data(x.visto)):'')+'</small></div>'}).join('')+'</div></details>'+
+        '<div class="blk" style="border-color:var(--red)"><p style="margin:0 0 10px"><b style="color:var(--red)">Não tem como desfazer.</b> A conta, o login e o que a pessoa preencheu somem de vez. Se ela quiser voltar, cria uma conta nova com o mesmo e-mail.</p><label style="display:grid;gap:6px"><span>Para confirmar, escreva <b>EXCLUIR</b></span><input type="text" data-xc autocomplete="off" autocapitalize="characters"></label><button class="btn" type="button" data-xgo disabled style="margin-top:12px;background:var(--red);color:#0b0b0b;opacity:.5">Excluir '+vai.length+(vai.length===1?' conta':' contas')+'</button></div>'
+       :'<div class="vazio-s">Nenhuma conta para excluir com essa escolha.</div>')}
+  w.ct.addEventListener('change',function(e){if(e.target.matches('[data-xp]')){comPerfil=e.target.checked;carrega()}else if(e.target.matches('[data-xd]')){dias=+e.target.value;carrega()}});
+  w.ct.addEventListener('input',function(e){if(!e.target.matches('[data-xc]'))return;var b=w.ct.querySelector('[data-xgo]');var ok=e.target.value.trim().toUpperCase()==='EXCLUIR';b.disabled=!ok;b.style.opacity=ok?'1':'.5'});
+  w.ct.addEventListener('click',async function(e){var b=e.target.closest('[data-xgo]');if(!b||b.disabled)return;
+    var vai=lista.filter(function(x){return!x.fica_de_fora}),grupo={};vai.forEach(function(x){grupo[x.id]=x.grupo});
+    b.disabled=true;b.textContent='Excluindo…';
+    var r=await sb.rpc('admin_exclui_contas_incompletas',{p_ids:vai.map(function(x){return x.id}),p_dias:dias,p_com_perfil:comPerfil});
+    if(r.error){b.disabled=false;b.textContent='Excluir '+vai.length+(vai.length===1?' conta':' contas');return toast(/administrador/.test(r.error.message||'')?'Só o administrador pode excluir contas.':'Não consegui excluir. Nada foi apagado. Tente de novo.')}
+    var ids=r.data||[];feito=true;var gone=new Set(ids);todos=todos.filter(function(c){return!gone.has(c.id)});
+    var semFoto=0;for(var i=0;i<ids.length;i++){if(grupo[ids[i]]!=='perfil_incompleto')continue;
+      try{var ls=await sb.storage.from('candidatos').list(ids[i],{limit:100});var arq=(ls.data||[]).filter(function(f){return f.id}).map(function(f){return ids[i]+'/'+f.name});
+        if(ls.error)semFoto++;else if(arq.length){var rm=await sb.storage.from('candidatos').remove(arq);if(rm.error)semFoto++}}catch(_){semFoto++}}
+    var naoFoi=vai.length-ids.length;
+    w.ct.innerHTML='<p style="margin:0;font-size:18px">✅ <b>'+ids.length+'</b> '+(ids.length===1?'conta excluída':'contas excluídas')+'</p>'+
+      (naoFoi?'<p class="muted" style="margin:0">'+naoFoi+(naoFoi===1?' conta ficou':' contas ficaram')+' de fora porque mudou algo enquanto você confirmava (por exemplo, a pessoa abriu o app agora).</p>':'')+
+      (semFoto?'<p style="margin:0;color:var(--ac)">Não consegui apagar as fotos de '+semFoto+(semFoto===1?' conta':' contas')+'. As contas foram excluídas mesmo assim.</p>':'')+
+      '<button class="btn" type="button" data-fecha>Ok</button>'});
+  carrega()}
 /* ---------- conta ---------- */
 function pushTxt(){window.LisbonApp.pushAtivo().then(function(on){$('ct-push').textContent=on?'Avisos de candidatura ativados ✓':'Avisar neste aparelho quando alguém se candidatar'})}
 function copia(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)},function(){prompt('Copie:',t)})}
