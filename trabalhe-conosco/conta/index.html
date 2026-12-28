@@ -573,7 +573,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .it-h span::before{content:" "}
 
 /* foto de perfil: fotos antigas que não são quadradas mostram mais a parte de cima, onde fica o rosto */
-img.rosto{object-fit:cover;object-position:50% 15%}
+.av,.foto,.ae-f{position:relative}
+img.rosto{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 15%}
 .rc .ct{justify-items:stretch}
 .rc-t{margin:0;color:var(--soft);font-size:15px}
 .rc-box{position:relative;width:min(100%,340px);aspect-ratio:1/1;margin:0 auto;overflow:hidden;border-radius:16px;background:#000;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
