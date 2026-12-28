@@ -40,7 +40,7 @@ Q.prototype.catch=function(b){return this.then(null,b)};
 var SESS={user:U,access_token:'demo',refresh_token:'demo',expires_at:Math.floor(Date.now()/1000)+36000};
 var client={from:function(t){return new Q(t)},rpc:function(n,a){var v=R[n];return res(v===undefined?null:v)},
  auth:{getSession:function(){return res({session:SESS})},getUser:function(){return res({user:U})},refreshSession:function(){return res({session:SESS,user:U})},onAuthStateChange:function(){return{data:{subscription:{unsubscribe:function(){}}}}},signOut:function(){return res(null)},signInWithPassword:function(){return res({session:SESS,user:U})},updateUser:function(){return res({user:U})},resetPasswordForEmail:function(){return res(null)},signUp:function(){return res(null)}},
- storage:{from:function(){return{createSignedUrl:function(){return res({signedUrl:'/icon-512.png'})},createSignedUrls:function(l){return res((l||[]).map(function(){return{signedUrl:'/icon-512.png'}}))},list:function(){return res([])},upload:function(){return res({})},remove:function(){return res([])}}}},
+ storage:{from:function(){return{createSignedUrl:function(){return res({signedUrl:'/demo-revisao/img/pessoa.jpg'})},createSignedUrls:function(l){return res((l||[]).map(function(){return{signedUrl:'/demo-revisao/img/pessoa.jpg'}}))},list:function(){return res([])},upload:function(){return res({})},remove:function(){return res([])}}}},
  functions:{invoke:function(){return res({})}},channel:function(){var c={on:function(){return c},subscribe:function(){return c}};return c},removeChannel:function(){}};
 window.supabase={createClient:function(){return client}};
 })();
