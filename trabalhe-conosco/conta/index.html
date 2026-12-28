@@ -516,6 +516,55 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .cmod .sn{display:flex;flex-direction:column;gap:6px}
 .cmod .sn>span{font-weight:600;font-size:15px}
 .cmod .btn svg{width:18px;height:18px;flex:none}.cmod a.btn.sm{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:44px;padding:10px 16px}
+
+/* ---------- visual modelo 2 escuro (só aparência; funções e textos iguais) ---------- */
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.ola{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;min-height:46px;gap:8px}
+.ola .nm{font-size:15px;font-weight:600}
+.av{background:var(--ac);color:#0b0b0b;border:0;font-weight:800}
+.ola .av{width:36px;height:36px}
+.btn{font-weight:700}
+.btn.out{background:transparent;border:1.5px solid var(--line)}
+#v-entrar .btn.out,#v-criar .btn.out{border-color:var(--ac);color:var(--ac)}
+.card h1{font-family:var(--ft);text-transform:none;font-size:26px;letter-spacing:0}
+.h{font-size:28px;font-weight:800;margin:4px 0 14px}
+.h:before{display:none}
+.it-h{font-family:var(--ft);font-weight:800;text-transform:none;font-size:30px;line-height:1.15;margin:6px 0 14px}
+.it-h span{display:inline;color:var(--soft);font-weight:600}
+.vdest{border-radius:22px}
+.vd-v{font-family:var(--ft);font-weight:800;font-size:28px;color:var(--ink)}
+.vlin{border-radius:18px}
+.vlin em{font-family:var(--ft);font-weight:800;font-size:20px;color:var(--ink)}
+.vd-inf{border-top:0;padding:0;gap:8px}
+.vd-inf div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.vd-inf dt{text-transform:none;letter-spacing:0}
+.job{border-radius:20px;align-items:flex-start}
+.job .km{font-family:var(--ft)}
+.job .km.dtb{width:56px;height:56px;margin:14px 0 14px 14px;border-radius:14px;background:var(--bg);color:var(--ac)}
+.job .km.dtb b{font-size:22px}
+.job .km.dtb span{font-size:12px}
+.job .km.dtb.pas{background:var(--bg);color:var(--soft)}
+.circ{background:transparent;border:3px solid var(--ac);color:var(--ac);font-family:var(--ft);font-size:22px}
+.circ.nd{border-color:var(--line)}
+.nt,.ganhos,.indique,.dias,.cta .estado,.bv-p{border-radius:20px}
+.ttl{font-family:var(--ft);text-transform:none;font-size:19px;color:var(--ink);margin:26px 0 10px;letter-spacing:0}
+.pf .tr b{font-family:var(--ft)}
+.pf .cid{color:var(--soft)}
+.lista{background:var(--card);border-radius:20px;padding:2px 14px}
+.lista button{font-size:16px;font-weight:600;padding:12px 0}
+.lista button:last-child{border-bottom:0}
+.lista button svg{width:38px;height:38px;padding:7px;border-radius:11px;background:var(--bg)}
+.lista button:hover{background:none}
+@media(max-width:979px){
+  .nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);border-radius:22px;padding-bottom:0;overflow:hidden}
+  .nav a{padding:9px 2px 10px;gap:3px}
+  .nav a svg{width:54px;height:30px;padding:3px 15px;border-radius:999px}
+  .nav a[aria-current="page"],.nav a[aria-current="page"]:hover{background:transparent;color:var(--ink)}
+  .nav a[aria-current="page"] svg{background:var(--ac);fill:#0b0b0b}
+  .nav .dot{top:7px;border-color:var(--card)}
+  .com-coord .nav a svg,.com-dir .nav a svg{width:44px;padding:3px 10px}
+  main.app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
